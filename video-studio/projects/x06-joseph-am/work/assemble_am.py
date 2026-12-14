@@ -5,17 +5,17 @@ import json, subprocess, sys, pathlib, re
 P = pathlib.Path(__file__).resolve().parents[1]
 d = json.load(open(P / "work/script_am.json"))
 import os
-TEMPO = float(os.environ.get('TEMPO', '1.15'))   # Gemini reads Amharic slowly: 15% faster fits ~1:30 and sounds natural
+TEMPO = float(os.environ.get('TEMPO', '1.03'))   # natural pace (user found 15% too rushed); only a slight lift
 PAUSE = [0, .3, .3, .35, .3, .35, .25, .3, .35, .3, .45, .45, .4, .3, .35, .3, .3, .5]
 LEAD, TAIL = .3, .4
 def voiced(f):
     """start/end of speech via silencedetect"""
-    out = subprocess.run(["ffmpeg", "-i", str(f), "-af", "silencedetect=n=-40dB:d=0.12", "-f", "null", "-"], capture_output=True, text=True).stderr
+    out = subprocess.run(["ffmpeg", "-i", str(f), "-af", "silencedetect=n=-50dB:d=0.12", "-f", "null", "-"], capture_output=True, text=True).stderr
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)], capture_output=True, text=True).stdout)
     starts = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", out)]; ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", out)]
     s = ends[0] if starts and starts[0] < .05 and ends else 0.0
     e = starts[-1] if starts and (len(ends) < len(starts) or ends[-1] >= dur - .05) and starts[-1] > s else dur
-    return max(0, s - .04), min(dur, e + .08), out
+    return max(0, s - .06), min(dur, e + .25), out   # keep the soft end of each sentence
 t, parts, words, lines = LEAD, [], [], []
 for k, ln in enumerate(d["lines"]):
     f = P / f"assets/gen/c/L{k:02d}_{ln['who']}.wav"
@@ -23,7 +23,7 @@ for k, ln in enumerate(d["lines"]):
     t += PAUSE[k]
     seg = P / f"work/.l{k:02d}.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{s0:.3f}", "-to", f"{s1:.3f}", "-i", str(f), "-af",
-                    f"atempo={TEMPO},afade=t=in:d=0.02,afade=t=out:st={(s1 - s0) / TEMPO - .05:.3f}:d=0.05", "-ar", "48000", "-ac", "1", str(seg)], check=True)
+                    f"atempo={TEMPO},afade=t=in:d=0.02,afade=t=out:st={(s1 - s0) / TEMPO - .15:.3f}:d=0.15", "-ar", "48000", "-ac", "1", str(seg)], check=True)
     parts.append((seg, t))
     # inner pauses ("..." and sentence ends) from silencedetect inside the voiced region
     inner = [(float(a), float(b)) for a, b in zip(re.findall(r"silence_start: ([\d.]+)", sil), re.findall(r"silence_end: ([\d.]+)", sil)) if s0 + .05 < float(a) < s1 - .1]
