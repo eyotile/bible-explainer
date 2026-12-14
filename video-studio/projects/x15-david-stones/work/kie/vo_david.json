@@ -1,0 +1,26 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Iapetus"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A brave shepherd boy in his late teens. Bright, clear young voice, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical.; this line: bold and eager, stepping forward, respectful to the king.",
+   "text": "Thy servant will go and fight with this Philistine."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A brave shepherd boy in his late teens. Bright, clear young voice, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical.; this line: sure and full of trust, remembering how God saved him.",
+   "text": "The LORD that delivered me out of the paw of the lion, and out of the paw of the bear, he will deliver me out of the hand of this Philistine."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A brave shepherd boy in his late teens. Bright, clear young voice, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical.; this line: fearless, strong and clear, calling across the valley to the giant.",
+   "text": "Thou comest to me with a sword, and with a spear, and with a shield: but I come to thee in the name of the LORD of hosts.\n\nFor the battle is the LORD's!"
+  }
+ ]
+}

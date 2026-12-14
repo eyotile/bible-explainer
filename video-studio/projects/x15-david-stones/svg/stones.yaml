@@ -1,0 +1,272 @@
+title: "Five Stones (Kids' Corner)"
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 85.3}
+caption_style: story
+emph: [giant, God, Goliath, nine, afraid, David, Saul, youth, lion, bear, stones, quiz, many, dog, sword, LORD, "LORD's", battle, throw, fell, bigger]
+music:
+  volume: 0.45
+  cap: 0.45
+  duck_ratio: 4
+  gain_db: 9
+  synth: ["0 hook_minor 0.8", "4.3 dread 0.9", "16.8 tense 0.8", "20.8 warm 0.8", "27.8 rise 0.75", "31.0 sad 0.7", "37.6 promise 0.85",
+          "46.3 groove 0.8", "53.09 silence 1.0", "56.6 tense 0.9", "62.6 glory 1.0", "72.9 epic 1.0", "77.6 silence 1.0", "79.0 triumph 1.0",
+          "84.1 promise 0.9", "88.6 end 0.8"]
+tail: 3.6
+outro: {comment: "How many stones did David pick up? Comment the number 👇"}
+meta: {outcome: "David wins because the battle is the LORD's: your God is bigger than your giant", setting: "the Valley of Elah, Saul's tent, the shepherd's hill, the brook", hook: "Everyone saw a giant. David saw God."}
+log:
+  scripture: "1 Samuel 17 (KJV). Goliath speaks 17:10 and 17:43 word for word; David speaks 17:32b, 17:37a, 17:45 (to 'LORD of hosts') and 'the battle is the LORD's' (17:47); Saul speaks 17:33 shortened with an ellipsis. Only 17:45 carries a reference label. 'Over nine feet' = six cubits and a span (17:4). Forty days (17:16), bread for his brothers (17:17), five smooth stones (17:40), fell upon his face (17:49)."
+  angle: "Kids' Corner: everyone saw a giant, David saw God; quiz asked mid-story (count the stones)"
+  edits: "Saul's armour (17:38-39) and Eliab (17:28) cut for length. The narrator never says 'five' so kids count; the stones are shown one by one during the quiz pause."
+  cta: "comment-only: the number of stones (no links, no brand)"
+ask:
+  - {after: "@up.e", pause: 3.5, from: "@quick", q: "HOW MANY STONES?", bx: 560, by: 560, x: 210, y: 1130, s: 1.05, hold: 0.6}
+cast:
+  david: {puppet: david}
+  goliath: {puppet: goliath}
+  saul: {puppet: saul}
+  sheepA: {prop: sheep}
+  sheepB: {prop: sheep}
+  lion: {prop: lion}
+  bear: {prop: bear}
+callouts:
+  - {fx: slam, text: "EVERYONE SAW A GIANT", from: 0.46, to: 2.2, y: 420, size: 66, color: cream}
+  - {fx: slam, text: "DAVID SAW GOD", from: 2.3, to: 4.2, y: 420, size: 84, color: gold}
+  - {fx: fade, text: "1 SAMUEL 17", from: 0.3, to: 4.2, y: 250, size: 40, color: gold}
+  - {fx: fade, text: "GOLIATH", label: "the Philistine champion", from: 5.8, to: 8.8, y: 300, size: 88, color: red}
+  - {fx: stamp, text: "9 FT+", from: 7.0, to: 8.8, y: 1700, size: 104, color: gold}
+  - {fx: fade, text: "DAY 1", from: 16.9, to: 17.6, y: 420, size: 96, color: cream}
+  - {fx: stamp, text: "DAY 40", from: 17.7, to: 18.6, y: 420, size: 104, color: red}
+  - {fx: fade, text: "EVERY SOLDIER: AFRAID", from: 18.7, to: 20.7, y: 420, size: 62, color: cream}
+  - {fx: fade, text: "DAVID", label: "a shepherd boy", from: 21.0, to: 24.8, y: 360, size: 88, color: gold}
+  - {fx: fade, text: "KING SAUL", from: 26.9, to: 27.8, y: 360, size: 84, color: gold}
+  - {fx: stamp, text: "\"BUT A YOUTH\"", from: 36.4, to: 37.6, y: 380, size: 72, color: cream}
+  - {fx: stamp, text: "LION ✔", from: 40.5, to: 46.2, y: 380, size: 76, color: gold}
+  - {fx: stamp, text: "BEAR ✔", from: 42.4, to: 46.2, y: 500, size: 76, color: gold}
+  - {fx: stamp, text: "HA HA HA!", from: 57.2, to: 59.0, y: 360, size: 90, color: cream}
+  - {fx: fade, text: "1 SAMUEL 17:45", from: 62.6, to: 70.4, y: 250, size: 40, color: gold}
+  - {fx: words, text: "Thou comest to me with a sword, and with a spear, and with a shield: but I come to thee in the name of the LORD of hosts", from: 62.7, to: 70.4, y: 520, color: "#ffffff"}
+  - {fx: grow, text: "THE BATTLE IS THE LORD'S", from: 70.85, to: 72.6, y: 420, size: 54, color: gold}
+  - {fx: slam, text: "ONE STONE", from: 75.46, to: 76.8, y: 400, size: 96, color: cream}
+  - {fx: slam, text: "ONE THROW", from: 76.9, to: 78.0, y: 400, size: 96, color: gold}
+  - {fx: slam, text: "THUD!", from: 79.14, to: 80.4, y: 400, size: 104, color: red}
+  - {fx: stamp, text: "GOD IS BIGGER", from: 82.92, to: 84.1, y: 400, size: 88, color: gold}
+  - {fx: grow, text: "YOUR GOD IS BIGGER", from: 87.29, to: 88.7, y: 420, size: 64, color: gold}
+shots:
+  # 1. hook
+  - id: hook_giant
+    scene: valley
+    cut: hard
+    cam: {z: [1.25, 1.32], y: [1300, 1280]}
+    chars: {goliath: [540, 2120, 1.35]}
+    do: [goliath laugh 0.3 1.6, goliath look 0 2.25 y=6]
+    sfx: [syn_impact 0.46 -10]
+  - id: hook_david
+    scene: glory
+    from: 2.25
+    cut: hard
+    cam: {z: [1.3, 1.36], y: [1330, 1310]}
+    chars: {david: [540, 2080, 1.85]}
+    do: [david look 2.25 4.3 y=-10, david happy 2.6 4.3]
+    fx: [rays 2.25 4.3 x=540 y=560, motes 2.25 4.3 x=540 y=900 n=12 color=#fff3b0]
+    sfx: [syn_bell 2.3 -10]
+  # 2. Goliath
+  - id: champion
+    scene: valley
+    from: 4.3
+    cut: hard
+    cam: {z: [1.18, 1.3], x: [560, 600], y: [1330, 1300]}
+    chars: {goliath: [760, 1760, 1.0], david: [210, 1760, 0.42]}
+    do: [goliath look 4.3 8.85 x=-4 y=6]
+    sfx: [syn_taiko 5.89 -8]
+  - id: defy_close
+    scene: valley
+    from: 8.85
+    cut: hard
+    cam: {z: [1.25, 1.3], y: [1300, 1280]}
+    chars: {goliath: [540, 2120, 1.3]}
+    do: [goliath talk 8.9 12.6, goliath shout 9.2 10.0, goliath look 8.85 12.9 y=4]
+    fx: [shake 9.21 a=10 d=0.35]
+  - id: defy_wide
+    scene: valley
+    from: 12.9
+    cut: hard
+    cam: {z: [1.15, 1.22], x: [600, 620], y: [1300, 1300]}
+    chars: {goliath: [760, 1760, 1.0]}
+    do: [goliath talk 12.96 16.3, goliath shout 15.3 16.3]
+    fx: [shake 15.65 a=14 d=0.4]
+    sfx: [syn_taiko 15.65 -8]
+  # 3. forty days
+  - id: day40
+    scene: valley
+    mood: dawn
+    from: 16.8
+    cut: hard
+    cam: {z: [1.15, 1.2], x: [620, 640], y: [1300, 1300]}
+    chars: {goliath: [780, 1760, 1.0]}
+    do: [goliath shout 16.9 17.6, goliath shout 17.8 18.5]
+    sfx: [syn_impact 17.7 -12]
+  - id: afraid
+    scene: valley_gold
+    from: 18.65
+    cam: {z: [1.05, 1.12], y: [1250, 1230]}
+    chars: {goliath: [880, 1720, 0.85]}
+    do: [goliath laugh 19.0 20.6]
+  # 4. David arrives
+  - id: arrive
+    scene: valley
+    from: 20.8
+    cut: hard
+    cam: {z: [1.18, 1.24], x: [520, 560], y: [1320, 1320]}
+    chars: {david: [120, 1760, 1.0], sheepA: [-60, 1790, 0.55], sheepB: [-180, 1780, 0.5]}
+    do: [david walk 20.8 24.0, david move 20.8 24.0 x=420 e=out, sheepA move 20.8 24.0 x=240, sheepB move 20.8 24.0 x=130, david happy 21.0 24.9]
+  - id: hears
+    scene: valley
+    from: 24.9
+    cut: hard
+    cam: {z: [1.3, 1.36], y: [1330, 1310]}
+    chars: {david: [540, 2080, 1.85]}
+    do: [david look 24.9 26.9 x=10 y=-6, david nod 26.4 26.9]
+  - id: tent_wide
+    scene: tent
+    from: 26.9
+    cut: hard
+    cam: {z: [1.15, 1.2], x: [540, 560], y: [1300, 1300]}
+    chars: {david: [330, 1720, 1.0], saul: [760, 1720, 1.12, -1]}
+    do: [saul look 26.9 27.85 x=-6]
+  # 5. tent dialogue
+  - id: david_go
+    scene: tent
+    from: 27.85
+    cut: hard
+    cam: {z: [1.3, 1.36], y: [1330, 1310]}
+    chars: {david: [540, 2080, 1.85]}
+    do: [david talk 27.92 30.65, david look 27.85 31.0 x=8, david nod 30.0 30.6]
+  - id: saul_close
+    scene: tent
+    from: 31.0
+    cut: hard
+    cam: {z: [1.3, 1.35], y: [1330, 1310]}
+    chars: {saul: [540, 2080, 1.65]}
+    do: [saul talk 31.12 34.6, saul sad 31.0 34.9, saul look 31.0 34.9 x=-8 y=4]
+  - id: saul_two
+    scene: tent
+    from: 34.9
+    cam: {z: [1.15, 1.2], x: [540, 560], y: [1300, 1300]}
+    chars: {david: [330, 1720, 1.0], saul: [760, 1720, 1.12, -1]}
+    do: [saul talk 35.0 37.25, saul sad 34.9 37.6, david look 34.9 37.6 x=6 y=-4]
+  # 6. lion and bear
+  - id: david_faith
+    scene: tent
+    from: 37.6
+    cut: hard
+    cam: {z: [1.3, 1.36], y: [1330, 1310]}
+    chars: {david: [540, 2080, 1.85]}
+    do: [david talk 37.83 40.4, david look 37.6 40.4 y=-4, david happy 38.2 40.4]
+  - id: memory
+    scene: hill_dusk
+    from: 40.4
+    cam: {z: [1.15, 1.2], y: [1330, 1300]}
+    chars: {sheepA: [600, 1680, 0.85], sheepB: [800, 1730, 0.75], david: [300, 1740, 1.0], lion: [1350, 1640, 0.9], bear: [1350, 1700, 0.95]}
+    do:
+      - david talk 40.4 45.72
+      - david look 40.4 46.3 x=8
+      - lion move 40.3 41.1 x=880
+      - lion turn 41.6 41.7
+      - lion run 41.6 43.0
+      - lion move 41.6 43.0 x=1500
+      - bear move 42.2 43.0 x=900
+      - bear turn 43.4 43.5
+      - bear run 43.4 45.0
+      - bear move 43.4 45.0 x=1550
+      - sheepA hop 43.6 44.1
+      - david happy 44.0 46.3
+    sfx: [syn_whoosh 41.6 -10, syn_whoosh 43.4 -10]
+  # 7. the brook + quiz
+  - id: brook
+    scene: brook
+    from: 46.3
+    cut: hard
+    cam: {z: [1.0, 1.04], y: [1150, 1150]}
+    chars: {david: [720, 1950, 1.5]}
+    do: [david look 46.3 56.6 x=-8 y=10, david happy 53.0 56.6]
+    fx: [sparkle 47.6 x=320 y=1880, stone 53.25 53.75 x0=280 y0=1900 x1=780 y1=1620 arc=160 r=30, stone 53.85 54.35 x0=330 y0=1910 x1=780 y1=1620 arc=160 r=30,
+         stone 54.45 54.95 x0=260 y0=1890 x1=780 y1=1620 arc=160 r=30, stone 55.05 55.55 x0=350 y0=1900 x1=780 y1=1620 arc=160 r=30,
+         stone 55.65 56.15 x0=300 y0=1905 x1=780 y1=1620 arc=160 r=30]
+    sfx: [syn_bell 53.75 -6, syn_bell 54.35 -6, syn_bell 54.95 -6, syn_bell 55.55 -6, syn_bell 56.15 -6]
+  # 8. Goliath mocks
+  - id: mock
+    scene: valley
+    from: 56.6
+    cut: hard
+    cam: {z: [1.25, 1.3], y: [1300, 1280]}
+    chars: {goliath: [540, 2120, 1.3]}
+    do: [goliath talk 57.22 62.07, goliath laugh 56.7 57.2, goliath laugh 58.5 59.0, goliath look 56.6 62.6 y=8]
+  # 9. the verse
+  - id: verse
+    scene: glory
+    from: 62.6
+    cut: hard
+    cam: {z: [1.12, 1.18], y: [1260, 1240]}
+    chars: {david: [540, 2080, 1.85]}
+    do: [david talk 62.7 70.37, david look 62.6 70.8 y=-4]
+    fx: [rays 65.4 70.8 x=540 y=560, motes 62.6 70.8 x=540 y=1000 n=14 color=#fff3b0]
+  - id: battle
+    scene: valley
+    from: 70.8
+    cut: hard
+    cam: {z: [1.3, 1.36], y: [1330, 1310]}
+    chars: {david: [540, 2080, 1.85]}
+    do: [david talk 70.85 72.29, david happy 71.5 72.9, david nod 71.9 72.4]
+    fx: [rays 70.8 72.9 x=540 y=560]
+    sfx: [syn_cymbal 72.0 -12]
+  # 10. the run and the throw
+  - id: run
+    scene: valley
+    from: 72.9
+    cut: hard
+    cam: {z: [1.2, 1.28], x: [560, 640], y: [1330, 1330]}
+    chars: {goliath: [880, 1760, 1.0, -1], david: [120, 1760, 1.0]}
+    do: [david run 72.95 75.4, david move 72.95 75.4 x=430 e=lin, goliath laugh 73.5 75.0]
+  - id: one_stone
+    scene: valley
+    from: 75.4
+    cut: hard
+    cam: {z: [1.3, 1.36], y: [1330, 1310]}
+    chars: {david: [540, 2080, 1.85]}
+    do: [david look 75.4 76.85 x=10 y=-6]
+    sfx: [syn_whoosh 75.9 -8]
+  - id: throw
+    scene: valley
+    from: 76.85
+    cut: hard
+    cam: {z: [1.25, 1.3], x: [640, 640], y: [1330, 1330]}
+    chars: {goliath: [880, 1760, 1.0, -1], david: [430, 1760, 1.0]}
+    fx: [stone 77.2 78.95 x0=470 y0=1430 x1=860 y1=1010 arc=110 r=18]
+    sfx: [syn_whoosh 77.2 -8]
+  - id: hit
+    scene: valley
+    from: 78.95
+    cut: hard
+    cam: {z: [1.15, 1.2], x: [600, 600], y: [1330, 1330]}
+    chars: {goliath: [900, 1760, 1.0, -1]}
+    fx: [burst 79.14 x=900 y=1000, shake 79.14 a=18 d=0.35, dust 80.1 x=560 y=1760 spread=160, shake 80.1 a=22 d=0.4]
+    do: [goliath look 78.95 79.3 y=-6, goliath fall 79.3 80.1 dir=1]
+    sfx: [syn_impact 79.14, thud 80.1 -3]
+  # 11. the lesson
+  - id: bigger
+    scene: valley
+    mood: gold
+    from: 81.0
+    cut: hard
+    cam: {z: [1.3, 1.36], y: [1330, 1310]}
+    chars: {david: [540, 2080, 1.85]}
+    do: [david happy 81.0 84.1, david look 81.0 84.1 y=-8]
+    fx: [rays 82.6 84.1 x=540 y=560]
+  - id: your_giant
+    scene: glory
+    from: 84.1
+    cam: {z: [1.3, 1.36], y: [1330, 1310]}
+    chars: {david: [540, 2080, 1.85]}
+    do: [david happy 84.1 end, david nod 87.3 87.9]
+    fx: [motes 84.1 end x=540 y=900 n=14 color=#fff3b0]

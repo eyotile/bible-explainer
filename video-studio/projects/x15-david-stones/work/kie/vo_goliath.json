@@ -1,0 +1,21 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Algenib"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A huge boastful warrior giant, booming deep gruff voice, loud and mocking, proud; cartoonish for children, not frightening; this line: shouting a challenge across the valley.",
+   "text": "I defy the armies of Israel this day; give me a man, that we may fight together!"
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A huge boastful warrior giant, booming deep gruff voice, loud and mocking, proud; cartoonish for children, not frightening; this line: laughing and insulted, mocking the small boy.",
+   "text": "Am I a dog, that thou comest to me with staves?"
+  }
+ ]
+}

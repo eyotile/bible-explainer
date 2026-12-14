@@ -1,0 +1,29 @@
+{
+ "id": "stones",
+ "title": "Five Stones (Kids' Corner)",
+ "series": null,
+ "scenes": [
+  "brook",
+  "glory",
+  "hill_dusk",
+  "tent",
+  "valley",
+  "valley_gold"
+ ],
+ "moods": [
+  "dawn",
+  "dusk",
+  "glory",
+  "gold",
+  "golden",
+  "lamp",
+  "midday"
+ ],
+ "verse": null,
+ "outcome": "David wins because the battle is the LORD's: your God is bigger than your giant",
+ "setting": "the Valley of Elah, Saul's tent, the shepherd's hill, the brook",
+ "hook": "Everyone saw a giant. David saw God.",
+ "asks": 1,
+ "dur": 92.4,
+ "shots": 25
+}

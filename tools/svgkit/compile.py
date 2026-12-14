@@ -304,7 +304,7 @@ def compile_story(spec):
                 f["t1"] = cue(pos[1], t0, t1)
             f.update(kv)
             if kind == "stone":
-                stage_extra.append(f'<circle id="{fid}" r="12" fill="#aab0b8" stroke="#4a2c1a" stroke-width="5" display="none"/>')
+                stage_extra.append(f'<circle id="{fid}" r="{kv.get("r", 12)}" fill="#aab0b8" stroke="#4a2c1a" stroke-width="5" display="none"/>')   # optional r= (default 12)
             elif kind == "burst":
                 stage_extra.append(f'<g id="{fid}" display="none"><path d="M0,-90 L16,-34 66,-60 40,-14 90,0 40,14 66,60 16,34 0,90 -16,34 -66,60 -40,14 -90,0 -40,-14 -66,-60 -16,-34Z" fill="#fff6e5" stroke="#4a2c1a" stroke-width="7"/></g>')
             elif kind == "dust":

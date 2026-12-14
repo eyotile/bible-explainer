@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sadaltager"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. Telling a Bible story to children: warm, playful wonder, a little suspense, a friendly smile in the voice.",
+   "text": "Everyone saw a giant. David saw God.\n\nA Philistine champion named Goliath. Over nine feet tall.\n\nForty days he shouted. And every soldier was afraid.\n\nThen David, a shepherd boy, came with bread for his brothers. He heard the giant… and went to King Saul.\n\nSo David chose smooth stones from the brook.\n\nQuick quiz! Count with me. How many stones did David pick up?\n\nDavid ran toward the giant. One stone. One throw.\n\nAnd the giant fell on his face.\n\nDavid wasn't bigger. His God was.\n\nWhatever your giant is today… remember: your God is bigger."
+  }
+ ]
+}

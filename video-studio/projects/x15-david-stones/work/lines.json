@@ -1,0 +1,121 @@
+[
+ {
+  "k": 0,
+  "who": "narrator",
+  "s": 0.46,
+  "e": 3.715,
+  "text": "Everyone saw a giant. David saw God."
+ },
+ {
+  "k": 1,
+  "who": "narrator",
+  "s": 4.345,
+  "e": 8.381,
+  "text": "A Philistine champion named Goliath. Over nine feet tall."
+ },
+ {
+  "k": 2,
+  "who": "goliath",
+  "s": 8.901,
+  "e": 16.305,
+  "text": "I defy the armies of Israel this day; give me a man, that we may fight together!"
+ },
+ {
+  "k": 3,
+  "who": "narrator",
+  "s": 16.935,
+  "e": 20.153,
+  "text": "Forty days he shouted. And every soldier was afraid."
+ },
+ {
+  "k": 4,
+  "who": "narrator",
+  "s": 20.833,
+  "e": 27.396,
+  "text": "Then David, a shepherd boy, came with bread for his brothers. He heard the giant\u2026 and went to King Saul."
+ },
+ {
+  "k": 5,
+  "who": "david",
+  "s": 27.916,
+  "e": 30.647,
+  "text": "Thy servant will go and fight with this Philistine."
+ },
+ {
+  "k": 6,
+  "who": "saul",
+  "s": 31.117,
+  "e": 37.252,
+  "text": "Thou art not able to go against this Philistine\u2026 for thou art but a youth."
+ },
+ {
+  "k": 7,
+  "who": "david",
+  "s": 37.832,
+  "e": 45.717,
+  "text": "The LORD that delivered me out of the paw of the lion, and out of the paw of the bear, he will deliver me out of the hand of this Philistine."
+ },
+ {
+  "k": 8,
+  "who": "narrator",
+  "s": 46.397,
+  "e": 49.343,
+  "text": "So David chose smooth stones from the brook."
+ },
+ {
+  "k": 9,
+  "who": "narrator",
+  "s": 49.873,
+  "e": 53.091,
+  "text": "Quick quiz! Count with me. How many stones did David pick up?"
+ },
+ {
+  "k": 10,
+  "who": "goliath",
+  "s": 53.721,
+  "e": 58.567,
+  "text": "Am I a dog, that thou comest to me with staves?"
+ },
+ {
+  "k": 11,
+  "who": "david",
+  "s": 59.197,
+  "e": 66.87,
+  "text": "Thou comest to me with a sword, and with a spear, and with a shield: but I come to thee in the name of the LORD of hosts."
+ },
+ {
+  "k": 12,
+  "who": "david",
+  "s": 67.35,
+  "e": 68.792,
+  "text": "For the battle is the LORD's!"
+ },
+ {
+  "k": 13,
+  "who": "narrator",
+  "s": 69.472,
+  "e": 74.035,
+  "text": "David ran toward the giant. One stone. One throw."
+ },
+ {
+  "k": 14,
+  "who": "narrator",
+  "s": 74.565,
+  "e": 76.801,
+  "text": "And the giant fell on his face."
+ },
+ {
+  "k": 15,
+  "who": "narrator",
+  "s": 77.581,
+  "e": 80.072,
+  "text": "David wasn't bigger. His God was."
+ },
+ {
+  "k": 16,
+  "who": "narrator",
+  "s": 80.702,
+  "e": 84.883,
+  "text": "Whatever your giant is today\u2026 remember: your God is bigger."
+ }
+]
