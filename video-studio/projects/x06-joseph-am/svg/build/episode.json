@@ -1,0 +1,31 @@
+{
+ "id": "joseph_am",
+ "title": "\u12ee\u1234\u134d - Joseph's Hardest Christmas (Amharic)",
+ "series": null,
+ "scenes": [
+  "angel_sky",
+  "bedroom_night",
+  "bethlehem_night",
+  "desert",
+  "desert_night",
+  "house_inside",
+  "stable",
+  "village"
+ ],
+ "moods": [
+  "dawn",
+  "dusk",
+  "glory",
+  "golden",
+  "grey",
+  "lamp",
+  "night"
+ ],
+ "verse": null,
+ "outcome": "Joseph chose to stay and trust God; stay for someone this Christmas (Amharic version)",
+ "setting": "Nazareth house, Joseph's dream, the road, the stable",
+ "hook": "everyone remembers Mary; almost nobody talks about the man who almost walked away",
+ "asks": 0,
+ "dur": 90.4,
+ "shots": 22
+}
