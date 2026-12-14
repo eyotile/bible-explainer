@@ -595,7 +595,8 @@ def compile_story(spec):
             at, mood, *en = it.split()
             items.append(f"{cue(at)}:{mood}:{en[0] if en else 1.0}")
         subprocess.run([PY, "-I", str(KIT / "synth.py"), "score", str(score), str(dur), *items], check=True, capture_output=True)
-        mus = {"file": str(score), "from": 0, "volume": min(mus.get("volume", .10), .14), "duck": mus.get("duck", True)}
+        mus = {"file": str(score), "from": 0, "volume": min(mus.get("volume", .10), .14), "duck": mus.get("duck", True),
+               **{k: mus[k] for k in ("duck_threshold", "gain_db") if k in mus}}   # optional: lighter ducking, a louder score
     inp = ["-i", str(wav)]
     if not pauses:
         fc = [f"[0]atrim={a}:{b},asetpts=PTS-STARTPTS,aresample=48000[v]"]
@@ -615,7 +616,7 @@ def compile_story(spec):
     if mus:
         inp += ["-i", str((base / mus["file"]).resolve()) if not str(mus["file"]).startswith("/") else str(mus["file"])]
         fc.append(f"[1]aresample=48000,atrim={mus.get('from', 0)}:{mus.get('from', 0) + dur},asetpts=PTS-STARTPTS,"
-                  f"afade=t=in:d=1,afade=t=out:st={dur - 2}:d=2,volume={min(mus.get('volume', .10), .14)}" + ("[m0]" if mus.get("duck", True) else "[m]"))
+                  f"afade=t=in:d=1,afade=t=out:st={dur - 2}:d=2,volume={min(mus.get('volume', .10), .14)},volume={mus.get('gain_db', 0)}dB" + ("[m0]" if mus.get("duck", True) else "[m]"))
         if mus.get("duck", True):
             # ducking: the music sits up in the gaps and drops ~10 dB whenever the narrator speaks (voice stays clear)
             fc.append("[v]asplit=2[v][vk]")

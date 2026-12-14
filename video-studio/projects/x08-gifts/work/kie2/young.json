@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Puck"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm young man in his mid twenties. Bright, clear tenor, kind and eager. Natural pace. Intimate, close to the microphone, never theatrical; this line/scene: amazed and excited at the star, breathless joy when it stops, then a quiet whisper at the last word",
+   "text": "Look! A new star!\n\nThe star stopped! He's here!\n\nMyrrh..."
+  }
+ ]
+}

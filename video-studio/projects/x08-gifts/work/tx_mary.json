@@ -1,0 +1,53 @@
+{
+ "source": "assets/vo_mary.wav",
+ "duration": 3.67,
+ "language": "en",
+ "backend": "faster-whisper",
+ "model": "small",
+ "fast": false,
+ "words": [
+  {
+   "w": "Come",
+   "s": 0.0,
+   "e": 0.16,
+   "p": 0.278
+  },
+  {
+   "w": "in.",
+   "s": 0.16,
+   "e": 0.36,
+   "p": 0.998
+  },
+  {
+   "w": "His",
+   "s": 1.4,
+   "e": 1.7,
+   "p": 0.982
+  },
+  {
+   "w": "name",
+   "s": 1.7,
+   "e": 2.12,
+   "p": 0.968
+  },
+  {
+   "w": "is",
+   "s": 2.12,
+   "e": 2.68,
+   "p": 0.996
+  },
+  {
+   "w": "Jesus.",
+   "s": 2.68,
+   "e": 3.26,
+   "p": 0.99
+  }
+ ],
+ "segments": [
+  {
+   "s": 0.0,
+   "e": 3.26,
+   "text": "come in. His name is Jesus."
+  }
+ ]
+}

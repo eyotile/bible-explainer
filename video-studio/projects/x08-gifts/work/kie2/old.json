@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Rasalgethi"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A wise, gentle old man in his sixties. Deep, warm, slightly weathered voice, calm and certain. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical; this line/scene: quiet certainty, then reverent offering, then grateful and moved at the end",
+   "text": "A king has been born. We must find him.\n\nGold. For a King.\n\nWe gave Him our best."
+  }
+ ]
+}
