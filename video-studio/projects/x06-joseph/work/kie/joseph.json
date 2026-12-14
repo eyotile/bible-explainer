@@ -1,9 +1,16 @@
 {
- "similarity_boost": 0.75,
- "language_code": "en",
- "text": "I'm staying.",
- "voice": "iP95p4xoKVk53GoZ742B",
- "stability": 0.4,
- "style": 0.4,
- "speed": 0.9
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Iapetus"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A young man in his twenties, quiet resolve. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical.; this line: a hard-won decision after a sleepless night, quiet and certain",
+   "text": "I'm staying."
+  }
+ ]
 }
