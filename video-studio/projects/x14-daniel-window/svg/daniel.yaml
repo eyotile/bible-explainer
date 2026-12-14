@@ -1,0 +1,222 @@
+title: "Three Times a Day (Daniel 6:10)"
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 89.69}
+caption_style: story
+emph: ["die", "window", "open", "fault", "law", "God", "lions", "knew", "Jerusalem", "thanks", "every", "sunset", "continually", "deliver", "living", "angel", "shut", "faith", "ordinary", "new", "five", "minutes"]
+music:
+  volume: 0.45
+  cap: 0.45
+  duck_ratio: 4
+  gain_db: 4
+  synth: ["0 hook_minor 0.85", "6.5 warm 0.8", "11.8 tense 0.9", "14.5 dread 0.9", "23.7 war 1.0", "29.75 silence 1", "30.6 promise 0.8", "42.4 tender 0.85", "49.0 sad 0.8", "54.0 tears 0.85", "59.4 void 0.85", "61.1 dread 0.6", "69.2 silence 1", "70.2 glory 1.0", "77.4 tender 0.9", "85.3 rise 0.85"]
+tail: 3.2
+outro: {comment: "Type 5 if you'll read 5 minutes a day in January 📖"}
+meta: {outcome: "Faith is built in daily habits: Daniel's window was already open before the lions' den", setting: "Babylon at night, Darius's palace, Daniel's upper room facing Jerusalem, the lions' den, a living room at New Year", hook: "The law said pray and you die; Daniel's window stayed open"}
+log:
+  scripture: "Daniel 6 (KJV). Word for word: 6:3 (label), 6:5 (the officials), 6:10 (narrator, from 'he kneeled'), 6:14 (label), 6:16 and 6:20 (Darius; 6:20 shortened with an ellipsis), 6:22 (Daniel). Written for the video: Darius's line 'I'm thinking of setting you over the whole kingdom' (from 6:3, 'the king thought to set him over the whole realm') and Daniel's prayer 'I give you thanks. Today, like every day' (6:10 says he prayed and gave thanks but gives no words). 'Not a scratch' paraphrases 6:23 and has no label. The brief's 'Daniel opened his window' was changed to 'stayed open' because 6:10 says his windows were already open, as he did aforetime."
+  angle: "New Year daily habit: the lions' den didn't make Daniel faithful, his daily window did"
+  edits: "v2 standard from the start: characters carry about 49% of the spoken time with lip sync (Darius, the officials, Daniel); music scored per beat with silences before 'Daniel knew' and before Daniel's answer from the den"
+  cta: "comment-only: type 5 (no links, no brand)"
+cast:
+  daniel: {puppet: daniel}
+  darius: {puppet: darius}
+  lion1: {puppet: lion}
+  lion2: {puppet: lion}
+callouts:
+  - {fx: slam, text: "PRAY = DIE", from: 1.38, to: 4.5, y: 560, size: 104, color: red}
+  - {fx: stamp, text: "WINDOW: OPEN", from: 5.1, to: 6.5, y: 420, size: 96, color: gold}
+  - {fx: fade, text: "\"an excellent spirit was in him\"", label: "DANIEL 6:3", from: 7.0, to: 11.6, y: 420, size: 52, color: cream}
+  - {fx: stamp, text: "NO FAULT FOUND", from: 13.13, to: 14.5, y: 480, size: 90, color: gold}
+  - {fx: fade, text: "THEY WATCHED HIM", from: 14.7, to: 18.9, y: 480, size: 84, color: red}
+  - {fx: fade, text: "\"concerning the law of his God\"", label: "DANIEL 6:5", from: 19.0, to: 23.5, y: 480, size: 54, color: cream}
+  - {fx: stamp, text: "SIGNED.", from: 24.62, to: 25.5, y: 480, size: 104, color: red}
+  - {fx: stamp, text: "30 DAYS", from: 25.58, to: 28.3, y: 480, size: 104, color: gold}
+  - {fx: slam, text: "OR THE LIONS", from: 28.4, to: 29.75, y: 520, size: 96, color: red}
+  - {fx: fade, text: "DANIEL 6:10", from: 35.0, to: 42.3, y: 330, size: 40, color: gold}
+  - {fx: words, text: "he kneeled upon his knees three times a day, and prayed, and gave thanks before his God, as he did aforetime.", from: 35.1, to: 42.3, y: 560, color: "#ffffff"}
+  - {fx: icons, items: [[sun, "1", 36.39], [sun, "2", 36.79], [sun, "3", 37.33]], from: 36.39, to: 42.3, y: 850}
+  - {fx: fade, text: "SAME WINDOW. EVERY DAY.", from: 46.4, to: 48.9, y: 480, size: 62, color: gold}
+  - {fx: stamp, text: "CAUGHT", from: 49.05, to: 50.3, y: 460, size: 104, color: red}
+  - {fx: fade, text: "\"until the going down of the sun\"", label: "DANIEL 6:14", from: 50.4, to: 53.9, y: 460, size: 50, color: cream}
+  - {fx: fade, text: "DANIEL 6:16", from: 54.1, to: 59.3, y: 330, size: 40, color: gold}
+  - {fx: grow, text: "CONTINUALLY", from: 56.35, to: 59.3, y: 470, size: 96, color: gold}
+  - {fx: stamp, text: "SEALED.", from: 59.6, to: 61.0, y: 480, size: 104, color: red}
+  - {fx: fade, text: "DAWN", label: "a king who never slept", from: 61.2, to: 63.4, y: 460, size: 96, color: cream}
+  - {fx: fade, text: "DANIEL 6:20", from: 63.6, to: 68.6, y: 330, size: 40, color: gold}
+  - {fx: fade, text: "DANIEL 6:22", from: 70.0, to: 76.0, y: 330, size: 40, color: gold}
+  - {fx: grow, text: "NOT A SCRATCH", from: 76.0, to: 77.4, y: 480, size: 92, color: gold}
+  - {fx: fade, text: "NOT IN THE DEN", from: 77.6, to: 80.6, y: 460, size: 84, color: cream}
+  - {fx: stamp, text: "AT THE WINDOW", from: 80.69, to: 82.5, y: 460, size: 88, color: gold}
+  - {fx: fade, text: "ONE ORDINARY DAY AT A TIME", from: 82.63, to: 85.3, y: 460, size: 56, color: cream}
+  - {fx: fade, text: "NEW YEAR", label: "open a window", from: 85.43, to: 88.1, y: 480, size: 100, color: gold}
+  - {fx: grow, text: "5 MINUTES A DAY", from: 88.21, to: 89.7, y: 480, size: 84, color: gold}
+shots:
+  - id: hook
+    scene: babylon_night
+    mood: night
+    cut: hard
+    cam: {z: [1.0, 1.3], y: [1150, 1080], x: [540, 470]}
+    fx: [motes start 4.6 x=430 y=1050 n=8 color=#ffe3a0]
+    sfx: [syn_impact 1.38 -10, syn_taiko 3.66 -8]
+  - id: window_open
+    scene: babylon_night
+    from: 4.6
+    mood: night
+    cut: hard
+    cam: {z: [1.9, 2.1], y: [1050, 1040], x: [430, 430]}
+    fx: [motes 4.6 6.5 x=430 y=1050 n=12 color=#ffe3a0]
+    sfx: [syn_bell 5.1 -12]
+  - id: favour
+    scene: palace
+    from: 6.5
+    mood: lamp
+    cam: {z: [1.0, 1.06], y: [1180, 1160]}
+    chars: {darius: [250, 1900, 1.3], daniel: [830, 1900, 1.25, -1]}
+    do: [darius talk 6.68 11.28, darius happy 9.0 11.4, darius look 6.5 11.8 x=6, daniel look 6.5 11.8 x=-6, daniel nod 10.7 11.4, daniel happy 10.0 11.8]
+    fx: [motes 6.5 11.8 x=540 y=900 n=10 color=#fff3b0]
+  - id: no_fault
+    scene: palace
+    from: 11.8
+    mood: dusk
+    cut: hard
+    cam: {z: [1.15, 1.2], y: [1250, 1240], x: [800, 800]}
+    chars: {daniel: [800, 1900, 1.3, -1]}
+    do: [daniel look 11.8 14.5 y=4]
+    sfx: [syn_impact 13.13 -12]
+  - id: whisper
+    scene: palace
+    from: 14.5
+    mood: storm
+    cut: hard
+    cam: {z: [1.0, 1.15], y: [1250, 1220], x: [540, 700]}
+    chars: {daniel: [800, 1900, 1.0, -1]}
+    do: [daniel look 14.5 23.6 y=5]
+    sfx: [syn_heartbeat 14.6 -10, syn_drone 18.8 -14]
+  - id: signed
+    scene: palace
+    from: 23.6
+    mood: grey
+    cut: hard
+    cam: {z: [1.25, 1.3], y: [1180, 1170], x: [860, 860]}
+    chars: {darius: [880, 2080, 1.8]}
+    do: [darius look 23.6 28.3 y=6, darius sad 26.5 28.3]
+    sfx: [syn_impact 24.62 -9, syn_taiko 25.58 -8]
+  - id: lions_flash
+    scene: den_inside
+    from: 28.3
+    mood: night
+    cut: hard
+    cam: {z: [1.2, 1.35], y: [1500, 1520]}
+    chars: {lion1: [300, 1900, 1.5], lion2: [820, 1950, 1.5, -1]}
+    sfx: [syn_impact 28.64 -8]
+  - id: went_home
+    scene: upper_room
+    from: 29.75
+    mood: dusk
+    cut: hard
+    cam: {z: [1.0, 1.08], y: [1180, 1150]}
+    chars: {daniel: [300, 1900, 1.25]}
+    do: [daniel walk 31.6 33.4, daniel move 31.6 33.4 x=430 e=out, daniel look 29.75 35.0 x=6 y=-3]
+    fx: [rays 29.75 35.0 x=780 y=690, motes 29.75 35.0 x=780 y=800 n=10 color=#fff3b0]
+  - id: verse
+    scene: upper_room_night
+    from: 35.0
+    mood: lamp
+    cam: {z: [1.0, 1.06], y: [1150, 1130]}
+    chars: {daniel: [420, 2080, 1.6]}
+    do: [daniel look 35.0 42.4 x=8 y=-4]
+    fx: [motes 35.0 42.4 x=200 y=850 n=6 color=#ffcf5a, motes 35.0 42.4 x=700 y=900 n=14 color=#fff3b0]
+  - id: prayer
+    scene: upper_room_night
+    from: 42.4
+    mood: lamp
+    cam: {z: [1.25, 1.3], y: [1180, 1170]}
+    chars: {daniel: [540, 2080, 1.85]}
+    do: [daniel talk 42.51 44.95, daniel talk 46.37 48.31, daniel look 42.4 49.0 x=5 y=-5, daniel happy 46.3 49.0]
+    fx: [rays 42.4 49.0 x=860 y=450, motes 42.4 49.0 x=540 y=900 n=14 color=#fff3b0]
+  - id: caught
+    scene: palace
+    from: 49.0
+    mood: dusk
+    cut: hard
+    cam: {z: [1.25, 1.3], y: [1180, 1170], x: [880, 880]}
+    chars: {darius: [900, 2080, 1.85]}
+    do: [darius sad 49.0 54.0, darius look 49.0 54.0 y=4]
+    sfx: [syn_impact 49.1 -9]
+  - id: den_speak
+    scene: den_mouth
+    from: 54.0
+    mood: dusk
+    cut: hard
+    cam: {z: [1.25, 1.3], y: [1180, 1170]}
+    chars: {darius: [540, 2080, 1.85]}
+    do: [darius talk 54.09 56.95, darius talk 58.05 59.25, darius sad 54.0 59.4, darius look 54.0 59.4 x=4 y=3]
+  - id: sealed
+    scene: den_mouth_sealed
+    from: 59.4
+    mood: night
+    cut: hard
+    cam: {z: [1.0, 1.08], y: [1250, 1220]}
+    sfx: [syn_toll 59.6 -8, syn_wind 59.4 -14]
+  - id: dawn_cry
+    scene: den_mouth_sealed
+    from: 61.1
+    mood: dawn
+    cut: hard
+    cam: {z: [1.25, 1.3], y: [1180, 1170], x: [300, 300]}
+    chars: {darius: [300, 2080, 1.85, -1]}
+    do: [darius talk 61.23 64.0, darius talk 65.03 68.43, darius sad 61.1 69.2, darius look 61.1 69.2 x=5 y=5]
+    sfx: [syn_wind 61.1 -16]
+  - id: answer_wide
+    scene: den_inside
+    from: 69.2
+    mood: glory
+    cut: hard
+    cam: {z: [1.0, 1.06], y: [1350, 1330]}
+    chars: {lion1: [190, 1940, 1.45], lion2: [900, 1960, 1.45, -1], daniel: [540, 1920, 1.35]}
+    do: [daniel talk 69.91 71.6, daniel look 69.2 72.6 y=-6, daniel happy 70.4 72.6]
+    fx: [rays 69.2 72.6 x=540 y=200, motes 69.2 72.6 x=540 y=900 n=16 color=#fff3b0]
+    sfx: [syn_sparkle 70.0 -9]
+  - id: answer_close
+    scene: den_inside
+    from: 72.6
+    mood: glory
+    cam: {z: [1.25, 1.3], y: [1180, 1170]}
+    chars: {daniel: [540, 2080, 1.85]}
+    do: [daniel talk 72.35 75.95, daniel happy 72.6 76.0, daniel look 72.6 76.0 y=-4]
+    fx: [rays 72.6 76.0 x=540 y=300, motes 72.6 76.0 x=540 y=900 n=14 color=#fff3b0]
+  - id: not_a_scratch
+    scene: den_inside
+    from: 76.0
+    mood: glory
+    cut: hard
+    cam: {z: [1.05, 1.1], y: [1380, 1370]}
+    chars: {lion1: [190, 1940, 1.45], lion2: [900, 1960, 1.45, -1], daniel: [540, 1920, 1.35]}
+    do: [daniel happy 76.0 77.4, daniel nod 76.3 77.0]
+    fx: [rays 76.0 77.4 x=540 y=200]
+    sfx: [syn_cymbal 76.0 -12]
+  - id: not_den
+    scene: den_sealed
+    from: 77.4
+    mood: night
+    cut: hard
+    cam: {z: [1.0, 1.06], y: [1300, 1280]}
+    chars: {lion1: [300, 1930, 1.4], lion2: [820, 1950, 1.4, -1]}
+  - id: at_window
+    scene: upper_room
+    from: 80.6
+    mood: dawn
+    cut: hard
+    cam: {z: [1.0, 1.1], y: [1150, 1100]}
+    chars: {daniel: [380, 1900, 1.25]}
+    do: [daniel look 80.6 85.3 x=8 y=-4, daniel happy 82.6 85.3]
+    fx: [rays 80.6 85.3 x=780 y=690, motes 80.6 85.3 x=780 y=800 n=12 color=#fff3b0]
+    sfx: [syn_bell 80.7 -12]
+  - id: newyear
+    scene: home_newyear
+    from: 85.3
+    mood: night
+    cut: hard
+    cam: {z: [1.0, 1.12], y: [1150, 1100]}
+    fx: [motes 85.3 93 x=800 y=1200 n=14 color=#ffe3a0]
+    sfx: [syn_sparkle 88.21 -9]

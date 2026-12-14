@@ -1,0 +1,21 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Rasalgethi"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A faithful man of God, steady and humble. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. This line: a quiet heartfelt prayer at his window, calm and thankful despite the danger.",
+   "text": "My God... I give you thanks. Today, like every day."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A faithful man of God, steady and humble. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. This line: calling up from the lions' den at dawn, calm, unhurt and full of joy.",
+   "text": "My God hath sent his angel, and hath shut the lions' mouths, that they have not hurt me."
+  }
+ ]
+}

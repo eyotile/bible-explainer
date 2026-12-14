@@ -1,0 +1,2 @@
+vo_daniel: task 163f9476e3838953798ea85c31757a27
+{"at": "2026-12-14T11:54:39", "name": "vo_daniel", "model": "google/gemini-3-8-flash-tts", "task": "163f9476e3838953798ea85c31757a27", "state": "success", "credits": 0.44, "fail": null, "url": "https://file.aiquickdraw.com/as/163f9476e3838953798ea85c31757a27_1797249276391.wav", "file": "assets/gen/vo_daniel.wav"}

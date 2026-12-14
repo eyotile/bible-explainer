@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Orus"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. A tense story of courage that turns hopeful and warm at the end.",
+   "text": "The law said: pray to anyone but the king, and you die.\n\nDaniel's window stayed open.\n\nThe jealous officials found no fault in him.\n\nSo they got a law signed: thirty days, pray only to the king. Or the lions.\n\nDaniel knew. He went home, and with his windows open toward Jerusalem,\n\nhe kneeled upon his knees three times a day, and prayed, and gave thanks before his God, as he did aforetime.\n\nThe king tried till sunset to save him. His own law wouldn't let him.\n\nDaniel didn't find his faith in a lions' den. He built it at a window, one ordinary day at a time.\n\nThis new year, open a window. Five minutes a day."
+  }
+ ]
+}

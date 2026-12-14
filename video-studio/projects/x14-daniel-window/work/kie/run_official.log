@@ -1,0 +1,2 @@
+vo_official: task 353a73d3b166c62ad5bc703ef9e6d4de
+{"at": "2026-12-14T11:54:47", "name": "vo_official", "model": "google/gemini-3-8-flash-tts", "task": "353a73d3b166c62ad5bc703ef9e6d4de", "state": "success", "credits": 0.33, "fail": null, "url": "https://file.aiquickdraw.com/as/353a73d3b166c62ad5bc703ef9e6d4de_1797249284458.wav", "file": "assets/gen/vo_official.wav"}

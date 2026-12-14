@@ -252,8 +252,92 @@ def tomb_dawn(p):
     return [("far", .35, far), ("near", 1.0, near)]
 
 
+ICONS.setdefault("sun", f'<svg viewBox="-100 -100 200 200">' + "".join(f'<rect x="-8" y="-92" width="16" height="30" rx="8" fill="#f4c430" stroke="{INK}" stroke-width="6" transform="rotate({a})"/>' for a in range(0, 360, 45))
+                 + f'<circle r="50" fill="#ffd84d" stroke="{INK}" stroke-width="9"/></svg>')
+
+
+def babylon_night(p):
+    """Babylon at night: flat-roofed houses and a ziggurat on a starry sky, one upstairs window glowing (Daniel's)."""
+    import scenes as S
+    far = (S._defs(p) + S._sky(p, "#0f1438", "#2c2f66") + S._stars(80, -200, 900)
+           + '<circle cx="860" cy="260" r="70" fill="#fff3c4" opacity=".9"/>'
+           + '<path d="M-100,1250 L-100,1150 L60,1150 L60,1060 L200,1060 L200,970 L320,970 L320,1060 L460,1060 L460,1150 L620,1150 L620,1250 Z" fill="#232650"/>')
+    blk = lambda x, y, w, h, c: f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{c}" stroke="#0e0f26" stroke-width="6"/>'
+    mid = (blk(-200, 1080, 300, 420, "#3a3868") + blk(640, 1120, 260, 380, "#3a3868") + blk(880, 1040, 320, 460, "#34325e")
+           + "".join(f'<rect x="{x}" y="{y}" width="34" height="44" fill="#1a1a38"/>' for x, y in ((-120, 1180), (0, 1280), (700, 1220), (960, 1150), (1060, 1260))))
+    near = ('<path d="M-600,1450 L1700,1450 L1700,2600 L-600,2600 Z" fill="#26244a"/>'
+            + blk(150, 820, 560, 680, "#4a4478")
+            + '<rect x="330" y="930" width="200" height="230" rx="100" fill="#ffcf6a" stroke="#0e0f26" stroke-width="9"/>'
+            + '<path d="M330,1050 L290,1160 L330,1160 Z M530,1050 L570,1160 L530,1160 Z" fill="#6a5a8a" stroke="#0e0f26" stroke-width="5"/>'
+            + f'<circle cx="430" cy="1050" r="300" fill="url(#{p}-bok)"/>'
+            + '<path d="M330,1160 L180,1500 L680,1500 L530,1160 Z" fill="#ffcf6a" opacity=".12"/>')
+    return [("far", .35, far), ("mid", .65, mid), ("near", 1.0, near)]
+
+
+def upper_room(p, night=False):
+    """Daniel's upper chamber: clay walls, a big arched window thrown open toward a distant Jerusalem on the horizon (night: dark sky, moon)."""
+    import scenes as S
+    far = (S._defs(p) + '<rect x="-600" y="-600" width="2280" height="3120" fill="#c98a5a"/>'
+           + "".join(f'<path d="M-600,{y} Q540,{y - 20} 1700,{y}" fill="none" stroke="#b8784a" stroke-width="10" opacity=".6"/>' for y in range(200, 1400, 180))
+           + f'<clipPath id="{p}-w"><rect x="560" y="300" width="440" height="700" rx="220"/></clipPath>'
+           + f'<g clip-path="url(#{p}-w)"><rect x="560" y="300" width="440" height="700" fill="{"#141a3e" if night else "#9fd2f2"}"/><rect x="560" y="700" width="440" height="300" fill="{"#2c2f66" if night else "#ffe2a8"}"/>'
+           + (S._stars(10, 340, 640, 5).replace('cx="', 'cx="9').replace('cx="9-', 'cx="8') if night else "") + f'<circle cx="{860 if night else 780}" cy="{450 if night else 690}" r="{44 if night else 70}" fill="#fff6cc"/>'
+           + '<path d="M560,880 Q680,840 780,870 Q900,830 1000,870 L1000,1000 L560,1000 Z" fill="{"#3a3550" if night else "#d9b276"}"/>'
+           + '<path d="M690,870 l0,-34 l20,0 l0,-20 l20,0 l0,20 l30,0 l0,-46 l24,0 l0,46 l30,0 l0,-24 l22,0 l0,58 Z" fill="{"#5a4a6a" if night else "#a8845a"}" opacity=".85"/></g>'
+           + '<rect x="560" y="300" width="440" height="700" rx="220" fill="none" stroke="#4a2c1a" stroke-width="14"/>'
+           + '<path d="M560,520 L440,470 L440,1050 L560,1000 Z M1000,520 L1120,470 L1120,1050 L1000,1000 Z" fill="#8a5a2b" stroke="#4a2c1a" stroke-width="9" stroke-linejoin="round"/>'
+           + '<rect x="530" y="990" width="500" height="44" rx="10" fill="#a0632e" stroke="#4a2c1a" stroke-width="8"/>'
+           + '<path d="M600,1034 L560,1440 L1000,1440 L960,1034 Z" fill="#fff3c4" opacity=".14"/>'
+           + '<g transform="translate(200,900)"><rect x="-90" y="-10" width="180" height="20" rx="6" fill="#8a5a2b" stroke="#4a2c1a" stroke-width="6"/>'
+           + '<path d="M-34,-10 Q0,22 34,-10 Z" fill="#c0703a" stroke="#4a2c1a" stroke-width="5"/><path d="M22,-14 Q30,-46 18,-56 Q10,-36 16,-14 Z" fill="#ffcf5a"/></g>'
+           + f'<circle cx="215" cy="850" r="220" fill="url(#{p}-bok)"/><circle cx="780" cy="690" r="320" fill="url(#{p}-sun)" opacity="{.15 if night else .55}"/>')
+    near = ('<path d="M-600,1440 L1700,1440 L1700,2600 L-600,2600 Z" fill="#a8744a"/>'
+            '<ellipse cx="560" cy="1700" rx="500" ry="100" fill="#7a3b5a" stroke="#4a2c1a" stroke-width="7" opacity=".85"/>')
+    return [("far", .4, far), ("near", 1.0, near)]
+
+
+def _den_inside(p, sealed):
+    """Inside the lions' den: a rock pit, a round opening high above (bright, or covered by the sealed stone)."""
+    import scenes as S
+    rock = "".join(f'<path d="M{x},{y} q{w / 2},-{w / 3:.0f} {w},0" fill="none" stroke="#2a2030" stroke-width="7" opacity=".55"/>'
+                   for x, y, w in ((-300, 500, 260), (40, 760, 200), (820, 640, 240), (1050, 980, 220), (-200, 1120, 300), (300, 1260, 200), (760, 1300, 260)))
+    hole = ('<ellipse cx="540" cy="190" rx="250" ry="90" fill="#3a3040" stroke="#1a1020" stroke-width="12"/>'
+            '<circle cx="540" cy="170" r="200" fill="#5a5060" stroke="#1a1020" stroke-width="12"/><circle cx="540" cy="170" r="140" fill="none" stroke="#4a4050" stroke-width="10"/>'
+            if sealed else
+            f'<ellipse cx="540" cy="190" rx="250" ry="90" fill="#cfe6ff" stroke="#1a1020" stroke-width="12"/><ellipse cx="540" cy="190" rx="250" ry="90" fill="url(#{p}-sun)"/>'
+            '<path d="M310,200 L140,1450 L940,1450 L770,200 Z" fill="#fff6cc" opacity=".16"/><path d="M400,200 L320,1450 L760,1450 L680,200 Z" fill="#fff6cc" opacity=".14"/>')
+    far = (S._defs(p) + '<rect x="-600" y="-600" width="2280" height="3120" fill="#4a3a4a"/>'
+           + '<path d="M-600,-600 L-600,2600 L120,2600 Q60,1400 180,600 Q220,300 330,180 L-600,-600 Z" fill="#3a2c3a"/>'
+           + '<path d="M1700,-600 L1700,2600 L960,2600 Q1020,1400 900,600 Q860,300 750,180 L1700,-600 Z" fill="#3a2c3a"/>' + rock + hole)
+    near = ('<path d="M-600,1440 Q200,1410 700,1450 Q1100,1480 1700,1430 L1700,2600 L-600,2600 Z" fill="#5a4a50"/>'
+            + "".join(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r * .45:.0f}" fill="#6a5a60" stroke="#2a2030" stroke-width="5"/>' for x, y, r in ((60, 1560, 40), (980, 1600, 50), (420, 1820, 30))))
+    return [("far", .4, far), ("near", 1.0, near)]
+
+
+def _den_mouth(p, sealed):
+    """Outside: the mouth of the den, a dark pit opening in the rocky ground, the big round stone beside it (or rolled over it)."""
+    import scenes as S
+    far = (S._defs(p) + S._sky(p, "#5a6aa8", "#f3b07a") + S._hills("#6a5a7a", 1150, 70)
+           + '<path d="M760,1150 L760,980 L860,980 L860,900 L960,900 L960,980 L1060,980 L1060,1150 Z" fill="#5a4a6a"/>')
+    stone = ('<circle cx="540" cy="1290" r="190" fill="#8a7a6a" stroke="#2a1a14" stroke-width="10"/><circle cx="540" cy="1290" r="120" fill="none" stroke="#7a6a5a" stroke-width="8"/>'
+             '<circle cx="540" cy="1290" r="34" fill="#c0392b" stroke="#2a1a14" stroke-width="6"/><path d="M520,1290 L560,1290 M540,1270 L540,1310" stroke="#f4c430" stroke-width="5"/>'
+             if sealed else
+             '<path d="M320,1480 Q300,1180 540,1150 Q780,1180 760,1480 Z" fill="#1a1018" stroke="#2a1a14" stroke-width="10"/>'
+             '<circle cx="930" cy="1330" r="160" fill="#8a7a6a" stroke="#2a1a14" stroke-width="10"/><circle cx="930" cy="1330" r="100" fill="none" stroke="#7a6a5a" stroke-width="8"/>')
+    near = ('<path d="M-600,1450 Q200,1410 700,1460 Q1100,1490 1700,1440 L1700,2600 L-600,2600 Z" fill="#a8906a"/>'
+            '<path d="M240,1500 Q260,1100 540,1080 Q820,1100 840,1500 Z" fill="#7a6a5a" stroke="#2a1a14" stroke-width="10"/>' + stone)
+    return [("far", .35, far), ("near", 1.0, near)]
+
+
 def register():
     import props, scenes
+    scenes.SCENES.setdefault("babylon_night", babylon_night)
+    scenes.SCENES.setdefault("upper_room", upper_room)
+    scenes.SCENES.setdefault("upper_room_night", lambda p: upper_room(p, True))
+    scenes.SCENES.setdefault("den_inside", lambda p: _den_inside(p, False))
+    scenes.SCENES.setdefault("den_sealed", lambda p: _den_inside(p, True))
+    scenes.SCENES.setdefault("den_mouth", lambda p: _den_mouth(p, False))
+    scenes.SCENES.setdefault("den_mouth_sealed", lambda p: _den_mouth(p, True))
     props.PROPS.setdefault("pig", lambda p, o=None: pig(p, o))
     scenes.SCENES.setdefault("scroll_dark", scroll_dark)
     scenes.SCENES.setdefault("calvary_dusk", calvary_dusk)

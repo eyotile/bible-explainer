@@ -1,0 +1,26 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Algieba"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "An ancient Persian king in his sixties, regal, deep and smooth, who loves his loyal servant. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. This line: warm, proud, impressed.",
+   "text": "Daniel... I'm thinking of setting you over the whole kingdom."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "An ancient Persian king in his sixties, regal, deep and smooth, who loves his loyal servant. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. This line: heartbroken, trying to sound brave, at the mouth of the lions' den.",
+   "text": "Thy God whom thou servest continually, he will deliver thee."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "An ancient Persian king in his sixties, regal, deep and smooth, who loves his loyal servant. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. This line: at dawn after a sleepless night, crying out desperately into the den, a lamenting voice full of fear and hope.",
+   "text": "O Daniel, servant of the living God, is thy God... able to deliver thee from the lions?"
+  }
+ ]
+}

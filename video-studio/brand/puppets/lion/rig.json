@@ -1,0 +1,16 @@
+{
+ "name": "lion",
+ "size": [
+  768,
+  512
+ ],
+ "feet": 472,
+ "top": 42,
+ "cx": 386,
+ "static": true,
+ "skin_at": [
+  450,
+  330
+ ],
+ "height": 300
+}

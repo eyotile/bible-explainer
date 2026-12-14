@@ -1,0 +1,2 @@
+vo_darius: task deaa1793bee961708012d9b029111339
+{"at": "2026-12-14T11:54:47", "name": "vo_darius", "model": "google/gemini-3-8-flash-tts", "task": "deaa1793bee961708012d9b029111339", "state": "success", "credits": 0.66, "fail": null, "url": "https://file.aiquickdraw.com/as/deaa1793bee961708012d9b029111339_1797249282553.wav", "file": "assets/gen/vo_darius.wav"}

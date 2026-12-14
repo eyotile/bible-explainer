@@ -1,0 +1,32 @@
+{
+ "id": "daniel",
+ "title": "Three Times a Day (Daniel 6:10)",
+ "series": null,
+ "scenes": [
+  "babylon_night",
+  "den_inside",
+  "den_mouth",
+  "den_mouth_sealed",
+  "den_sealed",
+  "home_newyear",
+  "palace",
+  "upper_room",
+  "upper_room_night"
+ ],
+ "moods": [
+  "dawn",
+  "dusk",
+  "glory",
+  "grey",
+  "lamp",
+  "night",
+  "storm"
+ ],
+ "verse": null,
+ "outcome": "Faith is built in daily habits: Daniel's window was already open before the lions' den",
+ "setting": "Babylon at night, Darius's palace, Daniel's upper room facing Jerusalem, the lions' den, a living room at New Year",
+ "hook": "The law said pray and you die; Daniel's window stayed open",
+ "asks": 0,
+ "dur": 92.89,
+ "shots": 20
+}
