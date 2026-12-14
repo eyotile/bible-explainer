@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Orus"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties, rich warm mid-low voice. A slow cinematic storyteller. Warm emotion that builds. Speaks natural, native Ethiopian Amharic with correct pronunciation. Finish every sentence fully and let the last word fall gently; a real pause at every ። ; never rushed.",
+   "text": "ሁሉም ማርያምን ያስታውሳታል። ጥሎ ሊሄድ ስለ ተቃረበው ሰው ግን የሚያወራ የለም ማለት ይቻላል።\n\nእግዚአብሔር ልጁን ለመቆየት ለመረጠ ሰው በአደራ ሰጠ።"
+  }
+ ]
+}
