@@ -1,0 +1,103 @@
+{
+ "lead": 0.4,
+ "tail": 0.4,
+ "fix": {},
+ "lines": [
+  {
+   "who": "narrator",
+   "w": [
+    0,
+    12
+   ],
+   "pause": 0
+  },
+  {
+   "who": "narrator",
+   "w": [
+    13,
+    35
+   ],
+   "pause": 0.45
+  },
+  {
+   "who": "narrator",
+   "w": [
+    36,
+    44
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "narrator",
+   "w": [
+    45,
+    71
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "narrator",
+   "w": [
+    72,
+    82
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "narrator",
+   "w": [
+    83,
+    108
+   ],
+   "pause": 0.45
+  },
+  {
+   "who": "narrator",
+   "w": [
+    109,
+    129
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "joseph",
+   "w": [
+    0,
+    1
+   ],
+   "pause": 0.7
+  },
+  {
+   "who": "narrator",
+   "w": [
+    130,
+    155
+   ],
+   "pause": 0.7
+  },
+  {
+   "who": "narrator",
+   "w": [
+    156,
+    179
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "narrator",
+   "w": [
+    180,
+    190
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "narrator",
+   "w": [
+    191,
+    208
+   ],
+   "pause": 0.7
+  }
+ ]
+}
