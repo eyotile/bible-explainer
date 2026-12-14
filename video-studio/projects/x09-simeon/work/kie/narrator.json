@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Rasalgethi"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land.; this line/scene: tender",
+   "text": "He waited his whole life for one promise... and it came in the arms of a teenage mother.\n\nJerusalem. An old man named Simeon.\n\nYears passed. His hair went white. His hands began to shake.\n\nHis friends were buried, one by one. Some must have thought he'd imagined it.\n\nThen one ordinary morning, the Spirit led him to the temple.\n\nAnd Simeon knew.\n\nGod kept His promise. Not early. Not late. Right on time.\n\nMaybe you've been waiting a long time too. He hasn't forgotten you. The God who kept His word to Simeon... is keeping it to you."
+  }
+ ]
+}
