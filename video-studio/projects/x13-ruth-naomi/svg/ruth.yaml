@@ -28,16 +28,16 @@ callouts:
   - {fx: fade, text: "THEN BOTH SONS", from: 9.4, to: 10.8, y: 420, size: 76, color: cream}
   - {fx: fade, text: "ORPAH   NAOMI   RUTH", from: 12.9, to: 14.1, y: 420, size: 50, color: cream}
   - {fx: fade, text: "RUTH 1:8", from: 14.2, to: 17.5, y: 300, size: 40, color: gold}
-  - {fx: stamp, text: "NO HUSBAND", from: 24.64, to: 25.8, y: 460, size: 84, color: cream}
-  - {fx: stamp, text: "NO SONS", from: 25.84, to: 27.2, y: 460, size: 96, color: cream}
+  - {fx: stamp, text: "NO HUSBAND", from: 24.64, to: 25.45, y: 460, size: 84, color: cream}
+  - {fx: stamp, text: "NO SONS", from: 25.84, to: 26.9, y: 460, size: 96, color: cream}
   - {fx: stamp, text: "NOTHING LEFT", from: 27.3, to: 28.7, y: 460, size: 84, color: red}
   - {fx: fade, text: "ORPAH WENT HOME", from: 29.4, to: 31.4, y: 420, size: 64, color: cream}
   - {fx: fade, text: "RUTH 1:14", from: 31.5, to: 33.9, y: 330, size: 40, color: gold}
   - {fx: words, text: "But Ruth clave unto her.", from: 31.59, to: 33.9, y: 500, color: "#ffffff"}
   - {fx: fade, text: "RUTH 1:16", from: 39.7, to: 56.3, y: 190, size: 40, color: gold}
   - {fx: words, text: "Intreat me not to leave thee, or to return from following after thee: for whither thou goest, I will go; and where thou lodgest, I will lodge: thy people shall be my people, and thy God my God.", from: 39.83, to: 56.3, y: 580, color: "#ffffff"}
-  - {fx: fade, text: "HER LAND", from: 57.35, to: 58.0, y: 440, size: 90, color: cream}
-  - {fx: fade, text: "HER PEOPLE", from: 58.06, to: 59.0, y: 440, size: 90, color: cream}
+  - {fx: fade, text: "HER LAND", from: 57.35, to: 57.85, y: 440, size: 90, color: cream}
+  - {fx: fade, text: "HER PEOPLE", from: 58.06, to: 58.8, y: 440, size: 90, color: cream}
   - {fx: fade, text: "HER GODS", from: 59.04, to: 61.8, y: 440, size: 90, color: gold}
   - {fx: fade, text: "BETHLEHEM", label: "the whole city was moved", from: 62.6, to: 65.3, y: 420, size: 84, color: gold}
   - {fx: fade, text: "MARA", label: "means \"bitter\"", from: 68.1, to: 69.5, y: 380, size: 100, color: red}
@@ -123,7 +123,7 @@ shots:
     from: 28.7
     cam: {z: [1.0, 1.04], y: [1250, 1240]}
     chars: {orpah: [420, 1880, 1.05], naomi: [640, 1880, 1.05, -1], ruth: [860, 1880, 1.05, -1]}
-    do: [orpah turn 29.6 29.7, orpah walk 29.7 31.5 style=tired, orpah move 29.7 31.5 x=-200 e=in, orpah sad 28.7 31.5, naomi sad 28.7 31.5, ruth look 28.7 31.5 x=-6]
+    do: [orpah turn 29.6 29.7, orpah walk 29.7 31.5 style=tired, orpah move 29.7 31.5 x=-260 e=lin, orpah sad 28.7 31.5, naomi sad 28.7 31.5, ruth look 28.7 31.5 x=-6]
   - id: clave
     scene: moab_road
     mood: dusk

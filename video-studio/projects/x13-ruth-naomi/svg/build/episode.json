@@ -1,0 +1,26 @@
+{
+ "id": "ruth",
+ "title": "Where You Go (Ruth and Naomi)",
+ "series": null,
+ "scenes": [
+  "hill_dusk",
+  "meadow",
+  "moab_night",
+  "moab_road",
+  "valley_gold",
+  "village"
+ ],
+ "moods": [
+  "dusk",
+  "golden",
+  "grey",
+  "midday"
+ ],
+ "verse": null,
+ "outcome": "Loyalty that stays through grief; God weaves it into his story",
+ "setting": "Moab road, the parting, Ruth's vow, Bethlehem, the barley fields",
+ "hook": "She had every reason to leave. She stayed.",
+ "asks": 0,
+ "dur": 95.7,
+ "shots": 26
+}
