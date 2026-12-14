@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Aoede"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A young woman in her early twenties. Natural, conversational and emotionally honest. Soft and close to the microphone; this line/scene: tender, gentle welcome, full of quiet joy",
+   "text": "Come in. His name is Jesus."
+  }
+ ]
+}

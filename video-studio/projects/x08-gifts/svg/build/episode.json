@@ -1,0 +1,29 @@
+{
+ "id": "gifts",
+ "title": "The Gifts Nobody Explained - gold, frankincense and myrrh (Matthew 2)",
+ "series": null,
+ "scenes": [
+  "calvary_dusk",
+  "desert",
+  "desert_night",
+  "house_inside",
+  "house_star",
+  "palace",
+  "stable",
+  "tomb_dawn"
+ ],
+ "moods": [
+  "glory",
+  "golden",
+  "lamp",
+  "midday",
+  "night"
+ ],
+ "verse": null,
+ "outcome": "the gifts point to who Jesus is: King, God, and the one who came to die (and rose)",
+ "setting": "desert under the star, Herod's palace, a house in Bethlehem, Golgotha at dusk, the empty tomb at dawn",
+ "hook": "one of the gifts was used to bury the dead: why bring that to a baby?",
+ "asks": 0,
+ "dur": 90.42,
+ "shots": 20
+}

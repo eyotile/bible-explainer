@@ -14,7 +14,8 @@ A story file lists them under `callouts:` (times are cues like "@ran", "@ran.e+0
   - {fx: timeline, from: "@for", to: "@written.e", a: "700 BC", b: "0", y: 420, until: "@exactly",
      marks: [["BABYLON", 0.2, "@babylon"], ["PERSIA", 0.4, "@persia"], ...]}   # a dated line draws left to right;
      a glowing dot travels to `b` by `until` (default: to - 0.4); each mark [label, position 0..1, cue] pops on the line
-Also registers extra props (pig) and scenes (scroll_dark) on import.
+Also registers extra props (pig) and scenes (scroll_dark, calvary_dusk, tomb_dawn) on import.
+Gift icons for Matthew 2:11: gold, frankincense, myrrh.
 """
 import html, json
 
@@ -48,6 +49,23 @@ ICONS = {
               f'<rect x="-86" y="-74" width="20" height="148" rx="10" fill="#a0632e" stroke="{INK}" stroke-width="7"/><rect x="66" y="-74" width="20" height="148" rx="10" fill="#a0632e" stroke="{INK}" stroke-width="7"/>'
               + "".join(f'<path d="M-50,{y} L50,{y}" stroke="#a08a6a" stroke-width="6"/>' for y in (-30, -6, 18, 42)) + '</svg>',
 }
+
+# the wise men's three gifts (Matthew 2:11)
+ICONS.update({
+    "gold": f'<svg viewBox="-100 -100 200 200"><path d="M-78,-10 L78,-10 L70,72 L-70,72 Z" fill="#a0632e" stroke="{INK}" stroke-width="9" stroke-linejoin="round"/>'
+            f'<path d="M-78,-10 Q0,-70 78,-10" fill="#c27a3a" stroke="{INK}" stroke-width="9"/>'
+            + "".join(f'<circle cx="{x}" cy="{y}" r="17" fill="#ffcf3a" stroke="{INK}" stroke-width="6"/>' for x, y in ((-44, -18), (-12, -28), (20, -22), (50, -12), (-28, -46), (8, -52), (36, -40)))
+            + f'<rect x="-78" y="18" width="156" height="14" fill="#e8b830" stroke="{INK}" stroke-width="5"/><rect x="-14" y="10" width="28" height="30" rx="4" fill="#ffcf3a" stroke="{INK}" stroke-width="6"/></svg>',
+    "frankincense": f'<svg viewBox="-100 -100 200 200"><path d="M-14,-40 Q-40,-70 -10,-92 Q20,-70 0,-56" fill="none" stroke="#e9e4d8" stroke-width="10" stroke-linecap="round" opacity=".95"/>'
+                    f'<path d="M-50,-30 Q0,-58 50,-30 L44,40 Q0,66 -44,40 Z" fill="#c9ccd4" stroke="{INK}" stroke-width="9" stroke-linejoin="round"/>'
+                    f'<ellipse cx="0" cy="-30" rx="50" ry="14" fill="#e6e8ee" stroke="{INK}" stroke-width="7"/><circle cx="0" cy="-50" r="10" fill="#e6e8ee" stroke="{INK}" stroke-width="6"/>'
+                    f'<path d="M-30,66 L30,66 L22,48 L-22,48 Z" fill="#a6aab4" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'
+                    + "".join(f'<circle cx="{x}" cy="6" r="6" fill="#8a8e98"/>' for x in (-24, 0, 24)) + '</svg>',
+    "myrrh": f'<svg viewBox="-100 -100 200 200"><path d="M-30,-52 L30,-52 L26,-34 Q66,-20 62,26 Q58,74 0,76 Q-58,74 -62,26 Q-66,-20 -26,-34 Z" fill="#6e4a2e" stroke="{INK}" stroke-width="9" stroke-linejoin="round"/>'
+             f'<path d="M-40,-58 Q0,-86 40,-58 L36,-44 Q0,-60 -36,-44 Z" fill="#efe2c4" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'
+             f'<path d="M-34,-46 L34,-46" stroke="#b8423a" stroke-width="7"/><path d="M-46,10 Q0,26 46,10" fill="none" stroke="#8e6a48" stroke-width="7"/>'
+             f'<path d="M-16,30 l10,-10 l10,10 l-10,10 Z" fill="#c98a5a" stroke="{INK}" stroke-width="5"/></svg>',
+})
 
 
 def build(S, cue):
@@ -207,7 +225,36 @@ def scroll_dark(p):
     return [("far", .3, far), ("near", 1.0, near)]
 
 
+def calvary_dusk(p):
+    """Golgotha at dusk: three crosses on a hill against a deep red sky (quiet, never graphic)."""
+    far = (f'<defs><linearGradient id="{p}-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1530"/><stop offset=".6" stop-color="#8a2e2a"/>'
+           f'<stop offset="1" stop-color="#e0844a"/></linearGradient></defs><rect x="-600" y="-600" width="2280" height="3120" fill="url(#{p}-g)"/>'
+           f'<circle cx="540" cy="1050" r="230" fill="#ffb070" opacity=".35"/><circle cx="540" cy="1050" r="120" fill="#ffd9a0" opacity=".35"/>')
+    cross = lambda x, y, k: (f'<g transform="translate({x},{y}) scale({k})"><rect x="-16" y="-420" width="32" height="440" fill="#2a160e"/>'
+                             f'<rect x="-120" y="-330" width="240" height="30" fill="#2a160e"/></g>')
+    near = ('<path d="M-600,1500 Q100,1460 300,1180 Q540,1020 780,1180 Q980,1460 1700,1500 L1700,2600 L-600,2600 Z" fill="#1e1012"/>'
+            + cross(540, 1100, 1.0) + cross(300, 1240, .7) + cross(780, 1240, .7))
+    return [("far", .35, far), ("near", 1.0, near)]
+
+
+def tomb_dawn(p):
+    """The garden tomb at sunrise: the stone rolled away, light pouring out of the empty doorway."""
+    far = (f'<defs><linearGradient id="{p}-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb76a"/><stop offset="1" stop-color="#fff0c8"/></linearGradient>'
+           f'<radialGradient id="{p}-l"><stop offset="0" stop-color="#fffbe6"/><stop offset="1" stop-color="#fffbe6" stop-opacity="0"/></radialGradient></defs>'
+           f'<rect x="-600" y="-600" width="2280" height="3120" fill="url(#{p}-g)"/><circle cx="880" cy="760" r="260" fill="url(#{p}-l)"/>')
+    near = (f'<path d="M-600,1460 Q200,1420 700,1470 Q1100,1500 1700,1450 L1700,2600 L-600,2600 Z" fill="#8fbf62"/>'
+            f'<path d="M80,1470 Q60,820 540,780 Q1020,820 1000,1470 Z" fill="#b9a585" stroke="{INK}" stroke-width="10"/>'
+            f'<path d="M380,1470 L380,1150 Q540,1020 700,1150 L700,1470 Z" fill="#3a2a20" stroke="{INK}" stroke-width="9"/>'
+            f'<path d="M400,1470 L400,1160 Q540,1050 680,1160 L680,1470 Z" fill="url(#{p}-l)" opacity=".9"/>'
+            f'<circle cx="900" cy="1330" r="170" fill="#9a8a70" stroke="{INK}" stroke-width="10"/><circle cx="900" cy="1330" r="110" fill="none" stroke="#86765e" stroke-width="8"/>'
+            + "".join(f'<path d="M{x},{y} q-6,-24 -14,-30 M{x},{y} q0,-28 2,-38 M{x},{y} q8,-22 16,-26" fill="none" stroke="#5e9a3a" stroke-width="6" stroke-linecap="round"/>'
+                      for x, y in ((60, 1620), (300, 1700), (760, 1640), (1000, 1760))))
+    return [("far", .35, far), ("near", 1.0, near)]
+
+
 def register():
     import props, scenes
     props.PROPS.setdefault("pig", lambda p, o=None: pig(p, o))
     scenes.SCENES.setdefault("scroll_dark", scroll_dark)
+    scenes.SCENES.setdefault("calvary_dusk", calvary_dusk)
+    scenes.SCENES.setdefault("tomb_dawn", tomb_dawn)

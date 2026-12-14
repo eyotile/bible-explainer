@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Orus"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land.; this line/scene: mysterious and reverent at the opening question, a dark hush at 'secretly', awe at the worship, slow and moved at the cross, quiet wonder at the empty tomb, warm and personal at the last question",
+   "text": "One of the three gifts the wise men brought was used to bury the dead. Why would anyone bring that... to a baby?\n\nWrong king.\n\nBut secretly... he planned to kill him.\n\nThey saw the young child with Mary his mother, and fell down, and worshipped him. Then they opened their treasures.\n\nA bitter spice, used to prepare the dead.\n\nThree gifts. One story. A King... who is God... who came to die for us.\n\nAbout thirty years later, myrrh came back. At the cross. And at His burial.\n\nBut three days later... the tomb was empty.\n\nWhat would you bring Him this Christmas?"
+  }
+ ]
+}

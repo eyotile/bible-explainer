@@ -1,0 +1,244 @@
+title: "The Gifts Nobody Explained (v2: characters speak) - gold, frankincense and myrrh (Matthew 2)"
+out: build_v2
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 91.79}
+caption_style: story
+emph: [dead, baby, star, king, Herod, kingdom, kill, worshipped, Jesus, gold, frankincense, myrrh, God, die, cross, burial, empty, best, Christmas]
+music:
+  volume: 0.14
+  duck_threshold: 0.03
+  gain_db: 6
+  synth: ["0 hook_minor 0.9", "9.0 rise 1.05", "10.7 warm 1.27", "14.5 promise 1.2", "22.8 tense 1.2", "27.8 drop 1.35", "29.4 tense 0.9",
+          "41.5 hook_minor 1.27", "45.0 rise 1.35", "47.2 promise 1.5", "58.3 warm 1.35", "63.7 silence 0", "68.6 tears 1.2", "71.0 rise 1.35",
+          "76.0 sad 1.05", "82.9 silence 0", "86.0 triumph 1.5", "87.1 end 1.42"]
+tail: 3.2
+sfx_gain: 2
+outro: {comment: "What gift will you give Jesus this year? One word. 🎁"}
+meta: {outcome: "the gifts point to who Jesus is: King, God, and the one who came to die (and rose)", setting: "desert under the star, Herod's palace, a house in Bethlehem, Golgotha at dusk, the empty tomb at dawn", hook: "one of the gifts was used to bury the dead: why bring that to a baby?"}
+log:
+  scripture: "Matthew 2:2 (the wise man) and 2:8 (Herod) spoken word for word in KJV; 2:11 read and shown word for word. Myrrh at the cross: Mark 15:23; at the burial: John 19:39. 'About thirty years later' because the visit came when Jesus was a young child."
+  angle: "teaching with a cast: the wise men, Herod and Mary speak about 40% of the words; the narrator carries the hook, the meaning and the turn"
+  voices: "Gemini TTS library: narrator Orus, old wise man Rasalgethi, frankincense wise man Iapetus, young wise man Puck, Herod Algieba, Mary Aoede; each mouth lip-synced to its own lines"
+  music: "scored per beat: mysterious hook, rising star, warm journey, tense Herod with a drum hit on WRONG KING, heartbeat and drone under 'secretly', riser into the star stopping, bells on gold and frankincense, a single toll and silence on myrrh, sad strings at the cross, silence then triumph on the empty tomb"
+  edits: "v2 of x08: same puppets and scenes; one shot per speaker while they talk"
+  cta: "comment-only: one-word gift (no links, no brand)"
+cast:
+  star: {prop: star}
+  w1: {puppet: wise1}
+  w2: {puppet: wise2}
+  w3: {puppet: wise3}
+  herod: {puppet: herod}
+  camel: {puppet: camel}
+  mary: {puppet: mary}
+  baby: {puppet: manger}
+callouts:
+  - {fx: slam, text: "TO BURY THE DEAD?", from: 4.0, to: 5.3, y: 560, size: 84, color: red}
+  - {fx: map, from: 14.5, to: 16.8, a: "THE EAST", b: "JERUSALEM", ax: 820, ay: 600, bx: 260, by: 440}
+  - {fx: fade, text: "MATTHEW 2:2", from: 16.8, to: 22.5, y: 380, size: 40, color: gold}
+  - {fx: stamp, text: "WRONG KING", from: 27.82, to: 29.3, y: 560, size: 100, color: red}
+  - {fx: fade, text: "MATTHEW 2:8", from: 29.5, to: 41.2, y: 380, size: 40, color: gold}
+  - {fx: fade, text: "SECRETLY...", from: 41.56, to: 44.8, y: 520, size: 80, color: cream}
+  - {fx: words, text: "they saw the young child with Mary his mother, and fell down, and worshipped him.", from: 50.44, to: 55.8, y: 560, color: "#ffffff"}
+  - {fx: fade, text: "MATTHEW 2:11", from: 50.44, to: 56.0, y: 380, size: 40, color: gold}
+  - {fx: icons, items: [[gold, "FOR A KING", 58.44], [frankincense, "FOR GOD", 61.06], [myrrh, "FOR THE DEAD", 63.88]], from: 58.44, to: 68.3, y: 560}
+  - {fx: grey, from: 65.04, to: 68.4}
+  - {fx: stamp, text: "KING", from: 71.3, to: 75.6, y: 380, size: 86, color: gold}
+  - {fx: stamp, text: "GOD", from: 72.5, to: 75.6, y: 500, size: 86, color: cream}
+  - {fx: stamp, text: "CAME TO DIE", from: 74.56, to: 75.6, y: 620, size: 80, color: red}
+  - {fx: fade, text: "ABOUT 30 YEARS LATER", from: 76.18, to: 79.8, y: 520, size: 64, color: cream}
+  - {fx: grow, text: "EMPTY", from: 86.05, to: 87.0, y: 560, size: 150, color: gold}
+shots:
+  - id: hook
+    scene: desert_night
+    cut: hard
+    cam: {z: [1.0, 1.18], y: [1150, 1250], x: [540, 600]}
+    chars: {star: [820, 380, 0.8], w1: [290, 1860, 1.0], w2: [540, 1870, 1.0], w3: [790, 1860, 1.0]}
+    do: [w1 look start end x=4 y=-6, w2 look start end x=4 y=-6, w3 look start end y=-4]
+    fx: [twinkle start target=star]
+    sfx: [syn_drone 0.0 -14, syn_impact 4.0 -10]
+  - id: baby
+    scene: stable
+    from: 5.3
+    mood: lamp
+    cut: hard
+    cam: {z: [1.4, 1.55], y: [1560, 1570]}
+    chars: {baby: [540, 1850, 1.15]}
+    fx: [motes start end x=540 y=1500 n=12 color=#fff3b0]
+  - id: look
+    scene: desert_night
+    from: 9.0
+    cut: hard
+    cam: {z: [1.0, 1.04], y: [1080, 1060]}
+    chars: {star: [880, 360, 0.7], w3: [480, 2080, 1.85]}
+    do: [w3 talk 9.22 10.42, w3 happy start end, w3 look start end x=6 y=-8]
+    fx: [twinkle start target=star]
+    sfx: [syn_sparkle 9.2 -6]
+  - id: old
+    scene: desert_night
+    from: 10.7
+    cut: hard
+    cam: {z: [1.0, 1.05], y: [1080, 1060]}
+    chars: {star: [200, 360, 0.7], w1: [600, 2080, 1.85]}
+    do: [w1 talk 10.81 14.13, w1 look start end x=-5 y=-6, w1 nod 13.0 14.1]
+    fx: [twinkle start target=star]
+  - id: journey
+    scene: desert
+    from: 14.5
+    cam: {z: [1.0, 1.04], y: [1180, 1170]}
+    chars: {camel: [1180, 1860, 1.0, -1], w1: [1000, 1870, 0.9], w3: [1320, 1870, 0.9]}
+    do: [camel move start end x=700 e=lin, w1 walk start end, w1 move start end x=480 e=lin, w3 walk start end, w3 move start end x=980 e=lin]
+    sfx: [syn_whoosh 14.4 -10]
+  - id: ask
+    scene: palace
+    from: 16.8
+    cut: hard
+    cam: {z: [1.05, 1.1], y: [1200, 1180]}
+    chars: {herod: [820, 1860, 1.15], w2: [330, 1870, 1.1], w1: [130, 1870, 1.0]}
+    do: [w2 talk 16.8 22.35, w2 look start end x=6, w1 look start end x=6, herod look start end x=-6]
+    sfx: [syn_whoosh 16.7 -10]
+  - id: jealous
+    scene: palace
+    from: 22.83
+    cut: hard
+    cam: {z: [1.05, 1.2], y: [1060, 1020], x: [800, 800]}
+    chars: {herod: [800, 2080, 1.85]}
+    do: [herod talk 22.83 27.37, herod sad start end, herod lean 25.0 end deg=-4, herod look start end x=-6]
+    sfx: [syn_heartbeat 24.0 -10]
+  - id: wrong
+    scene: palace
+    from: 27.8
+    cut: hard
+    cam: {z: [1.25, 1.3], y: [1180, 1180], x: [760, 760]}
+    chars: {herod: [760, 1860, 1.15]}
+    do: [herod look start end x=-4]
+    sfx: [syn_taiko 27.82 -4]
+  - id: lie
+    scene: palace
+    from: 29.4
+    cam: {z: [1.0, 1.08], y: [1080, 1050], x: [800, 800]}
+    chars: {herod: [800, 2080, 1.85]}
+    do: [herod talk 29.5 35.2, herod happy start end, herod nod 30.2 31.4, herod look start end x=-5]
+  - id: lie2
+    scene: palace
+    from: 35.2
+    cam: {z: [1.0, 1.05], y: [1200, 1180]}
+    chars: {herod: [800, 1860, 1.15], w1: [160, 1870, 0.95], w2: [360, 1870, 0.95]}
+    do: [herod talk 35.2 41.02, herod happy start end, herod look start end x=-6, w1 look start end x=6, w2 look start end x=6, w2 nod 39.0 40.2]
+  - id: secret
+    scene: palace
+    from: 41.5
+    mood: night
+    cut: hard
+    cam: {z: [1.15, 1.4], y: [1000, 950], x: [800, 800]}
+    chars: {herod: [800, 2080, 1.85]}
+    do: [herod sad start end, herod lean 42.8 end deg=-5, herod look start end x=6]
+    sfx: [syn_drone 41.5 -10, syn_heartbeat 41.98 -6, syn_heartbeat 42.75 -6, syn_heartbeat 43.5 -6, syn_riser 43.0 -10]
+  - id: stops
+    scene: house_star
+    from: 45.0
+    cut: hard
+    cam: {z: [1.0, 1.05], y: [1100, 1080]}
+    chars: {star: [540, 700, 0.8], w3: [700, 2080, 1.6], w1: [220, 1820, 0.9], w2: [400, 1830, 0.9]}
+    do: [w3 talk 45.12 46.88, w3 happy start end, w3 look start end x=-4 y=-8, w1 look start end y=-8, w2 look start end y=-8]
+    fx: [twinkle start target=star, motes start end x=540 y=800 n=12 color=#fff3b0]
+    sfx: [syn_sparkle 45.3 -5]
+  - id: mary
+    scene: house_inside
+    from: 47.2
+    mood: lamp
+    cut: hard
+    cam: {z: [1.0, 1.05], y: [1080, 1060]}
+    chars: {baby: [260, 1900, 1.0], mary: [640, 2080, 1.85, -1]}
+    do: [mary talk 47.3 49.9, mary happy start end, mary look start end x=-6 y=3]
+    fx: [motes start end x=300 y=1500 n=12 color=#fff3b0]
+  - id: worship
+    scene: house_inside
+    from: 50.3
+    mood: lamp
+    cam: {z: [1.0, 1.05], y: [1260, 1240]}
+    chars: {mary: [800, 1860, 1.1, -1], baby: [600, 1850, 0.9], w1: [150, 1870, 0.95], w2: [310, 1870, 0.95], w3: [460, 1870, 0.95]}
+    do: [mary happy start end, mary look start end x=-5 y=4, w1 lean 54.8 end deg=-14, w2 lean 54.9 end deg=-14, w3 lean 55.0 end deg=-14]
+    fx: [motes start end x=600 y=1500 n=14 color=#fff3b0]
+  - id: treasures
+    scene: house_inside
+    from: 56.0
+    mood: lamp
+    cut: hard
+    cam: {z: [1.2, 1.26], y: [1220, 1210], x: [330, 330]}
+    chars: {w1: [150, 1870, 0.95], w2: [330, 1870, 0.95], w3: [510, 1870, 0.95]}
+    do: [w1 happy start end, w2 happy start end, w3 look start end x=4]
+    sfx: [syn_sparkle 56.5 -9]
+  - id: gold
+    scene: house_inside
+    from: 58.3
+    mood: lamp
+    cut: hard
+    cam: {z: [1.0, 1.05], y: [1300, 1280]}
+    chars: {w1: [540, 2380, 2.0]}
+    do: [w1 talk 58.44 60.52, w1 happy start end]
+    sfx: [syn_bell 58.44 -8]
+  - id: frank
+    scene: house_inside
+    from: 60.9
+    mood: lamp
+    cut: hard
+    cam: {z: [1.0, 1.05], y: [1300, 1280]}
+    chars: {w2: [540, 2380, 2.0]}
+    do: [w2 talk 61.06 63.22, w2 happy start end, w2 look start end y=-6]
+    sfx: [syn_bell_low 61.06 -8]
+  - id: myrrh
+    scene: house_inside
+    from: 63.7
+    mood: night
+    cut: hard
+    cam: {z: [1.0, 1.12], y: [1300, 1260]}
+    chars: {w3: [540, 2380, 2.0]}
+    do: [w3 talk 63.88 64.5, w3 sad 64.6 end, w3 look start end y=4]
+    sfx: [syn_toll 63.88 -6]
+  - id: three
+    scene: house_inside
+    from: 68.6
+    mood: lamp
+    cam: {z: [1.0, 1.04], y: [1260, 1250]}
+    chars: {mary: [820, 1860, 1.1, -1], baby: [620, 1850, 0.9], w1: [160, 1870, 0.95], w2: [320, 1870, 0.95], w3: [470, 1870, 0.95]}
+    do: [mary happy start end, w1 look start end x=6 y=4, w2 look start end x=6 y=4, w3 look start end x=6 y=4]
+  - id: king
+    scene: stable
+    from: 71.0
+    mood: glory
+    cam: {z: [1.3, 1.55], y: [1500, 1560]}
+    chars: {baby: [540, 1850, 1.15]}
+    fx: [rays start end x=540 y=1400, motes start end x=540 y=1500 n=18 color=#fff3b0]
+    sfx: [syn_taiko 71.3 -12, syn_taiko 72.5 -12, syn_taiko 74.56 -9]
+  - id: years
+    scene: calvary_dusk
+    from: 76.0
+    cut: hard
+    cam: {z: [1.0, 1.05], y: [1150, 1130]}
+    sfx: [syn_wind 76.0 -14]
+  - id: cross
+    scene: calvary_dusk
+    from: 80.2
+    cam: {z: [1.15, 1.45], y: [1000, 900]}
+    sfx: [syn_toll 80.3 -12]
+  - id: tomb
+    scene: tomb_dawn
+    from: 82.9
+    cam: {z: [1.25, 1.0], y: [1300, 1220]}
+    fx: [rays 86.05 end x=540 y=1300, motes 86.05 end x=540 y=1300 n=18 color=#fff3b0]
+    sfx: [syn_riser 83.5 -10, syn_cymbal 86.0 -10, syn_sparkle 86.05 -6]
+  - id: best
+    scene: house_inside
+    from: 87.1
+    mood: lamp
+    cut: hard
+    cam: {z: [1.0, 1.04], y: [1300, 1280]}
+    chars: {w1: [540, 2380, 2.0]}
+    do: [w1 talk 87.23 88.53, w1 happy start end]
+  - id: end
+    scene: house_inside
+    from: 88.9
+    mood: lamp
+    cam: {z: [1.0, 1.1], y: [1260, 1300]}
+    chars: {mary: [800, 1860, 1.1, -1], baby: [600, 1850, 0.9], w1: [150, 1870, 0.95], w2: [310, 1870, 0.95], w3: [460, 1870, 0.95]}
+    do: [mary happy start end, w1 lean start end deg=-14, w2 lean start end deg=-14, w3 lean start end deg=-14]
+    fx: [motes start end x=600 y=1500 n=14 color=#fff3b0]

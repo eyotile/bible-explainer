@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Iapetus"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his early forties. Low, soft baritone, calm and steady, kind and respectful. Unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical; this line/scene: respectful and earnest when asking the king, then reverent when offering",
+   "text": "Where is he that is born King of the Jews? For we have seen his star in the east, and are come to worship him.\n\nFrankincense. For God."
+  }
+ ]
+}

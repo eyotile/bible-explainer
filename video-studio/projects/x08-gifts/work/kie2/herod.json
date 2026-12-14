@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Algieba"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A smooth, sly king in his fifties, falsely friendly. Low, polished voice, controlled and cold underneath. Measured pace; this line/scene: first a stunned, jealous whisper, then a warm fake smile that hides a threat",
+   "text": "A king? Born... in my kingdom?\n\nGo and search diligently for the young child; and when ye have found him, bring me word again, that I may come and worship him also."
+  }
+ ]
+}
