@@ -1,0 +1,9 @@
+{
+ "prompt": "This is the SAME shepherd as in the reference image: keep his face, beard, skin tone, striped cream-and-brown head cloth, brown vest, cream tunic, rust-red sash, sandals and wooden crook exactly identical, same flat 2D vector cartoon style and line weight. Change ONLY his pose and expression: he carries the same white lamb across his shoulders behind his neck, holding its legs in front of his chest with both hands, the lamb resting safe and calm, its head beside his head. The crook is tucked under his arm. He is smiling with deep joy and relief. Front view, full body, standing, whole body visible with space around it, plain white background. Respectful and family-friendly. No text, no logo, no watermark, no halo.",
+ "input_urls": [
+  "https://tempfile.aiquickdraw.com/images/chatgpt/file_0000000083988212b1267a7424328b10.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}

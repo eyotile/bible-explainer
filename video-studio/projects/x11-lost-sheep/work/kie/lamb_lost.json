@@ -1,0 +1,10 @@
+{
+ "prompt": "Use the reference image ONLY for the art style: copy its exact flat 2D vector cartoon style, line weight, clean dark-brown outlines, soft flat colours, face style (eyes, nose, smile), head-to-body proportions and lighting. Draw ONLY a small fluffy white lamb (no people), the same cute lamb design as the one the shepherd holds in the second reference image: white woolly body, cream face, pink inner ears, dark little hooves. The lamb stands alone looking frightened and lost, big worried eyes, ears drooping, a few dark-brown thorny bramble stems tangled loosely around its legs on the ground. Three-quarter side view, whole lamb visible with space around it, plain white background. No text, no logo, no watermark.",
+ "input_urls": [
+  "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000795c81f6adf9ac380f2e3ad0.png",
+  "https://tempfile.aiquickdraw.com/images/chatgpt/file_0000000083988212b1267a7424328b10.png"
+ ],
+ "aspect_ratio": "1:1",
+ "resolution": "1K",
+ "background": "opaque"
+}

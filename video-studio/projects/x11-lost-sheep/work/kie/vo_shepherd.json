@@ -1,0 +1,41 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Iapetus"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his early thirties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. Here: a weathered young shepherd in his thirties, plain-spoken, devoted to his flock; this line: slowly counting his sheep at dusk, relaxed, almost under his breath",
+   "text": "Ninety-seven... ninety-eight... ninety-nine..."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his early thirties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. Here: a weathered young shepherd in his thirties, plain-spoken, devoted to his flock; this line: sudden alarm, counting again, stunned",
+   "text": "Ninety-nine? Ninety-nine?"
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his early thirties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. Here: a weathered young shepherd in his thirties, plain-spoken, devoted to his flock; this line: firm, resolute, already moving",
+   "text": "Stay here. I'm going after the one."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his early thirties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. Here: a weathered young shepherd in his thirties, plain-spoken, devoted to his flock; this line: calling out loudly into the dark hills, hoarse and anxious",
+   "text": "Where are you? Little one... where are you?"
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his early thirties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. Here: a weathered young shepherd in his thirties, plain-spoken, devoted to his flock; this line: breaking with relief, tender, close to tears",
+   "text": "There you are. I've got you. I've got you."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his early thirties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. Here: a weathered young shepherd in his thirties, plain-spoken, devoted to his flock; this line: overjoyed, calling out to his friends and neighbours",
+   "text": "Rejoice with me; for I have found my sheep which was lost."
+  }
+ ]
+}

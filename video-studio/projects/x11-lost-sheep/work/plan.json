@@ -1,0 +1,150 @@
+{
+ "lead": 0.4,
+ "tail": 0.3,
+ "lines": [
+  {
+   "who": "shepherd",
+   "w": [
+    0,
+    2
+   ],
+   "pause": 0
+  },
+  {
+   "who": "shepherd",
+   "w": [
+    3,
+    3
+   ],
+   "pause": 0.7
+  },
+  {
+   "who": "narrator",
+   "w": [
+    0,
+    17
+   ],
+   "pause": 0.6
+  },
+  {
+   "who": "jesus",
+   "w": [
+    0,
+    30
+   ],
+   "pause": 0.45
+  },
+  {
+   "who": "narrator",
+   "w": [
+    18,
+    28
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "shepherd",
+   "w": [
+    5,
+    11
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "narrator",
+   "w": [
+    29,
+    35
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "shepherd",
+   "w": [
+    12,
+    19
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "shepherd",
+   "w": [
+    20,
+    25
+   ],
+   "pause": 1.7
+  },
+  {
+   "who": "jesus",
+   "w": [
+    35,
+    47
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "narrator",
+   "w": [
+    36,
+    44
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "shepherd",
+   "w": [
+    29,
+    40
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "jesus",
+   "w": [
+    53,
+    71
+   ],
+   "pause": 0.8
+  },
+  {
+   "who": "narrator",
+   "w": [
+    45,
+    49
+   ],
+   "pause": 0.9
+  },
+  {
+   "who": "leah",
+   "w": [
+    0,
+    11
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "narrator",
+   "w": [
+    50,
+    55
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "jesus",
+   "w": [
+    76,
+    91
+   ],
+   "pause": 0.7
+  },
+  {
+   "who": "narrator",
+   "w": [
+    56,
+    68
+   ],
+   "pause": 0.5
+  }
+ ]
+}

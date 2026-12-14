@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Achernar"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A young woman in her early twenties. Natural, conversational and emotionally honest. Soft and close to the microphone. Here: alone in her room at night, quiet and sad, almost whispering, holding back tears.",
+   "text": "Everyone else seems fine. Everyone else stayed. I'm the one who drifted. I don't even know how to come back."
+  }
+ ]
+}
