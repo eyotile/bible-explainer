@@ -1,15 +1,15 @@
 # QA: The Night Shift - why God told shepherds first (Christmas)
 
-- PASS duration 93.15s (story 93.15s)
-- PASS loudness -14.0 LUFS, true peak -0.7 dBFS (target -14, peak <= -0.5)
+- PASS duration 93.42s (story 93.4s)
+- PASS loudness -13.9 LUFS, true peak -1.6 dBFS (target -14, peak <= -0.5)
 - PASS black segments: 0
 - PASS frozen picture > 2 s before the end card: none
 - PASS flashes: 2 big brightness jumps, worst 1 in one second (max 3)
-- PASS shot changes: 11.6 per minute (6-24: calm for kids, up to the reference median of 24)
+- PASS shot changes: 13.5 per minute (6-24: calm for kids, up to the reference median of 24)
 - PASS visual change (story format): 5 scene(s), 4 moods
 - PASS safe zones (stickers inside 60..940 x 230..1480, clear of Reels/TikTok/Shorts buttons): all inside
-- PASS voice over music: 31.1 LU gap (voice -12.4 / music+fx -43.5 LUFS; need >= 15)
-- PASS complete ending: last word at 89.37s, 3.78s held after it (>= 1.8), every word captioned
+- PASS voice over music: 24.1 LU gap (voice -12.4 / music+fx -36.5 LUFS; need >= 15)
+- PASS complete ending: last word at 89.58s, 3.84s held after it (>= 1.8), every word captioned
 - PASS captions (story): longest phrase 46 chars = 2 line(s), bottom at y 1476 (<= 1480)
 - PASS header clear of the platform top bar: no header
 - PASS on-screen stickers: 0 (at most 1 per 12 s, nothing random)
