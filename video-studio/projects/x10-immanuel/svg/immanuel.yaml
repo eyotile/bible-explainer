@@ -29,8 +29,8 @@ callouts:
   - {fx: slam, text: "ENEMY ARMIES", from: 8.1, to: 10.2, y: 520, size: 96, color: red}
   - {fx: fade, text: "KING AHAZ", label: "shaking like trees in the wind", from: 10.4, to: 14.9, y: 520, size: 90, color: cream}
   - {fx: fade, text: "THE PROPHET ISAIAH", label: "about 700 BC", from: 17.3, to: 20.6, y: 470, size: 70, color: gold}
-  - {fx: words, text: "Behold, a virgin shall conceive, and bear a son, and shall call his name IMMANUEL.", from: 21.0, to: 30.9, y: 470, color: "#ffffff"}
-  - {fx: fade, text: "ISAIAH 7:14", from: 21.0, to: 31.0, y: 330, size: 40, color: gold}
+  - {fx: words, text: "Behold, a virgin shall conceive, and bear a son, and shall call his name IMMANUEL.", from: 21.0, to: 30.9, y: 540, color: "#ffffff"}
+  - {fx: fade, text: "ISAIAH 7:14", from: 21.0, to: 31.0, y: 360, size: 40, color: gold}
   - {fx: timeline, from: 31.5, to: 60.9, until: 59.1, a: "700 BC", b: "0", y: 430, title: "THE WAIT", title_size: 50,
      marks: [["BABYLON", 0.3, 41.1], ["PERSIA", 0.45, 41.86], ["GREECE", 0.6, 42.38], ["ROME", 0.75, 43.16], ["SILENCE", 0.9, 48.97]]}
   - {fx: fade, text: "400 YEARS", label: "no new prophet", from: 45.2, to: 50.9, y: 760, size: 100, color: cream}
@@ -46,7 +46,7 @@ callouts:
   - {fx: stamp, text: "IN YOUR CHRISTMAS, TOO", from: 73.7, to: 75.3, y: 520, size: 54, color: gold}
   - {fx: timeline, from: 75.5, to: 80.6, until: 77.9, a: "700 BC", b: "0", y: 430, title: "PROMISE KEPT", title_size: 50}
   - {fx: grow, text: "HE HAS NOT FORGOTTEN YOU", from: 78.3, to: 80.6, y: 700, size: 54, color: gold}
-  - {fx: grow, text: "YOU ARE NOT ALONE", from: 82.6, to: 84.9, y: 560, size: 84, color: gold}
+  - {fx: grow, text: "YOU ARE NOT ALONE", from: 82.6, to: 84.9, y: 560, size: 68, color: gold}
   - {fx: fade, text: "TYPE \"IMMANUEL\"", label: "if you need to remember God is with you", from: 87.9, to: 90.0, y: 560, size: 96, color: gold}
 shots:
   - id: hook
