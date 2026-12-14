@@ -1,5 +1,5 @@
 {
- "lead": 0.8,
+ "lead": 0.7,
  "tail": 0.4,
  "fix": {},
  "lines": [
@@ -15,15 +15,31 @@
    "who": "narrator",
    "w": [
     11,
-    39
+    23
    ],
    "pause": 0.5
+  },
+  {
+   "who": "young",
+   "w": [
+    0,
+    10
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "old",
+   "w": [
+    8,
+    18
+   ],
+   "pause": 0.35
   },
   {
    "who": "narrator",
    "w": [
     40,
-    50
+    45
    ],
    "pause": 0.6
   },
@@ -33,15 +49,23 @@
     57,
     60
    ],
-   "pause": 0.4
+   "pause": 0.35
   },
   {
    "who": "narrator",
    "w": [
     61,
-    71
+    67
    ],
-   "pause": 0.7
+   "pause": 0.6
+  },
+  {
+   "who": "young",
+   "w": [
+    11,
+    13
+   ],
+   "pause": 0.2
   },
   {
    "who": "angel",
@@ -49,23 +73,15 @@
     0,
     17
    ],
-   "pause": 0.5
+   "pause": 0.35
   },
   {
-   "who": "shepherd",
+   "who": "young",
    "w": [
-    0,
-    1
+    14,
+    15
    ],
-   "pause": 0.5
-  },
-  {
-   "who": "angel",
-   "w": [
-    45,
-    57
-   ],
-   "pause": 0.5
+   "pause": 0.45
   },
   {
    "who": "narrator",
@@ -73,7 +89,7 @@
     72,
     80
    ],
-   "pause": 0.6
+   "pause": 0.5
   },
   {
    "who": "angel",
@@ -81,23 +97,63 @@
     58,
     71
    ],
-   "pause": 0.35
+   "pause": 0.3
+  },
+  {
+   "who": "old",
+   "w": [
+    19,
+    25
+   ],
+   "pause": 0.5
   },
   {
    "who": "narrator",
    "w": [
     81,
-    107
+    87
    ],
-   "pause": 0.8
+   "pause": 0.45
+  },
+  {
+   "who": "narrator",
+   "w": [
+    94,
+    102
+   ],
+   "pause": 0.3
+  },
+  {
+   "who": "young",
+   "w": [
+    16,
+    20
+   ],
+   "pause": 0.45
   },
   {
    "who": "narrator",
    "w": [
     108,
+    111
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "young",
+   "w": [
+    21,
+    31
+   ],
+   "pause": 0.3
+  },
+  {
+   "who": "narrator",
+   "w": [
+    112,
     122
    ],
-   "pause": 0.6
+   "pause": 0.5
   },
   {
    "who": "narrator",
@@ -105,7 +161,7 @@
     123,
     132
    ],
-   "pause": 0.8
+   "pause": 0.6
   },
   {
    "who": "jesus",
@@ -113,7 +169,7 @@
     0,
     13
    ],
-   "pause": 0.5
+   "pause": 0.45
   },
   {
    "who": "narrator",
@@ -121,7 +177,7 @@
     133,
     148
    ],
-   "pause": 1.0
+   "pause": 0.8
   }
  ]
 }
