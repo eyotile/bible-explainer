@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Algieba"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "An ancient prophet in his sixties, solemn and certain, slow.",
+   "text": "Behold, a virgin shall conceive, and bear a son, and shall call his name Immanuel."
+  }
+ ]
+}
