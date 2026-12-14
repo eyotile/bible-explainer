@@ -1,0 +1,9 @@
+{
+ "prompt": "Use the reference image ONLY for the art style: copy its exact flat 2D vector cartoon style, line weight, clean dark-brown outlines, soft flat colours, face style, proportions and lighting. Draw a NEW subject (not Jesus): Simeon, a very old, gentle man in his 80s, thin white hair and a long flowing white beard, kind wrinkled face, eyes glistening with happy tears, a soft trembling smile, a cream linen robe with a faded blue-grey prayer shawl with simple stripes over his shoulders, cradling a tiny newborn baby wrapped in white swaddling cloth in both arms against his chest (the baby's small peaceful face visible), front view, full body, standing, slightly stooped. Whole subject visible with space around it, plain white background. Respectful, family-friendly. No text, no logo, no watermark.",
+ "input_urls": [
+  "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000795c81f6adf9ac380f2e3ad0.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}
