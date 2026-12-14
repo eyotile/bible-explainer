@@ -1,0 +1,26 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Algenib"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A weathered older shepherd in his fifties, gruff but warm. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical; this line: tired, matter-of-fact, keeping watch.",
+   "text": "Another cold night, boy. Keep the fire going."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A weathered older shepherd in his fifties, gruff but warm. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical; this line: a little bitter, resigned.",
+   "text": "Nobody wants us in town. Our word doesn't count for much."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A weathered older shepherd in his fifties, gruff but warm. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical; this line: urgent, excited, getting up to go.",
+   "text": "Let us now go even unto Bethlehem, and see this thing which is come to pass, which the Lord hath made known unto us."
+  }
+ ]
+}
