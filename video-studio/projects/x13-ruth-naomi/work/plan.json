@@ -1,0 +1,151 @@
+{
+ "lead": 0.4,
+ "tail": 0.3,
+ "fix": {},
+ "lines": [
+  {
+   "who": "narrator",
+   "w": [
+    0,
+    5
+   ],
+   "pause": 0.3
+  },
+  {
+   "who": "narrator",
+   "w": [
+    6,
+    7
+   ],
+   "pause": 0.36
+  },
+  {
+   "who": "narrator",
+   "w": [
+    8,
+    22
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "narrator",
+   "w": [
+    23,
+    33
+   ],
+   "pause": 0.32
+  },
+  {
+   "who": "naomi",
+   "w": [
+    0,
+    6
+   ],
+   "pause": 0.36
+  },
+  {
+   "who": "orpah",
+   "w": [
+    0,
+    8
+   ],
+   "pause": 0.32
+  },
+  {
+   "who": "naomi",
+   "w": [
+    7,
+    16
+   ],
+   "pause": 0.32
+  },
+  {
+   "who": "narrator",
+   "w": [
+    34,
+    41
+   ],
+   "pause": 0.36
+  },
+  {
+   "who": "narrator",
+   "w": [
+    42,
+    48
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "narrator",
+   "w": [
+    49,
+    53
+   ],
+   "pause": 0.56
+  },
+  {
+   "who": "naomi",
+   "w": [
+    17,
+    31
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "ruth",
+   "w": [
+    0,
+    37
+   ],
+   "pause": 0.72
+  },
+  {
+   "who": "narrator",
+   "w": [
+    54,
+    67
+   ],
+   "pause": 0.64
+  },
+  {
+   "who": "narrator",
+   "w": [
+    68,
+    74
+   ],
+   "pause": 0.48
+  },
+  {
+   "who": "naomi",
+   "w": [
+    32,
+    51
+   ],
+   "pause": 0.36
+  },
+  {
+   "who": "narrator",
+   "w": [
+    75,
+    78
+   ],
+   "pause": 0.48
+  },
+  {
+   "who": "narrator",
+   "w": [
+    79,
+    101
+   ],
+   "pause": 0.56
+  },
+  {
+   "who": "narrator",
+   "w": [
+    102,
+    120
+   ],
+   "pause": 0.64
+  }
+ ]
+}

@@ -329,6 +329,22 @@ def _den_mouth(p, sealed):
     return [("far", .35, far), ("near", 1.0, near)]
 
 
+def moab_road(p, night=False):
+    """The road out of Moab (Ruth 1): golden dunes like `desert`, but the far ridges are flat-topped tablelands
+    (Moab is a plateau), so nothing reads as a pyramid. night=True: deep blue with stars."""
+    import scenes as S
+    sky = ("#1e2550", "#5a4a8a") if night else ("#f6b26b", "#ffe7b0")
+    rock, ink = ("#a8786a", S.INK) if not night else ("#4a3f5e", S.INK)
+    far = (S._defs(p) + S._sky(p, *sky) + (S._stars(60) if night else f'<circle cx="300" cy="700" r="260" fill="url(#{p}-sun)"/><circle cx="300" cy="700" r="80" fill="#fff3d6"/>')
+           + S._hills("#c98a5a" if not night else "#5a4a6a", 1200, 140)
+           + "".join(f'<path d="M{x - w},1200 L{x - w + 60},{1200 - h} L{x + w - 60},{1200 - h} L{x + w},1200 Z" fill="{rock}" stroke="{ink}" stroke-width="6"/>'
+                     for x, w, h in ((760, 260, 150), (1120, 220, 110), (-60, 200, 90))))
+    mid = S._hills("#e8b06a" if not night else "#6a5a7a", 1350, 70, 1)
+    near = ('<path d="M-600,1450 Q200,1400 700,1470 Q1100,1520 1700,1450 L1700,2600 L-600,2600 Z" fill="' + ("#f2c98a" if not night else "#7a6a8a") + '"/>'
+            + "".join(f'<path d="M{x},{y} q30,-16 60,0" fill="none" stroke="{"#e0a868" if not night else "#8a7a9a"}" stroke-width="6" stroke-linecap="round"/>' for x, y in ((80, 1650), (500, 1760), (880, 1640), (300, 1900))))
+    return [("far", .35, far), ("mid", .65, mid), ("near", 1.0, near)]
+
+
 def register():
     import props, scenes
     scenes.SCENES.setdefault("babylon_night", babylon_night)
@@ -342,3 +358,5 @@ def register():
     scenes.SCENES.setdefault("scroll_dark", scroll_dark)
     scenes.SCENES.setdefault("calvary_dusk", calvary_dusk)
     scenes.SCENES.setdefault("tomb_dawn", tomb_dawn)
+    scenes.SCENES.setdefault("moab_road", moab_road)
+    scenes.SCENES.setdefault("moab_night", lambda p: moab_road(p, True))
