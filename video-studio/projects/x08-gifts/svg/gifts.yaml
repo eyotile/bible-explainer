@@ -100,8 +100,8 @@ shots:
     scene: house_star
     from: 34.73
     cam: {z: [1.0, 1.05], y: [1000, 980]}
-    chars: {star: [980, 260, 0.75], w1: [-80, 1760, 0.7], w2: [-260, 1770, 0.7], w3: [-440, 1760, 0.7]}
-    do: [star move start 39.0 x=540 y=780, w1 walk start end, w1 move start end x=260 e=lin, w2 walk start end, w2 move start end x=100 e=lin, w3 walk start end, w3 move start end x=-60 e=lin]
+    chars: {star: [980, 260, 0.75], w1: [180, 1760, 0.7], w2: [30, 1770, 0.7], w3: [-120, 1760, 0.7]}
+    do: [star move start 39.0 x=540 y=780, w1 walk start end, w1 move start end x=470 e=lin, w2 walk start end, w2 move start end x=320 e=lin, w3 walk start end, w3 move start end x=170 e=lin]
     fx: [twinkle start target=star]
     sfx: [syn_sparkle 39.0 -8]
   - id: worship
@@ -126,8 +126,8 @@ shots:
     from: 49.21
     mood: lamp
     cut: hard
-    cam: {z: [1.0, 1.05], y: [1240, 1220]}
-    chars: {w1: [540, 2160, 1.6]}
+    cam: {z: [1.0, 1.05], y: [1300, 1280]}
+    chars: {w1: [540, 2380, 2.0]}
     do: [w1 happy start end, w1 nod 50.1 51.0]
     sfx: [click 49.21 -6]
   - id: frank
@@ -135,8 +135,8 @@ shots:
     from: 51.79
     mood: lamp
     cut: hard
-    cam: {z: [1.0, 1.05], y: [1240, 1220]}
-    chars: {w2: [540, 2160, 1.6]}
+    cam: {z: [1.0, 1.05], y: [1300, 1280]}
+    chars: {w2: [540, 2380, 2.0]}
     do: [w2 happy start end, w2 look start end y=-6]
     sfx: [click 51.79 -6]
   - id: myrrh
@@ -144,8 +144,8 @@ shots:
     from: 56.83
     mood: night
     cut: hard
-    cam: {z: [1.0, 1.12], y: [1240, 1200]}
-    chars: {w3: [540, 2160, 1.6]}
+    cam: {z: [1.0, 1.12], y: [1300, 1260]}
+    chars: {w3: [540, 2380, 2.0]}
     do: [w3 sad 58.8 end, w3 look start end y=4]
     sfx: [click 56.83 -6]
   - id: three
