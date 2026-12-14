@@ -1,5 +1,5 @@
 {
- "lead": 0.4,
+ "lead": 0.3,
  "tail": 0.4,
  "fix": {},
  "lines": [
@@ -15,9 +15,41 @@
    "who": "narrator",
    "w": [
     13,
-    35
+    21
    ],
-   "pause": 0.45
+   "pause": 0.3
+  },
+  {
+   "who": "joseph",
+   "w": [
+    0,
+    9
+   ],
+   "pause": 0.3
+  },
+  {
+   "who": "mary",
+   "w": [
+    0,
+    10
+   ],
+   "pause": 0.35
+  },
+  {
+   "who": "joseph",
+   "w": [
+    10,
+    11
+   ],
+   "pause": 0.3
+  },
+  {
+   "who": "joseph",
+   "w": [
+    12,
+    15
+   ],
+   "pause": 0.4
   },
   {
    "who": "narrator",
@@ -25,15 +57,15 @@
     36,
     44
    ],
-   "pause": 0.5
+   "pause": 0.4
   },
   {
-   "who": "narrator",
+   "who": "joseph",
    "w": [
-    45,
-    71
+    16,
+    23
    ],
-   "pause": 0.5
+   "pause": 0.3
   },
   {
    "who": "narrator",
@@ -41,15 +73,15 @@
     72,
     82
    ],
-   "pause": 0.5
+   "pause": 0.4
   },
   {
-   "who": "narrator",
+   "who": "angel",
    "w": [
-    83,
-    108
+    0,
+    25
    ],
-   "pause": 0.45
+   "pause": 0.3
   },
   {
    "who": "narrator",
@@ -57,31 +89,55 @@
     109,
     129
    ],
-   "pause": 0.5
+   "pause": 0.4
   },
   {
    "who": "joseph",
    "w": [
-    0,
-    1
+    24,
+    25
    ],
-   "pause": 0.7
+   "pause": 0.5
   },
   {
    "who": "narrator",
    "w": [
     130,
-    155
+    142
    ],
-   "pause": 0.7
+   "pause": 0.45
+  },
+  {
+   "who": "mary",
+   "w": [
+    11,
+    13
+   ],
+   "pause": 0.35
+  },
+  {
+   "who": "joseph",
+   "w": [
+    26,
+    31
+   ],
+   "pause": 0.3
   },
   {
    "who": "narrator",
    "w": [
-    156,
+    143,
+    155
+   ],
+   "pause": 0.35
+  },
+  {
+   "who": "narrator",
+   "w": [
+    172,
     179
    ],
-   "pause": 0.5
+   "pause": 0.35
   },
   {
    "who": "narrator",
@@ -89,7 +145,7 @@
     180,
     190
    ],
-   "pause": 0.5
+   "pause": 0.35
   },
   {
    "who": "narrator",
@@ -97,7 +153,7 @@
     191,
     208
    ],
-   "pause": 0.7
+   "pause": 0.55
   }
  ]
 }
