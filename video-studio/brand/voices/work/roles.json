@@ -1,0 +1,29 @@
+{
+ "jesus": {
+  "style": "A warm, gentle man in his early thirties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical.",
+  "text": "Leah... you don't have to carry this alone. I know it feels heavy. Give it to me. I made you, I know you, and I'm not going anywhere.",
+  "voices": [
+   "Charon",
+   "Algieba",
+   "Iapetus"
+  ]
+ },
+ "narrator": {
+  "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land.",
+  "text": "The most important night in history happened in a barn... and almost nobody noticed. A teenage girl. A tired carpenter. And a baby who would change everything.",
+  "voices": [
+   "Orus",
+   "Sadaltager",
+   "Rasalgethi"
+  ]
+ },
+ "young_woman": {
+  "style": "A young woman in her early twenties. Natural, conversational and emotionally honest. Soft and close to the microphone. Starts tired and a little frustrated, ends quietly hopeful.",
+  "text": "I'm fine. I've got it. It's just... school, rent, my mom, everything. I don't want to bother anyone. But maybe... maybe I don't have to do this alone.",
+  "voices": [
+   "Leda",
+   "Achernar",
+   "Sulafat"
+  ]
+ }
+}

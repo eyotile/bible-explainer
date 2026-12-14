@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sulafat"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A young woman in her early twenties. Natural, conversational and emotionally honest. Soft and close to the microphone. Starts tired and a little frustrated, ends quietly hopeful.",
+   "text": "I'm fine. I've got it. It's just... school, rent, my mom, everything. I don't want to bother anyone. But maybe... maybe I don't have to do this alone."
+  }
+ ]
+}
