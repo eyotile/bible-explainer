@@ -1,0 +1,48 @@
+{
+ "source": "assets/vo_mary.wav",
+ "duration": 4.36,
+ "language": "en",
+ "backend": "faster-whisper",
+ "model": "small",
+ "fast": false,
+ "words": [
+  {
+   "w": "700",
+   "s": 0.0,
+   "e": 1.049,
+   "p": 0.685
+  },
+  {
+   "w": "years",
+   "s": 1.049,
+   "e": 1.573,
+   "p": 0.991
+  },
+  {
+   "w": "and",
+   "s": 1.573,
+   "e": 3.029,
+   "p": 0.507
+  },
+  {
+   "w": "he's",
+   "s": 3.029,
+   "e": 3.728,
+   "p": 0.956
+  },
+  {
+   "w": "here",
+   "s": 3.728,
+   "e": 3.981,
+   "p": 0.999
+  }
+ ],
+ "segments": [
+  {
+   "s": 0.0,
+   "e": 4.1,
+   "text": "700 years and he's here"
+  }
+ ],
+ "tempo": 1.03
+}

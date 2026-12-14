@@ -3,98 +3,161 @@
   "k": 0,
   "who": "narrator",
   "s": 0.5,
-  "e": 5.617,
-  "text": "700 years before Christmas, someone already knew the baby's name."
+  "e": 4.991,
+  "text": "Seven hundred years before Christmas, someone already knew the baby's name."
  },
  {
   "k": 1,
   "who": "narrator",
-  "s": 6.427,
-  "e": 14.445,
-  "text": "It was a dark time. Enemy armies were closing in, and King Ahaz and his people were shaking with fear, like trees in the wind."
+  "s": 5.671,
+  "e": 10.198,
+  "text": "Enemy armies were closing in, and King Ahaz and his people were shaking with fear."
  },
  {
   "k": 2,
-  "who": "narrator",
-  "s": 15.125,
-  "e": 20.332,
-  "text": "And into that fear, God sent the Prophet Isaiah with a sign. He wrote this."
+  "who": "isaiah",
+  "s": 10.868,
+  "e": 14.441,
+  "text": "Take heed and be quiet, fear not."
  },
  {
   "k": 3,
   "who": "isaiah",
-  "s": 21.082,
-  "e": 30.697,
-  "text": "Behold, a virgin shall conceive, and bear a son, and shall call his name Immanuel."
+  "s": 15.121,
+  "e": 19.082,
+  "text": "Therefore the Lord himself shall give you a sign."
  },
  {
   "k": 4,
-  "who": "narrator",
-  "s": 31.597,
-  "e": 36.479,
-  "text": "For seven hundred years people read those words and waited."
+  "who": "isaiah",
+  "s": 19.712,
+  "e": 20.217,
+  "text": "Behold,"
  },
  {
   "k": 5,
-  "who": "narrator",
-  "s": 37.159,
-  "e": 43.321,
-  "text": "Kings came and went, empires rose and fell, Babylon, Persia, Greece, Rome."
+  "who": "isaiah",
+  "s": 20.697,
+  "e": 23.94,
+  "text": "a virgin shall conceive and bear a son,"
  },
  {
   "k": 6,
-  "who": "narrator",
-  "s": 44.091,
-  "e": 50.613,
-  "text": "Then for about four hundred years no new prophet spoke at all. Just silence and waiting."
+  "who": "isaiah",
+  "s": 24.47,
+  "e": 27.208,
+  "text": "and shall call his name Immanuel."
  },
  {
   "k": 7,
   "who": "narrator",
-  "s": 51.513,
-  "e": 60.414,
-  "text": "And then in a stable in Bethlehem it happened. A young woman named Mary held her firstborn son, exactly as written."
+  "s": 28.088,
+  "e": 32.125,
+  "text": "For seven hundred years, people read those words and waited."
  },
  {
   "k": 8,
-  "who": "narrator",
-  "s": 61.224,
-  "e": 63.963,
-  "text": "Matthew tells us what the name means, Immanuel,"
+  "who": "shepherd",
+  "s": 32.695,
+  "e": 36.015,
+  "text": "How long, Lord, have you forgotten us?"
  },
  {
   "k": 9,
   "who": "narrator",
-  "s": 64.593,
-  "e": 65.907,
-  "text": "God with us,"
+  "s": 36.745,
+  "e": 39.272,
+  "text": "Babylon, Persia, Greece, Rome."
  },
  {
   "k": 10,
   "who": "narrator",
-  "s": 66.807,
-  "e": 74.699,
-  "text": "not God above us, not God far from us, God with us, in the stable, in the mess, in your Christmas too."
+  "s": 40.002,
+  "e": 42.984,
+  "text": "No new prophet spoke at all. Just silence."
  },
  {
   "k": 11,
   "who": "narrator",
-  "s": 75.509,
-  "e": 79.977,
-  "text": "The same God who kept a promise for 700 years has not forgotten you."
+  "s": 43.764,
+  "e": 48.51,
+  "text": "And then one night an angel came to a carpenter named Joseph in a dream."
  },
  {
   "k": 12,
-  "who": "narrator",
-  "s": 80.787,
-  "e": 84.21,
-  "text": "Whatever this Christmas looks like for you, you are not alone in it."
+  "who": "angel",
+  "s": 49.08,
+  "e": 51.177,
+  "text": "Joseph, thou son of David,"
  },
  {
   "k": 13,
+  "who": "angel",
+  "s": 51.707,
+  "e": 54.658,
+  "text": "fear not to take unto thee Mary, thy wife,"
+ },
+ {
+  "k": 14,
+  "who": "angel",
+  "s": 55.238,
+  "e": 57.413,
+  "text": "and thou shalt call his name Jesus."
+ },
+ {
+  "k": 15,
   "who": "narrator",
-  "s": 85.11,
-  "e": 89.543,
-  "text": "If you need to remember that God is with you today, just type Immanuel."
+  "s": 58.193,
+  "e": 61.993,
+  "text": "In a stable in Bethlehem it happened exactly as written."
+ },
+ {
+  "k": 16,
+  "who": "mary",
+  "s": 62.613,
+  "e": 66.594,
+  "text": "Seven hundred years and he's here"
+ },
+ {
+  "k": 17,
+  "who": "joseph",
+  "s": 67.064,
+  "e": 68.714,
+  "text": "Just like the prophet said."
+ },
+ {
+  "k": 18,
+  "who": "narrator",
+  "s": 69.594,
+  "e": 69.958,
+  "text": "Immanuel."
+ },
+ {
+  "k": 19,
+  "who": "narrator",
+  "s": 70.588,
+  "e": 71.825,
+  "text": "God with us."
+ },
+ {
+  "k": 20,
+  "who": "narrator",
+  "s": 72.605,
+  "e": 81.787,
+  "text": "Not God above us. Not God far from us. God with us. In the stable. In the mess. In your Christmas too."
+ },
+ {
+  "k": 21,
+  "who": "narrator",
+  "s": 82.567,
+  "e": 86.44,
+  "text": "Whatever this Christmas looks like for you, you are not alone in it."
+ },
+ {
+  "k": 22,
+  "who": "narrator",
+  "s": 87.22,
+  "e": 91.202,
+  "text": "If you need to remember that God is with you today, Just type Immanuel."
  }
 ]

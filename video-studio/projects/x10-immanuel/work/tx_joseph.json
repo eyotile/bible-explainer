@@ -1,0 +1,48 @@
+{
+ "source": "assets/vo_joseph.wav",
+ "duration": 2.25,
+ "language": "en",
+ "backend": "faster-whisper",
+ "model": "small",
+ "fast": false,
+ "words": [
+  {
+   "w": "just",
+   "s": 0.0,
+   "e": 0.233,
+   "p": 0.624
+  },
+  {
+   "w": "like",
+   "s": 0.233,
+   "e": 0.563,
+   "p": 0.997
+  },
+  {
+   "w": "the",
+   "s": 0.563,
+   "e": 0.971,
+   "p": 0.997
+  },
+  {
+   "w": "Prophet",
+   "s": 0.971,
+   "e": 1.301,
+   "p": 0.507
+  },
+  {
+   "w": "said.",
+   "s": 1.301,
+   "e": 1.65,
+   "p": 0.997
+  }
+ ],
+ "segments": [
+  {
+   "s": 0.0,
+   "e": 1.7,
+   "text": "just like the Prophet said."
+  }
+ ],
+ "tempo": 1.03
+}
