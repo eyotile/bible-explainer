@@ -40,6 +40,15 @@ Use all 9 across different videos; vary the narrator from video to video.
 | `woman_achernar` | Achernar | young woman, soft and low-key (Esther, Leah) | 174 Hz |
 | `woman_sulafat` | Sulafat | young woman, warm expressive (Leah, Maya) | 232 Hz |
 
+## Extra voices added by the Christmas sessions
+| Key | Base voice | Use | Style used |
+|---|---|---|---|
+| `angel_alnilam` | Alnilam | angels (x06, approved by the user) | "A heavenly messenger, ageless. …" plus the male base sentence |
+| `angel_orus` | Orus | angel speaking to Joseph (x10) | narrator family, made majestic |
+| `shepherd_old_algenib` | Algenib | older shepherd (x07) | "A weathered older shepherd in his fifties, gruff but warm. …" |
+| `wiseman_young_puck` | Puck | young wise man (x08) | male family, youthful and eager |
+| `woman_aoede` | Aoede | Mary (x08) | young woman family |
+
 ## Style texts (base sentences)
 
 - **Jesus family (Charon, Algieba, Iapetus):** "A warm, gentle man in his early thirties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical."
