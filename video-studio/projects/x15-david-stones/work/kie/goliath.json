@@ -1,0 +1,9 @@
+{
+ "prompt": "Use the reference image ONLY for the art style: copy its exact flat 2D vector cartoon style, line weight, clean dark-brown outlines, soft flat colours, face style (eyes, nose, smile), head-to-body proportions and lighting. Draw a NEW, different character (not Jesus, no sash unless described): Goliath the Philistine giant: a huge, broad-shouldered warrior, tan skin, short thick black beard, bushy eyebrows, a smug boastful grin (proud, not scary, not gory), a round bronze helmet with a small crest, bronze scale-armour coat over a short dark-red tunic, bronze shin guards, sandals, holding a very tall wooden spear upright in one hand with a bronze spearhead, the other hand on his hip. Big and bulky, clearly a giant. Front view, full body, standing, whole body visible with space around it, plain white background. Biblical-era clothing, respectful and family-friendly, friendly for young children. No text, no logo, no watermark, no halo.",
+ "input_urls": [
+  "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000795c81f6adf9ac380f2e3ad0.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}
