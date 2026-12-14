@@ -1,0 +1,212 @@
+title: "ዮሴፍ - Joseph's Hardest Christmas (Amharic)"
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 90.2}
+caption_style: story
+caption_words: 4
+emph: [ማርያምን, አናጢ, አይደለም, ጠፋ, መልአክ, ምርጫ, መቆየት, እቆያለሁ, ተወለደ, ገና, ለመቆየት, ኢየሱስን, እግዚአብሔር]
+music:
+  volume: 0.14
+  synth: ["0 hook_minor 0.8", "7.1 warm 0.7", "16.22 tense 0.6", "25.1 tears 0.7", "31.95 promise 0.6", "36.37 rise 0.7", "45.17 slowmo 0.6", "54.75 rise 0.9", "60.21 silent_night_full 1.0", "83.04 silent_night 0.9"]
+tail: 3.2
+outro: {comment: "በዚህ ገና ለማን ለመቆየት መርጠሃል? የስሙን የመጀመሪያ ፊደል ጻፍ 💬"}
+meta: {outcome: "Joseph chose to stay and trust God; stay for someone this Christmas (Amharic version)", setting: "Nazareth house, Joseph's dream, the road, the stable", hook: "everyone remembers Mary; almost nobody talks about the man who almost walked away"}
+log:
+  scripture: "Matthew 1:19-20 (Amharic 1954 wording for 1:20, spoken by the angel), Matthew 13:55 ('the carpenter's son'); Joseph and Mary dialogue dramatised; ninety miles given as about 145 km"
+  angle: "Amharic version of x06 v2: same shots, puppets and score; Amharic voices, captions and on-screen text"
+  edits: "v2 Amharic: Google Gemini TTS (Orus narrator, Iapetus Joseph, Leda Mary, Alnilam angel; same voices as English v2), one clip per line with its own emotion, inner pauses capped at 0.3 s, voices 15% faster (Gemini reads Amharic slowly); word times spread by character count; captions 4 words with Amharic gold key words (compile.py: Ethiopic letters + sentence marks); Noto Sans Ethiopic font; score retimed to the Amharic beats. ElevenLabs v4 take kept in work/el_v4/ and svg/joseph_am_el.yaml"
+  cta: "comment-only in Amharic: who are you staying for (no links, no brand)"
+cast:
+  star: {prop: star}
+  mary: {puppet: mary}
+  joseph: {puppet: joseph}
+  angel: {puppet: angel}
+  baby: {puppet: manger}
+  donkey: {puppet: donkey}
+callouts:
+  - {fx: fade, text: "ሁሉም ማርያምን ያስታውሳል", from: 0.3, to: 2.0, y: 520, size: 54, color: cream}
+  - {fx: slam, text: "ጥሎ ሊሄድ ተቃርቦ ነበር", from: 4.2, to: 6.8, y: 560, size: 68, color: gold}
+  - {fx: stamp, text: "የእርሱ አይደለም", from: 22.5, to: 25.0, y: 600, size: 96, color: red}
+  - {fx: grow, text: "ጠፋ።", from: 27.74, to: 28.8, y: 600, size: 130, color: cream}
+  - {fx: words, text: "የዳዊት ልጅ ዮሴፍ ሆይ፥ ከእርስዋ የተፀነሰው ከመንፈስ ቅዱስ ነውና", from: 36.37, to: 41.1, y: 470, color: "#ffffff"}
+  - {fx: words, text: "እጮኛህን ማርያምን ለመውሰድ አትፍራ።", from: 41.2, to: 44.9, y: 470, color: "#ffffff"}
+  - {fx: fade, text: "ማቴዎስ 1፥20", from: 36.37, to: 44.9, y: 290, size: 44, color: gold}
+  - {fx: fade, text: "መሄድ = ትክክል መሆን", from: 46.89, to: 49.1, y: 560, size: 70, color: cream}
+  - {fx: stamp, text: "መቆየት = እግዚአብሔርን መታመን", from: 49.24, to: 54.6, y: 600, size: 62, color: gold}
+  - {fx: map, from: 57.5, to: 60.2, a: "ናዝሬት", b: "ቤተ ልሔም", ax: 260, ay: 560, bx: 820, by: 400}
+  - {fx: stamp, text: "~145 ኪ.ሜ", from: 57.98, to: 60.2, y: 700, size: 70, color: gold}
+  - {fx: fade, text: "«የአናጢው ልጅ»", from: 75.55, to: 77.9, y: 520, size: 74, color: cream}
+  - {fx: fade, text: "ማቴዎስ 13፥55", from: 75.55, to: 77.9, y: 420, size: 44, color: gold}
+  - {fx: fade, text: "ትክክል ለመሆን አይደለም", from: 86.5, to: 87.8, y: 520, size: 70, color: cream}
+  - {fx: grow, text: "ዝም ብለህ ቆይ", from: 87.85, to: 89.4, y: 520, size: 100, color: gold}
+shots:
+  - id: hook
+    scene: bethlehem_night
+    cut: hard
+    cam: {z: [1.35, 1.25], y: [1150, 1160]}
+    chars: {mary: [540, 1860, 1.3], star: [760, 420, 0.7]}
+    do: [mary happy start end, mary look start end x=4 y=-4]
+    fx: [twinkle start target=star, motes start end x=540 y=900 n=10 color=#fff3b0]
+  - id: shadow
+    scene: bethlehem_night
+    from: 2.074
+    cut: hard
+    mood: night
+    cam: {z: [1.0, 1.2], y: [1180, 1150]}
+    chars: {joseph: [540, 1860, 1.3]}
+    do: [joseph sad 2.074 7.107, joseph look 2.074 7.107 x=-5 y=4]
+  - id: carpenter
+    scene: village
+    from: 7.107
+    mood: golden
+    cam: {z: [1.0, 1.08], y: [1180, 1150]}
+    chars: {joseph: [180, 1850, 1.25]}
+    do: [joseph walk 7.107 10.3, joseph move 7.107 10.3 x=560 e=out, joseph happy 7.107 12.063, joseph look 10.3 12.063 x=4]
+  - id: plans
+    scene: house_inside
+    from: 12.063
+    mood: lamp
+    cam: {z: [1.0, 1.06], y: [1150, 1130]}
+    chars: {mary: [320, 1850, 1.25], joseph: [770, 1850, 1.3, -1]}
+    do: [joseph talk 12.063 15.76, joseph happy 12.063 16.218, joseph look 12.063 16.218 x=-6, mary look 12.063 16.218 x=6, mary sad 13.4 16.218]
+  - id: tells
+    scene: house_inside
+    from: 16.218
+    mood: lamp
+    cam: {z: [1.0, 1.06], y: [1080, 1060]}
+    chars: {mary: [540, 2080, 1.85]}
+    do: [mary talk 16.218 20.6, mary sad 16.218 21.003, mary look 16.218 21.003 x=6 y=3]
+  - id: child
+    scene: house_inside
+    from: 21.003
+    cut: hard
+    mood: lamp
+    cam: {z: [1.05, 1.12], y: [1080, 1060]}
+    chars: {joseph: [540, 2080, 1.85]}
+    do: [joseph talk 21.003 21.7, joseph talk 21.9 24.65, joseph sad 21.003 25.103, joseph look 21.003 25.103 x=-6]
+  - id: gone
+    scene: house_inside
+    from: 25.103
+    cut: hard
+    mood: grey
+    cam: {z: [1.1, 1.2], y: [1100, 1080]}
+    chars: {joseph: [540, 2080, 1.85]}
+    do: [joseph sad 25.103 28.891, joseph look 25.103 28.891 y=6]
+  - id: quietly
+    scene: village
+    from: 28.891
+    mood: dusk
+    cam: {z: [1.0, 1.08], y: [1180, 1160]}
+    chars: {joseph: [540, 1860, 1.3]}
+    do: [joseph talk 28.891 31.55, joseph sad 28.891 31.952, joseph look 28.891 31.952 y=5]
+  - id: night
+    scene: bedroom_night
+    from: 31.952
+    mood: night
+    cam: {z: [1.0, 1.1], y: [1200, 1180]}
+    chars: {joseph: [540, 1860, 1.2]}
+    do: [joseph sad 31.952 34, joseph look 34 36.37 y=-8]
+    fx: [rays 34 36.37 x=540 y=600]
+  - id: angel
+    scene: angel_sky
+    from: 36.37
+    cut: hard
+    mood: glory
+    cam: {z: [1.1, 1.0], y: [1150, 1170]}
+    chars: {angel: [540, 1500, 1.05], joseph: [880, 1900, 0.95, -1]}
+    do: [angel float 36.37 45.166, angel talk 36.37 44.76, joseph look 36.37 45.166 y=-8, joseph happy 41.2 45.166]
+    fx: [rays 36.37 45.166 x=540 y=800, motes 36.37 45.166 x=540 y=900 n=20 color=#fff3b0]
+    sfx: [syn_sparkle start -8]
+  - id: woke
+    scene: house_inside
+    from: 45.166
+    mood: dawn
+    cam: {z: [1.0, 1.05], y: [1080, 1060]}
+    chars: {joseph: [540, 2080, 1.85]}
+    do: [joseph look 45.166 46.891 x=-5]
+  - id: walkaway
+    scene: desert
+    from: 46.891
+    cut: hard
+    mood: dusk
+    cam: {z: [1.0, 1.0], y: [1200, 1200]}
+    chars: {joseph: [540, 1860, 1.15]}
+    do: [joseph walk 46.891 49.242, joseph move 46.891 49.242 x=920 e=in, joseph sad 46.891 49.242]
+  - id: stay
+    scene: house_inside
+    from: 49.242
+    cut: hard
+    mood: dawn
+    cam: {z: [1.05, 1.12], y: [1080, 1060]}
+    chars: {joseph: [540, 2080, 1.85]}
+    do: [joseph look 49.242 54.75 x=4 y=-4, joseph nod 50.5 51.9]
+  - id: staying
+    scene: house_inside
+    from: 54.75
+    cut: hard
+    mood: glory
+    cam: {z: [1.2, 1.28], y: [1080, 1080]}
+    chars: {joseph: [540, 2080, 1.85]}
+    do: [joseph talk 54.75 56.25, joseph happy 54.75 56.808]
+    fx: [motes 54.75 56.808 x=540 y=1100 n=12 color=#fff3b0]
+  - id: married
+    scene: house_inside
+    from: 56.808
+    mood: lamp
+    cam: {z: [1.0, 1.06], y: [1150, 1130]}
+    chars: {mary: [330, 1850, 1.25], joseph: [750, 1850, 1.3, -1]}
+    do: [mary happy start end, joseph happy start end, mary look start end x=6, joseph look start end x=-6]
+  - id: road
+    scene: desert_night
+    from: 57.978
+    cam: {z: [1.0, 1.04], y: [1200, 1180]}
+    chars: {donkey: [-160, 1860, 1.0], mary: [60, 1860, 1.1], joseph: [-60, 1860, 1.15]}
+    do: [donkey move 57.978 60.208 x=330 e=lin, mary walk 57.978 60.208, mary move 57.978 60.208 x=560 e=lin, joseph walk 57.978 60.208, joseph move 57.978 60.208 x=760 e=lin]
+  - id: stable
+    scene: stable
+    from: 60.208
+    mood: lamp
+    cam: {z: [1.0, 1.05], y: [1250, 1230]}
+    chars: {mary: [280, 1860, 1.1], joseph: [800, 1860, 1.15, -1], baby: [540, 1850, 1.0], donkey: [-40, 1860, 0.9]}
+    do: [mary look start end x=6 y=4, joseph look 60.208 63.123 x=-6, mary talk 63.123 65.68, mary happy 63.123 66.085, joseph happy 64 66.085, joseph look 63.123 66.085 x=-6 y=4]
+    fx: [rays 63.123 66.085 x=540 y=1400]
+    sfx: [syn_sparkle 63.123 -10]
+  - id: hello
+    scene: stable
+    from: 66.085
+    mood: lamp
+    cam: {z: [1.3, 1.42], y: [1450, 1490]}
+    chars: {joseph: [720, 1860, 1.2, -1], baby: [400, 1850, 1.1]}
+    do: [joseph talk 66.085 68.53, joseph happy 66.085 68.988, joseph look 66.085 68.988 x=-6 y=5]
+    fx: [motes 66.085 68.988 x=400 y=1500 n=16 color=#fff3b0]
+  - id: held
+    scene: stable
+    from: 68.988
+    mood: lamp
+    cam: {z: [1.1, 1.2], y: [1300, 1350]}
+    chars: {mary: [260, 1860, 1.1], joseph: [800, 1860, 1.15, -1], baby: [540, 1850, 1.05]}
+    do: [joseph happy start end, mary happy start end, joseph look start end x=-6 y=5, joseph nod 71.4 72.5]
+    fx: [rays 68.988 73.57 x=540 y=1400, motes 68.988 73.57 x=540 y=1500 n=16 color=#fff3b0]
+  - id: town
+    scene: village
+    from: 73.57
+    mood: golden
+    cam: {z: [1.0, 1.08], y: [1180, 1160]}
+    chars: {joseph: [380, 1850, 1.25], mary: [720, 1850, 1.2, -1]}
+    do: [joseph happy start end, mary happy start end, joseph look start end x=5, mary look start end x=-5]
+  - id: trusted
+    scene: stable
+    from: 77.982
+    mood: glory
+    cam: {z: [1.0, 1.1], y: [1250, 1230]}
+    chars: {mary: [260, 1860, 1.1], joseph: [820, 1860, 1.15, -1], baby: [540, 1850, 1.05]}
+    do: [mary happy start end, joseph happy start end, mary look start end x=6 y=4, joseph look start end x=-6 y=4]
+    fx: [rays 77.982 83.04 x=540 y=1400, motes 77.982 83.04 x=540 y=1500 n=18 color=#fff3b0]
+    sfx: [syn_sparkle start -9]
+  - id: you
+    scene: stable
+    from: 83.04
+    mood: lamp
+    cam: {z: [1.0, 1.35], y: [1300, 1520]}
+    chars: {mary: [300, 1860, 1.1], joseph: [780, 1860, 1.15, -1], baby: [540, 1850, 1.05]}
+    do: [mary happy 83.04 end, joseph happy 83.04 end, mary look 83.04 end x=6 y=4, joseph look 83.04 end x=-6 y=4]
+    fx: [rays 83.04 end x=540 y=1400, motes 83.04 end x=540 y=1500 n=18 color=#fff3b0]
