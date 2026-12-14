@@ -22,20 +22,20 @@ cast:
   baby: {puppet: manger}
   donkey: {puppet: donkey}
 callouts:
-  - {fx: fade, text: "EVERYONE REMEMBERS MARY", from: 0.4, to: 2.2, y: 520, size: 64, color: cream}
-  - {fx: slam, text: "THE MAN WHO ALMOST WALKED AWAY", from: 4.2, to: 6.7, y: 560, size: 64, color: gold}
+  - {fx: fade, text: "EVERYONE REMEMBERS MARY", from: 0.4, to: 2.2, y: 520, size: 50, color: cream}
+  - {fx: slam, text: "ALMOST WALKED AWAY", from: 4.4, to: 6.7, y: 560, size: 72, color: gold}
   - {fx: stamp, text: "NOT HIS", from: 15.9, to: 17.1, y: 600, size: 110, color: red}
-  - {fx: grow, text: "GONE.", from: 19.43, to: 21.4, y: 560, size: 130, color: cream}
-  - {fx: fade, text: "HURT... BUT KIND", from: 25.6, to: 28.4, y: 540, size: 70, color: gold}
+  - {fx: grow, text: "GONE.", from: 19.43, to: 21.4, y: 880, size: 130, color: cream}
+  - {fx: fade, text: "HURT... BUT KIND", from: 25.6, to: 28.4, y: 880, size: 70, color: gold}
   - {fx: words, text: "Joseph, thou son of David, fear not to take unto thee Mary thy wife:", from: 36.6, to: 41.4, y: 470, color: "#ffffff"}
   - {fx: words, text: "for that which is conceived in her is of the Holy Ghost.", from: 41.7, to: 45.0, y: 470, color: "#ffffff"}
   - {fx: fade, text: "MATTHEW 1:20", from: 36.6, to: 45.0, y: 290, size: 40, color: gold}
   - {fx: fade, text: "WALK AWAY = BE RIGHT", from: 47.58, to: 49.9, y: 560, size: 70, color: cream}
-  - {fx: stamp, text: "STAY = TRUST GOD", from: 50.2, to: 53.6, y: 560, size: 76, color: gold}
+  - {fx: stamp, text: "STAY = TRUST GOD", from: 50.2, to: 53.6, y: 880, size: 76, color: gold}
   - {fx: map, from: 57.4, to: 60.2, a: "NAZARETH", b: "BETHLEHEM", ax: 260, ay: 560, bx: 820, by: 400}
   - {fx: stamp, text: "~90 MILES", from: 58.3, to: 60.4, y: 700, size: 70, color: gold}
-  - {fx: fade, text: "WORDS OF JOSEPH IN THE BIBLE:", from: 67.4, to: 70.6, y: 460, size: 50, color: cream}
-  - {fx: stamp, text: "0", from: 68.5, to: 70.6, y: 600, size: 160, color: gold}
+  - {fx: fade, text: "WORDS OF JOSEPH IN THE BIBLE:", from: 67.4, to: 70.6, y: 780, size: 50, color: cream}
+  - {fx: stamp, text: "0", from: 68.5, to: 70.6, y: 930, size: 160, color: gold}
   - {fx: fade, text: "\"THE CARPENTER'S SON\"", from: 74.8, to: 76.3, y: 520, size: 70, color: cream}
   - {fx: fade, text: "MATTHEW 13:55", from: 74.8, to: 76.3, y: 420, size: 40, color: gold}
   - {fx: fade, text: "NOT TO BE RIGHT", from: 83.9, to: 85.5, y: 520, size: 74, color: cream}
