@@ -82,3 +82,9 @@ Each entry gives the mistake or discovery, then the rule. The source is in brack
 - **Don't run `story.py qa` while the render is still writing.** It crashes. [x06]
 - **Quote every word in YAML lists** (true/false break too, not only yes/no). [x07]
 - **Drive:** the Drive connector only takes about 7 MB, so use `vs deliver plan/upload`. The Apps Script account must have Editor access to the target folder. Unescape the connector's `res_*.json` before using it. Never commit `res.json`: it holds one-time upload links. [x06]
+
+## From batch 2
+- **Check the brief against the verse, not just the script.** Daniel 6:10 says the windows were *already* open, so "opened his window" became "stayed open". [x14]
+- **Keep heads off the palace throne** (about x 380–700) in close-ups; it reads as a hat. [x14]
+- **Use a night or dim variant of the scene behind word-by-word verses,** or bright windows wash out the text. [x14]
+- **Characters with no puppet can speak over a shot of the person they're talking about** (the plotters over Daniel). [x14]
