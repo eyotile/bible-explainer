@@ -1,0 +1,9 @@
+{
+ "prompt": "Use the reference image: keep EXACTLY the same old man (same face, white hair, long white beard, cream robe, blue-grey striped prayer shawl with tassels, brown sash, sandals) and the exact same flat 2D vector cartoon style, line weight and colours. Change only the pose: he now cradles a tiny newborn baby wrapped in white swaddling cloth in both arms against his chest, the baby's small peaceful face visible, and he looks down at the baby with eyes glistening with happy tears and a soft trembling smile. Front view, full body, standing. Whole subject visible with space around it, plain white background. Respectful, family-friendly. No text, no logo, no watermark.",
+ "input_urls": [
+  "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000bc3882a79fec5481331e8453.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}
