@@ -1,0 +1,121 @@
+{
+ "lead": 0.5,
+ "tail": 0.3,
+ "fix": {
+  "emmanuel": "Immanuel"
+ },
+ "lines": [
+  {
+   "who": "narrator",
+   "w": [
+    0,
+    9
+   ],
+   "pause": 0.0
+  },
+  {
+   "who": "narrator",
+   "w": [
+    10,
+    34
+   ],
+   "pause": 0.63
+  },
+  {
+   "who": "narrator",
+   "w": [
+    35,
+    49
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "isaiah",
+   "w": [
+    0,
+    14
+   ],
+   "pause": 0.63
+  },
+  {
+   "who": "narrator",
+   "w": [
+    50,
+    59
+   ],
+   "pause": 0.72
+  },
+  {
+   "who": "narrator",
+   "w": [
+    60,
+    71
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "narrator",
+   "w": [
+    72,
+    87
+   ],
+   "pause": 0.59
+  },
+  {
+   "who": "narrator",
+   "w": [
+    88,
+    108
+   ],
+   "pause": 0.72
+  },
+  {
+   "who": "narrator",
+   "w": [
+    109,
+    116
+   ],
+   "pause": 0.63
+  },
+  {
+   "who": "narrator",
+   "w": [
+    117,
+    119
+   ],
+   "pause": 0.45
+  },
+  {
+   "who": "narrator",
+   "w": [
+    120,
+    141
+   ],
+   "pause": 0.72
+  },
+  {
+   "who": "narrator",
+   "w": [
+    142,
+    155
+   ],
+   "pause": 0.63
+  },
+  {
+   "who": "narrator",
+   "w": [
+    156,
+    168
+   ],
+   "pause": 0.63
+  },
+  {
+   "who": "narrator",
+   "w": [
+    169,
+    182
+   ],
+   "pause": 0.72
+  }
+ ]
+}

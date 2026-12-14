@@ -1,0 +1,21 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Algieba"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his sixties, an ancient prophet. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. Solemn and certain; this line: calm and commanding, comforting a frightened king.",
+   "text": "Take heed, and be quiet; fear not."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his sixties, an ancient prophet. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. Solemn and certain; this line: slow, full of awe, a promise from God.",
+   "text": "Therefore the Lord himself shall give you a sign. Behold, a virgin shall conceive, and bear a son, and shall call his name Immanuel."
+  }
+ ]
+}

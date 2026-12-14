@@ -1,0 +1,37 @@
+{
+ "id": "immanuel",
+ "title": "Immanuel: 700 Years Early (Christmas)",
+ "series": null,
+ "scenes": [
+  "angel_sky",
+  "bethlehem_night",
+  "desert",
+  "desert_night",
+  "fields_night",
+  "house_inside",
+  "jerusalem",
+  "living_xmas",
+  "mountain",
+  "palace",
+  "stable",
+  "temple",
+  "village"
+ ],
+ "moods": [
+  "dusk",
+  "glory",
+  "golden",
+  "grey",
+  "lamp",
+  "midday",
+  "night",
+  "storm"
+ ],
+ "verse": null,
+ "outcome": "God keeps his promises: Immanuel, God with us, even in your Christmas",
+ "setting": "Jerusalem under threat, Isaiah, the waiting shepherds, the empires, the silent years, Joseph's dream, the stable, a living room at Christmas",
+ "hook": "700 years before Christmas someone already knew the baby's name",
+ "asks": 0,
+ "dur": 94.8,
+ "shots": 28
+}

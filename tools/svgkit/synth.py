@@ -200,7 +200,8 @@ CH = {  # chords as MIDI notes (root first)
 
 
 MOODS = ['tense', 'sad', 'warm', 'home', 'tears', 'promise', 'rise', 'groove', 'drop', 'epic', 'slowmo', 'triumph', 'end', 'waltz', 'silence',
-         'hook', 'hook_lite', 'hook_big', 'hook_minor', 'silent_night', 'silent_night_full']
+         'hook', 'hook_lite', 'hook_big', 'hook_minor', 'silent_night', 'silent_night_full',
+         'dread', 'prophecy', 'war', 'void', 'dream', 'glory', 'tender']   # last seven: one per emotional beat (see beat_section)
 
 
 # ---- Silent Night (Franz Gruber, 1818: public domain) as a music box; "full" adds warm strings and a soft piano bass ----
@@ -465,6 +466,8 @@ def section(t0, t1, mood, energy=1.0):
                         q += 1 / 11
                 else:
                     put(x, at, piano(m + 12, .3, .55), .12)
+    elif mood in ('dread', 'prophecy', 'war', 'void', 'dream', 'glory', 'tender'):
+        beat_section(x, sec, mood, energy)
     elif mood == 'silence':
         pass
     elif mood.startswith('hook'):
@@ -480,6 +483,96 @@ def section(t0, t1, mood, energy=1.0):
     x[n1 + fo:] = 0
     x[:int(.01 * SR)] *= np.linspace(0, 1, int(.01 * SR))
     put(music, t0, x * energy)
+
+
+# ---- our addition: one mood per emotional beat, for story videos that change feeling every few seconds ----
+def _chords(x, sec, prog, bar, fn):
+    b = 0
+    while b * bar < sec:
+        fn(x, b * bar, CH[prog[b % len(prog)]], min(bar, sec - b * bar))
+        b += 1
+
+
+def beat_section(x, sec, mood, energy=1.0):
+    """dread: low drone, a heartbeat that speeds up, taiko blows, a riser into the next beat.
+    prophecy: an airy choir-like pad (Dm Bb F C) with high bells, slowly swelling.
+    war: taiko and brass stabs on every bar, low strings ostinato (empires marching).
+    void: wind and a thin drone, one low piano note now and then (centuries of silence).
+    dream: shimmering string tremolo and celesta arpeggios in D, rising (an angel at night).
+    glory: cymbal swell, full strings and brass (G D Em C), taiko on the bar (the big reveal).
+    tender: solo piano, slow and close, a soft pad under it (the personal ending)."""
+    n = len(x)
+    if mood == 'dread':
+        put(x, 0, drone(sec + .5, .55))
+        put(x, 0, band(osc(mid(26), sec + .5, harm=(1, .5, .3)) * env(int((sec + .5) * SR), a=1.0, r=.5), 20, 300) * .3)
+        t, gap = 0.0, 1.0
+        while t < sec - .3:
+            put(x, t, heartbeat(.95)); t += gap; gap = max(.55, gap * .93)
+        k = 0
+        while k * 2.0 < sec - .5:
+            put(x, k * 2.0 + .1, taiko(.5 + .1 * k)); k += 1
+        put(x, max(0, sec - 1.8), riser(1.8, .4))
+    elif mood == 'prophecy':
+        bar = 3.2
+        def ch(x, t, c, d):
+            put(x, t, pad([m + 24 for m in c] + [c[0] + 36], d + 1.2, bright=1.0, a=1.2) * .2)
+            put(x, t, pad([c[0], c[0] + 12], d + 1.2, bright=.4, a=.8) * .12)
+        _chords(x, sec, ['Dm', 'Bb', 'F', 'C'], bar, ch)
+        pent = [74, 76, 79, 81, 84, 86]
+        t = .4
+        while t < sec:
+            put(x, t, bell(.12, mid(pent[int(rng.integers(len(pent)))] + 12), 2.4)); t += float(rng.uniform(.6, 1.3))
+        sw = np.linspace(.6, 1.0, n) ** 1.5
+        x *= sw
+    elif mood == 'war':
+        B = 60 / 100
+        bar = 4 * B
+        def ch(x, t, c, d):
+            put(x, t, taiko(1.0)); put(x, t + 2 * B, taiko(.6, 55))
+            put(x, t, brass([c[0], c[1], c[2]], min(.5, d), a=.02) * .5)
+            for k in range(8):
+                if t + k * B / 2 < sec:
+                    put(x, t + k * B / 2, strings_note(c[0] - 12 + (0, 0, 7, 0, 3, 0, 7, 5)[k], B / 2 * .9, a=.01, bright=.6), .25)
+        _chords(x, sec, ['Dm', 'Bb', 'Gm', 'A'], bar, ch)
+    elif mood == 'void':
+        put(x, 0, wind(sec + .5, .6))
+        put(x, 0, drone(sec + .5, .25))
+        t = .8
+        while t < sec - .5:
+            put(x, t, piano(38, 3.0, .35)); t += 3.2
+    elif mood == 'dream':
+        bar = 2.6
+        def ch(x, t, c, d):
+            for m in (c[0] + 24, c[2] + 24, c[1] + 36):
+                tr = strings_note(m, d + .4, a=.6, bright=.9)
+                tt = np.arange(len(tr)) / SR
+                put(x, t, tr * (.55 + .45 * np.sin(2 * np.pi * 9 * tt)) * .15)
+            arp = [c[0] + 36, c[1] + 36, c[2] + 36, c[1] + 48]
+            for k in range(8):
+                if t + k * d / 8 < sec:
+                    put(x, t + k * d / 8, bell(.22, mid(arp[k % 4]), 1.6))
+        _chords(x, sec, ['D', 'G', 'Bm', 'A'], bar, ch)
+        x *= np.linspace(.55, 1.0, n)
+        put(x, max(0, sec - 1.6), riser(1.6, .25))
+    elif mood == 'glory':
+        put(x, 0, cymbal(.8, 2.4))
+        bar = 2.8
+        def ch(x, t, c, d):
+            put(x, t, pad([m + 12 for m in c] + [m + 24 for m in c], d + .8, bright=1.0, a=.3) * .22)
+            put(x, t, brass([c[0], c[1], c[2]], d * .9, a=.25) * .35)
+            put(x, t, strings_note(c[0] - 12, d + .5, a=.2, bright=.7), .25)
+            put(x, t, taiko(.8))
+        _chords(x, sec, ['G', 'D', 'Em', 'C'], bar, ch)
+    elif mood == 'tender':
+        B = 60 / 66
+        bar = 4 * B
+        def ch(x, t, c, d):
+            put(x, t, pad([m + 12 for m in c], d + .6, bright=.5, a=.8) * .06)
+            put(x, t, piano(c[0] - 12, d + .5, .45), .5)
+            for k, m in enumerate([c[0] + 12, c[2] + 12, c[1] + 24, c[2] + 12]):
+                if t + k * B < sec:
+                    put(x, t + k * B, piano(m, 2.2, .5), .18)
+        _chords(x, sec, ['F', 'C', 'Dm', 'Bb'], bar, ch)
 
 
 def whoosh(sec=.45, up=True, g=1.0):

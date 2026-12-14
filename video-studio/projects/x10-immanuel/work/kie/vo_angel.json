@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Orus"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man who is an ageless heavenly messenger. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. Strong but gentle; this line: reassuring, full of wonder, speaking to a frightened man in a dream.",
+   "text": "Joseph, thou son of David, fear not to take unto thee Mary thy wife... and thou shalt call his name Jesus."
+  }
+ ]
+}

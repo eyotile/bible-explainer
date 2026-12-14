@@ -1,0 +1,60 @@
+{
+ "source": "assets/vo_shepherd.wav",
+ "duration": 3.63,
+ "language": "en",
+ "backend": "faster-whisper",
+ "model": "small",
+ "fast": false,
+ "words": [
+  {
+   "w": "How",
+   "s": 0.0,
+   "e": 0.175,
+   "p": 0.889
+  },
+  {
+   "w": "long,",
+   "s": 0.175,
+   "e": 0.621,
+   "p": 0.995
+  },
+  {
+   "w": "Lord,",
+   "s": 0.854,
+   "e": 1.184,
+   "p": 0.945
+  },
+  {
+   "w": "have",
+   "s": 2.291,
+   "e": 2.447,
+   "p": 0.995
+  },
+  {
+   "w": "you",
+   "s": 2.447,
+   "e": 2.563,
+   "p": 0.768
+  },
+  {
+   "w": "forgotten",
+   "s": 2.563,
+   "e": 2.932,
+   "p": 0.996
+  },
+  {
+   "w": "us?",
+   "s": 2.932,
+   "e": 3.32,
+   "p": 0.994
+  }
+ ],
+ "segments": [
+  {
+   "s": 0.0,
+   "e": 3.42,
+   "text": "How long, Lord, have you forgotten us?"
+  }
+ ],
+ "tempo": 1.03
+}

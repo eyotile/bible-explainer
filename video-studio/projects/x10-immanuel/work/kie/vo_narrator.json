@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sadaltager"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land.; this scene: quiet awe at an ancient prophecy, tension during the dark times and the empires, a big warm lift on 'God with us', tender and personal at the end.",
+   "text": "Seven hundred years before Christmas... someone already knew the baby's name.\n\nIt was a dark time. Enemy armies were closing in, and King Ahaz and his people were shaking with fear. Then the prophet Isaiah came with a message from God.\n\nAnd then he spoke words that would wait seven hundred years.\n\nFor seven hundred years, people read those words... and waited.\n\nKings came and went. Empires rose and fell. Babylon. Persia. Greece. Rome. Then, for four hundred years, no new prophet spoke at all. Just silence.\n\nAnd then, one night, an angel came to a carpenter named Joseph in a dream.\n\nIn a stable in Bethlehem, it happened. Exactly as written.\n\nMatthew tells us what the name means. Immanuel... God with us.\n\nNot God above us. Not God far from us. God with us. In the stable. In the mess. In your Christmas, too.\n\nWhatever this Christmas looks like for you... you are not alone in it.\n\nIf you need to remember that God is with you today, just type: Immanuel."
+  }
+ ]
+}
