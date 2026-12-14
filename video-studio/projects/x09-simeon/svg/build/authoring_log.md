@@ -10,7 +10,7 @@
 
 ## Human decisions
 
-- **scripture**: Luke 2:25-30 (KJV). Simeon's prayer is Luke 2:29-30 word for word. 'Forty years' in the title is a storytelling figure: Luke says only that he was waiting and old enough to expect death; the narration never states a number
+- **scripture**: Luke 2:25-33 (KJV). Simeon's prayer is Luke 2:29-30 word for word. His first line paraphrases Luke 2:26 as a prayer; Joseph's and Mary's short lines before the prayer are imagined dialogue; Mary's 'did you hear that?' reflects Luke 2:33 (they marvelled). 'Forty years' in the title is a storytelling figure: Luke gives no number and the narration never states one
 - **angle**: for anyone tired of waiting on God: the promise came not early, not late, right on time
-- **edits**: new Simeon puppets (alone, and holding the swaddled baby) made from the Jesus B style reference; core puppets Mary and Joseph; Gemini TTS voices (narrator Rasalgethi, Simeon Algieba), long pauses shortened by tools/align.py; music: tears, then Silent Night music box when the couple arrives, strings when Simeon holds the baby
+- **edits**: v2: characters speak about half the spoken time with lip sync (Simeon, Mary, Joseph; Gemini TTS Algieba, Leda, Iapetus), narrator Rasalgethi links the scenes; a scored music arc with a mood per beat and a held silence on 'It's Him'; new Simeon puppets (alone / holding the baby) from the Jesus B style reference
 - **cta**: comment-only: what are you still waiting on God for (no links, no brand)

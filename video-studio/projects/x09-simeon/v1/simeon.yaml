@@ -1,0 +1,191 @@
+title: "Simeon's 40-Year Wait - the promise that came right on time (Christmas)"
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 85.38}
+caption_style: story
+emph: [promise, teenage, Simeon, impossible, Messiah, waited, white, still, baby, Him, salvation, promise, time, forgotten, you]
+music:
+  volume: 0.08
+  synth: ["0 tears 0.8", "30.2 silent_night 0.85", "44.3 silent_night_full 1.0", "63.6 silent_night 0.9", "68.9 silent_night_full 0.9"]
+tail: 4.6
+outro: {comment: "What are you still waiting on God for? Type it below. We'll pray over every one 🙏"}
+meta: {outcome: "God keeps his promises right on time; he has not forgotten you", setting: "Jerusalem and the temple courts, over many years, then one morning", hook: "he waited his whole life for one promise, and it came in the arms of a teenage mother"}
+log:
+  scripture: "Luke 2:25-30 (KJV). Simeon's prayer is Luke 2:29-30 word for word. 'Forty years' in the title is a storytelling figure: Luke says only that he was waiting and old enough to expect death; the narration never states a number"
+  angle: "for anyone tired of waiting on God: the promise came not early, not late, right on time"
+  edits: "new Simeon puppets (alone, and holding the swaddled baby) made from the Jesus B style reference; core puppets Mary and Joseph; Gemini TTS voices (narrator Rasalgethi, Simeon Algieba), long pauses shortened by tools/align.py; music: tears, then Silent Night music box when the couple arrives, strings when Simeon holds the baby"
+  cta: "comment-only: what are you still waiting on God for (no links, no brand)"
+cast:
+  simeon: {puppet: simeon}
+  simb: {puppet: simeon_baby}
+  mary: {puppet: mary}
+  joseph: {puppet: joseph}
+callouts:
+  - {fx: fade, text: "ONE PROMISE", from: 2.2, to: 4.0, y: 430, size: 84, color: gold}
+  - {fx: fade, text: "SIMEON", from: 8.2, to: 10.6, y: 420, size: 96, color: cream}
+  - {fx: words, text: "you will not die... until you see the Messiah", from: 13.9, to: 19.3, y: 470, color: "#ffffff"}
+  - {fx: fade, text: "LUKE 2:26", from: 14.0, to: 19.4, y: 370, size: 40, color: gold}
+  - {fx: stamp, text: "STILL WAITING", from: 27.6, to: 29.9, y: 560, size: 88, color: gold}
+  - {fx: grow, text: "IT'S HIM.", from: 42.5, to: 44.2, y: 520, size: 120, color: gold}
+  - {fx: words, text: "Lord, now lettest thou thy servant depart in peace, according to thy word:", from: 48.9, to: 55.6, y: 450, color: "#ffffff"}
+  - {fx: words, text: "For mine eyes have seen thy salvation.", from: 56.0, to: 62.4, y: 450, color: "#ffffff"}
+  - {fx: fade, text: "LUKE 2:29-30", from: 48.9, to: 62.6, y: 340, size: 40, color: gold}
+  - {fx: fade, text: "NOT EARLY.", from: 65.3, to: 66.3, y: 520, size: 84, color: cream}
+  - {fx: fade, text: "NOT LATE.", from: 66.3, to: 67.0, y: 520, size: 84, color: cream}
+  - {fx: stamp, text: "RIGHT ON TIME", from: 67.0, to: 69.0, y: 520, size: 96, color: gold}
+  - {fx: grow, text: "HE HASN'T FORGOTTEN YOU", from: 80.3, to: 85.2, y: 470, size: 52, color: gold}
+shots:
+  # hook: an old man alone in the temple at dusk ... then a flash of the promise in his arms
+  - id: hook
+    scene: temple
+    mood: dusk
+    cam: {z: [1.55, 1.75], y: [1350, 1300]}
+    chars: {simeon: [540, 1880, 1.35]}
+    do: [simeon look start end y=-6, simeon sad 0.4 2.8]
+    fx: [motes start end x=540 y=900 n=10 color=#fff3b0]
+  - id: tease
+    scene: temple
+    from: "@came"
+    cut: hard
+    mood: glory
+    cam: {z: [1.6, 1.7], y: [1250, 1230]}
+    chars: {simb: [540, 1880, 1.35]}
+    do: [simb happy start end, simb look start end x=4 y=6]
+    fx: [rays start end x=540 y=1050, motes start end x=540 y=1150 n=14 color=#fff3b0]
+    sfx: [syn_sparkle start -10]
+  - id: jerusalem
+    scene: jerusalem
+    from: 7.0
+    mood: golden
+    cam: {z: [1.0, 1.08], y: [1180, 1160]}
+    chars: {simeon: [180, 1860, 1.1]}
+    do: [simeon walk 7.0 10.4, simeon move 7.0 10.4 x=520 e=out, simeon nod 10.6 11.6]
+  - id: promise
+    scene: temple
+    from: 11.2
+    mood: glory
+    cam: {z: [1.15, 1.3], y: [1250, 1200]}
+    chars: {simeon: [540, 1880, 1.3]}
+    do: [simeon look start end y=-9, simeon happy 15.0 19.6]
+    fx: [rays start end x=540 y=520, motes start end x=540 y=700 n=16 color=#fff3b0]
+    sfx: [syn_sparkle start -11]
+  # the years: the same man, moods turning from dawn to night
+  - id: years1
+    scene: temple
+    from: 19.8
+    mood: dawn
+    cam: {z: [1.0, 1.06], y: [1200, 1190]}
+    chars: {simeon: [540, 1880, 1.05]}
+    do: [simeon look start end x=-4 y=-4]
+  - id: years2
+    scene: temple
+    from: "@hair"
+    mood: dusk
+    cam: {z: [1.3, 1.4], y: [1300, 1290]}
+    chars: {simeon: [540, 1880, 1.3]}
+    do: [simeon sad start end, simeon look start end y=4]
+  - id: friends
+    scene: jerusalem
+    from: "@friends"
+    mood: grey
+    cam: {z: [1.05, 1.0], y: [1180, 1180]}
+    chars: {simeon: [540, 1860, 1.05]}
+    do: [simeon sad start end, simeon look start end y=6]
+  - id: still
+    scene: temple
+    from: "@still"
+    mood: night
+    cam: {z: [1.3, 1.55], y: [1300, 1330]}
+    chars: {simeon: [540, 1880, 1.3]}
+    do: [simeon look start end y=-8]
+    fx: [twinkle start end target=simeon, motes start end x=540 y=800 n=8 color=#cfe0ff]
+  # one ordinary morning
+  - id: morning
+    scene: temple
+    from: 29.9
+    mood: midday
+    cam: {z: [1.0, 1.05], y: [1180, 1170]}
+    chars: {simeon: [760, 1880, 1.05, -1]}
+    do: [simeon walk 30.3 33.0, simeon move 30.3 33.0 x=880 e=out, simeon look 33.0 end x=-4]
+    fx: [rays start end x=880 y=600]
+  - id: couple
+    scene: temple
+    from: "@crowd"
+    mood: midday
+    cam: {z: [1.05, 1.12], y: [1200, 1190]}
+    chars: {mary: [-120, 1860, 1.15], joseph: [-320, 1860, 1.2]}
+    do: [mary walk start 38.0, mary move start 38.0 x=430 e=out, joseph walk start 38.0, joseph move start 38.0 x=700 e=out, mary happy 36.0 end, joseph look 37.6 end x=-5]
+  - id: tiny
+    scene: temple
+    from: "@tiny"
+    mood: glory
+    cam: {z: [1.45, 1.6], y: [1450, 1470]}
+    chars: {mary: [540, 1860, 1.3]}
+    do: [mary happy start end, mary look start end x=4 y=6]
+    fx: [rays start end x=560 y=1350, motes start end x=560 y=1400 n=14 color=#fff3b0]
+  - id: knew
+    scene: temple
+    from: 40.8
+    cut: hard
+    mood: glory
+    cam: {z: [1.7, 1.95], y: [1150, 1110]}
+    chars: {simeon: [540, 1880, 1.45]}
+    do: [simeon look start end x=-6, simeon happy 41.6 end]
+  - id: itshim
+    scene: temple
+    from: 42.3
+    mood: glory
+    cam: {z: [2.0, 2.15], y: [1080, 1060]}
+    chars: {simeon: [540, 1880, 1.45]}
+    do: [simeon talk 42.5 43.61, simeon happy start end, simeon look start end x=-5 y=3]
+    fx: [motes start end x=540 y=900 n=12 color=#fff3b0]
+  # in his arms
+  - id: arms
+    scene: temple
+    from: 44.3
+    mood: glory
+    cam: {z: [1.05, 1.2], y: [1250, 1220]}
+    chars: {simb: [540, 1880, 1.15], mary: [200, 1860, 1.05], joseph: [890, 1860, 1.1, -1]}
+    do: [simb happy start end, mary happy start end, joseph happy start end, mary look start end x=6, joseph look start end x=-6]
+    fx: [rays start end x=540 y=1000, motes start end x=540 y=1100 n=18 color=#fff3b0]
+    sfx: [syn_sparkle start -9]
+  - id: prayer1
+    scene: temple
+    from: 48.6
+    mood: glory
+    cam: {z: [1.6, 1.75], y: [1300, 1260]}
+    chars: {simb: [540, 1880, 1.35]}
+    do: [simb talk 48.87 55.4, simb happy start end]
+    fx: [motes start end x=540 y=1100 n=14 color=#fff3b0]
+  - id: prayer2
+    scene: temple
+    from: 55.6
+    mood: glory
+    cam: {z: [1.25, 1.15], y: [1250, 1250]}
+    chars: {simb: [540, 1880, 1.2], mary: [190, 1860, 1.05], joseph: [890, 1860, 1.1, -1]}
+    do: [simb talk 55.7 62.32, simb happy start end, mary happy start end, joseph nod 58.0 59.2]
+    fx: [rays start end x=540 y=950, motes start end x=540 y=1050 n=16 color=#fff3b0]
+  # the point
+  - id: ontime
+    scene: temple
+    from: 63.4
+    mood: golden
+    cam: {z: [1.0, 1.08], y: [1200, 1180]}
+    chars: {simb: [540, 1880, 1.0], mary: [230, 1860, 0.95], joseph: [850, 1860, 1.0, -1]}
+    do: [simb happy start end, mary happy start end, joseph happy start end]
+    fx: [motes start end x=540 y=1100 n=12 color=#fff3b0]
+  - id: you
+    scene: temple
+    from: 68.8
+    mood: dusk
+    cam: {z: [1.05, 1.25], y: [1250, 1220]}
+    chars: {simeon: [540, 1880, 1.15]}
+    do: [simeon look start end y=-7]
+    fx: [motes start end x=540 y=900 n=12 color=#fff3b0]
+  - id: remember
+    scene: temple
+    from: "@forgotten"
+    mood: glory
+    cam: {z: [1.0, 1.35], y: [1250, 1180]}
+    chars: {simb: [540, 1880, 1.1]}
+    do: [simb happy start end, simb look start end x=2 y=6]
+    fx: [rays start end x=540 y=950, motes start end x=540 y=1050 n=20 color=#fff3b0]

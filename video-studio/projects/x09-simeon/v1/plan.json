@@ -1,0 +1,13 @@
+{"lead": 0.8, "tail": 0.4, "fix": {},
+ "lines": [
+  {"who": "narrator", "w": [0, 17],    "pause": 0.0},
+  {"who": "narrator", "w": [18, 48],   "pause": 0.7},
+  {"who": "narrator", "w": [49, 73],   "pause": 0.6},
+  {"who": "narrator", "w": [74, 101],  "pause": 0.6},
+  {"who": "narrator", "w": [102, 104], "pause": 0.45},
+  {"who": "simeon",   "w": [0, 1],     "pause": 0.5},
+  {"who": "narrator", "w": [105, 115], "pause": 0.6},
+  {"who": "simeon",   "w": [2, 21],    "pause": 0.5},
+  {"who": "narrator", "w": [116, 126], "pause": 1.5},
+  {"who": "narrator", "w": [127, 170], "pause": 1.4}
+ ]}

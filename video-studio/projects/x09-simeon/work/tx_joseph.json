@@ -1,0 +1,53 @@
+{
+ "source": "assets/vo_joseph.wav",
+ "duration": 2.435,
+ "language": "en",
+ "backend": "faster-whisper",
+ "model": "small",
+ "fast": false,
+ "words": [
+  {
+   "w": "Here,",
+   "s": 0.0,
+   "e": 0.2,
+   "p": 0.846
+  },
+  {
+   "w": "Mary.",
+   "s": 0.4,
+   "e": 0.6,
+   "p": 0.911
+  },
+  {
+   "w": "This",
+   "s": 1.24,
+   "e": 1.52,
+   "p": 0.993
+  },
+  {
+   "w": "is",
+   "s": 1.52,
+   "e": 1.64,
+   "p": 0.997
+  },
+  {
+   "w": "the",
+   "s": 1.64,
+   "e": 1.76,
+   "p": 0.002
+  },
+  {
+   "w": "place.",
+   "s": 1.76,
+   "e": 1.96,
+   "p": 0.963
+  }
+ ],
+ "segments": [
+  {
+   "s": 0.0,
+   "e": 1.96,
+   "text": "Here, Mary. This is the place."
+  }
+ ]
+}

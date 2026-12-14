@@ -1,13 +1,151 @@
-{"lead": 0.8, "tail": 0.4, "fix": {},
+{
+ "lead": 0.7,
+ "tail": 0.3,
+ "fix": {},
  "lines": [
-  {"who": "narrator", "w": [0, 17],    "pause": 0.0},
-  {"who": "narrator", "w": [18, 48],   "pause": 0.7},
-  {"who": "narrator", "w": [49, 73],   "pause": 0.6},
-  {"who": "narrator", "w": [74, 101],  "pause": 0.6},
-  {"who": "narrator", "w": [102, 104], "pause": 0.45},
-  {"who": "simeon",   "w": [0, 1],     "pause": 0.5},
-  {"who": "narrator", "w": [105, 115], "pause": 0.6},
-  {"who": "simeon",   "w": [2, 21],    "pause": 0.5},
-  {"who": "narrator", "w": [116, 126], "pause": 1.5},
-  {"who": "narrator", "w": [127, 170], "pause": 1.4}
- ]}
+  {
+   "who": "narrator",
+   "w": [
+    0,
+    17
+   ],
+   "pause": 0.0
+  },
+  {
+   "who": "narrator",
+   "w": [
+    18,
+    23
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "simeon",
+   "w": [
+    0,
+    11
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "narrator",
+   "w": [
+    24,
+    34
+   ],
+   "pause": 0.6
+  },
+  {
+   "who": "simeon",
+   "w": [
+    12,
+    19
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "narrator",
+   "w": [
+    35,
+    48
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "simeon",
+   "w": [
+    20,
+    25
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "narrator",
+   "w": [
+    49,
+    59
+   ],
+   "pause": 0.8
+  },
+  {
+   "who": "joseph",
+   "w": [
+    0,
+    5
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "mary",
+   "w": [
+    0,
+    3
+   ],
+   "pause": 0.3
+  },
+  {
+   "who": "narrator",
+   "w": [
+    60,
+    62
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "simeon",
+   "w": [
+    26,
+    27
+   ],
+   "pause": 0.9
+  },
+  {
+   "who": "simeon",
+   "w": [
+    28,
+    31
+   ],
+   "pause": 0.7
+  },
+  {
+   "who": "mary",
+   "w": [
+    4,
+    5
+   ],
+   "pause": 0.3
+  },
+  {
+   "who": "simeon",
+   "w": [
+    32,
+    51
+   ],
+   "pause": 0.9
+  },
+  {
+   "who": "mary",
+   "w": [
+    6,
+    10
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "narrator",
+   "w": [
+    63,
+    73
+   ],
+   "pause": 1.1
+  },
+  {
+   "who": "narrator",
+   "w": [
+    74,
+    98
+   ],
+   "pause": 1.3
+  }
+ ]
+}
