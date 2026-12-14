@@ -1,0 +1,16 @@
+{
+ "name": "manger",
+ "size": [
+  768,
+  512
+ ],
+ "feet": 483,
+ "top": 35,
+ "cx": 384,
+ "static": true,
+ "skin_at": [
+  384,
+  300
+ ],
+ "height": 260
+}

@@ -1,0 +1,174 @@
+title: "Who Am I? #1 - The shepherds"
+out: build
+series: who_am_i
+header: "WHO AM I? A CHRISTMAS *MYSTERY*"
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 58.9}
+music:
+  style: hook
+tail: 3.4
+keep_stickers: ['WHO AM I?', 'CLUE 1', 'CLUE 2', 'CLUE 3', 'A SHEPHERD!']
+outro: {line: "Kids' Corner: a new Bible story every day", cta: "biblyn.com"}
+meta: {outcome: "God told ordinary people first: the good news is for everyone", setting: "night fields, the sky full of angels, the stable", hook: "riddle-first: who works at night and smells like sheep?"}
+log:
+  scripture: "Luke 2:8-20 for ages 4-10; Luke 2:10 and 2:14 read word for word; the shepherds told others (2:17) and returned praising God (2:20)"
+  angle: "Who Am I? quiz: three clues, the reveal, then why God told shepherds first"
+  edits: "the shepherd's face stays off screen until the reveal; Ezra-style ending with share bubble"
+  application: "tell one person tonight: Jesus is born"
+ask:
+  - {after: "@i#7.e", pause: 2.5, from: 29.8, q: "WHO AM I?", bx: 540, by: 640, x: 230, y: 1300, s: 1.3}
+share: {from: 58.9, who: "TO A FRIEND WHO THINKS THEY'RE NOBODY SPECIAL", x: 540, y: 560, box_y: 930}
+cast:
+  sh1: shepherd
+  sh2: shepherd_boy
+  angel: angel
+  a2: {preset: angel, hair_color: "#5a3a24", skin: "#c98a5e"}
+  a3: {preset: angel, hair_color: "#2a1a10", skin: "#8a5a3c"}
+  a4: {preset: angel, hair_color: "#c0602c", skin: "#f2c9a8"}
+  mary: mary
+  joseph: joseph
+  baby: {prop: manger, baby: true}
+  shA: {prop: sheep}
+  shB: {prop: sheep}
+  shC: {prop: sheep}
+  king: {preset: saul}
+  v1: {preset: noah_wife, cloth: "#c98a4a", scarf: "#f2e4c8"}
+  v2: {preset: shem, cloth: "#7a8ab0"}
+  kid: {preset: kid, outfit: modern, cloth: "#ff9f4a", cloth2: "#2f3b66", feet: shoes}
+  girl: girl
+  kidP: {preset: kid, outfit: modern, cloth: "#ff9f4a", cloth2: "#2f3b66", feet: shoes, items: {B: phone}}
+shots:
+  - id: riddle
+    scene: fields_night
+    mood: night
+    cut: hard
+    cam: {z: [1.3, 1.4], y: [1450, 1430]}
+    chars: {shA: [300, 1720, 1.0], shB: [760, 1740, 0.9, -1]}
+    fx: [fire start x=540 y=1700]
+    stickers: ['"WHO AM I?" @who @and-0.1 x=540 y=760 style=gold size=110 rot=-4', '"I SMELL LIKE SHEEP" @smell @and-0.1 x=540 y=920 style=cream size=62 rot=3']
+  - id: litup
+    scene: angel_sky
+    from: 3.3
+    cut: hard
+    cam: {z: [1.0, 1.1], y: [960, 900]}
+    fx: [rays start x=540 y=700, motes start end x=540 y=900 n=16]
+    stickers: ['"THE SKY LIT UP!" @lit @clue-0.1 x=540 y=1100 style=gold size=90 rot=-3']
+    sfx: [syn_impact start -10]
+  - id: clue1
+    scene: fields_night
+    from: 5.7
+    mood: night
+    cam: {z: [1.0, 1.06], y: [1000, 1020]}
+    chars: {shA: [200, 1700, 0.75], shB: [520, 1730, 0.7, -1], shC: [820, 1700, 0.72]}
+    do: [shA hop @watch @watch+0.5, shC hop @sheep @sheep+0.5]
+    fx: [fire start x=540 y=1700]
+    stickers: ['"CLUE 1" @clue @fields-0.1 x=540 y=620 style=blue size=96 rot=-4', '"FIELDS NEAR BETHLEHEM" @fields @clue#2-0.1 x=540 y=780 style=cream size=60 rot=2']
+    sfx: [pop @clue -4]
+  - id: clue2
+    scene: angel_sky
+    from: 10.6
+    cut: hard
+    cam: {z: [1.1, 1.18], y: [1200, 1150]}
+    chars: {angel: [540, 1300, 1.4], shA: [200, 1760, 0.8], shB: [860, 1770, 0.8, -1]}
+    do: [angel move start start+0.8 y=1700 e=out, angel raise start end arm=A, shA shiver @angel @scared.e+0.6, shB shiver @angel @scared.e+0.6]
+    fx: [rays start x=540 y=900]
+    stickers: ['"CLUE 2" @clue @angel-0.1 x=540 y=620 style=blue size=96 rot=4', '"AN ANGEL!" @angel @but-0.1 x=540 y=760 style=gold size=100 rot=-3']
+    sfx: [pop @clue -4, syn_sparkle @angel -4]
+  - id: fearnot
+    scene: angel_sky
+    from: 13.9
+    cam: {z: [1.45, 1.55], y: [1150, 1120]}
+    chars: {angel: [540, 1800, 1.8]}
+    do: [angel talk @fear @people.e, angel raise @fear @people.e arm=A, angel happy @good end]
+    fx: [motes start end x=540 y=1000 n=12]
+    stickers: ['"FEAR NOT!" @fear @good-0.1 x=540 y=640 style=cream size=110 rot=-4', '"GREAT JOY!" @great @all-0.1 x=540 y=640 style=gold size=110 rot=3', '"FOR ALL PEOPLE" @all @clue-0.1 x=540 y=640 style=green size=96 rot=-2']
+  - id: clue3
+    scene: angel_sky
+    from: 21.5
+    cut: hard
+    cam: {z: [1.0, 1.06], y: [1000, 960]}
+    chars: {angel: [540, 1250, 0.9], a2: [220, 1100, 0.75], a3: [860, 1120, 0.75], a4: [380, 1450, 0.7], shA: [700, 1700, 0.6]}
+    do: [angel cheer @glory end, a2 raise @singing end arm=A, a3 raise @singing end arm=B, a4 cheer @glory end, angel float start end amp=10 roll=1, a2 float start end amp=14 roll=1, a3 float start end amp=12 roll=1]
+    fx: [rays start x=540 y=800, motes start end x=540 y=900 n=18]
+    stickers: ['"CLUE 3" @clue @then-0.1 x=540 y=600 style=blue size=96 rot=-4', '"GLORY TO GOD!" @glory @and-0.1 x=540 y=600 style=gold size=96 rot=3', '"PEACE ON EARTH" @peace @so-0.1 x=540 y=600 style=green size=90 rot=-3']
+    sfx: [pop @clue -4, syn_sparkle @glory -4]
+  - id: guess
+    scene: fields_night
+    from: 29.9
+    mood: night
+    cam: {z: [1.15, 1.2], y: [1300, 1290]}
+    chars: {shA: [700, 1720, 0.9, -1], shB: [900, 1740, 0.8, -1]}
+    fx: [fire start x=540 y=1700]
+  - id: reveal
+    scene: fields_night
+    from: 33.6
+    mood: night
+    cut: hard
+    cam: {z: [1.35, 1.4], y: [1300, 1290]}
+    chars: {sh1: [540, 1900, 1.4], shA: [880, 1780, 0.8, -1]}
+    do: [sh1 cheer start start+1.2, sh1 happy start end]
+    fx: [sparkle start x=540 y=900, fire start x=180 y=1760]
+    stickers: ['"A SHEPHERD!" start @we-0.1 x=540 y=640 style=gold size=110 rot=-4']
+    sfx: [syn_sparkle start -2]
+  - id: run
+    scene: bethlehem_night
+    from: 34.9
+    cam: {z: [1.05, 1.1], x: [520, 580], y: [1000, 980]}
+    chars: {sh1: [-120, 1720, 0.8], sh2: [-320, 1740, 0.72]}
+    do: [sh1 run start end, sh1 move start end x=760 e=lin, sh2 run start end, sh2 move start end x=560 e=lin]
+    stickers: ['"RUN TO BETHLEHEM!" @ran @found-0.1 x=540 y=700 style=blue size=78 rot=-3']
+    sfx: [whoosh start -8]
+  - id: found
+    scene: stable
+    from: 36.6
+    mood: lamp
+    cam: {z: [1.05, 1.12], y: [1150, 1120]}
+    chars: {baby: [560, 1620, 0.85], mary: [820, 1740, 0.78, -1], joseph: [980, 1730, 0.8, -1], sh1: [260, 1740, 0.8], sh2: [80, 1760, 0.72]}
+    do: [sh1 pray @lying end, sh2 pray @lying end, mary happy start end]
+    fx: [motes start end x=540 y=1200 n=12]
+    stickers: ['"BABY JESUS!" @baby @just-0.1 x=540 y=720 style=gold size=88 rot=-3', '"JUST LIKE THE ANGEL SAID" @just @god-0.1 x=540 y=720 style=cream size=62 rot=3']
+  - id: kings
+    scene: palace
+    from: 41.0
+    cam: {z: [1.15, 1.2], y: [1280, 1270]}
+    chars: {king: [540, 1760, 1.1]}
+    do: [king look start end x=-8, king shake_head @kings @first.e]
+    stickers: ['"NOT THE KINGS FIRST" @kings @he-0.1 x=540 y=760 style=red size=72 rot=-3']
+  - id: ordinary
+    scene: fields_night
+    from: 43.1
+    mood: night
+    cut: hard
+    cam: {z: [1.1, 1.16], y: [1250, 1240]}
+    chars: {sh1: [360, 1760, 1.0], sh2: [640, 1780, 0.9, -1], shA: [880, 1760, 0.7, -1]}
+    do: [sh1 happy start end, sh2 cheer @shepherds @ordinary]
+    fx: [fire start x=150 y=1760]
+    stickers: ['"SHEPHERDS!" @shepherds @ordinary-0.1 x=540 y=700 style=gold size=96 rot=-3', '"ORDINARY PEOPLE" @ordinary @then-0.1 x=540 y=820 style=cream size=70 rot=3']
+  - id: tell
+    scene: bethlehem_night
+    from: 47.3
+    cam: {z: [1.1, 1.15], y: [1250, 1240]}
+    chars: {sh1: [300, 1760, 0.95], sh2: [460, 1770, 0.85], v1: [760, 1760, 0.9, -1], v2: [940, 1750, 0.92, -1]}
+    do: [sh1 talk @telling end, sh1 wave @praising @telling arm=A, sh2 cheer @praising end, v1 happy @telling end, v2 nod @telling end]
+    stickers: ['"PRAISING GOD" @praising @telling-0.1 x=540 y=700 style=gold size=80 rot=-3', '"TELLING EVERYONE!" @telling @god''s-0.1 x=540 y=700 style=blue size=80 rot=3']
+  - id: you
+    scene: living_xmas
+    from: 51.6
+    cut: hard
+    cam: {z: [1.45, 1.55], y: [1300, 1290]}
+    chars: {kid: [540, 1880, 1.3]}
+    do: [kid happy start end, kid point @you end arm=B]
+    stickers: ['"GOOD NEWS FOR YOU TOO" @good @so-0.1 x=540 y=740 style=gold size=74 rot=-3']
+  - id: tonight
+    scene: living_xmas
+    from: 53.8
+    cam: {z: [1.1, 1.16], y: [1260, 1250]}
+    chars: {kid: [400, 1760, 1.0], girl: [680, 1770, 0.95, -1]}
+    do: [kid talk @tell @born.e, kid point @tell @born.e arm=B, girl happy @born end, girl cheer @born @send]
+    stickers: ['"TELL ONE PERSON" @tell @jesus-0.1 x=540 y=740 style=blue size=80 rot=-3', '"JESUS IS BORN!" @jesus @send-0.1 x=540 y=740 style=gold size=96 rot=3']
+  - id: share
+    scene: living_xmas
+    from: 58.9
+    cut: hard
+    cam: {z: [1.2, 1.24], y: [1290, 1280]}
+    chars: {kidP: [560, 1900, 1.15]}
+    do: [kidP phone start end]

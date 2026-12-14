@@ -1,0 +1,116 @@
+title: "Jesus and me #2 - Nobody texted"
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 46.7}
+caption_style: story
+emph: [nothing, remembered, forgot, nobody, alone, choose, chose, name, wish, never, forsake]
+music: {volume: 0.11, synth: ["0 tears 0.7", "13.8 sad 0.75", "35.4 promise 0.9", "43.7 end 0.85"]}
+tail: 3.9
+keep_stickers: ["11:58 PM · 0 NEW MESSAGES", "HEBREWS 13:5"]
+outro: {comment: "If you've ever felt forgotten, type 🤍 — you're not the only one."}
+meta: {outcome: "you are never forgotten: God chose you before anyone else did", setting: "a small apartment at midnight on her birthday", hook: "a birthday cake with one unlit candle and a phone with zero messages"}
+log:
+  scripture: "Hebrews 13:5 (KJV), spoken by Jesus at the end; the scene is a parable-style picture"
+  angle: "loneliness on your birthday; he didn't remember, he never forgot; he saw the small kindnesses nobody saw"
+  edits: "two voices (George / Sarah); storybook style; a 3.8 s silent candle beat; trust-first comment ending, no brand, no link"
+cast:
+  leahPh: {preset: leah, style: storybook, items: {B: phone}}
+  leah: {preset: leah, style: storybook}
+  jesus: {preset: jesus, style: storybook}
+  cake: {prop: cake}
+  cakeL: {prop: cake, lit: true}
+shots:
+  - id: clock
+    scene: apartment_night
+    cut: hard
+    cam: {z: [1.15, 1.25], y: [1350, 1330]}
+    chars: {leahPh: [850, 1880, 1.45], cake: [540, 1565, 0.8]}
+    do: [leahPh phone 0 6.6, leahPh sad 4.0 6.6, leahPh talk 4.0 5.95]
+    stickers: ['"11:58 PM · 0 NEW MESSAGES" 0.3 6.4 x=540 y=520 style=cream size=40 rot=0']
+  - id: busy
+    scene: apartment_night
+    from: 6.6
+    cam: {z: [1.0, 1.05], y: [1100, 1080]}
+    chars: {leahPh: [540, 2180, 2.25]}
+    do: [leahPh phone 6.6 9.6, leahPh talk 7.0 8.6, leahPh look 6.6 9.6 x=-4 y=5]
+  - id: hb
+    scene: apartment_night
+    from: 9.6
+    cam: {z: [1.0, 1.04], y: [1180, 1170]}
+    chars: {jesus: [-100, 1840, 1.45, -1], leah: [800, 1840, 1.45]}
+    do: [jesus walk 9.6 10.6, jesus move 9.6 10.6 x=300 e=out, jesus talk 9.96 11.15, jesus happy 9.6 11.8, leah look 9.6 11.8 x=-7]
+  - id: only
+    scene: apartment_night
+    from: 11.8
+    cam: {z: [1.0, 1.05], y: [1100, 1080]}
+    chars: {leah: [540, 2180, 2.25]}
+    do: [leah talk 12.08 13.3, leah look 11.8 13.9 x=-6, leah sad 12.6 13.9]
+  - id: forgot
+    scene: apartment_night
+    from: 13.9
+    mood: lamp
+    cam: {z: [1.0, 1.06], y: [1100, 1080]}
+    chars: {jesus: [540, 2180, 2.25, -1]}
+    do: [jesus talk 14.16 16.1, jesus happy 13.9 16.7, jesus nod 15.2 16.1]
+  - id: sees
+    scene: apartment_night
+    from: 16.7
+    cam: {z: [1.0, 1.06], y: [1100, 1080]}
+    chars: {leah: [540, 2180, 2.25]}
+    do: [leah talk 17.02 19.1, leah sad 16.7 19.6, leah look 16.7 19.6 x=4 y=4]
+  - id: saw
+    scene: apartment_night
+    from: 19.6
+    mood: lamp
+    cam: {z: [1.0, 1.08], y: [1100, 1060]}
+    chars: {jesus: [540, 2180, 2.25, -1]}
+    do: [jesus talk 19.92 24.2, jesus happy 19.6 24.2]
+  - id: saw2
+    scene: apartment_night
+    from: 24.2
+    mood: lamp
+    cam: {z: [1.0, 1.1], y: [1180, 1150]}
+    chars: {jesus: [300, 1840, 1.45, -1], leah: [780, 1840, 1.45]}
+    do: [jesus talk 24.2 27.8, jesus point 25.0 27.6 arm=A, leah sad 24.2 29.0, leah look 24.2 29.0 x=-6]
+  - id: choose
+    scene: apartment_night
+    from: 29.0
+    cam: {z: [1.0, 1.06], y: [1100, 1080]}
+    chars: {leah: [540, 2180, 2.25]}
+    do: [leah talk 29.56 31.8, leah sad 29.0 32.9, leah look 29.0 32.9 x=-5 y=3]
+  - id: chose
+    scene: apartment_night
+    from: 32.9
+    mood: lamp
+    cam: {z: [1.0, 1.08], y: [1100, 1060]}
+    chars: {jesus: [540, 2180, 2.25, -1]}
+    do: [jesus talk 33.36 35.3, jesus happy 32.9 35.6, jesus nod 34.4 35.3]
+    fx: [motes 32.9 35.6 x=540 y=1000 n=10 color=#fff3b0]
+  - id: dark
+    scene: apartment_night
+    from: 35.6
+    cam: {z: [1.0, 1.06], y: [1250, 1250]}
+    chars: {jesus: [260, 1880, 1.45, -1], cake: [540, 1565, 0.8], leah: [830, 1880, 1.45]}
+    do: [jesus point 35.8 37.4 arm=A, leah look 35.6 37.4 x=-4 y=4, jesus happy 35.6 37.4]
+  - id: candle
+    scene: apartment_warm
+    from: 37.4
+    cut: hard
+    cam: {z: [1.06, 1.14], y: [1250, 1240]}
+    chars: {jesus: [260, 1880, 1.45, -1], cakeL: [540, 1565, 0.8], leah: [830, 1880, 1.45]}
+    do: [jesus talk 39.24 39.9, jesus happy 37.4 41.0, leah happy 38.0 41.0, leah look 37.4 41.0 x=-4 y=4]
+    fx: [motes 37.4 41.0 x=540 y=1300 n=14 color=#ffe7a8]
+    sfx: [syn_sparkle start -8]
+  - id: got
+    scene: apartment_warm
+    from: 41.0
+    cam: {z: [1.0, 1.06], y: [1100, 1080]}
+    chars: {leah: [540, 2180, 2.25]}
+    do: [leah laugh 41.1 41.6, leah talk 41.22 42.3, leah happy 41.0 43.8, leah sad 41.0 41.2]
+  - id: never
+    scene: apartment_warm
+    from: 43.8
+    cam: {z: [1.05, 1.0], y: [1250, 1260]}
+    chars: {jesus: [260, 1880, 1.45, -1], cakeL: [540, 1565, 0.8], leah: [830, 1880, 1.45]}
+    do: [jesus talk 44.04 46.3, jesus happy 43.8 end, leah happy 43.8 end]
+    fx: [motes 43.8 end x=540 y=1200 n=14 color=#ffe7a8]
+    stickers: ['"HEBREWS 13:5" 44.0 46.5 x=540 y=520 style=cream size=46 rot=0']

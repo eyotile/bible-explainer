@@ -1,0 +1,177 @@
+title: "Brave in the Bible #1 - David and Goliath"
+out: build_v2
+series: brave
+twos: true
+grain: true
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 94.4}
+music:
+  volume: 0.2
+  synth: ["0 rise 0.8", "@every tense 0.7", "@then rise 0.9", "@remembers-0.3 warm 0.8", "@so groove 0.8", "@goliath#2 tense 0.6",
+          "@then#2 epic 0.7", "@runs-0.6 epic 1.0", "@falls-0.6 triumph 1.0", "@your warm 0.8", "@tonight promise 0.8"]
+tail: 2.5
+meta: {outcome: "small hero wins by trusting God", setting: "battlefield valley", hook: "danger-first: giant shouting, boy walking toward him"}
+log:
+  scripture: "1 Samuel 17 retold for ages 4-10; one verbatim KJV verse (17:45) on screen"
+  angle: "the giant's mistake: he thought he was fighting a boy, he was fighting God"
+  edits: "cut Saul's armour scene for length; lion and bear shown as a memory at dusk"
+  application: "kid's own giants: a hard test, a bully, the dark"
+ask:
+  - {after: "@mistake#2.e", pause: 2.5, from: "@remember", q: "WHAT WAS THE GIANT'S BIG MISTAKE?", bx: 470, by: 640, x: 230, y: 1290, s: 1.3}
+guide:
+  - {from: "@what's", to: end, x: 540, y: 1290, s: 0.9, do: ["wave start end arm=B", "happy start end"]}
+boil: false
+cast:
+  david: david
+  goliath: goliath
+  saul: saul
+  s1: soldier
+  s2: {preset: soldier, cloth: "#b5663a", skin: "#d99b70"}
+  s3: {preset: soldier, cloth: "#c98a4a", hair_color: "#2a1a10"}
+  kid: kid
+  mom: mom
+  sheepA: {prop: sheep}
+  sheepB: {prop: sheep}
+  lion: {prop: lion}
+  bear: {prop: bear}
+shots:
+  - id: walkin
+    scene: valley
+    label: 1 SAMUEL 17
+    cam: {z: [1.22, 1.3], x: [560, 620], y: [1330, 1330]}
+    chars: {goliath: [880, 1540, 1.25, -1], david: [60, 1700, 1.0]}
+    do:
+      - david walk start end style=march
+      - david move start end x=340 e=lin
+      - goliath shout @shouting @shouting.e+0.9
+  - id: giant
+    scene: valley
+    from: "@goliath"
+    cam: {z: [1.0, 1.08], y: [980, 900]}
+    chars: {goliath: [560, 2000, 2.3, -1]}
+    do: [goliath laugh @taller @hoop.e]
+    stickers: ['"9 FT+" @nine @every-0.1 x=330 y=1130 style=red size=110 rot=-6', '"TALLER THAN A HOOP!" @taller @every-0.1 x=560 y=1290 size=60 rot=3']
+  - id: soldiers
+    scene: valley
+    from: "@every"
+    cam: {z: [1.2, 1.28], y: [1420, 1400]}
+    chars: {s1: [230, 1760, 1.0], s2: [540, 1800, 1.05, -1], s3: [850, 1760, 1.0, -1]}
+    do: [s1 shiver start end, s2 shiver start end, s3 shiver start end, s1 sad start end, s2 sad start end, s3 sad start end]
+    stickers: ['"ONE BIG MISTAKE..." @big @for-0.1 x=540 y=880 style=gold size=80 rot=-3']
+  - id: morning
+    scene: valley
+    mood: dawn
+    from: "@for"
+    cam: {z: [1.0, 1.06], y: [1000, 960]}
+    chars: {goliath: [560, 1980, 2.1, -1]}
+    do: [goliath shout @shouts @shouts.e+0.8, goliath shout @morning @morning.e+0.4]
+    stickers: ['"DAY 1" @for @days-0.05 x=320 y=1000 size=84 rot=-4', '"DAY 40" @days @evening-0.1 x=320 y=1000 style=red size=96 rot=4']
+  - id: evening
+    scene: valley_gold
+    from: "@evening"
+    cam: {z: [1.06, 1.12], y: [1000, 980]}
+    chars: {goliath: [560, 1980, 2.1, -1]}
+    do: [goliath shout @evening @evening.e+0.5]
+    stickers: ['"NOBODY MOVES" @nobody @then-0.1 x=540 y=980 size=74 rot=-3']
+  - id: illgo
+    scene: valley
+    from: "@then"
+    cam: {z: [1.0, 1.05], y: [960, 930]}
+    chars: {david: [540, 1960, 2.2]}
+    do: [david look start @i'll x=-10, david talk @i'll @go.e, david hop @i'll @i'll+0.6, david hand_chest @i'll @king-0.1 arm=B]
+    stickers: ['"I''LL GO!" @i''ll @king-0.1 x=560 y=1040 style=gold size=96 rot=-4']
+  - id: tent
+    scene: tent
+    from: "@king"
+    cam: {z: [1.15, 1.22], x: [540, 560], y: [1300, 1300]}
+    chars: {david: [300, 1720, 1.05], saul: [770, 1660, 1.25, -1]}
+    do: [saul talk @says @boy.e, saul shake_head @only @boy.e, david look start end x=8 y=-6]
+    stickers: ['"YOU''RE ONLY A BOY" @only @but-0.1 x=540 y=860 size=64 rot=3']
+  - id: memory
+    scene: hill_dusk
+    from: "@but"
+    cam: {z: [1.15, 1.2], y: [1330, 1300]}
+    chars: {sheepA: [620, 1660, 0.85], sheepB: [820, 1720, 0.75], david: [320, 1720, 1.05], lion: [1350, 1620, 0.9], bear: [1350, 1700, 0.95]}
+    do:
+      - david raise @lion @bear arm=A
+      - david point @bear @so-0.1 arm=B
+      - lion move @lion-0.3 @lion+0.5 x=860
+      - lion run @lion+0.9 @so
+      - lion turn @lion+0.9 @lion+1.0
+      - lion move @lion+0.9 @so x=1500
+      - bear move @bear-0.3 @bear+0.5 x=900
+      - bear turn @bear+0.7 @bear+0.8
+      - bear run @bear+0.7 @so
+      - bear move @bear+0.7 @so x=1550
+      - sheepA hop @bear+0.8 @bear+1.3
+    stickers: ['"LION ✔" @lion @so-0.1 x=330 y=900 size=74 rot=-5', '"BEAR ✔" @bear @so-0.1 x=700 y=980 size=74 rot=4']
+  - id: brook
+    scene: brook
+    from: "@so"
+    cam: {z: [1.0, 1.06], y: [960, 1000]}
+    chars: {david: [540, 1900, 2.0]}
+    do: [david look start end y=10, david point @five @five.e+0.8 arm=B, david happy @bag end]
+    fx: [sparkle @click x=300 y=1990, sparkle @clack x=720 y=2000, sparkle @bag x=520 y=2050]
+    stickers: ['"5 SMOOTH STONES" @five @click-0.1 x=540 y=900 style=blue size=72 rot=-3', '"CLICK!" @click @clack-0.05 x=330 y=1000 size=80 rot=-6', '"CLACK!" @clack @bag x=730 y=1000 size=80 rot=6']
+    sfx: [click @click, click @clack, click @bag]
+  - id: laugh
+    scene: valley
+    from: "@goliath"
+    cam: {z: [1.2, 1.26], x: [620, 650], y: [1320, 1320]}
+    chars: {goliath: [800, 1550, 1.3, -1], david: [260, 1710, 1.0]}
+    do: [goliath laugh @laughs @sticks.e+0.6, david look start end x=8 y=-8]
+    stickers: ['"HA HA HA!" @laughs @with-0.1 x=700 y=700 style=cream size=86 rot=5', '"WITH STICKS?!" @with @then-0.1 x=560 y=760 style=gold size=80 rot=-3']
+  - id: verse
+    scene: glory
+    from: "@then"
+    cam: {z: [1.0, 1.08], y: [960, 900]}
+    chars: {david: [540, 1800, 2.3]}
+    do: [david talk @thou @hosts.e+0.2, david point @thou @but arm=B, david hand_chest @but @name arm=B, david raise @lord end arm=A, david look @lord end y=-6]
+    fx: [rays @name-0.5 x=540 y=560, motes start end x=540 y=1000 n=16]
+    verse: {ref: 1 Samuel 17:45, text: "Thou comest to me with a sword, and with a spear, and with a shield: but I come to thee in the name of the LORD of hosts", from: "@thou", to: end, red: [sword, spear, shield, lord], y: 1580}
+  - id: charge
+    scene: valley
+    from: "@runs-0.6"
+    cam: {z: [1.22, 1.3], x: [560, 640], y: [1330, 1330]}
+    chars: {goliath: [880, 1540, 1.25, -1], david: [120, 1700, 1.0]}
+    do: [david run start @one-0.3, david move start @one-0.3 x=430 e=lin, goliath shout @runs @runs.e+0.9, goliath laugh @not @him.e]
+    stickers: ['"NOT AWAY..." @not @toward-0.1 x=360 y=760 rot=-4', '"TOWARD HIM!" @toward @him.e+0.3 x=600 y=760 style=gold rot=3']
+  - id: whirl
+    scene: valley
+    from: "@one-0.2"
+    cam: {z: [1.0, 1.06], y: [960, 940]}
+    chars: {david: [540, 2000, 2.3]}
+    do: [david whirl @one @were+0.35 arm=A, david look start end x=8]
+    stickers: ['"WHIRRR" @were @were+0.6 x=560 y=980 rot=-6 size=96']
+    sfx: [syn_whoosh @were+0.3]
+  - id: hit
+    scene: valley
+    from: "@were+0.6"
+    cam: {z: [1.25, 1.32], x: [640, 640], y: [1330, 1330]}
+    chars: {goliath: [880, 1540, 1.25, -1], david: [430, 1700, 1.0]}
+    do: [david throw start start+0.5 arm=A, goliath dizzy @thud @the, goliath fall @the @face-0.15 dir=1, david cheer @face end]
+    fx: [stone start @thud x0=440 y0=1180 x1=870 y1=1090 arc=120, burst @thud x=870 y=1090, shake @thud a=18 d=0.35, dust @face-0.15 x=600 y=1540 spread=120, shake @face-0.15 a=22 d=0.4]
+    stickers: ['"THUD!" @thud @the x=640 y=760 style=red rot=6 size=120']
+    sfx: [syn_impact @thud, thud @face-0.15 -3]
+  - id: lesson
+    scene: glory
+    from: "@remember"
+    cam: {z: [1.0, 1.07], y: [960, 920]}
+    chars: {david: [700, 1820, 1.9]}
+    do: [david look start end y=-8, david hand_chest @thought @fighting#2-0.2 arm=B, david raise @fighting#2 end arm=A]
+    fx: [rays @remember x=540 y=560, motes start end x=540 y=1100]
+    stickers: ['"HE WAS FIGHTING GOD" @fighting#2 @your-0.1 x=540 y=960 style=red size=62 rot=3']
+  - id: lessonkid
+    scene: bedroom_night
+    from: "@your"
+    cam: {z: [1.12, 1.18], y: [1300, 1300]}
+    chars: {kid: [380, 1720, 1.15], mom: [780, 1720, 1.25, -1]}
+    do: [kid sad @your @big-0.3, mom hand_chest @don't @god arm=A, kid happy @god end, kid cheer @is end]
+    stickers: ['"A HARD TEST" @test @don''t-0.1 x=330 y=640 size=60 rot=-5', '"A BULLY" @bully @don''t-0.1 x=740 y=760 size=60 rot=4', '"THE DARK" @dark @don''t-0.1 x=360 y=880 size=60 rot=-3', '"YOUR GOD IS BIG!" @god @tonight-0.1 x=540 y=860 style=gold size=84 rot=-3']
+  - id: ending
+    scene: bedroom_night
+    from: "@tonight"
+    cam: {z: [1.18, 1.22], y: [1300, 1300]}
+    chars: {kid: [380, 1720, 1.15], mom: [780, 1720, 1.25, -1]}
+    do: [kid pray @tonight end, mom pray @tonight end]
+    fx: [motes start end x=540 y=900 n=10 color=#ffe9a8]
+    end: {big: "WHAT'S YOUR GIANT?", pill: "SEND THIS TO A KID WHO FEELS SMALL", from: "@what's", y: 760}

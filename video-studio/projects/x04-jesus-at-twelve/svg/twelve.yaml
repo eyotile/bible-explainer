@@ -1,0 +1,180 @@
+title: "Story Time #2 - Jesus at twelve (New Year)"
+out: build
+series: story_time
+header: "WHERE DID THEY FIND 12-YEAR-OLD *JESUS*?"
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 60.3}
+music:
+  style: hopeful
+tail: 3.4
+keep_stickers: ['MISSING!', 'IN THE TEMPLE!', "MY FATHER'S BUSINESS", 'MAKE A PLAN!']
+outro: {line: "Start the new year reading God's Word together", cta: "biblyn.com"}
+meta: {outcome: "Jesus grew in wisdom and favour: a New Year plan to grow", setting: "Jerusalem streets, the road home, the temple, a New Year's Eve home", hook: "danger-first: twelve-year-old Jesus missing for three days"}
+log:
+  scripture: "Luke 2:41-52 for ages 4-10; Luke 2:49 and 2:52 read word for word; 'we were so worried' paraphrases 2:48 as narration"
+  angle: "lost and found in his Father's house; Jesus grew, and so can you (New Year)"
+  edits: "search shown with quick hard cuts; Ezra-style ending with share bubble"
+  application: "a New Year plan: one Bible story a day"
+ask:
+  - {after: "@him.e", pause: 2.5, from: 24.3, q: "WHERE DO YOU THINK THEY FOUND HIM?", bx: 540, by: 640, x: 230, y: 1300, s: 1.3}
+share: {from: 60.6, who: "TO A FAMILY THAT'S MAKING NEW YEAR GOALS", x: 540, y: 560, box_y: 930}
+cast:
+  jesus: jesus12
+  mary: mary
+  joseph: {preset: joseph, items: {}}
+  t1: teacher
+  t2: {preset: teacher, cloth: "#8a6a4a", beard_color: "#9a8a7a", hair_color: "#9a8a7a", scarf: "#f2e4c8"}
+  t3: {preset: teacher, cloth: "#5a7a6a", scarf: "#e8e0d0"}
+  v1: {preset: noah_wife, cloth: "#c98a4a", scarf: "#f2e4c8"}
+  v2: {preset: shem, cloth: "#7a8ab0"}
+  v3: {preset: shem_wife, cloth: "#a8743e"}
+  v4: {preset: shepherd, items: {}, scarf: "#9a7ab0"}
+  kid: {preset: kid, outfit: modern, cloth: "#ff9f4a", cloth2: "#2f3b66", feet: shoes}
+  girl: girl
+  mom: mom
+  dad: dad
+  dadP: {preset: dad, items: {B: phone}}
+shots:
+  - id: missing
+    scene: jerusalem
+    cut: hard
+    cam: {z: [1.35, 1.45], y: [1300, 1290]}
+    chars: {mary: [400, 1800, 1.15], joseph: [690, 1800, 1.15, -1]}
+    do: [mary sad start end, joseph look start end x=-10, mary look start end x=10]
+    stickers: ['"MISSING!" @missing @three-0.1 x=540 y=700 style=red size=120 rot=-5', '"3 WHOLE DAYS" @three @every-0.1 x=540 y=700 style=cream size=96 rot=3']
+    sfx: [syn_impact @missing -10]
+  - id: feast
+    scene: jerusalem
+    from: 3.8
+    cut: hard
+    cam: {z: [1.0, 1.06], x: [500, 560], y: [980, 960]}
+    chars: {joseph: [120, 1740, 0.75], mary: [-40, 1750, 0.72], jesus: [280, 1760, 0.66], v1: [820, 1740, 0.7, -1], v2: [980, 1730, 0.72, -1]}
+    do: [joseph walk start end, joseph move start end x=420 e=lin, mary walk start end, mary move start end x=260 e=lin, jesus walk start end style=happy, jesus move start end x=580 e=lin, v1 happy start end, v2 wave @feast end arm=B]
+    stickers: ['"JERUSALEM" @jerusalem @feast-0.1 x=540 y=700 style=blue size=96 rot=-3', '"A BIG FEAST!" @feast @when-0.1 x=540 y=700 style=gold size=96 rot=3']
+  - id: crowd
+    scene: desert
+    from: 7.0
+    cam: {z: [1.0, 1.05], x: [600, 520], y: [980, 970]}
+    chars: {v1: [1000, 1730, 0.68, -1], v2: [1160, 1740, 0.7, -1], v3: [860, 1760, 0.66, -1], v4: [1300, 1730, 0.7, -1], mary: [700, 1750, 0.7, -1], joseph: [560, 1740, 0.72, -1]}
+    do: [v1 walk start end, v1 move start end x=560 e=lin, v2 walk start end, v2 move start end x=720 e=lin, v3 walk start end, v3 move start end x=420 e=lin, v4 walk start end, v4 move start end x=860 e=lin, mary walk start end, mary move start end x=260 e=lin, joseph walk start end, joseph move start end x=120 e=lin]
+    stickers: ['"EVERYONE WALKED HOME" @everyone @but-0.1 x=540 y=700 style=cream size=76 rot=-3']
+  - id: behind
+    scene: temple
+    from: 10.6
+    cut: hard
+    cam: {z: [1.2, 1.3], y: [1300, 1290]}
+    chars: {jesus: [540, 1800, 1.15]}
+    do: [jesus look start @behind x=-10, jesus look @behind end x=10 y=-6, jesus happy start end]
+    stickers: ['"JESUS STAYED BEHIND" @stayed @and-0.1 x=540 y=700 style=gold size=78 rot=-3']
+  - id: unaware
+    scene: desert
+    from: 12.3
+    cut: hard
+    cam: {z: [1.3, 1.36], x: [520, 480], y: [1300, 1290]}
+    chars: {joseph: [640, 1800, 1.05, -1], mary: [400, 1810, 1.0]}
+    do: [joseph talk @joseph @know.e, mary happy start end, mary walk start end, joseph walk start end]
+    stickers: ['"THEY DIDN''T KNOW!" @didn''t @a-0.1 x=540 y=700 style=red size=88 rot=3']
+  - id: wheres
+    scene: desert
+    from: 15.3
+    cut: hard
+    cam: {z: [1.45, 1.5], y: [1300, 1300]}
+    chars: {mary: [540, 1880, 1.3]}
+    do: [mary look start @where's x=-10, mary look @where's end x=10, mary sad @where's end, mary shout @where's @jesus.e]
+    stickers: ['"1 DAY LATER..." @whole @where''s-0.1 x=540 y=700 style=cream size=80 rot=-3', '"WHERE''S JESUS?!" @where''s @they-0.1 x=540 y=700 style=red size=96 rot=4']
+    sfx: [syn_impact @where's -8]
+  - id: search1
+    scene: jerusalem
+    from: 18.7
+    cut: hard
+    cam: {z: [1.15, 1.2], x: [460, 520], y: [1250, 1240]}
+    chars: {mary: [300, 1760, 0.95], joseph: [500, 1760, 0.95], v1: [800, 1760, 0.9, -1]}
+    do: [mary walk start end, mary move start end x=420, joseph walk start end, joseph move start end x=600, v1 shake_head @friends end]
+    stickers: ['"FRIENDS?" @friends @family-0.05 x=540 y=700 style=blue size=96 rot=-4']
+  - id: search2
+    scene: jerusalem
+    from: 20.8
+    cut: hard
+    cam: {z: [1.3, 1.35], x: [620, 600], y: [1280, 1270]}
+    chars: {joseph: [520, 1780, 1.0], v2: [760, 1770, 0.95, -1], v3: [920, 1780, 0.9, -1]}
+    do: [joseph talk start end, v2 shake_head start end, v3 shake_head start end]
+    stickers: ['"FAMILY?" @family @the-0.1 x=540 y=700 style=green size=96 rot=4']
+  - id: search3
+    scene: jerusalem
+    from: 21.7
+    cut: hard
+    cam: {z: [1.05, 1.1], x: [540, 600], y: [1000, 980]}
+    chars: {mary: [200, 1740, 0.75], joseph: [60, 1750, 0.75], v1: [600, 1740, 0.7, -1], v4: [860, 1730, 0.72]}
+    do: [mary run start end, mary move start end x=520 e=lin, joseph run start end, joseph move start end x=380 e=lin, v4 walk start end, v4 move start end x=1100]
+    stickers: ['"THE BUSY STREETS?" @busy @three-0.1 x=540 y=700 style=cream size=80 rot=-3', '"3 DAYS!" @three @where-0.1 x=540 y=860 style=red size=110 rot=4']
+  - id: ask
+    scene: jerusalem
+    from: 24.3
+    mood: dusk
+    cam: {z: [1.1, 1.15], y: [1250, 1240]}
+    chars: {mary: [720, 1760, 0.95, -1], joseph: [900, 1760, 0.95, -1]}
+    do: [mary sad start end, joseph look start end x=-8]
+  - id: temple
+    scene: temple
+    from: 28.8
+    cut: hard
+    cam: {z: [1.05, 1.12], y: [1150, 1120]}
+    chars: {jesus: [540, 1760, 0.85], t1: [260, 1760, 0.9], t2: [820, 1760, 0.9, -1], t3: [960, 1740, 0.85, -1]}
+    do: [jesus talk @asking @questions.e, jesus raise @asking @questions.e arm=A, t1 nod @listening @amazed, t2 look start end x=-8, t1 happy @amazed end, t2 cheer @amazed end, t3 lean @amazed end deg=-6]
+    fx: [motes start end x=540 y=1100 n=12]
+    stickers: ['"IN THE TEMPLE!" @in @sitting-0.1 x=540 y=640 style=gold size=90 rot=-4', '"LISTENING" @listening @asking-0.1 x=540 y=640 style=blue size=96 rot=3', '"ASKING QUESTIONS" @asking @everyone-0.1 x=540 y=640 style=cream size=84 rot=-3', '"EVERYONE WAS AMAZED!" @everyone @his-0.1 x=540 y=640 style=gold size=78 rot=3']
+    sfx: [syn_sparkle @in -4]
+  - id: worried
+    scene: temple
+    from: 35.7
+    cam: {z: [1.3, 1.35], y: [1300, 1290]}
+    chars: {mary: [380, 1800, 1.05], jesus: [700, 1800, 0.95, -1]}
+    do: [mary talk @mother @worried.e, mary hand_chest @we @worried.e arm=B, jesus talk @wist @business.e, jesus hand_chest @father's @business.e arm=B, mary happy @business end]
+    stickers: ['"WE WERE SO WORRIED!" @we @and-0.1 x=540 y=700 style=cream size=78 rot=-3', '"MY FATHER''S BUSINESS" @father''s @then-0.1 x=540 y=700 style=gold size=64 rot=3']
+  - id: obeyed
+    scene: desert
+    from: 42.0
+    mood: golden
+    cam: {z: [1.0, 1.05], x: [560, 520], y: [980, 970]}
+    chars: {joseph: [760, 1740, 0.75, -1], mary: [900, 1750, 0.72, -1], jesus: [620, 1760, 0.66, -1]}
+    do: [joseph walk start end, joseph move start end x=420 e=lin, mary walk start end, mary move start end x=560 e=lin, jesus walk start end style=happy, jesus move start end x=300 e=lin]
+    stickers: ['"HE OBEYED HIS PARENTS" @obeyed @and-0.1 x=540 y=700 style=green size=74 rot=-3']
+  - id: grew
+    scene: meadow
+    from: 44.3
+    mood: golden
+    cam: {z: [1.2, 1.3], y: [1300, 1280]}
+    chars: {jesus: [540, 1800, 1.15]}
+    do: [jesus happy start end, jesus cheer @favor end]
+    fx: [motes start end x=540 y=1100 n=14]
+    stickers: ['"WISDOM" @wisdom @stature-0.05 x=300 y=640 style=blue size=84 rot=-4', '"STATURE (TALLER!)" @stature @favor-0.1 x=620 y=780 style=green size=62 rot=4', '"FAVOUR WITH GOD AND MAN" @favor @wiser-0.1 x=540 y=640 style=gold size=64 rot=-2']
+  - id: list
+    scene: home_newyear
+    from: 49.0
+    cut: hard
+    cam: {z: [1.12, 1.18], y: [1260, 1250]}
+    chars: {kid: [540, 1800, 1.1]}
+    do: [kid raise @stronger @stronger+0.8 arm=A, kid hand_chest @kinder @closer arm=B, kid pray @closer @jesus]
+    stickers: ['"WISER" @wiser @jesus-0.1 x=300 y=560 style=blue size=80 rot=-4', '"STRONGER" @stronger @jesus-0.1 x=760 y=640 style=red size=80 rot=4', '"KINDER" @kinder @jesus-0.1 x=300 y=760 style=green size=80 rot=-3', '"CLOSER TO GOD" @closer @jesus-0.1 x=680 y=880 style=gold size=66 rot=3']
+    sfx: [click @wiser -6, click @stronger -6, click @kinder -6, syn_sparkle @closer -6]
+  - id: you
+    scene: home_newyear
+    from: 52.4
+    cut: hard
+    cam: {z: [1.45, 1.55], y: [1300, 1290]}
+    chars: {girl: [540, 1880, 1.3]}
+    do: [girl happy start end, girl point @you end arm=B]
+    stickers: ['"SO CAN YOU!" @so @so#2-0.1 x=540 y=740 style=gold size=100 rot=-4']
+  - id: plan
+    scene: home_newyear
+    from: 55.0
+    cam: {z: [1.08, 1.14], y: [1240, 1230]}
+    chars: {dad: [300, 1760, 1.05], kid: [520, 1780, 0.95], girl: [700, 1780, 0.92], mom: [900, 1760, 1.05, -1]}
+    do: [dad shake_head @don't @wish.e, dad point @make#2 @send arm=A, kid cheer @plan end, girl happy start end, mom nod @one @send]
+    stickers: ['"DON''T JUST WISH..." @don''t @make#2-0.1 x=540 y=700 style=cream size=80 rot=-3', '"MAKE A PLAN!" @make#2 @one-0.1 x=540 y=700 style=gold size=100 rot=3', '"1 BIBLE STORY A DAY" @one @send-0.1 x=540 y=700 style=blue size=80 rot=-2']
+  - id: share
+    scene: home_newyear
+    from: 60.6
+    cut: hard
+    cam: {z: [1.2, 1.24], y: [1290, 1280]}
+    chars: {dadP: [600, 1900, 1.15, -1], kid: [340, 1890, 0.95]}
+    do: [dadP phone start end, kid look start end x=8 y=-4, kid happy start end]

@@ -1,0 +1,22 @@
+title: "Puppet test: Jesus (B artwork) talking, blinking, gesturing"
+out: build
+narration: {file: ../../e01-heavy-backpack/assets/vo.wav, transcript: ../../e01-heavy-backpack/work/vo_tx.json, from: 0, to: 10.0}
+caption_style: story
+music: {style: heartfelt}
+tail: 0.5
+cast:
+  jesus: {puppet: jesus}
+  leahP: {preset: leah, style: storybook, backpack: true, tags: [EXAMS, RENT, MOM, "WHAT IF?"]}
+shots:
+  - id: two
+    scene: city_dusk
+    cut: hard
+    cam: {z: [1.0, 1.04], y: [1180, 1170]}
+    chars: {leahP: [300, 1840, 1.45], jesus: [770, 1850, 1.4]}
+    do: [leahP talk 1.0 2.3, leahP lean 0 4.3 deg=7, jesus talk 2.95 3.7, jesus look 2.7 4.3 x=-6]
+  - id: close
+    scene: city_dusk
+    from: 4.2
+    cam: {z: [1.0, 1.06], y: [1080, 1060]}
+    chars: {jesus: [540, 2150, 2.1]}
+    do: [jesus happy 4.2 10.5, jesus talk 8.67 9.5, jesus welcome 8.6 10.4, jesus nod 5.5 7.0]

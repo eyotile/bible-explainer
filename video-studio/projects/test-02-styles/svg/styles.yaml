@@ -1,0 +1,25 @@
+title: "Style test: storybook vs kids (no credits: reuses an old voice clip)"
+out: build
+narration: {file: ../../x01-manger/assets/vo.wav, transcript: ../../x01-manger/work/vo_tx.json, from: 0, to: 9.0}
+music: {style: heartfelt}
+captions: false
+tail: 0.5
+cast:
+  jesusS: {preset: jesus, style: storybook}
+  leahS: {preset: leah, style: storybook}
+  jesusK: jesus
+  leahK: leah
+shots:
+  - id: sbook
+    scene: village
+    mood: golden
+    cam: {z: [1.0, 1.08], y: [1150, 1120]}
+    chars: {leahS: [-120, 1700, 1.25], jesusS: [330, 1700, 1.25, -1]}
+    do: [leahS walk 0 2.0 style=tired, leahS move 0 2.0 x=700 e=out, jesusS talk 0.4 2.0, jesusS look 0.4 2.2 x=6, leahS sad 2.0 3.3, leahS talk 2.1 3.3, jesusS nod 3.3 4.2, jesusS point 3.4 4.4 arm=B]
+  - id: kids
+    scene: village
+    from: 4.5
+    mood: golden
+    cam: {z: [1.0, 1.08], y: [1150, 1120]}
+    chars: {leahK: [-120, 1700, 1.25], jesusK: [330, 1700, 1.25, -1]}
+    do: [leahK walk 4.6 6.6 style=tired, leahK move 4.6 6.6 x=700 e=out, jesusK talk 5.0 6.6, leahK sad 6.6 7.9, leahK talk 6.7 7.9, jesusK nod 7.9 8.8, jesusK point 8.0 9.0 arm=B]

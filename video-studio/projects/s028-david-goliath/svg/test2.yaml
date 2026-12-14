@@ -1,0 +1,54 @@
+title: David and Goliath (svgkit test)
+out: build_test2
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 47.6, to: 74.35}
+music: {file: ../assets/music/incompetech_our-story-begins_our-story-begins-kevin-macleod.mp3, from: 20, volume: 0.14}
+tail: 1.5
+cast: {david: david, goliath: goliath}
+shots:
+  - id: verse
+    scene: glory
+    label: 1 SAMUEL 17
+    cam: {z: [1.0, 1.08], y: [960, 900]}
+    chars: {david: [540, 1800, 2.3]}
+    do:
+      - david talk @thou @hosts.e+0.2
+      - david point @thou @but arm=B
+      - david hand_chest @but @name arm=B
+      - david raise @lord end arm=A
+      - david look @lord end y=-6
+    fx: [rays @name-0.5 x=540 y=560]
+    verse: {ref: 1 Samuel 17:45, text: "Thou comest to me with a sword, and with a spear, and with a shield: but I come to thee in the name of the LORD of hosts", from: "@thou", to: end, red: [sword, spear, shield, lord], y: 1580}
+  - id: charge
+    scene: valley
+    from: "@david#2-0.2"
+    cam: {z: [1.22, 1.3], x: [560, 640], y: [1330, 1330]}
+    chars: {goliath: [880, 1540, 1.25, -1], david: [140, 1700, 1.0]}
+    do:
+      - david run start @one-0.3
+      - david move start @one-0.3 x=430 e=lin
+      - goliath shout @runs @runs.e+0.9
+      - goliath laugh @not @him.e
+    stickers: ['"NOT AWAY..." @not @toward-0.1 x=360 y=760 style=cream rot=-4', '"TOWARD HIM!" @toward @him.e+0.3 x=600 y=760 style=gold rot=3']
+  - id: whirl
+    scene: valley
+    from: "@one-0.2"
+    cam: {z: [1.0, 1.06], y: [960, 940]}
+    chars: {david: [540, 2000, 2.3]}
+    do:
+      - david whirl @one @were+0.35 arm=A
+      - david look start end x=8
+    stickers: ['"WHIRRR" @were @were+0.6 x=560 y=980 style=cream rot=-6 size=96']
+    sfx: [whoosh2 @were+0.3]
+  - id: hit
+    scene: valley
+    from: "@were+0.6"
+    cam: {z: [1.25, 1.32], x: [640, 640], y: [1330, 1330]}
+    chars: {goliath: [880, 1540, 1.25, -1], david: [430, 1700, 1.0]}
+    do:
+      - david throw start start+0.5 arm=A
+      - goliath dizzy @thud @the
+      - goliath fall @the @face-0.15 dir=1
+      - david cheer @face end
+    fx: [stone start @thud x0=440 y0=1180 x1=870 y1=1090 arc=120, burst @thud x=870 y=1090, shake @thud a=18 d=0.35, dust @face-0.15 x=600 y=1540 spread=120, shake @face-0.15 a=22 d=0.4]
+    stickers: ['"THUD!" @thud @the x=640 y=760 style=red rot=6 size=120']
+    sfx: [thud @thud, thud @face-0.15 -3]

@@ -1,0 +1,22 @@
+{
+ "id": "manger",
+ "title": "Big Question #1 - Why was Jesus born in a manger?",
+ "series": "big_question",
+ "scenes": [
+  "bethlehem_night",
+  "desert_night",
+  "living_xmas",
+  "stable"
+ ],
+ "moods": [
+  "lamp",
+  "night"
+ ],
+ "verse": null,
+ "outcome": "God's Son came small so nobody is too small to come to him",
+ "setting": "Bethlehem at night, the stable, a family living room",
+ "hook": "question-first: the King of the world's first bed was a box of hay",
+ "asks": 1,
+ "dur": 59.6,
+ "shots": 19
+}

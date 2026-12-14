@@ -1,0 +1,113 @@
+title: "Jesus and me #3 - Three missed calls"
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 47.5}
+caption_style: story
+emph: [twelve, trying, back, ran, anyway, different, scared, rejected, here, forever, Dad, forgiving, forgiven]
+music: {volume: 0.11, synth: ["0 home 0.7", "13.6 tears 0.75", "34.3 promise 0.95", "44.0 end 0.85"]}
+tail: 3.9
+keep_stickers: ["DAD · 3 MISSED CALLS", "EPHESIANS 4:32"]
+outro: {comment: "Who do you need to call this week? Type just their first letter. We'll pray for you both."}
+meta: {outcome: "forgiveness starts with one call; Jesus stays with you through it", setting: "a bus stop in the rain, then sunlight", hook: "a phone buzzing DAD, declined for the third time"}
+log:
+  scripture: "Ephesians 4:32 (KJV), spoken by Jesus; 'I ran to meet you' echoes Luke 15:20"
+  angle: "a son who won't forgive his father; both are scared of rejection; if you never call you carry it forever"
+  edits: "two voices (George / Liam); storybook style; rain stops on a hard cut; 4 s silent beat before 'Hi, Dad'; comment ending, no brand, no link"
+cast:
+  eliPh: {preset: eli, style: storybook, items: {B: phone}}
+  eli: {preset: eli, style: storybook}
+  jesus: {preset: jesus, style: storybook}
+shots:
+  - id: buzz
+    scene: bus_stop_rain
+    cut: hard
+    cam: {z: [1.12, 1.18], y: [1250, 1240]}
+    chars: {eliPh: [560, 1880, 1.5]}
+    do: [eliPh phone 0 3.5, eliPh shiver 0.4 1.2, eliPh shiver 1.8 2.6, eliPh look 0 3.5 y=5]
+    fx: [rain start end]
+    stickers: ['"DAD · 3 MISSED CALLS" 0.3 4.8 x=540 y=520 style=cream size=42 rot=0']
+  - id: answer
+    scene: bus_stop_rain
+    from: 3.5
+    cam: {z: [1.0, 1.04], y: [1180, 1170]}
+    chars: {jesus: [300, 1840, 1.45, -1], eliPh: [780, 1840, 1.45]}
+    do: [jesus talk 3.6 4.5, jesus happy 3.5 5.0, eliPh phone 3.5 5.0, eliPh look 4.2 5.0 x=-6]
+    fx: [rain start end]
+  - id: left
+    scene: bus_stop_rain
+    from: 5.0
+    cam: {z: [1.0, 1.05], y: [1100, 1080]}
+    chars: {eli: [540, 2180, 2.25]}
+    do: [eli talk 5.34 8.5, eli look 5.0 9.1 x=-7, eli lean 5.0 9.1 deg=-3]
+    fx: [rain start end]
+  - id: trying
+    scene: bus_stop_rain
+    from: 9.1
+    cam: {z: [1.0, 1.05], y: [1100, 1080]}
+    chars: {jesus: [540, 2180, 2.25, -1]}
+    do: [jesus talk 9.42 10.8, jesus nod 10.0 10.8]
+    fx: [rain start end]
+  - id: back
+    scene: bus_stop_rain
+    from: 11.3
+    cam: {z: [1.0, 1.05], y: [1100, 1080]}
+    chars: {eli: [540, 2180, 2.25]}
+    do: [eli talk 11.66 13.1, eli look 11.3 13.7 x=-8]
+    fx: [rain start end]
+  - id: ran
+    scene: bus_stop_rain
+    from: 13.7
+    cam: {z: [1.0, 1.08], y: [1100, 1060]}
+    chars: {jesus: [540, 2180, 2.25, -1]}
+    do: [jesus talk 14.1 17.8, jesus happy 15.6 18.5]
+    fx: [rain start end]
+  - id: diff
+    scene: bus_stop_rain
+    from: 18.5
+    cam: {z: [1.0, 1.05], y: [1100, 1080]}
+    chars: {eli: [540, 2180, 2.25]}
+    do: [eli talk 18.96 19.6, eli look 18.5 20.1 x=5 y=5, eli sad 19.6 20.1]
+    fx: [rain start end]
+  - id: scared
+    scene: bus_stop_rain
+    from: 20.1
+    cam: {z: [1.0, 1.1], y: [1180, 1150]}
+    chars: {jesus: [300, 1840, 1.45, -1], eli: [780, 1840, 1.45]}
+    do: [jesus talk 20.46 24.6, jesus point 21.4 24.0 arm=A, eli look 20.1 25.3 x=-5 y=4, eli sad 22.5 25.3]
+    fx: [rain start end]
+  - id: hurts
+    scene: bus_stop_rain
+    from: 25.3
+    cam: {z: [1.0, 1.06], y: [1100, 1080]}
+    chars: {eli: [540, 2180, 2.25]}
+    do: [eli talk 25.72 28.1, eli sad 25.3 28.6, eli look 25.3 28.6 x=-4 y=3]
+    fx: [rain start end]
+  - id: here
+    scene: bus_stop_rain
+    from: 28.6
+    cam: {z: [1.0, 1.08], y: [1100, 1060]}
+    chars: {jesus: [540, 2180, 2.25, -1]}
+    do: [jesus talk 28.94 33.85, jesus happy 28.6 31.0, jesus nod 30.0 30.8]
+    fx: [rain start end]
+  - id: stop
+    scene: bus_stop_sun
+    from: 34.3
+    cut: hard
+    cam: {z: [1.0, 1.1], y: [1180, 1150]}
+    chars: {jesus: [300, 1840, 1.45, -1], eliPh: [780, 1840, 1.45]}
+    do: [eliPh phone 34.3 37.6, eliPh look 34.3 37.6 y=5, jesus happy 34.3 37.6, jesus look 34.3 37.6 x=6]
+    fx: [motes 34.3 37.6 x=540 y=900 n=14 color=#fff3b0, rays 34.3 37.6 x=820 y=420]
+    sfx: [syn_sparkle start -10]
+  - id: hidad
+    scene: bus_stop_sun
+    from: 37.6
+    cam: {z: [1.0, 1.08], y: [1100, 1080]}
+    chars: {eliPh: [540, 2180, 2.25]}
+    do: [eliPh phone 37.6 40.2, eliPh talk 37.98 38.4, eliPh sad 37.6 38.9, eliPh happy 38.9 40.2]
+  - id: kind
+    scene: bus_stop_sun
+    from: 40.2
+    cam: {z: [1.05, 1.0], y: [1180, 1200]}
+    chars: {jesus: [300, 1840, 1.45, -1], eliPh: [780, 1840, 1.45]}
+    do: [jesus talk 40.54 47.2, jesus happy 40.2 end, eliPh phone 40.2 end, eliPh happy 40.2 end]
+    fx: [motes 40.2 end x=540 y=900 n=14 color=#fff3b0]
+    stickers: ['"EPHESIANS 4:32" 40.5 47.3 x=540 y=520 style=cream size=46 rot=0']

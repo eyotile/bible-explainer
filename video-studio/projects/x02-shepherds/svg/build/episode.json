@@ -1,0 +1,25 @@
+{
+ "id": "shepherds",
+ "title": "Who Am I? #1 - The shepherds",
+ "series": "who_am_i",
+ "scenes": [
+  "angel_sky",
+  "bethlehem_night",
+  "fields_night",
+  "living_xmas",
+  "palace",
+  "stable"
+ ],
+ "moods": [
+  "glory",
+  "lamp",
+  "night"
+ ],
+ "verse": null,
+ "outcome": "God told ordinary people first: the good news is for everyone",
+ "setting": "night fields, the sky full of angels, the stable",
+ "hook": "riddle-first: who works at night and smells like sheep?",
+ "asks": 1,
+ "dur": 64.8,
+ "shots": 16
+}

@@ -1,0 +1,154 @@
+title: "The Father Ran - the detail most people miss (Luke 15)"
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 111.5}
+caption_style: story
+emph: [detail, dead, everything, pigs, worthy, ran, shame, robe, ring, shoes, runs, running, home]
+music:
+  volume: 0.1
+  synth: ["0 tears 0.7", "13.0 sad 0.75", "30.3 tense 0.55", "38.6 tears 0.7", "55.6 promise 0.95", "77.0 rise 0.85", "92.4 promise 0.9", "100.4 tears 0.75", "106.8 end 0.95"]
+tail: 3.6
+meta: {outcome: "God runs to the one who comes home; he takes the shame", setting: "a village courtyard, a far-country party, a pig pen, the village road and gate, a modern street", hook: "a detail most people miss in Luke 15"}
+log:
+  scripture: "Luke 15:11-24 (KJV): v.20 read word for word and shown word by word. Cultural notes (inheritance request, older men not running, robe/ring/shoes) are standard background found in mainstream commentaries."
+  angle: "teaching first, then turn to the viewer: he isn't listening to the speech, he's already running"
+  cta: "comment-only: type HOME (no links, no brand)"
+cast:
+  father: {preset: teacher, style: storybook, cloth: "#8a6a4a", cloth2: "#e9d8a6", belt: "#5e4430", scarf: "#e6d2a8"}
+  fatherR: {preset: teacher, style: storybook, cloth: "#8a6a4a", cloth2: "#e9d8a6", belt: "#5e4430", scarf: "#e6d2a8"}
+  son: {preset: shem, style: storybook, beard: null, cloth: "#3fa7d6", cloth2: "#f1c40f"}
+  sonP: {preset: shem, style: storybook, beard: null, cloth: "#c0392b", cloth2: "#f1c40f", belt: "#f1c40f"}
+  rags: {preset: shem, style: storybook, beard: short, cloth: "#8a7a62", cloth2: "#6e5a44", belt: "#4a3a2a"}
+  robe: {preset: shem, style: storybook, beard: null, outfit: robe, cloth: "#f3e6c8", cloth2: "#b8423a", belt: "#b8423a"}
+  f1: {preset: shem_wife, style: storybook}
+  f2: {preset: soldier, style: storybook, head: null, items: {}}
+  v1: {preset: noah_wife, style: storybook}
+  v2: {preset: joseph, style: storybook, items: {}}
+  pig1: {prop: pig}
+  pig2: {prop: pig}
+  leah: {preset: leah, style: storybook}
+  jesus: {preset: jesus, style: storybook}
+callouts:
+  - {fx: stamp, text: "LUKE 15", from: 0.3, to: 7.9, y: 520, size: 130, color: gold}
+  - {fx: type, text: "the detail most people miss", from: 1.3, to: 7.9, y: 720, size: 56, color: cream}
+  - {fx: grey, from: "@wish", to: 18.2}
+  - {fx: slam, text: "= I WISH YOU WERE DEAD", from: "@wish", to: 18.2, y: 560, size: 66, color: red}
+  - {fx: fade, text: "HE GAVE IT ANYWAY", from: "@gave", to: 20.5, y: 560, size: 70, color: gold}
+  - {fx: map, from: 20.7, to: 22.8, a: "HOME", b: "FAR COUNTRY", ax: 220, ay: 640, bx: 860, by: 470}
+  - {fx: counter, from: 22.9, to: 27.6, start: 1000, end: 0, y: 520, size: 96, label: "HIS INHERITANCE"}
+  - {fx: stamp, text: "FAMINE", from: "@famine", to: 33.2, y: 520, size: 130, color: red}
+  - {fx: fade, text: "THE LOWEST JOB", from: "@lowest", to: 37.9, y: 520, size: 70, color: cream}
+  - {fx: type, text: "I'm not worthy to be called your son. Make me a servant.", from: "@not", to: 46.0, y: 560, size: 52, color: cream, wrap: true}
+  - {fx: fade, text: "NOW HERE'S THE DETAIL", from: "@detail#2", to: 47.9, y: 520, size: 64, color: gold}
+  - {fx: stamp, text: "OLDER MEN NEVER RAN", from: "@respected", to: 52.0, y: 520, size: 66, color: cream}
+  - {fx: icons, items: [[robe, "LIFT YOUR ROBE = SHAME", "@lift"]], from: "@lift", to: 55.5, y: 560}
+  - {fx: words, text: "When he was yet a great way off, his father saw him, and had compassion, and ran, and fell on his neck, and kissed him.", from: 56.4, to: 64.1, y: 560, color: "#ffffff"}
+  - {fx: fade, text: "WHY RUN?", from: "@why", to: 66.2, y: 520, size: 84, color: gold}
+  - {fx: fade, text: "SHAMED SONS WERE TURNED AWAY", from: "@because", to: 70.4, y: 520, size: 52, color: cream}
+  - {fx: slam, text: "HE TOOK THE SHAME", from: "@took", to: 76.9, y: 520, size: 76, color: gold}
+  - {fx: icons, items: [[robe, "ROBE = HONOR", "@robe#2"], [ring, "RING = FAMILY", "@ring"], [shoes, "SHOES = SON", "@shoes"]], from: "@robe#2", to: 92.0, y: 560}
+  - {fx: grow, text: "A GOD WHO RUNS", from: "@runs#2", to: 100.3, y: 560, size: 84, color: gold}
+  - {fx: type, text: "\"I'm not worthy.\"", from: "@not#3", to: 106.7, y: 560, size: 60, color: cream}
+  - {fx: fade, text: "TYPE  \"HOME\"", label: "if you're coming home today", from: "@coming", to: 114.9, y: 600, size: 110, color: gold}
+shots:
+  - id: hook
+    scene: scroll_dark
+    mood: lamp
+    cut: hard
+    cam: {z: [1.0, 1.08], y: [960, 940]}
+  - id: ask
+    scene: village
+    from: 8.2
+    mood: golden
+    cam: {z: [1.0, 1.05], y: [1180, 1170]}
+    chars: {son: [330, 1840, 1.45], father: [760, 1840, 1.45, -1]}
+    do: [son point 8.4 12.8 arm=B, son lean 8.4 12.8 deg=-4, father look 8.2 13.0 x=-6]
+  - id: wish
+    scene: village
+    from: 13.0
+    mood: golden
+    cam: {z: [1.15, 1.25], y: [1150, 1120]}
+    chars: {son: [330, 1840, 1.45], father: [760, 1840, 1.45, -1]}
+    do: [father sad 13.4 18.3, son look 13.0 18.3 x=-7]
+  - id: gave
+    scene: village
+    from: 18.3
+    mood: golden
+    cam: {z: [1.0, 1.05], y: [1180, 1170]}
+    chars: {sonP: [330, 1840, 1.45], father: [760, 1840, 1.45, -1]}
+    do: [father point 18.5 20.6 arm=B, father sad 18.3 20.6, sonP happy 19.4 20.6]
+  - id: party
+    scene: palace
+    from: 20.6
+    cam: {z: [1.0, 1.06], y: [1200, 1180]}
+    chars: {sonP: [540, 1860, 1.4], f1: [250, 1860, 1.3], f2: [830, 1860, 1.3, -1]}
+    do: [sonP cheer 22.9 26.0, sonP laugh 26.0 27.6, f1 laugh 23.0 27.6, f2 cheer 23.0 27.6, f1 move 26.3 28.1 x=-200, f2 move 26.6 28.1 x=1300]
+  - id: alone
+    scene: palace
+    from: 28.1
+    mood: grey
+    cam: {z: [1.1, 1.18], y: [1180, 1160]}
+    chars: {sonP: [540, 1860, 1.4]}
+    do: [sonP sad 28.1 30.3, sonP look 28.1 30.3 x=-6 y=4]
+  - id: famine
+    scene: desert
+    from: 30.3
+    mood: grey
+    cam: {z: [1.0, 1.06], y: [1200, 1180]}
+    chars: {rags: [420, 1860, 1.4], pig1: [760, 1860, 1.1, -1], pig2: [930, 1880, 0.95]}
+    do: [rags sad 30.3 38.6, rags lean 30.3 38.6 deg=6, rags walk 33.7 35.3 style=tired]
+  - id: speech
+    scene: desert
+    from: 38.6
+    mood: dusk
+    cam: {z: [1.15, 1.25], y: [1150, 1110]}
+    chars: {rags: [540, 1880, 1.5], pig1: [860, 1880, 1.0, -1]}
+    do: [rags look 38.6 42.5 y=-8, rags pray 42.6 46.2]
+  - id: detail
+    scene: village
+    from: 46.2
+    mood: golden
+    cam: {z: [1.0, 1.06], y: [1180, 1160]}
+    chars: {fatherR: [540, 1860, 1.45]}
+    do: [fatherR look 46.2 55.6 x=7 y=-2, fatherR lean 52.9 55.6 deg=-3]
+  - id: run
+    scene: valley_gold
+    from: 55.6
+    cam: {z: [1.0, 1.04], y: [1200, 1190]}
+    chars: {fatherR: [120, 1860, 1.35], rags: [860, 1860, 1.35, -1]}
+    do: [fatherR run 59.0 62.8, fatherR move 59.0 62.8 x=640 e=out, fatherR happy 60.0 64.4, rags look 59.0 64.4 x=-8]
+    fx: [motes 59.0 64.4 x=540 y=1000 n=14 color=#fff3b0]
+  - id: gate
+    scene: village
+    from: 64.4
+    mood: dusk
+    cam: {z: [1.0, 1.06], y: [1200, 1180]}
+    chars: {v1: [130, 1860, 1.25], v2: [950, 1860, 1.25, -1], rags: [430, 1860, 1.35], fatherR: [640, 1860, 1.35, -1]}
+    do: [v1 look 66.2 76.9 x=6, v2 look 66.2 76.9 x=-6, rags sad 64.4 72.0, fatherR happy 70.8 77.0, rags look 70.8 77.0 x=6]
+  - id: robe
+    scene: village
+    from: 77.0
+    mood: golden
+    cam: {z: [1.0, 1.04], y: [1200, 1190]}
+    chars: {robe: [380, 1860, 1.4], father: [720, 1860, 1.4, -1]}
+    do: [father point 79.4 82.0 arm=B, father happy 77.0 92.4, robe happy 83.0 92.4, robe look 77.0 92.4 x=6]
+    fx: [motes 77.0 92.4 x=540 y=1000 n=12 color=#fff3b0]
+  - id: god
+    scene: valley_gold
+    from: 92.4
+    cam: {z: [1.05, 1.15], y: [1180, 1150]}
+    chars: {robe: [460, 1860, 1.45], father: [640, 1860, 1.45, -1]}
+    do: [father happy 92.4 100.4, robe happy 92.4 100.4, father nod 96.0 97.8]
+    fx: [rays 92.4 100.4 x=540 y=700]
+  - id: you
+    scene: city_dusk
+    from: 100.4
+    cam: {z: [1.1, 1.2], y: [1150, 1120]}
+    chars: {leah: [540, 1880, 1.5]}
+    do: [leah sad 100.4 106.8, leah look 100.4 106.8 x=-5 y=5]
+  - id: running
+    scene: city_gold
+    from: 106.8
+    cam: {z: [1.0, 1.0], y: [1200, 1200]}
+    chars: {leah: [330, 1860, 1.4], jesus: [1250, 1860, 1.4, -1]}
+    do: [jesus run 106.9 109.0, jesus move 106.9 109.0 x=720 e=out, jesus happy 107.5 end, leah look 107.0 end x=8, leah happy 108.4 end]
+    fx: [motes 106.8 end x=540 y=1000 n=16 color=#fff3b0, rays 106.8 end x=760 y=700]

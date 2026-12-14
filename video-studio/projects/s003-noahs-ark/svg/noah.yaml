@@ -1,0 +1,210 @@
+title: "Story Time #1 - Noah's Ark"
+out: build
+series: story_time
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 84.2}
+music:
+  volume: 0.2
+  synth: ["0 rise 0.8", "@long sad 0.6", "@but warm 0.8", "@chop groove 0.9", "@then groove 1.0", "@then#2 tense 0.8",
+          "@last warm 0.7", "@olive rise 0.9", "@everyone home 0.8", "@said#2-0.4 promise 0.9", "@next end 0.8"]
+tail: 2.5
+meta: {outcome: "God keeps his promise: the rainbow", setting: "meadow, flood at sea, mountains of Ararat", hook: "scale-first: one man told to build a boat longer than a football field"}
+log:
+  scripture: "Genesis 6:5-9:17 retold for ages 4-10; Gen 6:8 and 9:13 read word for word; no verse card (spoken + captions only)"
+  angle: "the promise: every rainbow says God keeps his promises"
+  edits: "flood shown only from the safe ark, nobody hurt; dove goes out twice (Gen 8:8-11); 'two by two' per Gen 7:9"
+  application: "say thank you, God when you see a rainbow"
+ask:
+  - {after: "@back.e", pause: 2.5, from: "@what", q: "WHAT DID THE DOVE BRING BACK?", bx: 540, by: 560, x: 230, y: 1300, s: 1.3}
+guide:
+  - {from: "@next", to: end, x: 860, y: 1330, s: 0.9, do: ["wave start end arm=B", "happy start end"]}
+cast:
+  noah: noah
+  wife: noah_wife
+  shem: shem
+  shemw: shem_wife
+  v1: {preset: shem, cloth: "#9a8a7a", beard: none, hair_color: "#2a1a10", brows: angry, skin: "#d9a07a"}
+  v2: {preset: noah_wife, cloth: "#8a7a9a", scarf: "#bfb4a8", brows: angry}
+  v3: {preset: shem, cloth: "#a87a5a", hair_color: "#4a2c1a", beard_color: "#4a2c1a", brows: angry, skin: "#c98a5e"}
+  kid: {preset: kid, outfit: modern, cloth: "#ff9f4a", cloth2: "#2f3b66", feet: shoes}
+  mom: mom
+  ark: {prop: ark}
+  arkr: {prop: ark, ramp: true}
+  frame: {prop: ark, frame: true}
+  eleA: {prop: elephant}
+  eleB: {prop: elephant, color: "#a9b3cf"}
+  girA: {prop: giraffe}
+  girB: {prop: giraffe}
+  rabA: {prop: rabbit}
+  rabB: {prop: rabbit, color: "#d9c2a8"}
+  shA: {prop: sheep}
+  shB: {prop: sheep}
+  lion: {prop: lion}
+  bear: {prop: bear}
+  dove: {prop: dove}
+  doveL: {prop: dove, leaf: true}
+shots:
+  # 1. hook: one man, a huge boat
+  - id: hook
+    scene: meadow
+    cam: {z: [1.25, 1.35], x: [540, 540], y: [1250, 1180]}
+    chars: {noah: [540, 1900, 1.6]}
+    do: [noah look start end y=-10, noah raise @boat @boat.e+0.4 arm=A]
+    stickers: ['"BUILD A BOAT?!" @boat @huge-0.1 x=540 y=640 style=gold size=90 rot=-4']
+  - id: huge
+    scene: meadow
+    from: "@huge-0.1"
+    cam: {z: [1.0, 1.08], x: [540, 560], y: [1000, 960]}
+    chars: {ark: [560, 1560, 0.95], noah: [170, 1760, 0.55]}
+    do: [noah look start end x=8 y=-8, noah point @longer end arm=B]
+    stickers: ['"LONGER THAN A FOOTBALL FIELD" @longer @long-0.1 x=540 y=700 style=blue size=44 rot=-2']
+    sfx: [syn_whoosh start]
+  # 2. why: people stopped loving God
+  - id: village
+    scene: village
+    from: "@long"
+    cam: {z: [1.15, 1.22], y: [1350, 1330]}
+    chars: {v1: [300, 1730, 1.05], v2: [560, 1760, 1.0, -1], v3: [820, 1720, 1.05, -1]}
+    do: [v1 shout @cruel @sad, v1 point @cruel @sad arm=B, v3 shout @they @each, v2 shake_head @they @sad, v3 lean @each @sad deg=-6]
+    stickers: ['"CRUEL" @cruel @made-0.1 x=540 y=760 style=red size=88 rot=-4']
+  - id: sad
+    scene: village
+    from: "@made-0.2"
+    mood: grey
+    cam: {z: [1.0, 1.05], y: [1000, 1020]}
+    chars: {v1: [400, 1700, 0.8], v3: [660, 1700, 0.8]}
+    do: [v1 turn start start+0.1, v1 walk start+0.2 end style=tired, v1 move start+0.2 end x=150, v3 walk start+0.2 end style=tired, v3 move start+0.2 end x=930, v1 sad start end, v3 sad start end]
+    stickers: ['"GOD WAS SAD" @sad @but-0.1 x=540 y=760 style=cream size=88 rot=3']
+  # 3. but Noah
+  - id: grace
+    scene: glory
+    from: "@but"
+    cam: {z: [1.05, 1.12], y: [980, 930]}
+    chars: {noah: [540, 1820, 2.1]}
+    do: [noah pray @but @lord.e, noah look @noah#2 end y=-6, noah hand_chest @loved end arm=B]
+    fx: [rays @grace-0.3 x=540 y=560, motes start end x=540 y=1000 n=14]
+    stickers: ['"NOAH LOVED GOD" @loved @chop-0.2 x=540 y=640 style=gold size=84 rot=-3']
+  # 4. building
+  - id: build
+    scene: meadow
+    from: "@chop-0.3"
+    cam: {z: [1.12, 1.0], x: [560, 540], y: [1200, 1000]}
+    chars: {frame: [600, 1560, 0.85], noah: [200, 1760, 0.75], shem: [960, 1760, 0.7, -1]}
+    do: [noah hammer @chop @grew.e, shem hammer @saw @grew.e arm=A, noah look start end x=6]
+    fx: [build @chop @grew-0.2 target=frame n=9, dust @bang x=600 y=1560 spread=140]
+    stickers: ['"CHOP!" @chop @saw-0.05 x=330 y=760 style=cream size=96 rot=-8', '"SAW!" @saw @bang-0.05 x=720 y=700 style=gold size=96 rot=6', '"BANG!" @bang @day-0.1 x=470 y=800 style=red size=110 rot=-4', '"DAY AFTER DAY..." @day @then-0.1 x=540 y=600 style=blue size=70 rot=-2']
+    sfx: [click @chop, whoosh @saw -6, thud @bang -2, click @day -4, click @after -4, click @grew -4]
+  # 5. animals
+  - id: animals
+    scene: meadow
+    from: "@then"
+    cam: {z: [1.0, 1.06], x: [600, 640], y: [1000, 980]}
+    chars: {arkr: [820, 1520, 0.62], eleA: [60, 1740, 0.62, -1], eleB: [-200, 1750, 0.6, -1], girA: [-40, 1660, 0.55, -1], girB: [-300, 1670, 0.52, -1]}
+    do: [eleA walk start end, eleA move start end x=470 e=lin, eleB walk start end, eleB move start end x=230 e=lin,
+         girA walk start end, girA move start end x=380 e=lin, girB walk start end, girB move start end x=130 e=lin]
+    stickers: ['"2 BY 2" @two @small-0.2 x=540 y=640 style=gold size=120 rot=-5']
+  - id: small
+    scene: meadow
+    from: "@small"
+    cam: {z: [1.25, 1.3], y: [1400, 1400]}
+    chars: {rabA: [380, 1760, 1.3, -1], rabB: [600, 1780, 1.2, -1], shA: [180, 1720, 0.9, -1], shB: [860, 1740, 0.85, -1]}
+    do: [rabA hop @small @small+0.5, rabB hop @small+0.25 @small+0.75, rabA hop @ones @ones+0.5, shA hop @ones+0.2 @ones+0.7]
+    stickers: ['"SMALL ONES" @small @noisy-0.1 x=540 y=980 style=blue size=78 rot=3']
+    sfx: [syn_bounce @small -6, syn_bounce @ones -6]
+  - id: noisy
+    scene: meadow
+    from: "@noisy"
+    cam: {z: [1.15, 1.22], y: [1350, 1340]}
+    chars: {lion: [360, 1700, 1.3, -1], bear: [760, 1720, 1.2, -1]}
+    do: [lion hop @noisy @noisy+0.5, bear hop @ones @ones+0.5, lion shiver @noisy @noah's-0.2]
+    stickers: ['"ROAR!" @noisy @noah''s-0.1 x=360 y=900 style=red size=100 rot=-6', '"GRRR!" @ones @noah''s-0.1 x=760 y=980 style=gold size=84 rot=5']
+    sfx: [syn_impact @noisy -10]
+  # 6. family in, God shuts the door
+  - id: family
+    scene: meadow
+    from: "@noah's"
+    mood: golden
+    cam: {z: [1.15, 1.35], x: [560, 600], y: [1180, 1100]}
+    chars: {arkr: [620, 1560, 0.82], noah: [180, 1760, 0.62], wife: [300, 1780, 0.6], shem: [60, 1760, 0.62], shemw: [420, 1790, 0.58]}
+    do: [noah wave @family @shut-0.3 arm=A, wife wave @went @shut-0.3 arm=B, shem happy start end, shemw happy start end]
+    fx: [door @shut @door.e target=arkr, shake @door.e a=10 d=0.3]
+    stickers: ['"GOD SHUT THE DOOR" @shut @then-0.15 x=540 y=640 style=gold size=72 rot=-3']
+    sfx: [thud @door.e]
+  # 7. the rain
+  - id: rain
+    scene: storm_sea
+    from: "@then"
+    # (cue counts restart at each shot start)
+    mood: storm
+    cam: {z: [1.0, 1.1], y: [1000, 1040]}
+    chars: {ark: [540, 1640, 0.72]}
+    do: [ark float start end amp=16 roll=4]
+    fx: [rain start, waves start y=1640 color=#2f6fa3 amp=18]
+    stickers: ['"40 DAYS" @40 @40#2-0.05 x=330 y=640 style=blue size=96 rot=-5', '"40 NIGHTS" @40#2 @the#2-0.1 x=700 y=760 style=cream size=88 rot=4']
+  - id: safe
+    scene: storm_sea
+    from: "@the#2"
+    mood: storm
+    cam: {z: [1.45, 1.6], x: [540, 540], y: [1320, 1290]}
+    chars: {ark: [540, 1650, 0.72]}
+    do: [ark float start end amp=14 roll=3]
+    fx: [rain start, waves start y=1650 color=#2f6fa3 amp=16]
+    stickers: ['"SAFE AND DRY" @safe @at-0.1 x=540 y=980 style=gold size=88 rot=-3']
+  # 8. the dove
+  - id: dove
+    scene: calm_sea
+    from: "@at"
+    cam: {z: [1.0, 1.04], y: [980, 960]}
+    chars: {ark: [680, 1560, 0.6], dove: [680, 1250, 1.1, -1]}
+    do: [ark float start end amp=6 roll=1.2, dove flap @dove-0.2 end, dove move @dove-0.2 @once x=900 y=1000, dove move @once @twice x=700 y=1180, dove move @twice @what x=1000 y=900]
+    stickers: ['"ONCE..." @once @twice-0.1 x=300 y=700 style=cream size=80 rot=-4', '"TWICE!" @twice @what-0.1 x=700 y=760 style=gold size=84 rot=4']
+    sfx: [whoosh @dove -8, whoosh @twice -8]
+  - id: leaf
+    scene: calm_sea
+    from: "@an"
+    cam: {z: [1.3, 1.38], y: [1150, 1120]}
+    chars: {doveL: [1200, 1100, 1.6]}
+    do: [doveL flap start end, doveL move start @olive.e x=600 y=1180 e=out]
+    fx: [sparkle @olive x=520 y=1090]
+    stickers: ['"AN OLIVE LEAF!" @olive @the-0.1 x=540 y=700 style=gold size=88 rot=-3', '"THE LAND WAS DRYING" @land @everyone-0.1 x=540 y=1360 style=blue size=60 rot=2']
+    sfx: [syn_sparkle @olive -6]
+  # 9. out of the ark, thanks, the promise
+  - id: out
+    scene: mountain
+    from: "@everyone"
+    cam: {z: [1.05, 1.12], x: [560, 540], y: [1080, 1060]}
+    chars: {ark: [680, 1450, 0.62], noah: [240, 1760, 0.7], wife: [400, 1780, 0.66], shem: [560, 1770, 0.66], shemw: [720, 1790, 0.62], eleA: [930, 1740, 0.5]}
+    do: [noah walk start @noah style=happy, noah move start @noah x=300, noah pray @thanked end, wife pray @thanked end, shem cheer start @thanked, shemw happy start end]
+    stickers: ['"THANK YOU, GOD!" @thanked @god#2-0.1 x=540 y=700 style=gold size=80 rot=-3']
+  - id: promise
+    scene: mountain
+    from: "@god#2"
+    cam: {z: [1.25, 1.3], y: [1280, 1260]}
+    chars: {noah: [540, 1880, 1.5]}
+    do: [noah look start end y=-10, noah raise @never end arm=A]
+    stickers: ['"NEVER AGAIN" @never @god#2-0.1 x=540 y=640 style=red size=96 rot=-4']
+  - id: bow
+    scene: mountain
+    from: "@god#2"
+    cam: {z: [1.0, 1.06], y: [980, 940]}
+    chars: {ark: [700, 1450, 0.55], noah: [300, 1760, 0.7], wife: [460, 1780, 0.66], shem: [620, 1770, 0.66], shemw: [780, 1790, 0.62]}
+    do: [noah look start end y=-10, wife look start end y=-10, shem look start end y=-10, shemw look start end y=-10, noah point @bow end arm=A, shemw cheer @bow @bow+1.4]
+    fx: [rainbow @bow x=540 y=1360 r=560 d=2.2, sparkle @cloud x=540 y=820]
+    stickers: ['"GENESIS 9:13" @i @covenant-0.2 x=540 y=420 style=cream size=52 rot=0']
+    sfx: [syn_sparkle @bow -4]
+  # 10. you
+  - id: every
+    scene: meadow
+    from: "@every"
+    cam: {z: [1.0, 1.08], y: [980, 950]}
+    chars: {kid: [380, 1780, 1.05], mom: [720, 1760, 1.15, -1]}
+    do: [kid look start end y=-10 x=-4, mom look start end y=-10, kid point @rainbow end arm=A]
+    fx: [rainbow start x=540 y=1300 r=600 d=1.4]
+    stickers: ['"GOD KEEPS HIS PROMISES" @god @next-0.1 x=540 y=600 style=gold size=66 rot=-3']
+  - id: ending
+    scene: meadow
+    from: "@next"
+    cam: {z: [1.12, 1.18], y: [1260, 1240]}
+    chars: {kid: [300, 1760, 1.05], mom: [580, 1760, 1.15, -1]}
+    do: [kid cheer @thank @god.e+0.6, mom happy start end, kid wave @god.e+0.6 end arm=B]
+    fx: [rainbow start x=540 y=1300 r=600 d=0.8]
+    end: {big: "SAY: THANK YOU, GOD!", pill: "SEND THIS TO A FRIEND WHO LOVES RAINBOWS", from: "@and", y: 700}

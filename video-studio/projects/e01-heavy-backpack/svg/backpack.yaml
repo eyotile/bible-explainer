@@ -1,0 +1,104 @@
+title: "Jesus and me #1 - The heavy backpack"
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 36.0}
+caption_style: story
+emph: [heavy, everything, bother, reason, hands, light, alone, rest]
+music:
+  volume: 0.11
+  synth: ["0 tears 0.7", "10.2 sad 0.75", "22.4 promise 0.95", "30.9 end 0.85"]
+tail: 3.6
+keep_stickers: ["MATTHEW 11:28"]
+outro: {comment: "What are you carrying right now? Type one word. We'll pray over it."}
+meta: {outcome: "you don't have to carry your worries alone; Jesus asks for them", setting: "a city street at dusk, then golden light", hook: "a tired young woman under a huge backpack: I'm fine. I've got it."}
+log:
+  scripture: "Matthew 11:28 (KJV), spoken by Jesus and shown as the last caption; the dialogue is a parable-style picture, not a Bible scene"
+  angle: "the burden is visible: a backpack with worry tags (exams, rent, mom, what if); she refuses help because she doesn't want to bother him"
+  edits: "two voices (George for Jesus, Sarah for Leah); storybook style; 3-second silent beat where the pack changes hands; music lifts there"
+  cta: "soft, value first: read Matthew 11 today, 4 minutes"
+cast:
+  leahP: {preset: leah, style: storybook, backpack: true, tags: [EXAMS, RENT, MOM, "WHAT IF?"]}
+  leah: {preset: leah, style: storybook}
+  jesus: {preset: jesus, style: storybook}
+  jesusP: {preset: jesus, style: storybook, backpack: shoulder, tags: [EXAMS, RENT, MOM, "WHAT IF?"]}
+shots:
+  - id: fine
+    scene: city_dusk
+    cut: hard
+    cam: {z: [1.12, 1.2], y: [1250, 1230]}
+    chars: {leahP: [300, 1880, 1.55]}
+    do: [leahP walk 0 2.9 style=tired, leahP move 0 2.9 x=500 e=lin, leahP lean 0 2.9 deg=7, leahP talk 1.0 2.3]
+    sfx: [whoosh start -14]
+  - id: heavy
+    scene: city_dusk
+    from: 2.75
+    cam: {z: [1.0, 1.04], y: [1180, 1170]}
+    chars: {leahP: [330, 1840, 1.45], jesus: [790, 1840, 1.45, -1]}
+    do: [leahP lean 2.75 4.3 deg=7, jesus talk 2.95 3.7, jesus look 2.75 4.3 x=-6, leahP look 3.0 4.3 x=6]
+  - id: list
+    scene: city_dusk
+    from: 4.2
+    cam: {z: [1.0, 1.06], y: [1100, 1080]}
+    chars: {leahP: [540, 2180, 2.25]}
+    do: [leahP sad 4.3 8.5, leahP talk 4.35 7.8, leahP lean 4.2 8.5 deg=5, leahP look 4.2 8.5 x=-5 y=4]
+  - id: carry
+    scene: city_dusk
+    from: 8.5
+    cam: {z: [1.0, 1.05], y: [1100, 1090]}
+    chars: {jesus: [540, 2180, 2.25, -1]}
+    do: [jesus talk 8.67 9.5, jesus point 8.7 10.1 arm=B, jesus look 8.5 10.1 x=-5]
+  - id: bother
+    scene: city_dusk
+    from: 10.1
+    cam: {z: [1.0, 1.06], y: [1100, 1080]}
+    chars: {leahP: [540, 2180, 2.25]}
+    do: [leahP talk 10.25 12.7, leahP look 10.1 13.3 x=-9 y=3, leahP sad 11.3 13.3]
+  - id: reason
+    scene: city_dusk
+    from: 13.3
+    mood: golden
+    cam: {z: [1.0, 1.08], y: [1100, 1060]}
+    chars: {jesus: [540, 2180, 2.25, -1]}
+    do: [jesus talk 13.47 15.9, jesus happy 13.4 16.6, jesus nod 14.6 15.9]
+    fx: [motes 13.3 16.6 x=540 y=1000 n=10 color=#fff3b0]
+  - id: letgo
+    scene: city_dusk
+    from: 16.6
+    cam: {z: [1.0, 1.08], y: [1100, 1080]}
+    chars: {leahP: [540, 2180, 2.25]}
+    do: [leahP talk 16.77 19.6, leahP sad 16.6 20.2, leahP shiver 18.2 19.6, leahP look 16.6 20.2 x=5 y=3]
+  - id: hands
+    scene: city_dusk
+    from: 20.2
+    mood: golden
+    cam: {z: [1.0, 1.06], y: [1100, 1080]}
+    chars: {jesus: [540, 2180, 2.25, -1]}
+    do: [jesus talk 20.39 22.1, jesus welcome 20.5 22.4, jesus happy 20.2 22.4]
+  - id: lift
+    scene: city_dusk
+    from: 22.3
+    cam: {z: [1.0, 1.12], y: [1180, 1150]}
+    chars: {leahP: [360, 1840, 1.45], jesus: [740, 1840, 1.45, -1]}
+    do: [leahP lean 22.3 23.6 deg=9, leahP look 22.3 23.9 x=6, jesus point 22.4 23.9 arm=B, jesus happy 22.3 23.9]
+  - id: light
+    scene: city_gold
+    from: 23.9
+    cut: hard
+    cam: {z: [1.12, 1.0], y: [1150, 1180]}
+    chars: {leah: [360, 1840, 1.45], jesusP: [740, 1840, 1.45]}
+    do: [leah happy 23.9 27.4, leah look 24.0 27.4 x=7 y=-2, leah talk 25.27 26.9, jesusP happy 23.9 27.4]
+    fx: [motes 23.9 27.4 x=540 y=900 n=16 color=#fff3b0, rays 23.9 27.4 x=760 y=700]
+    sfx: [syn_sparkle start -10]
+  - id: alone
+    scene: city_gold
+    from: 27.4
+    cam: {z: [1.0, 1.06], y: [1100, 1070]}
+    chars: {jesusP: [540, 2180, 2.25]}
+    do: [jesusP talk 27.61 29.6, jesusP happy 27.4 30.9, jesusP nod 29.6 30.6]
+  - id: rest
+    scene: city_gold
+    from: 30.9
+    cam: {z: [1.05, 1.0], y: [1200, 1220]}
+    chars: {leah: [180, 1860, 1.3], jesusP: [460, 1860, 1.3]}
+    do: [leah walk 30.9 end, leah move 30.9 end x=560 e=lin, jesusP walk 30.9 end, jesusP move 30.9 end x=840 e=lin, jesusP talk 31.15 35.7]
+    fx: [motes 30.9 end x=540 y=900 n=16 color=#fff3b0]
+    stickers: ['"MATTHEW 11:28" 31.0 35.9 x=540 y=520 style=cream size=46 rot=0']

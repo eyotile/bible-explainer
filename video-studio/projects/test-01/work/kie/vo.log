@@ -1,0 +1,2 @@
+vo: task a48ad86c77fdbed1bc01a5804ad931b4
+{"at": "2026-12-12T18:31:42", "name": "vo", "model": "elevenlabs/text-to-speech-v4", "task": "a48ad86c77fdbed1bc01a5804ad931b4", "state": "success", "credits": 1.46, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/a48ad86c77fdbed1bc01a5804ad931b4.mp3", "file": "assets/gen/vo.mp3"}

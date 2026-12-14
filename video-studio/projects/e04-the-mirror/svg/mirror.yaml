@@ -1,0 +1,102 @@
+title: "Jesus and me #4 - The mirror"
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 47.8}
+caption_style: story
+emph: [them, enough, beautiful, sick, laugh, hide, photos, rate, purpose, detail, mistakes, fearfully, wonderfully]
+music: {volume: 0.11, synth: ["0 sad 0.7", "15.3 tears 0.8", "32.0 promise 0.9", "44.0 end 0.85"]}
+tail: 3.9
+keep_stickers: ["♡ 2 LIKES", "PSALM 139:14"]
+outro: {comment: "Type one word God would use to describe you."}
+meta: {outcome: "your worth isn't your photos: God made you on purpose", setting: "a teen's bedroom at night with a tall mirror, then morning light", hook: "scrolling perfect faces, then her own photo with 2 likes"}
+log:
+  scripture: "Psalm 139:14 (KJV), spoken by Jesus at the end"
+  angle: "comparison and self-worth; he sees the hidden kindness and the laugh she hides; made before anyone could rate you"
+  edits: "two voices (George / Jessica); storybook style; Jesus with a soft glow beside the mirror; silent beat where she puts the phone down; comment ending, no brand, no link"
+cast:
+  mayaPh: {preset: maya, style: storybook, items: {B: phone}}
+  maya: {preset: maya, style: storybook}
+  jesus: {preset: jesus, style: storybook, glow: true}
+  jesusC: {preset: jesus, style: storybook}
+  mirror: {prop: mirror}
+shots:
+  - id: scroll
+    scene: bedroom_mirror
+    cut: hard
+    cam: {z: [1.0, 1.06], y: [1100, 1080]}
+    chars: {mayaPh: [540, 2180, 2.25]}
+    do: [mayaPh phone 0 5.4, mayaPh talk 3.4 4.5, mayaPh sad 3.0 5.4]
+    stickers: ['"♡ 2 LIKES" 0.4 5.2 x=540 y=520 style=cream size=46 rot=0']
+  - id: much
+    scene: bedroom_mirror
+    from: 5.4
+    cam: {z: [1.0, 1.05], y: [1180, 1170]}
+    chars: {mirror: [760, 1860, 1.2], maya: [420, 1860, 1.45]}
+    do: [maya talk 6.0 8.4, maya sad 5.4 9.4, maya look 5.4 9.4 x=6]
+  - id: see
+    scene: bedroom_mirror
+    from: 9.4
+    cam: {z: [1.0, 1.05], y: [1180, 1170]}
+    chars: {mirror: [760, 1860, 1.2], jesus: [760, 1860, 1.45, -1], maya: [380, 1860, 1.45]}
+    do: [jesus talk 9.78 11.0, jesus happy 9.4 11.6, maya look 9.4 11.6 x=7]
+    fx: [motes 9.4 11.6 x=760 y=1100 n=10 color=#fff3b0]
+  - id: beautiful
+    scene: bedroom_mirror
+    from: 11.6
+    cam: {z: [1.0, 1.05], y: [1100, 1080]}
+    chars: {maya: [540, 2180, 2.25]}
+    do: [maya talk 11.96 14.85, maya look 11.6 15.4 x=-6, maya sad 13.0 15.4]
+  - id: girl
+    scene: bedroom_mirror
+    from: 15.4
+    cam: {z: [1.0, 1.08], y: [1100, 1060]}
+    chars: {jesusC: [540, 2180, 2.25, -1]}
+    do: [jesusC talk 15.78 19.25, jesusC happy 15.4 19.9]
+  - id: laugh
+    scene: bedroom_mirror
+    from: 19.9
+    cam: {z: [1.0, 1.1], y: [1180, 1150]}
+    chars: {mirror: [760, 1860, 1.2], jesus: [760, 1860, 1.45, -1], maya: [380, 1860, 1.45]}
+    do: [jesus talk 20.28 23.6, jesus happy 19.9 24.4, maya look 19.9 24.4 x=7, maya happy 22.4 23.4]
+  - id: photos
+    scene: bedroom_mirror
+    from: 24.4
+    cam: {z: [1.0, 1.05], y: [1100, 1080]}
+    chars: {mayaPh: [540, 2180, 2.25]}
+    do: [mayaPh phone 24.4 26.6, mayaPh talk 24.74 26.1, mayaPh sad 24.4 26.6]
+  - id: rate
+    scene: bedroom_mirror
+    from: 26.6
+    mood: lamp
+    cam: {z: [1.0, 1.08], y: [1100, 1060]}
+    chars: {jesusC: [540, 2180, 2.25, -1]}
+    do: [jesusC talk 27.0 31.4, jesusC happy 26.6 32.2, jesusC nod 29.5 30.4]
+  - id: purpose
+    scene: bedroom_mirror
+    from: 32.2
+    cam: {z: [1.0, 1.06], y: [1100, 1080]}
+    chars: {maya: [540, 2180, 2.25]}
+    do: [maya talk 32.64 37.0, maya look 32.2 37.6 x=-5 y=-4, maya happy 35.0 37.6]
+  - id: detail
+    scene: bedroom_mirror
+    from: 37.6
+    mood: lamp
+    cam: {z: [1.0, 1.08], y: [1100, 1060]}
+    chars: {jesusC: [540, 2180, 2.25, -1]}
+    do: [jesusC talk 37.96 40.55, jesusC happy 37.6 41.0, jesusC nod 39.3 40.2]
+  - id: down
+    scene: bedroom_morning
+    from: 41.0
+    cut: hard
+    cam: {z: [1.08, 1.0], y: [1180, 1190]}
+    chars: {mirror: [760, 1860, 1.2], maya: [420, 1860, 1.45]}
+    do: [maya happy 41.0 44.0, maya look 41.0 44.0 x=6]
+    fx: [motes 41.0 44.0 x=540 y=900 n=14 color=#fff3b0]
+    sfx: [syn_sparkle start -10]
+  - id: made
+    scene: bedroom_morning
+    from: 44.0
+    cam: {z: [1.05, 1.0], y: [1180, 1200]}
+    chars: {mirror: [760, 1860, 1.2], jesus: [760, 1860, 1.45, -1], maya: [380, 1860, 1.45]}
+    do: [jesus talk 44.28 47.5, jesus happy 44.0 end, maya happy 44.0 end, maya look 44.0 end x=7]
+    fx: [motes 44.0 end x=540 y=900 n=14 color=#fff3b0]
+    stickers: ['"PSALM 139:14" 44.3 47.6 x=540 y=520 style=cream size=46 rot=0']

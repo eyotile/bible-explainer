@@ -1,0 +1,30 @@
+.DS_Store
+__pycache__/
+node_modules/
+.hyperframes/
+.qa/
+
+# rea-video breakdowns (contain frames of reference videos; research only) and its venv
+research/breakdowns/
+tools/rea/.venv/
+
+# raw source footage and old exports
+video-studio/projects/*/raw/
+video-studio/projects/*/out/
+
+# render intermediates are rebuilt by `story.py build/render`; keep only the finished post video and the QA notes
+video-studio/projects/*/svg/build*/*
+!video-studio/projects/*/svg/build*/*_post.mp4
+!video-studio/projects/*/svg/build*/qa_report.md
+!video-studio/projects/*/svg/build*/authoring_log.md
+!video-studio/projects/*/svg/build*/episode.json
+!video-studio/projects/*/svg/build*/preview_sheet.jpg
+*_master.mp4
+*_draft.mp4
+
+# other video files stay out unless they are a finished post (above); voice recordings (.wav/.mp3) ARE kept: they cost credits
+*.mp4
+!*_post.mp4
+
+# frames from other creators' videos: study only, never published
+research/refs/

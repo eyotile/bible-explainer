@@ -1,0 +1,9 @@
+{
+ "prompt": "Use the reference image ONLY for the art style: copy its exact flat 2D vector cartoon style, line weight, clean dark-brown outlines, soft flat colours, face style, proportions and lighting. Draw a NEW subject (not Jesus): a gentle grey-brown donkey with big friendly eyes, a soft smile, long ears, a red-and-cream woven blanket on its back, standing, side view facing left, full body. Whole subject visible with space around it, plain white background. Respectful, family-friendly. No text, no logo, no watermark.",
+ "input_urls": [
+  "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000795c81f6adf9ac380f2e3ad0.png"
+ ],
+ "aspect_ratio": "3:2",
+ "resolution": "1K",
+ "background": "opaque"
+}

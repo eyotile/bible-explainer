@@ -1,0 +1,26 @@
+{
+ "id": "twelve",
+ "title": "Story Time #2 - Jesus at twelve (New Year)",
+ "series": "story_time",
+ "scenes": [
+  "desert",
+  "home_newyear",
+  "jerusalem",
+  "meadow",
+  "temple"
+ ],
+ "moods": [
+  "dusk",
+  "glory",
+  "golden",
+  "midday",
+  "night"
+ ],
+ "verse": null,
+ "outcome": "Jesus grew in wisdom and favour: a New Year plan to grow",
+ "setting": "Jerusalem streets, the road home, the temple, a New Year's Eve home",
+ "hook": "danger-first: twelve-year-old Jesus missing for three days",
+ "asks": 1,
+ "dur": 66.2,
+ "shots": 18
+}

@@ -1,0 +1,631 @@
+{
+ "query": "gentle hopeful acoustic children story",
+ "type": "music",
+ "searched": "2026-12-12T20:41:21Z",
+ "results": [
+  {
+   "provider": "incompetech",
+   "id": "Groove Grove",
+   "title": "Groove Grove - Kevin MacLeod",
+   "kind": "music",
+   "duration": null,
+   "page_url": "https://incompetech.com/music/royalty-free/music.html",
+   "author": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution_required": true,
+   "bpm": 70.0,
+   "vocal": false,
+   "tags": "Calming, Grooving, Mysterious, Relaxed, 11, Percussion, Electric Piano, Synth",
+   "credit_line": "\"Groove Grove\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+   "files": [
+    [
+     1,
+     1,
+     "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Groove%20Grove.mp3"
+    ]
+   ],
+   "width": null,
+   "height": null,
+   "n": 1
+  },
+  {
+   "provider": "incompetech",
+   "id": "Rains Will Fall",
+   "title": "Rains Will Fall - Kevin MacLeod",
+   "kind": "music",
+   "duration": null,
+   "page_url": "https://incompetech.com/music/royalty-free/music.html",
+   "author": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution_required": true,
+   "bpm": 85.0,
+   "vocal": false,
+   "tags": "Calming, Somber, Uplifting, 24, Piano, Drum Kit, Strings",
+   "credit_line": "\"Rains Will Fall\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+   "files": [
+    [
+     1,
+     1,
+     "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Rains%20Will%20Fall.mp3"
+    ]
+   ],
+   "width": null,
+   "height": null,
+   "n": 2
+  },
+  {
+   "provider": "incompetech",
+   "id": "That Zen Moment",
+   "title": "That Zen Moment - Kevin MacLeod",
+   "kind": "music",
+   "duration": null,
+   "page_url": "https://incompetech.com/music/royalty-free/music.html",
+   "author": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution_required": true,
+   "bpm": null,
+   "vocal": false,
+   "tags": "Calming, Mystical, Relaxed, 25, Strings, Bowl Drum",
+   "credit_line": "\"That Zen Moment\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+   "files": [
+    [
+     1,
+     1,
+     "https://incompetech.com/music/royalty-free/mp3-royaltyfree/That%20Zen%20Moment.mp3"
+    ]
+   ],
+   "width": null,
+   "height": null,
+   "n": 3
+  },
+  {
+   "provider": "incompetech",
+   "id": "SCP-x7x (6th Floor)",
+   "title": "SCP-x7x (6th Floor) - Kevin MacLeod",
+   "kind": "music",
+   "duration": null,
+   "page_url": "https://incompetech.com/music/royalty-free/music.html",
+   "author": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution_required": true,
+   "bpm": 124.0,
+   "vocal": false,
+   "tags": "Dark, Mysterious, 10, Piano",
+   "credit_line": "\"SCP-x7x (6th Floor)\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+   "files": [
+    [
+     1,
+     1,
+     "https://incompetech.com/music/royalty-free/mp3-royaltyfree/SCP-x7x.mp3"
+    ]
+   ],
+   "width": null,
+   "height": null,
+   "n": 4
+  },
+  {
+   "provider": "incompetech",
+   "id": "SCP-x6x (Hopes)",
+   "title": "SCP-x6x (Hopes) - Kevin MacLeod",
+   "kind": "music",
+   "duration": null,
+   "page_url": "https://incompetech.com/music/royalty-free/music.html",
+   "author": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution_required": true,
+   "bpm": 66.0,
+   "vocal": false,
+   "tags": "Dark, Mysterious, Somber, 10, Piano, Cello",
+   "credit_line": "\"SCP-x6x (Hopes)\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+   "files": [
+    [
+     1,
+     1,
+     "https://incompetech.com/music/royalty-free/mp3-royaltyfree/SCP-x6x.mp3"
+    ]
+   ],
+   "width": null,
+   "height": null,
+   "n": 5
+  },
+  {
+   "provider": "incompetech",
+   "id": "SCP-x5x (Outer Thoughts)",
+   "title": "SCP-x5x (Outer Thoughts) - Kevin MacLeod",
+   "kind": "music",
+   "duration": null,
+   "page_url": "https://incompetech.com/music/royalty-free/music.html",
+   "author": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution_required": true,
+   "bpm": 102.0,
+   "vocal": false,
+   "tags": "Dark, Mysterious, Somber, 10, Piano",
+   "credit_line": "\"SCP-x5x (Outer Thoughts)\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+   "files": [
+    [
+     1,
+     1,
+     "https://incompetech.com/music/royalty-free/mp3-royaltyfree/SCP-x5x.mp3"
+    ]
+   ],
+   "width": null,
+   "height": null,
+   "n": 6
+  },
+  {
+   "provider": "incompetech",
+   "id": "Sincerely",
+   "title": "Sincerely - Kevin MacLeod",
+   "kind": "music",
+   "duration": null,
+   "page_url": "https://incompetech.com/music/royalty-free/music.html",
+   "author": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution_required": true,
+   "bpm": 72.0,
+   "vocal": false,
+   "tags": "Calming, Grooving, Relaxed, 5, Synths, Percussion",
+   "credit_line": "\"Sincerely\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+   "files": [
+    [
+     1,
+     1,
+     "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sincerely.mp3"
+    ]
+   ],
+   "width": null,
+   "height": null,
+   "n": 7
+  },
+  {
+   "provider": "incompetech",
+   "id": "Tyrant",
+   "title": "Tyrant - Kevin MacLeod",
+   "kind": "music",
+   "duration": null,
+   "page_url": "https://incompetech.com/music/royalty-free/music.html",
+   "author": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution_required": true,
+   "bpm": 72.0,
+   "vocal": false,
+   "tags": "Dark, Driving, Calming, 7, Synths, Percussion",
+   "credit_line": "\"Tyrant\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+   "files": [
+    [
+     1,
+     1,
+     "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Tyrant.mp3"
+    ]
+   ],
+   "width": null,
+   "height": null,
+   "n": 8
+  },
+  {
+   "provider": "incompetech",
+   "id": "The Sky of our Ancestors",
+   "title": "The Sky of our Ancestors - Kevin MacLeod",
+   "kind": "music",
+   "duration": null,
+   "page_url": "https://incompetech.com/music/royalty-free/music.html",
+   "author": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution_required": true,
+   "bpm": 54.0,
+   "vocal": false,
+   "tags": "Calming, Grooving, Mystical, 25, Drums, Flute",
+   "credit_line": "\"The Sky of our Ancestors\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+   "files": [
+    [
+     1,
+     1,
+     "https://incompetech.com/music/royalty-free/mp3-royaltyfree/The%20Sky%20of%20our%20Ancestors.mp3"
+    ]
+   ],
+   "width": null,
+   "height": null,
+   "n": 9
+  },
+  {
+   "provider": "incompetech",
+   "id": "Shadowlands 7 - Codex",
+   "title": "Shadowlands 7 - Codex - Kevin MacLeod",
+   "kind": "music",
+   "duration": null,
+   "page_url": "https://incompetech.com/music/royalty-free/music.html",
+   "author": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution_required": true,
+   "bpm": null,
+   "vocal": false,
+   "tags": "Eerie, Intense, Unnerving, 10, Basses, Cellos, Violins, Violas, Percussion",
+   "credit_line": "\"Shadowlands 7 - Codex\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+   "files": [
+    [
+     1,
+     1,
+     "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Shadowlands%207%20-%20Codex.mp3"
+    ]
+   ],
+   "width": null,
+   "height": null,
+   "n": 10
+  },
+  {
+   "provider": "incompetech",
+   "id": "Rainbows",
+   "title": "Rainbows - Kevin MacLeod",
+   "kind": "music",
+   "duration": null,
+   "page_url": "https://incompetech.com/music/royalty-free/music.html",
+   "author": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution_required": true,
+   "bpm": 110.0,
+   "vocal": false,
+   "tags": "Bright, Calming, Grooving, 22, Marimba, Ukulele, Cello, Drums, Percussion",
+   "credit_line": "\"Rainbows\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+   "files": [
+    [
+     1,
+     1,
+     "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Rainbows.mp3"
+    ]
+   ],
+   "width": null,
+   "height": null,
+   "n": 11
+  },
+  {
+   "provider": "incompetech",
+   "id": "Heavy Heart",
+   "title": "Heavy Heart - Kevin MacLeod",
+   "kind": "music",
+   "duration": null,
+   "page_url": "https://incompetech.com/music/royalty-free/music.html",
+   "author": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution_required": true,
+   "bpm": 110.0,
+   "vocal": false,
+   "tags": "Dark, Somber, Mystical, 5, Lute, Cellos, Basses, Pennywhistle",
+   "credit_line": "\"Heavy Heart\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+   "files": [
+    [
+     1,
+     1,
+     "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Heavy%20Heart.mp3"
+    ]
+   ],
+   "width": null,
+   "height": null,
+   "n": 12
+  },
+  {
+   "provider": "incompetech",
+   "id": "The Lift",
+   "title": "The Lift - Kevin MacLeod",
+   "kind": "music",
+   "duration": null,
+   "page_url": "https://incompetech.com/music/royalty-free/music.html",
+   "author": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution_required": true,
+   "bpm": 133.0,
+   "vocal": false,
+   "tags": "Driving, Suspenseful, 7, Synths, Percussion",
+   "credit_line": "\"The Lift\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+   "files": [
+    [
+     1,
+     1,
+     "https://incompetech.com/music/royalty-free/mp3-royaltyfree/The%20Lift.mp3"
+    ]
+   ],
+   "width": null,
+   "height": null,
+   "n": 13
+  },
+  {
+   "provider": "incompetech",
+   "id": "Meatball Parade",
+   "title": "Meatball Parade - Kevin MacLeod",
+   "kind": "music",
+   "duration": null,
+   "page_url": "https://incompetech.com/music/royalty-free/music.html",
+   "author": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution_required": true,
+   "bpm": 150.0,
+   "vocal": false,
+   "tags": "Humorous, Bright, Bouncy, 24, Drums, Bass, Ukulele, Trumpet, Trombone",
+   "credit_line": "\"Meatball Parade\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+   "files": [
+    [
+     1,
+     1,
+     "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Meatball%20Parade.mp3"
+    ]
+   ],
+   "width": null,
+   "height": null,
+   "n": 14
+  },
+  {
+   "provider": "incompetech",
+   "id": "Come Play with Me",
+   "title": "Come Play with Me - Kevin MacLeod",
+   "kind": "music",
+   "duration": null,
+   "page_url": "https://incompetech.com/music/royalty-free/music.html",
+   "author": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution_required": true,
+   "bpm": 93.0,
+   "vocal": false,
+   "tags": "Dark, Eerie, Unnerving, 10, Voice, Flute, Alto Flute, Clarinet, Basses, Cellos, Glockenspiel",
+   "credit_line": "\"Come Play with Me\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+   "files": [
+    [
+     1,
+     1,
+     "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Come%20Play%20with%20Me.mp3"
+    ]
+   ],
+   "width": null,
+   "height": null,
+   "n": 15
+  },
+  {
+   "provider": "incompetech",
+   "id": "Rollin at 5",
+   "title": "Rollin at 5 - Kevin MacLeod",
+   "kind": "music",
+   "duration": null,
+   "page_url": "https://incompetech.com/music/royalty-free/music.html",
+   "author": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution_required": true,
+   "bpm": 210.0,
+   "vocal": false,
+   "tags": "Bouncy, Driving, Grooving, 11, Bass, Piano, Drums, Trumpet, Trombone",
+   "credit_line": "\"Rollin at 5\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+   "files": [
+    [
+     1,
+     1,
+     "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Rollin%20at%205.mp3"
+    ]
+   ],
+   "width": null,
+   "height": null,
+   "n": 16
+  },
+  {
+   "provider": "incompetech",
+   "id": "Ghost Story",
+   "title": "Ghost Story - Kevin MacLeod",
+   "kind": "music",
+   "duration": null,
+   "page_url": "https://incompetech.com/music/royalty-free/music.html",
+   "author": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution_required": true,
+   "bpm": null,
+   "vocal": false,
+   "tags": "Calming, Mysterious, Relaxed, 10, Vibraphone, Waterphone, Piano, Percussion",
+   "credit_line": "\"Ghost Story\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+   "files": [
+    [
+     1,
+     1,
+     "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ghost%20Story.mp3"
+    ]
+   ],
+   "width": null,
+   "height": null,
+   "n": 17
+  },
+  {
+   "provider": "incompetech",
+   "id": "Got Funk",
+   "title": "Got Funk - Kevin MacLeod",
+   "kind": "music",
+   "duration": null,
+   "page_url": "https://incompetech.com/music/royalty-free/music.html",
+   "author": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution_required": true,
+   "bpm": 98.0,
+   "vocal": false,
+   "tags": "Bouncy, Bright, Driving, Grooving, 8, Bass, Drum Kit, Piano, Horns, Percussion",
+   "credit_line": "\"Got Funk\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+   "files": [
+    [
+     1,
+     1,
+     "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Got%20Funk.mp3"
+    ]
+   ],
+   "width": null,
+   "height": null,
+   "n": 18
+  },
+  {
+   "provider": "incompetech",
+   "id": "Promises to Keep",
+   "title": "Promises to Keep - Kevin MacLeod",
+   "kind": "music",
+   "duration": null,
+   "page_url": "https://incompetech.com/music/royalty-free/music.html",
+   "author": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution_required": true,
+   "bpm": null,
+   "vocal": false,
+   "tags": "Calming, Somber, Uplifting, 5, Piano",
+   "credit_line": "\"Promises to Keep\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+   "files": [
+    [
+     1,
+     1,
+     "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Promises%20to%20Keep.mp3"
+    ]
+   ],
+   "width": null,
+   "height": null,
+   "n": 19
+  },
+  {
+   "provider": "incompetech",
+   "id": "No Frills Cumbia",
+   "title": "No Frills Cumbia - Kevin MacLeod",
+   "kind": "music",
+   "duration": null,
+   "page_url": "https://incompetech.com/music/royalty-free/music.html",
+   "author": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution_required": true,
+   "bpm": 96.0,
+   "vocal": false,
+   "tags": "Driving, Intense, Bouncy, 12, Drum Kit, Bass, Acoustic Guitar, Piano, Organ, Flute",
+   "credit_line": "\"No Frills Cumbia\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+   "files": [
+    [
+     1,
+     1,
+     "https://incompetech.com/music/royalty-free/mp3-royaltyfree/CumbiaNoFrillsFaster.mp3"
+    ]
+   ],
+   "width": null,
+   "height": null,
+   "n": 20
+  },
+  {
+   "provider": "incompetech",
+   "id": "Hero Down",
+   "title": "Hero Down - Kevin MacLeod",
+   "kind": "music",
+   "duration": null,
+   "page_url": "https://incompetech.com/music/royalty-free/music.html",
+   "author": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution_required": true,
+   "bpm": 110.0,
+   "vocal": false,
+   "tags": "Epic, Intense, Somber, 22, Strings, French Horn, Trombones, Percussion, Flute",
+   "credit_line": "\"Hero Down\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+   "files": [
+    [
+     1,
+     1,
+     "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Hero%20Down.mp3"
+    ]
+   ],
+   "width": null,
+   "height": null,
+   "n": 21
+  },
+  {
+   "provider": "incompetech",
+   "id": "Our Story Begins",
+   "title": "Our Story Begins - Kevin MacLeod",
+   "kind": "music",
+   "duration": null,
+   "page_url": "https://incompetech.com/music/royalty-free/music.html",
+   "author": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution_required": true,
+   "bpm": 129.0,
+   "vocal": false,
+   "tags": "Epic, Suspenseful, Uplifting, 22, Winds, Strings, Brass, Percussion, Choir",
+   "credit_line": "\"Our Story Begins\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+   "files": [
+    [
+     1,
+     1,
+     "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Our%20Story%20Begins.mp3"
+    ]
+   ],
+   "width": null,
+   "height": null,
+   "n": 22
+  },
+  {
+   "provider": "incompetech",
+   "id": "Comin Round the Mountain",
+   "title": "Comin Round the Mountain - Kevin MacLeod",
+   "kind": "music",
+   "duration": null,
+   "page_url": "https://incompetech.com/music/royalty-free/music.html",
+   "author": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution_required": true,
+   "bpm": 104.0,
+   "vocal": false,
+   "tags": "Bouncy, Bright, Grooving, Uplifting, 5, Guitar, Bass, Drum Kit, Synths",
+   "credit_line": "\"Comin Round the Mountain\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+   "files": [
+    [
+     1,
+     1,
+     "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Comin%20Round%20the%20Mountain.mp3"
+    ]
+   ],
+   "width": null,
+   "height": null,
+   "n": 23
+  },
+  {
+   "provider": "incompetech",
+   "id": "Covert Affair",
+   "title": "Covert Affair - Kevin MacLeod",
+   "kind": "music",
+   "duration": null,
+   "page_url": "https://incompetech.com/music/royalty-free/music.html",
+   "author": "Kevin MacLeod",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution_required": true,
+   "bpm": 68.0,
+   "vocal": false,
+   "tags": "Bouncy, Suspenseful, 11, Bass, Electric Piano, Drum Kit, Trumpet",
+   "credit_line": "\"Covert Affair\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+   "files": [
+    [
+     1,
+     1,
+     "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Covert%20Affair.mp3"
+    ]
+   ],
+   "width": null,
+   "height": null,
+   "n": 24
+  }
+ ]
+}

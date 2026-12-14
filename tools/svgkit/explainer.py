@@ -1,0 +1,173 @@
+"""Explainer motion for teaching videos: text that types on, slams, grows or reveals word by word with the narrator, icon
+pop-ins with labels, a draining counter, a map line that draws, and a grey "freeze" look on the picture.
+
+A story file lists them under `callouts:` (times are cues like "@ran", "@ran.e+0.4" or seconds):
+  - {fx: slam,  text: "= I WISH YOU WERE DEAD", from: "@wish", to: "@and", y: 560, size: 86, color: red}
+  - {fx: type,  text: "the detail most people miss", from: 1.0, to: 7.5, y: 760}
+  - {fx: words, text: "...", from: "@when", to: "@him#3.e"}         # each word lights as it is spoken
+  - {fx: grow,  text: "RAN", from: "@ran", to: 64, y: 700, size: 220}
+  - {fx: fade,  text: "HE TOOK THE SHAME", from: ..., to: ..., color: gold}
+  - {fx: icons, items: [[robe, "ROBE = HONOR", "@robe"], [ring, "RING = FAMILY", "@ring"], [shoes, "SHOES = SON", "@shoes"]], to: ...}
+  - {fx: counter, from: "@spends", to: "@friends#2", start: 1000, end: 0, y: 520, label: "COINS"}
+  - {fx: map, from: "@leaves", to: "@everything", a: "HOME", b: "FAR COUNTRY"}
+  - {fx: grey, from: "@wish", to: "@and"}                             # the picture loses its colour
+Also registers extra props (pig) and scenes (scroll_dark) on import.
+"""
+import html, json
+
+COL = {"red": "#ff5a4e", "gold": "#ffcf5a", "white": "#ffffff", "blue": "#7fd3ff", "green": "#8dff8a", "cream": "#fff4dc"}
+
+CSS = """
+.xc{position:absolute;left:0;top:0;opacity:0;visibility:hidden;white-space:nowrap;text-align:center;transform-origin:50% 50%;pointer-events:none;
+  font:900 80px/1.05 'Montserrat',sans-serif;letter-spacing:.01em;color:#fff;-webkit-text-stroke:9px #1a1020;paint-order:stroke fill;
+  text-shadow:0 8px 0 #1a1020,0 14px 26px rgba(0,0,0,.4)}
+.xc.wrap{white-space:normal;width:900px}
+.xc.words span{display:inline-block;margin:0 .12em;opacity:.28}
+.xc.words{font:800 58px/1.22 'Montserrat',sans-serif;-webkit-text-stroke:7px #1a1020}
+.xc .lbl{display:block;font:900 34px/1.1 'Montserrat',sans-serif;-webkit-text-stroke:6px #1a1020;margin-top:10px;letter-spacing:.04em}
+.xic{position:absolute;left:0;top:0;opacity:0;visibility:hidden;text-align:center;width:300px}
+.xic svg{position:static;width:190px;height:190px;filter:drop-shadow(0 10px 0 rgba(26,16,32,.85))}
+.xic .lbl{display:block;font:900 34px/1.1 'Montserrat',sans-serif;color:#fff;-webkit-text-stroke:6px #1a1020;paint-order:stroke fill;margin-top:6px}
+.xmap{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0;visibility:hidden;pointer-events:none}
+.xmap svg{position:absolute;inset:0}
+"""
+
+INK = "#1a1020"
+ICONS = {
+    "robe": f'<svg viewBox="-100 -100 200 200"><path d="M-40,-80 L40,-80 L70,-40 L55,-20 L45,-38 L60,85 L-60,85 L-45,-38 L-55,-20 L-70,-40 Z" fill="#f3e6c8" stroke="{INK}" stroke-width="9" stroke-linejoin="round"/>'
+            f'<path d="M-40,-80 L0,-40 L40,-80" fill="none" stroke="{INK}" stroke-width="8"/><path d="M-50,10 L50,10" stroke="#b8423a" stroke-width="16"/></svg>',
+    "ring": f'<svg viewBox="-100 -100 200 200"><circle cx="0" cy="20" r="58" fill="none" stroke="#e8b830" stroke-width="22"/><circle cx="0" cy="20" r="58" fill="none" stroke="{INK}" stroke-width="5" opacity=".6"/>'
+            f'<path d="M-24,-40 L0,-78 L24,-40 Z" fill="#c0392b" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/></svg>',
+    "shoes": f'<svg viewBox="-100 -100 200 200"><path d="M-85,40 Q-85,0 -50,0 L-20,0 Q0,30 30,30 L60,32 Q85,36 85,58 L85,66 L-85,66 Z" fill="#8a5a2b" stroke="{INK}" stroke-width="9" stroke-linejoin="round"/>'
+             f'<path d="M-40,0 L-20,40 M-55,10 L-35,48" stroke="#5e3a1a" stroke-width="7"/></svg>',
+    "coin": f'<svg viewBox="-100 -100 200 200"><circle r="70" fill="#f4c430" stroke="{INK}" stroke-width="10"/><circle r="46" fill="none" stroke="#c8962a" stroke-width="8"/></svg>',
+    "scroll": f'<svg viewBox="-100 -100 200 200"><rect x="-70" y="-60" width="140" height="120" fill="#f6e7c4" stroke="{INK}" stroke-width="8"/>'
+              f'<rect x="-86" y="-74" width="20" height="148" rx="10" fill="#a0632e" stroke="{INK}" stroke-width="7"/><rect x="66" y="-74" width="20" height="148" rx="10" fill="#a0632e" stroke="{INK}" stroke-width="7"/>'
+              + "".join(f'<path d="M-50,{y} L50,{y}" stroke="#a08a6a" stroke-width="6"/>' for y in (-30, -6, 18, 42)) + '</svg>',
+}
+
+
+def build(S, cue):
+    """Returns (html, js_data) for every callout in the story."""
+    out, data = [], []
+    for k, c in enumerate(S.get("callouts", [])):
+        fx, cid = c["fx"], f"xc{k}"
+        t0, t1 = cue(c["from"]), cue(c.get("to", c["from"]))
+        col = COL.get(c.get("color", "white"), c.get("color", "#fff"))
+        x, y, size = c.get("x", 540), c.get("y", 620), c.get("size", 80)
+        d = {"id": cid, "fx": fx, "t0": t0, "t1": t1}
+        if fx in ("slam", "type", "grow", "fade", "stamp"):
+            txt = html.escape(c["text"])
+            lbl = f'<span class="lbl" style="color:{COL.get(c.get("label_color", "cream"))}">{html.escape(c["label"])}</span>' if c.get("label") else ""
+            body = (f'<span id="{cid}t">{txt}</span>' if fx == "type" else txt) + lbl
+            out.append(f'<div id="{cid}" class="xc{" wrap" if c.get("wrap") else ""}" style="left:{x}px;top:{y}px;font-size:{size}px;color:{col}">{body}</div>')
+            d.update({"n": len(c["text"]), "text": c["text"] if fx == "type" else None})
+        elif fx == "words":
+            ws = c["text"].split()
+            # each word lights when the narrator says it: match the transcript words inside the window
+            spoken = [w for w in cue.W if t0 - .05 <= w["s"] <= t1 + .05]
+            times = [round(spoken[min(i, len(spoken) - 1)]["s"], 3) if spoken else t0 + i * .3 for i in range(len(ws))]
+            out.append(f'<div id="{cid}" class="xc wrap words" style="left:{x}px;top:{y}px;color:{col}">'
+                       + " ".join(f'<span id="{cid}w{i}">{html.escape(w)}</span>' for i, w in enumerate(ws)) + "</div>")
+            d["times"] = times
+        elif fx == "icons":
+            its = c["items"]
+            xs = c.get("xs") or [540 + (i - (len(its) - 1) / 2) * 320 for i in range(len(its))]
+            d["items"] = []
+            for i, (ic, label, at) in enumerate(its):
+                iid = f"{cid}i{i}"
+                out.append(f'<div id="{iid}" class="xic" style="left:{xs[i]}px;top:{y}px">{ICONS[ic]}<span class="lbl">{html.escape(label)}</span></div>')
+                d["items"].append({"id": iid, "t": cue(at)})
+        elif fx == "counter":
+            out.append(f'<div id="{cid}" class="xc" style="left:{x}px;top:{y}px;font-size:{size}px;color:{COL["gold"]}">'
+                       f'<span style="display:inline-block;width:110px;height:110px;vertical-align:-18px">{ICONS["coin"].replace("<svg ", "<svg width=110 height=110 ")}</span> '
+                       f'<span id="{cid}n">{c.get("start", 1000)}</span><span class="lbl">{html.escape(c.get("label", ""))}</span></div>')
+            d.update({"a": c.get("start", 1000), "b": c.get("end", 0)})
+        elif fx == "map":
+            ax, ay, bx, by = c.get("ax", 230), c.get("ay", 560), c.get("bx", 850), c.get("by", 420)
+            path = f"M{ax},{ay} C{ax + 160},{ay - 220} {bx - 200},{by + 200} {bx},{by}"
+            out.append(f'<div id="{cid}" class="xmap"><svg viewBox="0 0 1080 1920">'
+                       f'<path id="{cid}p" d="{path}" fill="none" stroke="#fff4dc" stroke-width="12" stroke-dasharray="1 0" stroke-linecap="round" '
+                       f'style="filter:drop-shadow(0 4px 0 {INK})"/>'
+                       f'<circle cx="{ax}" cy="{ay}" r="20" fill="#43c46b" stroke="{INK}" stroke-width="7"/>'
+                       f'<circle id="{cid}b" cx="{bx}" cy="{by}" r="20" fill="#ff5a4e" stroke="{INK}" stroke-width="7" opacity="0"/>'
+                       f'<text x="{ax}" y="{ay + 70}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="38" fill="#fff" stroke="{INK}" stroke-width="7" paint-order="stroke">{html.escape(c.get("a", ""))}</text>'
+                       f'<text id="{cid}bt" x="{bx}" y="{by - 44}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="38" fill="#fff" stroke="{INK}" stroke-width="7" paint-order="stroke" opacity="0">{html.escape(c.get("b", ""))}</text>'
+                       f'</svg></div>')
+        elif fx == "grey":
+            pass
+        data.append(d)
+    return "".join(out), data
+
+
+JS = r"""
+/* explainer motion (pure function of t) */
+function renderX(t) {
+  const ease = u => 1 - Math.pow(1 - Math.min(1, Math.max(0, u)), 3);
+  let grey = 0;
+  for (const c of XC) {
+    const e = document.getElementById(c.id), l = t - c.t0, live = t >= c.t0 - .01 && t <= c.t1 + .3;
+    const out = Math.min(1, Math.max(0, (c.t1 + .3 - t) / .3));
+    if (c.fx === 'grey') { if (t >= c.t0 && t <= c.t1 + .4) grey = Math.max(grey, Math.min(1, l / .25) * Math.min(1, (c.t1 + .4 - t) / .4)); continue; }
+    if (c.fx === 'icons') { for (const it of c.items) { const ie = document.getElementById(it.id); if (!ie) continue; const li = t - it.t;
+        const on = li >= 0 && t <= c.t1 + .3, k = li < .16 ? .4 + .8 * (li / .16) : li < .3 ? 1.2 - .2 * ((li - .16) / .14) : 1;
+        ie.style.opacity = on ? out : 0; ie.style.visibility = on && out > .01 ? 'visible' : 'hidden'; ie.style.transform = `translate(-50%,-50%) scale(${on ? k : .4}) rotate(${on ? Math.sin(t * 2 + li) * 2 : 0}deg)`; } continue; }
+    if (!e) continue;
+    if (!live) { e.style.opacity = 0; e.style.visibility = 'hidden'; continue; }
+    e.style.visibility = 'visible';
+    let sc = 1, rot = 0, op = out, dx = 0, dy = 0;
+    if (c.fx === 'slam') { sc = l < .14 ? 2.4 - 1.5 * (l / .14) : l < .26 ? .9 + .1 * ((l - .14) / .12) : 1; rot = -3;
+      if (l > .12 && l < .4) { dx = Math.sin(l * 90) * 10 * (1 - (l - .12) / .28); dy = Math.cos(l * 70) * 6 * (1 - (l - .12) / .28); } op *= Math.min(1, l / .05); }
+    else if (c.fx === 'stamp') { sc = l < .12 ? 1.8 - .9 * (l / .12) : l < .22 ? .9 + .1 * ((l - .12) / .1) : 1; rot = -6; op *= Math.min(1, l / .05); }
+    else if (c.fx === 'grow') { sc = .6 + .6 * ease(l / Math.max(.4, c.t1 - c.t0)); op *= Math.min(1, l / .2) * .92; }
+    else if (c.fx === 'fade') { op *= Math.min(1, l / .35); dy = 24 * (1 - ease(l / .35)); }
+    else if (c.fx === 'type') { op *= Math.min(1, l / .1); const n = Math.min(c.n, Math.floor(l / .045));
+      const s = document.getElementById(c.id + 't'); if (s) s.textContent = c.text.slice(0, n) + (n < c.n && Math.floor(t * 4) % 2 ? '|' : ''); }
+    else if (c.fx === 'words') { op *= Math.min(1, l / .3); c.times.forEach((tw, i) => { const s = document.getElementById(c.id + 'w' + i); if (!s) return;
+        const lw = t - tw; s.style.opacity = lw < 0 ? .28 : 1; s.style.color = lw >= 0 && lw < .45 ? '#ffcf5a' : '';
+        s.style.transform = lw >= 0 && lw < .18 ? `translateY(${(-10 * (1 - lw / .18)).toFixed(1)}px)` : ''; }); }
+    else if (c.fx === 'counter') { op *= Math.min(1, l / .2); const u = ease(l / Math.max(.3, c.t1 - c.t0 - .2));
+      const s = document.getElementById(c.id + 'n'); if (s) s.textContent = Math.round(c.a + (c.b - c.a) * u).toLocaleString('en-US');
+      if (u >= 1) { dx = Math.sin(t * 60) * 4 * Math.max(0, 1 - (l - (c.t1 - c.t0 - .2)) / .4); e.style.color = '#ff5a4e'; } }
+    else if (c.fx === 'map') { op *= Math.min(1, l / .2); const p = document.getElementById(c.id + 'p'); const u = ease(l / Math.max(.5, (c.t1 - c.t0) * .7));
+      if (p) { const L = p.getTotalLength(); p.setAttribute('stroke-dasharray', `${(L * u).toFixed(1)} ${L}`); }
+      const b = document.getElementById(c.id + 'b'), bt = document.getElementById(c.id + 'bt'); if (b) b.setAttribute('opacity', u > .97 ? 1 : 0); if (bt) bt.setAttribute('opacity', u > .97 ? 1 : 0);
+      e.style.opacity = op; e.style.visibility = op > .01 ? 'visible' : 'hidden'; continue; }
+    e.style.opacity = op; e.style.visibility = op > .01 ? 'visible' : 'hidden';
+    e.style.transform = `translate(calc(-50% + ${dx.toFixed(1)}px), calc(-50% + ${dy.toFixed(1)}px)) scale(${sc.toFixed(3)}) rotate(${rot}deg)`;
+  }
+  const st = document.querySelector('#root > svg');
+  if (st) st.style.filter = grey > 0 ? `grayscale(${grey.toFixed(2)}) brightness(${(1 - .25 * grey).toFixed(2)})` : '';
+}
+"""
+
+
+# ---- extra props and scenes for the teaching videos ----
+def pig(p, o=None):
+    ink = INK
+    return (f'<g id="{p}"><ellipse cx="0" cy="6" rx="90" ry="14" fill="#000" opacity=".18"/><g id="{p}-up">'
+            f'<ellipse cx="0" cy="-60" rx="88" ry="58" fill="#f2a8b0" stroke="{ink}" stroke-width="8"/>'
+            + "".join(f'<rect x="{x}" y="-20" width="20" height="28" rx="6" fill="#e48e98" stroke="{ink}" stroke-width="6"/>' for x in (-60, -30, 20, 48))
+            + f'<g id="{p}-head"><circle cx="78" cy="-78" r="44" fill="#f2a8b0" stroke="{ink}" stroke-width="8"/>'
+            f'<ellipse cx="112" cy="-70" rx="20" ry="16" fill="#e48e98" stroke="{ink}" stroke-width="6"/><circle cx="106" cy="-70" r="4" fill="{ink}"/><circle cx="118" cy="-70" r="4" fill="{ink}"/>'
+            f'<circle cx="82" cy="-92" r="6" fill="{ink}"/><path d="M50,-112 L40,-140 L70,-118 Z" fill="#e48e98" stroke="{ink}" stroke-width="6" stroke-linejoin="round"/></g>'
+            f'<path d="M-88,-70 Q-110,-90 -96,-104" fill="none" stroke="{ink}" stroke-width="6"/></g></g>')
+
+
+def scroll_dark(p):
+    """A dark warm study: candle glow and an old scroll (for hooks and big teaching moments)."""
+    far = (f'<defs><radialGradient id="{p}-g" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#5a3a22"/><stop offset="1" stop-color="#140c10"/></radialGradient></defs>'
+           f'<rect x="-600" y="-600" width="2280" height="3120" fill="url(#{p}-g)"/>'
+           f'<circle cx="540" cy="900" r="420" fill="#ffcf7a" opacity=".12"/><circle cx="540" cy="900" r="240" fill="#ffcf7a" opacity=".12"/>')
+    near = (f'<g transform="translate(540,1180)"><rect x="-360" y="-200" width="720" height="420" fill="#f2deb4" stroke="{INK}" stroke-width="10"/>'
+            + "".join(f'<path d="M-290,{y} L290,{y}" stroke="#b89a70" stroke-width="10" stroke-linecap="round"/>' for y in range(-140, 200, 52))
+            + f'<rect x="-400" y="-230" width="50" height="480" rx="25" fill="#8a5a2b" stroke="{INK}" stroke-width="9"/>'
+            f'<rect x="350" y="-230" width="50" height="480" rx="25" fill="#8a5a2b" stroke="{INK}" stroke-width="9"/></g>'
+            '<rect x="-600" y="1600" width="2280" height="1000" fill="#2a1a14"/>')
+    return [("far", .3, far), ("near", 1.0, near)]
+
+
+def register():
+    import props, scenes
+    props.PROPS.setdefault("pig", lambda p, o=None: pig(p, o))
+    scenes.SCENES.setdefault("scroll_dark", scroll_dark)

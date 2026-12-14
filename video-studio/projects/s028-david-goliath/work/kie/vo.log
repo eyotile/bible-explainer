@@ -1,0 +1,2 @@
+vo: task b5f2127cc324fee83aea4b7f6ab813bb
+{"at": "2026-12-12T20:26:37", "name": "vo", "model": "elevenlabs/text-to-speech-multilingual-v2", "task": "b5f2127cc324fee83aea4b7f6ab813bb", "state": "success", "credits": 24.0, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/b5f2127cc324fee83aea4b7f6ab813bb.mp3", "file": "assets/gen/vo.mp3"}

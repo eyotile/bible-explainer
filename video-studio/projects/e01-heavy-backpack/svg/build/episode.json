@@ -1,0 +1,20 @@
+{
+ "id": "backpack",
+ "title": "Jesus and me #1 - The heavy backpack",
+ "series": null,
+ "scenes": [
+  "city_dusk",
+  "city_gold"
+ ],
+ "moods": [
+  "dusk",
+  "golden"
+ ],
+ "verse": null,
+ "outcome": "you don't have to carry your worries alone; Jesus asks for them",
+ "setting": "a city street at dusk, then golden light",
+ "hook": "a tired young woman under a huge backpack: I'm fine. I've got it.",
+ "asks": 0,
+ "dur": 39.6,
+ "shots": 12
+}

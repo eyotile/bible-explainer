@@ -1,0 +1,27 @@
+{
+ "id": "noroom",
+ "title": "No Room - the most important night in history (Christmas)",
+ "series": null,
+ "scenes": [
+  "angel_sky",
+  "bethlehem_night",
+  "desert_night",
+  "fields_night",
+  "house_inside",
+  "stable",
+  "village"
+ ],
+ "moods": [
+  "glory",
+  "golden",
+  "lamp",
+  "night"
+ ],
+ "verse": null,
+ "outcome": "Jesus came to a messy place; make room for him",
+ "setting": "Nazareth, the angel's visit, the road, Bethlehem doors, the stable, the shepherds' fields",
+ "hook": "the most important night in history happened in a barn and almost nobody noticed",
+ "asks": 0,
+ "dur": 74.5,
+ "shots": 16
+}

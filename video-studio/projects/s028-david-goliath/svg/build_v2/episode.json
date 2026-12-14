@@ -1,0 +1,30 @@
+{
+ "id": "david_v2",
+ "title": "Brave in the Bible #1 - David and Goliath",
+ "series": "brave",
+ "scenes": [
+  "bedroom_night",
+  "brook",
+  "glory",
+  "hill_dusk",
+  "tent",
+  "valley",
+  "valley_gold"
+ ],
+ "moods": [
+  "dawn",
+  "dusk",
+  "glory",
+  "golden",
+  "lamp",
+  "midday",
+  "night"
+ ],
+ "verse": "1 Samuel 17:45",
+ "outcome": "small hero wins by trusting God",
+ "setting": "battlefield valley",
+ "hook": "danger-first: giant shouting, boy walking toward him",
+ "asks": 1,
+ "dur": 99.4,
+ "shots": 17
+}

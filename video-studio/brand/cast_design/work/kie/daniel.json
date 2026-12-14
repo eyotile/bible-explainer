@@ -1,0 +1,9 @@
+{
+ "prompt": "Use the reference image ONLY for the art style: copy its exact flat 2D vector cartoon style, line weight, clean dark-brown outlines, soft flat colours, face style (eyes, nose, smile), head-to-body proportions and lighting. Draw a NEW, different character (not Jesus, no sash unless described): Daniel: young man in his 20s, short black hair, neat short beard, calm brave expression, Babylonian-court clothing: deep-teal long tunic with gold trim and a sash, hands clasped confidently. Front view, full body, standing, relaxed friendly pose, whole body visible with space around it, plain white background. Biblical-era clothing, respectful and family-friendly. No text, no logo, no watermark, no halo.",
+ "input_urls": [
+  "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000795c81f6adf9ac380f2e3ad0.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}

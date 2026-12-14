@@ -1,0 +1,171 @@
+title: "Brave in the Bible #2 - The wise men"
+out: build
+series: brave
+header: "WHAT DID THE WISE MEN GIVE *FIRST*?"
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 66.3}
+music:
+  style: adventure
+tail: 3.4
+keep_stickers: ['FOLLOWING ONE STAR', 'GOLD', 'FRANKINCENSE', 'MYRRH', 'THE BEST GIFT: YOUR HEART']
+outro: {line: "Kids' Corner: a new Bible story every day", cta: "biblyn.com"}
+meta: {outcome: "the best gift is yourself: they bowed down and worshipped", setting: "desert journey under the star, Herod's palace, a house in Bethlehem", hook: "journey-first: men travel for months following one star"}
+log:
+  scripture: "Matthew 2:1-12 for ages 4-10; Matthew 2:2 read word for word; 2:9-11 close to the text; no number of wise men given (Matthew names gifts, not men)"
+  angle: "the brave, long journey and what they gave first: themselves (they fell down and worshipped)"
+  edits: "Herod shown only frowning; they find Jesus in a house (2:11), not the stable; Ezra-style ending with share bubble"
+  application: "give Jesus your heart: say 'Jesus, you're my king'"
+ask:
+  - {after: "@first.e", pause: 2.5, from: 43.8, q: "WHAT DID THEY GIVE JESUS FIRST?", bx: 540, by: 640, x: 230, y: 1300, s: 1.3}
+share: {from: 66.6, who: "TO SOMEONE WHO LOVES GIVING PRESENTS", x: 540, y: 560, box_y: 930}
+cast:
+  w1: wise1
+  w2: wise2
+  w3: wise3
+  w1b: {preset: wise1, items: {}}
+  w2b: {preset: wise2, items: {}}
+  w3b: {preset: wise3, items: {}}
+  camA: {prop: camel}
+  camB: {prop: camel, color: "#c99a5a"}
+  star: {prop: star}
+  herod: herod
+  mary: mary
+  child: {preset: jesus12, scale_head: 1.25, outfit: tunic, cloth: "#fffaf0", cloth2: "#ffd86b"}
+  kid: {preset: kid, outfit: modern, cloth: "#ff9f4a", cloth2: "#2f3b66", feet: shoes, items: {A: gift_box}}
+  girl: girl
+  girlP: {preset: girl, items: {B: phone}}
+shots:
+  - id: journey
+    scene: desert_night
+    cam: {z: [1.0, 1.06], x: [520, 560], y: [980, 960]}
+    chars: {star: [820, 420, 0.9], camA: [380, 1700, 0.7, -1], w1b: [150, 1730, 0.7], w2b: [-60, 1740, 0.68]}
+    do: [camA walk start end, camA move start end x=640 e=lin, w1b walk start end, w1b move start end x=420 e=lin, w2b walk start end, w2b move start end x=200 e=lin]
+    fx: [twinkle start target=star]
+    stickers: ['"FOLLOWING ONE STAR" @following @find-0.1 x=540 y=860 style=gold size=74 rot=-3', '"TO FIND A BABY KING" @find @they-0.1 x=540 y=860 style=blue size=72 rot=3']
+  - id: wise
+    scene: desert_night
+    from: 4.6
+    cut: hard
+    cam: {z: [1.15, 1.2], y: [1200, 1180]}
+    chars: {star: [800, 380, 0.8], w1b: [300, 1760, 0.95], w2b: [540, 1770, 0.95], w3b: [780, 1760, 0.95, -1]}
+    do: [w1b look start end x=8 y=-10, w2b look start end x=8 y=-10, w3b look start end x=8 y=-10, w2b point @saw end arm=B, w3b cheer @brand end]
+    fx: [twinkle start target=star]
+    stickers: ['"WISE MEN FROM THE EAST" @wise @studied-0.1 x=540 y=760 style=cream size=66 rot=-3', '"A BRAND-NEW STAR!" @brand @they#4-0.1 x=540 y=760 style=gold size=84 rot=3']
+  - id: where
+    scene: desert_night
+    from: 9.9
+    cam: {z: [1.45, 1.5], y: [1220, 1210]}
+    chars: {star: [880, 360, 0.6], w1: [380, 1880, 1.35], w3: [740, 1880, 1.3, -1]}
+    do: [w1 talk @where @him.e, w1 raise @where @jews.e arm=B, w3 nod @worship @him.e]
+    fx: [twinkle start target=star]
+    stickers: ['"WHERE IS THE NEW KING?" @where @for-0.1 x=540 y=700 style=gold size=64 rot=-3', '"WE CAME TO WORSHIP HIM" @worship @the#3-0.1 x=540 y=700 style=blue size=70 rot=3']
+  - id: deserts
+    scene: desert
+    from: 18.1
+    cam: {z: [1.0, 1.05], x: [500, 600], y: [980, 960]}
+    chars: {camA: [200, 1700, 0.7, -1], camB: [-120, 1720, 0.66, -1], w1b: [460, 1730, 0.68]}
+    do: [camA walk start end, camA move start end x=600 e=lin, camB walk start end, camB move start end x=300 e=lin, w1b walk start end style=tired, w1b move start end x=820 e=lin]
+    stickers: ['"DESERTS" @deserts @mountains-0.05 x=540 y=700 style=gold size=100 rot=-4']
+  - id: mountains
+    scene: desert
+    from: 20.5
+    cut: hard
+    cam: {z: [1.3, 1.35], x: [800, 760], y: [1100, 1090]}
+    chars: {w2b: [700, 1740, 0.8], camB: [980, 1730, 0.7, -1]}
+    do: [w2b walk start end style=tired, w2b move start end x=820, camB walk start end, camB move start end x=1100]
+    stickers: ['"MOUNTAINS" @mountains @cold-0.05 x=540 y=700 style=blue size=100 rot=3']
+  - id: cold
+    scene: desert_night
+    from: 21.6
+    cut: hard
+    cam: {z: [1.3, 1.35], y: [1300, 1290]}
+    chars: {w3b: [400, 1800, 1.05], w1b: [680, 1810, 1.05, -1]}
+    do: [w3b shiver start @but, w1b shiver start @but, w3b cheer @kept end, w1b happy @kept end]
+    stickers: ['"COLD NIGHTS" @cold @but-0.1 x=540 y=700 style=cream size=96 rot=-3', '"THEY KEPT GOING!" @kept @in-0.1 x=540 y=700 style=gold size=88 rot=3']
+  - id: herod
+    scene: palace
+    from: 24.8
+    cut: hard
+    cam: {z: [1.2, 1.3], y: [1260, 1240]}
+    chars: {herod: [540, 1780, 1.2]}
+    do: [herod shake_head @not @happy.e+0.4, herod lean @want end deg=-6, herod shout @new @king#2.e]
+    stickers: ['"KING HEROD" @king @not-0.1 x=540 y=700 style=cream size=84 rot=-3', '"NOT HAPPY!" @not @he-0.1 x=540 y=700 style=red size=100 rot=4', '"NO NEW KING!" @new @but-0.1 x=540 y=700 style=red size=90 rot=-3']
+  - id: stood
+    scene: house_star
+    from: 29.1
+    cam: {z: [1.0, 1.05], y: [980, 960]}
+    chars: {star: [980, 260, 0.75], w1b: [120, 1740, 0.68], w2b: [-60, 1750, 0.66], w3b: [-240, 1740, 0.66]}
+    do: [star move start @house x=540 y=820, w1b walk start end, w1b move start end x=300 e=lin, w2b walk start end, w2b move start end x=140 e=lin, w3b walk start end, w3b move start end x=-30 e=lin]
+    fx: [twinkle start target=star]
+    stickers: ['"THE STAR STOPPED!" @stood @when-0.1 x=540 y=1180 style=gold size=80 rot=-3']
+    sfx: [syn_sparkle @stood -4]
+  - id: joy
+    scene: house_star
+    from: 34.6
+    cut: hard
+    cam: {z: [1.25, 1.3], y: [1300, 1280]}
+    chars: {star: [540, 700, 0.6], w1b: [300, 1800, 0.95], w2b: [540, 1810, 0.95], w3b: [780, 1800, 0.95, -1]}
+    do: [w1b cheer @rejoiced end, w2b cheer @rejoiced end, w3b cheer @rejoiced end, w2b hop @great @great+0.5]
+    fx: [twinkle start target=star, sparkle @rejoiced x=540 y=900]
+    stickers: ['"EXCEEDING GREAT JOY!" @rejoiced @they#3-0.1 x=540 y=1040 style=gold size=80 rot=3']
+    sfx: [syn_sparkle @rejoiced -4]
+  - id: gifts
+    scene: house_inside
+    from: 38.3
+    cam: {z: [1.15, 1.2], y: [1280, 1270]}
+    chars: {child: [780, 1760, 0.6, -1], mary: [930, 1750, 0.95, -1], w1: [220, 1760, 0.9], w2: [400, 1770, 0.88], w3: [570, 1760, 0.88]}
+    do: [w1 raise @gold @gold.e+0.8 arm=A, w2 raise @frankincense @frankincense.e+0.8 arm=A, w3 raise @myrrh @myrrh.e+0.8 arm=A, mary happy start end, child happy start end]
+    stickers: ['"GOLD" @gold @frankincense-0.05 x=300 y=760 style=gold size=100 rot=-5', '"FRANKINCENSE" @frankincense @myrrh-0.05 x=540 y=860 style=cream size=80 rot=3', '"MYRRH" @myrrh @but-0.1 x=760 y=760 style=red size=100 rot=-3']
+    sfx: [click @gold -4, click @frankincense -4, click @myrrh -4]
+  - id: ask
+    scene: house_inside
+    from: 43.8
+    cam: {z: [1.1, 1.15], y: [1250, 1240]}
+    chars: {child: [700, 1760, 0.6, -1], mary: [870, 1750, 0.95, -1]}
+  - id: themselves
+    scene: house_inside
+    from: 48.8
+    cut: hard
+    cam: {z: [1.2, 1.26], y: [1300, 1290]}
+    chars: {child: [800, 1760, 0.62, -1], mary: [950, 1750, 0.95, -1], w1b: [240, 1770, 0.9], w2b: [420, 1780, 0.88], w3b: [590, 1770, 0.88]}
+    do: [w1b pray @bowed end, w2b pray @bowed end, w3b pray @bowed end, w1b lean @bowed end deg=-14, w2b lean @bowed end deg=-14, w3b lean @bowed end deg=-14, child happy start end]
+    fx: [motes start end x=540 y=1200 n=12]
+    stickers: ['"THEMSELVES!" start @bowed x=540 y=740 style=gold size=110 rot=-4', '"THEY WORSHIPPED HIM" @bowed @then-0.1 x=540 y=740 style=cream size=74 rot=3']
+    sfx: [syn_sparkle start -4]
+  - id: dream
+    scene: desert_night
+    from: 52.6
+    cam: {z: [1.25, 1.3], y: [1300, 1290]}
+    chars: {w2b: [560, 1800, 1.0]}
+    do: [w2b fall start start+0.6 dir=-1, w2b pray start end]
+    fx: [motes start end x=540 y=1100 n=10]
+    stickers: ['"A DREAM FROM GOD" @warned @so-0.1 x=540 y=700 style=blue size=80 rot=-3']
+  - id: otherway
+    scene: desert
+    from: 54.5
+    cut: hard
+    cam: {z: [1.0, 1.05], x: [560, 520], y: [980, 960]}
+    chars: {camA: [700, 1700, 0.7], w1b: [880, 1730, 0.68, -1], w3b: [1060, 1740, 0.66, -1]}
+    do: [camA walk start end, camA move start end x=300 e=lin, w1b walk start end, w1b move start end x=480 e=lin, w3b walk start end, w3b move start end x=660 e=lin]
+    stickers: ['"ANOTHER WAY HOME" @another @they#2-0.1 x=540 y=700 style=green size=84 rot=3']
+  - id: callback
+    scene: desert_night
+    from: 56.5
+    cam: {z: [1.0, 1.15], y: [900, 860]}
+    chars: {star: [540, 560, 1.0], w1b: [300, 1760, 0.7], w2b: [540, 1770, 0.7], w3b: [780, 1760, 0.7, -1]}
+    do: [w1b look start end y=-10, w2b look start end y=-10, w3b look start end y=-10]
+    fx: [twinkle start target=star]
+    stickers: ['"JUST TO BOW DOWN" @just @so-0.1 x=540 y=1100 style=gold size=80 rot=-3']
+  - id: tonight
+    scene: living_xmas
+    from: 59.7
+    cam: {z: [1.12, 1.18], y: [1260, 1250]}
+    chars: {kid: [400, 1760, 1.0], girl: [680, 1770, 0.95, -1]}
+    do: [kid raise @give @best.e arm=A, kid hand_chest @heart @send arm=B, girl pray @say @send, girl happy start @say]
+    stickers: ['"THE BEST GIFT: YOUR HEART" @best @just-0.1 x=540 y=740 style=gold size=52 rot=-3', '"JESUS, YOU''RE MY KING!" @jesus#2 @send-0.1 x=540 y=740 style=red size=66 rot=3']
+  - id: share
+    scene: living_xmas
+    from: 66.6
+    cut: hard
+    cam: {z: [1.2, 1.24], y: [1290, 1280]}
+    chars: {girlP: [560, 1900, 1.15]}
+    do: [girlP phone start end]

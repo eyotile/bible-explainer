@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/user/bible-explainer/tools/kie.py", line 63, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/bible-explainer/tools/kie.py", line 28, in main
+    project, name, model, src = args
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 4, got 3)

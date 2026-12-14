@@ -1,0 +1,59 @@
+{
+ "source": "assets/vo_joseph.wav",
+ "duration": 2.043375,
+ "language": "en",
+ "backend": "faster-whisper",
+ "model": "small",
+ "fast": false,
+ "words": [
+  {
+   "w": "Please,",
+   "s": 0.0,
+   "e": 0.24,
+   "p": 0.584
+  },
+  {
+   "w": "she's",
+   "s": 0.5,
+   "e": 0.76,
+   "p": 0.99
+  },
+  {
+   "w": "about",
+   "s": 0.76,
+   "e": 0.88,
+   "p": 0.998
+  },
+  {
+   "w": "to",
+   "s": 0.88,
+   "e": 1.02,
+   "p": 0.995
+  },
+  {
+   "w": "have",
+   "s": 1.02,
+   "e": 1.14,
+   "p": 0.999
+  },
+  {
+   "w": "the",
+   "s": 1.14,
+   "e": 1.26,
+   "p": 0.991
+  },
+  {
+   "w": "baby.",
+   "s": 1.26,
+   "e": 1.54,
+   "p": 0.996
+  }
+ ],
+ "segments": [
+  {
+   "s": 0.0,
+   "e": 1.54,
+   "text": "Please, she's about to have the baby."
+  }
+ ]
+}

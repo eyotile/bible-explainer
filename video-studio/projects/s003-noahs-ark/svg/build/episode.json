@@ -1,0 +1,27 @@
+{
+ "id": "noah",
+ "title": "Story Time #1 - Noah's Ark",
+ "series": "story_time",
+ "scenes": [
+  "calm_sea",
+  "glory",
+  "meadow",
+  "mountain",
+  "storm_sea",
+  "village"
+ ],
+ "moods": [
+  "glory",
+  "golden",
+  "grey",
+  "midday",
+  "storm"
+ ],
+ "verse": null,
+ "outcome": "God keeps his promise: the rainbow",
+ "setting": "meadow, flood at sea, mountains of Ararat",
+ "hook": "scale-first: one man told to build a boat longer than a football field",
+ "asks": 1,
+ "dur": 89.2,
+ "shots": 19
+}

@@ -1,0 +1,16 @@
+{
+ "name": "donkey",
+ "size": [
+  768,
+  512
+ ],
+ "feet": 484,
+ "top": 10,
+ "cx": 370,
+ "static": true,
+ "skin_at": [
+  384,
+  300
+ ],
+ "height": 380
+}

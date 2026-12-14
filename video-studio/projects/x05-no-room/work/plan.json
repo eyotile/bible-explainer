@@ -1,0 +1,16 @@
+{"lead": 1.6, "tail": 0.4, "fix": {"you?": "you", "they?": "they", "shall": "shalt"},
+ "lines": [
+  {"who": "narrator", "w": [0, 13],   "pause": 0.0},
+  {"who": "narrator", "w": [14, 29],  "pause": 0.8},
+  {"who": "narrator", "w": [30, 50],  "pause": 0.7},
+  {"who": "mary",     "w": [0, 3],    "pause": 0.8},
+  {"who": "narrator", "w": [51, 57],  "pause": 0.6},
+  {"who": "mary",     "w": [4, 11],   "pause": 0.5},
+  {"who": "narrator", "w": [58, 71],  "pause": 1.0},
+  {"who": "joseph",   "w": [0, 6],    "pause": 0.8},
+  {"who": "narrator", "w": [72, 77],  "pause": 0.5},
+  {"who": "narrator", "w": [78, 104], "pause": 1.6},
+  {"who": "narrator", "w": [105, 120],"pause": 1.2},
+  {"who": "narrator", "w": [121, 132],"pause": 0.8},
+  {"who": "narrator", "w": [133, 164],"pause": 1.2}
+ ]}

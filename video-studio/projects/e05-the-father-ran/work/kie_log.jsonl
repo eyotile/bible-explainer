@@ -1,0 +1,2 @@
+{"at": "2026-12-14T00:20:35", "name": "vo", "model": "elevenlabs/text-to-speech-multilingual-v2", "task": "0d61b5af3fbb2253447a9157775e3ac1", "state": "fail", "credits": 0.0, "fail": "A voice with voice_id 'pqHfZKP75CvOxQylNhV4' was not found."}
+{"at": "2026-12-14T00:22:06", "name": "vo", "model": "elevenlabs/text-to-speech-multilingual-v2", "task": "1085c8aa099a384e2b500aa42673c8d1", "state": "success", "credits": 24.0, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/1085c8aa099a384e2b500aa42673c8d1.mp3", "file": "assets/gen/vo.mp3"}

@@ -1,0 +1,23 @@
+{
+ "id": "lineup",
+ "title": "Puppet lineup: all 13 core characters",
+ "series": null,
+ "scenes": [
+  "desert",
+  "meadow",
+  "palace",
+  "valley_gold"
+ ],
+ "moods": [
+  "golden",
+  "lamp",
+  "midday"
+ ],
+ "verse": null,
+ "outcome": null,
+ "setting": null,
+ "hook": null,
+ "asks": 0,
+ "dur": 15.0,
+ "shots": 4
+}

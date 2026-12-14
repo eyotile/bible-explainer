@@ -1,0 +1,18 @@
+{
+ "id": "pup",
+ "title": "Puppet test: Jesus (B artwork) talking, blinking, gesturing",
+ "series": null,
+ "scenes": [
+  "city_dusk"
+ ],
+ "moods": [
+  "dusk"
+ ],
+ "verse": null,
+ "outcome": null,
+ "setting": null,
+ "hook": null,
+ "asks": 0,
+ "dur": 12.0,
+ "shots": 2
+}

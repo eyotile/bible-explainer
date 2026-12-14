@@ -1,0 +1,79 @@
+[
+ {
+  "k": 0,
+  "who": "leah",
+  "s": 1.0,
+  "e": 2.28,
+  "text": "I'm fine, I've got it."
+ },
+ {
+  "k": 1,
+  "who": "jesus",
+  "s": 2.95,
+  "e": 3.67,
+  "text": "That looks heavy."
+ },
+ {
+  "k": 2,
+  "who": "leah",
+  "s": 4.35,
+  "e": 7.79,
+  "text": "It's just school, rent, mom, everything."
+ },
+ {
+  "k": 3,
+  "who": "jesus",
+  "s": 8.67,
+  "e": 9.47,
+  "text": "Can I carry some?"
+ },
+ {
+  "k": 4,
+  "who": "leah",
+  "s": 10.25,
+  "e": 12.69,
+  "text": "You've got enough to do. I don't want to bother you,"
+ },
+ {
+  "k": 5,
+  "who": "jesus",
+  "s": 13.47,
+  "e": 15.89,
+  "text": "You're not a bother. You're the reason I came."
+ },
+ {
+  "k": 6,
+  "who": "leah",
+  "s": 16.77,
+  "e": 19.61,
+  "text": "but if I let go, what if it all falls apart?"
+ },
+ {
+  "k": 7,
+  "who": "jesus",
+  "s": 20.39,
+  "e": 22.09,
+  "text": "Then let it fall into my hands."
+ },
+ {
+  "k": 8,
+  "who": "leah",
+  "s": 25.27,
+  "e": 26.83,
+  "text": "Why is it so light for you?"
+ },
+ {
+  "k": 9,
+  "who": "jesus",
+  "s": 27.61,
+  "e": 29.57,
+  "text": "Because it was never yours to carry alone."
+ },
+ {
+  "k": 10,
+  "who": "jesus",
+  "s": 31.15,
+  "e": 35.63,
+  "text": "Come unto me, all ye that labour and are heavy laden, and I will give you rest."
+ }
+]

@@ -1,0 +1,7 @@
+{"lead": 3.6, "tail": 0.4, "lines": [
+ {"who": "jesus", "w": [0, 3], "pause": 0.0}, {"who": "eli", "w": [0, 10], "pause": 0.8},
+ {"who": "jesus", "w": [4, 9], "pause": 0.8}, {"who": "eli", "w": [11, 17], "pause": 0.7},
+ {"who": "jesus", "w": [10, 20], "pause": 0.9}, {"who": "eli", "w": [18, 19], "pause": 1.0},
+ {"who": "jesus", "w": [21, 33], "pause": 0.7}, {"who": "eli", "w": [20, 28], "pause": 1.0},
+ {"who": "jesus", "w": [34, 47], "pause": 0.7}, {"who": "eli", "w": [29, 30], "pause": 4.0},
+ {"who": "jesus", "w": [48, 67], "pause": 2.0}]}

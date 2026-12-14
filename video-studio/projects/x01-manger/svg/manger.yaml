@@ -1,0 +1,190 @@
+title: "Big Question #1 - Why was Jesus born in a manger?"
+out: build
+series: big_question
+header: "WHY WAS JESUS BORN IN A *MANGER*?"
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 53.7}
+music:
+  style: lullaby
+tail: 3.4
+keep_stickers: ['NO ROOM', 'NO ROOM!', 'NO ROOM!!', 'JESUS IS BORN!', 'YOU CAN COME!']
+outro: {line: "Kids' Corner: a new Bible story every day", cta: "biblyn.com"}
+meta: {outcome: "God's Son came small so nobody is too small to come to him", setting: "Bethlehem at night, the stable, a family living room", hook: "question-first: the King of the world's first bed was a box of hay"}
+log:
+  scripture: "Luke 2:1-7 for ages 4-10; Luke 2:7 read word for word; no stable or innkeeper invented (Luke says only: no room in the inn, laid in a manger)"
+  angle: "the King chose to come small, so nobody is too small to come close"
+  edits: "Ezra-style ending: callback to the bed of hay, 'So tonight...', thank you Jesus, send line with share bubble"
+  application: "say thank you, Jesus when you see a manger this Christmas"
+ask:
+  - {after: "@small.e", pause: 2.5, from: "@so#2", q: "WHY DID GOD'S SON COME SO SMALL?", bx: 540, by: 640, x: 230, y: 1300, s: 1.3}
+share: {from: 53.8, who: "TO A KID WHO'S COUNTING THE DAYS TO CHRISTMAS", x: 540, y: 560, box_y: 930}
+cast:
+  mary: mary
+  joseph: joseph
+  baby: {prop: manger, baby: true}
+  ox: {prop: ox}
+  donkey: {prop: donkey}
+  sheep: {prop: sheep}
+  sh1: shepherd
+  sh2: shepherd_boy
+  kid: {preset: kid, outfit: modern, cloth: "#ff9f4a", cloth2: "#2f3b66", feet: shoes}
+  girl: girl
+  mom: mom
+  dad: dad
+  momP: {preset: mom, items: {B: phone}}
+shots:
+  - id: king
+    scene: stable
+    mood: lamp
+    cut: hard
+    cam: {z: [1.5, 1.7], y: [1420, 1400]}
+    chars: {baby: [540, 1620, 1.6]}
+    fx: [motes start end x=540 y=1300 n=12 color=#fff3b0]
+    stickers: ['"THE KING OF THE WORLD" @king @and-0.1 x=540 y=820 style=gold size=64 rot=-3']
+    sfx: [syn_sparkle start -6]
+  - id: hay
+    scene: stable
+    from: "@and"
+    mood: lamp
+    cut: hard
+    cam: {z: [1.15, 1.25], y: [1300, 1330]}
+    chars: {baby: [540, 1600, 1.15], ox: [880, 1640, 0.9, -1]}
+    stickers: ['"HIS BED? A BOX OF HAY" @first @why-0.1 x=540 y=780 style=cream size=66 rot=3', '"WHY?" @why @long-0.1 x=540 y=980 style=red size=150 rot=-6']
+    sfx: [syn_impact @why -10]
+  - id: road
+    scene: desert_night
+    from: "@long"
+    cam: {z: [1.05, 1.1], x: [520, 560], y: [1000, 980]}
+    chars: {joseph: [120, 1720, 0.85], mary: [-60, 1740, 0.8]}
+    do: [joseph walk start end, joseph move start end x=560 e=lin, mary walk start end style=tired, mary move start end x=380 e=lin]
+    stickers: ['"ALL THE WAY TO BETHLEHEM" @walked @mary#2-0.1 x=540 y=760 style=blue size=60 rot=-2']
+  - id: baby_soon
+    scene: desert_night
+    from: "@mary#2"
+    cam: {z: [1.35, 1.42], y: [1300, 1290]}
+    chars: {mary: [420, 1800, 1.3], joseph: [740, 1800, 1.3, -1]}
+    do: [mary hand_chest start end arm=B, mary happy start end, joseph look start end x=-6]
+    stickers: ['"A BABY IS COMING!" @about @but-0.1 x=540 y=760 style=gold size=76 rot=3']
+  - id: full
+    scene: bethlehem_night
+    from: "@but"
+    cam: {z: [1.0, 1.06], y: [980, 960]}
+    chars: {joseph: [300, 1720, 0.75], mary: [180, 1730, 0.72]}
+    do: [joseph walk start end, joseph move start end x=480, mary walk start end style=tired, mary move start end x=340]
+    stickers: ['"EVERY ROOM: FULL" @every @no-0.1 x=540 y=700 style=cream size=80 rot=-3']
+  - id: no1
+    scene: bethlehem_night
+    from: "@no"
+    cut: hard
+    cam: {z: [1.4, 1.45], x: [440, 440], y: [1250, 1250]}
+    chars: {joseph: [380, 1760, 1.05]}
+    do: [joseph shake_head start end]
+    stickers: ['"NO ROOM" @no @room.e+0.3 x=540 y=760 style=red size=110 rot=-5']
+    sfx: [click @no -4]
+  - id: no2
+    scene: bethlehem_night
+    from: "@no#2"
+    cut: hard
+    cam: {z: [1.5, 1.55], x: [700, 700], y: [1260, 1260]}
+    chars: {joseph: [700, 1760, 1.05, -1], mary: [470, 1780, 1.0]}
+    do: [joseph shake_head start end, mary sad start end]
+    stickers: ['"NO ROOM!" @no @room.e+0.3 x=540 y=760 style=red size=120 rot=4']
+    sfx: [click @no -4]
+  - id: no3
+    scene: bethlehem_night
+    from: "@no#2"
+    cut: hard
+    cam: {z: [1.65, 1.7], x: [560, 560], y: [1220, 1220]}
+    chars: {mary: [440, 1760, 1.05], joseph: [680, 1760, 1.05, -1]}
+    do: [joseph shake_head start @room.e, mary sad start end, joseph sad @room.e end]
+    stickers: ['"NO ROOM!!" @no @so-0.1 x=540 y=760 style=red size=130 rot=-3']
+    sfx: [click @no -4]
+  - id: animals
+    scene: stable
+    from: "@so"
+    mood: lamp
+    cam: {z: [1.05, 1.1], y: [1150, 1120]}
+    chars: {ox: [800, 1640, 0.85, -1], donkey: [180, 1650, 0.8, -1], sheep: [620, 1700, 0.7], joseph: [380, 1740, 0.85], mary: [520, 1760, 0.8]}
+    do: [ox hop @moo @moo+0.5, sheep hop @baa @baa+0.5, joseph look start end x=8, mary happy @stayed end]
+    stickers: ['"MOO!" @moo @baa-0.02 x=780 y=980 style=cream size=100 rot=6', '"BAA!" @baa @and-0.1 x=600 y=1080 style=gold size=100 rot=-5']
+  - id: born
+    scene: stable
+    from: "@and"
+    mood: lamp
+    cut: hard
+    cam: {z: [1.2, 1.35], y: [1350, 1330]}
+    chars: {baby: [540, 1640, 1.3]}
+    fx: [motes start end x=540 y=1200 n=16, sparkle @born x=480 y=1380]
+    stickers: ['"JESUS IS BORN!" @jesus @mary-0.1 x=540 y=760 style=gold size=90 rot=-3']
+    sfx: [syn_sparkle @born -4]
+  - id: wrapped
+    scene: stable
+    from: "@mary"
+    mood: lamp
+    cam: {z: [1.1, 1.18], y: [1280, 1260]}
+    chars: {baby: [600, 1640, 1.1], mary: [300, 1780, 1.05], joseph: [880, 1760, 1.0, -1]}
+    do: [mary hand_chest start end arm=B, mary look start end x=8 y=6, joseph look start end x=-6 y=6, joseph happy start end]
+    fx: [motes start end x=540 y=1200 n=10]
+    stickers: ['"LUKE 2:7" @wrapped @inn x=540 y=420 style=cream size=48 rot=0']
+  - id: feedbox
+    scene: stable
+    from: "@a#2"
+    mood: lamp
+    cam: {z: [1.35, 1.4], y: [1380, 1360]}
+    chars: {baby: [420, 1640, 1.15], ox: [820, 1680, 1.0, -1]}
+    do: [ox nod @feeding @animals.e]
+    stickers: ['"A FEEDING BOX FOR ANIMALS" @feeding @not-0.1 x=540 y=780 style=cream size=60 rot=-2', '"NOT A GOLDEN CRIB" @not @not#2-0.05 x=540 y=900 style=red size=70 rot=3', '"NOT A PALACE" @not#2 @so-0.1 x=540 y=1020 style=red size=76 rot=-4']
+  - id: ask
+    scene: stable
+    from: "@so"
+    mood: lamp
+    cam: {z: [1.15, 1.2], y: [1300, 1300]}
+    chars: {baby: [700, 1640, 1.15]}
+    fx: [motes start end x=600 y=1200 n=12]
+  - id: shepherds
+    scene: stable
+    from: "@nobody-0.6"
+    mood: lamp
+    cam: {z: [1.0, 1.06], y: [1080, 1060]}
+    chars: {baby: [560, 1600, 0.75], sh1: [-80, 1720, 0.8], sh2: [-260, 1740, 0.72], mary: [800, 1740, 0.72, -1]}
+    do: [sh1 walk start @shepherds+0.8, sh1 move start @shepherds+0.8 x=260, sh2 walk start @shepherds+0.8 style=happy, sh2 move start @shepherds+0.8 x=110, sh1 pray @shepherds+0.8 end, sh2 happy start end]
+    stickers: ['"NOBODY IS TOO SMALL" @nobody @shepherds-0.1 x=540 y=700 style=gold size=74 rot=-3', '"SHEPHERDS CAN COME" @shepherds @kids-0.1 x=540 y=820 style=blue size=62 rot=3']
+  - id: kids
+    scene: stable
+    from: "@kids"
+    mood: lamp
+    cut: hard
+    cam: {z: [1.2, 1.25], y: [1300, 1290]}
+    chars: {baby: [700, 1620, 0.95], kid: [160, 1760, 0.95], girl: [360, 1770, 0.92]}
+    do: [kid walk start @kids+0.8 style=happy, kid move start @kids+0.8 x=320, girl walk start @kids+0.8 style=happy, girl move start @kids+0.8 x=480, kid point @could @you-0.1 arm=B, girl cheer @come @you-0.1]
+    stickers: ['"KIDS CAN COME" @kids @you-0.1 x=540 y=780 style=green size=80 rot=-4']
+  - id: you
+    scene: living_xmas
+    from: "@you"
+    cut: hard
+    cam: {z: [1.5, 1.6], y: [1300, 1290]}
+    chars: {kid: [540, 1880, 1.3]}
+    do: [kid point start end arm=B, kid happy start end]
+    stickers: ['"YOU CAN COME!" @you @the-0.1 x=540 y=740 style=gold size=96 rot=-4']
+    sfx: [syn_bounce @you -6]
+  - id: callback
+    scene: stable
+    from: "@the"
+    mood: lamp
+    cam: {z: [1.35, 1.6], y: [1400, 1420]}
+    chars: {baby: [540, 1620, 1.4]}
+    fx: [motes start end x=540 y=1300 n=14]
+    stickers: ['"JUST TO BE NEAR YOU" @just @so-0.1 x=540 y=800 style=gold size=80 rot=3']
+  - id: tonight
+    scene: living_xmas
+    from: "@so"
+    cam: {z: [1.1, 1.16], y: [1260, 1250]}
+    chars: {kid: [420, 1760, 1.0], girl: [620, 1770, 0.95], mom: [860, 1740, 1.05, -1]}
+    do: [kid look start @say x=10, girl look start @say x=10, kid pray @say end, girl pray @say end, mom happy start end]
+    stickers: ['"THANK YOU, JESUS!" @thank @send-0.1 x=540 y=760 style=gold size=88 rot=-3']
+  - id: share
+    scene: living_xmas
+    from: "@send"
+    cut: hard
+    cam: {z: [1.2, 1.24], y: [1290, 1280]}
+    chars: {momP: [660, 1900, 1.15, -1], kid: [380, 1890, 1.0]}
+    do: [momP phone start end, kid look start end x=8 y=-4, kid happy start end]

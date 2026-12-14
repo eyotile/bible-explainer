@@ -1,0 +1,25 @@
+{
+ "id": "wisemen",
+ "title": "Brave in the Bible #2 - The wise men",
+ "series": "brave",
+ "scenes": [
+  "desert",
+  "desert_night",
+  "house_inside",
+  "house_star",
+  "living_xmas",
+  "palace"
+ ],
+ "moods": [
+  "golden",
+  "lamp",
+  "night"
+ ],
+ "verse": null,
+ "outcome": "the best gift is yourself: they bowed down and worshipped",
+ "setting": "desert journey under the star, Herod's palace, a house in Bethlehem",
+ "hook": "journey-first: men travel for months following one star",
+ "asks": 1,
+ "dur": 72.2,
+ "shots": 17
+}

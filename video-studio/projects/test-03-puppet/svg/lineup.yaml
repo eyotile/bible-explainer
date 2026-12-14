@@ -1,0 +1,46 @@
+title: "Puppet lineup: all 13 core characters"
+out: build_lineup
+narration: {file: ../../e01-heavy-backpack/assets/vo.wav, transcript: ../../e01-heavy-backpack/work/vo_tx.json, from: 0, to: 13.0}
+caption_style: story
+captions: false
+music: {style: hopeful}
+tail: 0.5
+cast:
+  jesus: {puppet: jesus}
+  mary: {puppet: mary}
+  joseph: {puppet: joseph}
+  moses: {puppet: moses}
+  noah: {puppet: noah}
+  abraham: {puppet: abraham}
+  david: {puppet: david}
+  daniel: {puppet: daniel}
+  esther: {puppet: esther}
+  peter: {puppet: peter}
+  paul: {puppet: paul}
+  john: {puppet: john}
+  ruth: {puppet: ruth}
+shots:
+  - id: g1
+    scene: valley_gold
+    cut: hard
+    cam: {z: [1.0, 1.0], y: [1100, 1100]}
+    chars: {mary: [190, 1700, 1.0], jesus: [540, 1720, 1.05], joseph: [890, 1700, 1.0]}
+    do: [mary talk 0.5 2.0, jesus talk 1.0 3.0, jesus welcome 1.2 3.2, joseph talk 2.4 3.4, mary happy 0 3.4, joseph nod 0.4 1.8]
+  - id: g2
+    scene: desert
+    from: 3.4
+    cam: {z: [1.0, 1.0], y: [1100, 1100]}
+    chars: {moses: [190, 1700, 1.0], noah: [540, 1700, 1.0], abraham: [890, 1700, 1.0]}
+    do: [moses talk 3.5 4.8, noah talk 4.6 5.8, abraham talk 5.6 6.6, noah nod 3.5 4.5, moses sad 5.0 6.6]
+  - id: g3
+    scene: palace
+    from: 6.7
+    cam: {z: [1.0, 1.0], y: [1100, 1100]}
+    chars: {david: [190, 1700, 1.0], daniel: [540, 1700, 1.0], esther: [890, 1700, 1.0]}
+    do: [david talk 6.8 8.0, daniel talk 7.8 9.0, esther talk 8.8 9.9, david happy 6.7 9.9]
+  - id: g4
+    scene: meadow
+    from: 10.0
+    cam: {z: [1.0, 1.0], y: [1100, 1100]}
+    chars: {peter: [150, 1700, .95], paul: [420, 1700, .95], john: [680, 1700, .95], ruth: [930, 1700, .95]}
+    do: [peter talk 10.1 11.0, paul talk 10.8 11.8, john talk 11.5 12.6, ruth talk 12.2 13.4, john nod 10.1 11.2]
