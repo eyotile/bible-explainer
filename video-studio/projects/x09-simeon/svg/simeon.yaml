@@ -32,7 +32,7 @@ callouts:
   - {fx: fade, text: "NOT EARLY.", from: 65.3, to: 66.3, y: 520, size: 84, color: cream}
   - {fx: fade, text: "NOT LATE.", from: 66.3, to: 67.0, y: 520, size: 84, color: cream}
   - {fx: stamp, text: "RIGHT ON TIME", from: 67.0, to: 69.0, y: 520, size: 96, color: gold}
-  - {fx: grow, text: "HE HASN'T FORGOTTEN YOU", from: 80.3, to: 85.2, y: 470, size: 78, color: gold}
+  - {fx: grow, text: "HE HASN'T FORGOTTEN YOU", from: 80.3, to: 85.2, y: 470, size: 52, color: gold}
 shots:
   # hook: an old man alone in the temple at dusk ... then a flash of the promise in his arms
   - id: hook
@@ -124,7 +124,7 @@ shots:
     fx: [rays start end x=560 y=1350, motes start end x=560 y=1400 n=14 color=#fff3b0]
   - id: knew
     scene: temple
-    from: "@Simeon#2"
+    from: 40.8
     cut: hard
     mood: glory
     cam: {z: [1.7, 1.95], y: [1150, 1110]}
@@ -174,10 +174,12 @@ shots:
     do: [simb happy start end, mary happy start end, joseph happy start end]
     fx: [motes start end x=540 y=1100 n=12 color=#fff3b0]
   - id: you
-    scene: jerusalem
+    scene: temple
     from: 68.8
     mood: dusk
-    cam: {z: [1.0, 1.12], y: [1150, 1120]}
+    cam: {z: [1.05, 1.25], y: [1250, 1220]}
+    chars: {simeon: [540, 1880, 1.15]}
+    do: [simeon look start end y=-7]
     fx: [motes start end x=540 y=900 n=12 color=#fff3b0]
   - id: remember
     scene: temple
