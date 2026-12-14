@@ -1,0 +1,167 @@
+{
+ "lead": 0.4,
+ "tail": 0.3,
+ "lines": [
+  {
+   "who": "narrator",
+   "w": [
+    0,
+    18
+   ],
+   "pause": 0
+  },
+  {
+   "who": "narrator",
+   "w": [
+    19,
+    36
+   ],
+   "pause": 0.42
+  },
+  {
+   "who": "disciple",
+   "w": [
+    0,
+    5
+   ],
+   "pause": 0.38
+  },
+  {
+   "who": "peter",
+   "w": [
+    0,
+    6
+   ],
+   "pause": 0.21
+  },
+  {
+   "who": "narrator",
+   "w": [
+    37,
+    50
+   ],
+   "pause": 0.42
+  },
+  {
+   "who": "disciple",
+   "w": [
+    6,
+    9
+   ],
+   "pause": 0.26
+  },
+  {
+   "who": "jesus",
+   "w": [
+    0,
+    9
+   ],
+   "pause": 0.38
+  },
+  {
+   "who": "peter",
+   "w": [
+    7,
+    19
+   ],
+   "pause": 0.42
+  },
+  {
+   "who": "jesus",
+   "w": [
+    10,
+    10
+   ],
+   "pause": 0.77
+  },
+  {
+   "who": "narrator",
+   "w": [
+    51,
+    58
+   ],
+   "pause": 0.51
+  },
+  {
+   "who": "peter",
+   "w": [
+    20,
+    26
+   ],
+   "pause": 0.34
+  },
+  {
+   "who": "narrator",
+   "w": [
+    59,
+    64
+   ],
+   "pause": 0.42
+  },
+  {
+   "who": "peter",
+   "w": [
+    27,
+    29
+   ],
+   "pause": 0.2
+  },
+  {
+   "who": "narrator",
+   "w": [
+    65,
+    74
+   ],
+   "pause": 0.38
+  },
+  {
+   "who": "jesus",
+   "w": [
+    11,
+    19
+   ],
+   "pause": 0.34
+  },
+  {
+   "who": "disciple",
+   "w": [
+    14,
+    17
+   ],
+   "pause": 0.51
+  },
+  {
+   "who": "disciple",
+   "w": [
+    18,
+    26
+   ],
+   "pause": 0.34
+  },
+  {
+   "who": "narrator",
+   "w": [
+    75,
+    96
+   ],
+   "pause": 0.77
+  },
+  {
+   "who": "narrator",
+   "w": [
+    97,
+    118
+   ],
+   "pause": 0.51
+  },
+  {
+   "who": "jesus",
+   "w": [
+    7,
+    9
+   ],
+   "pause": 0.42
+  }
+ ],
+ "fix": {}
+}

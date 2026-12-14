@@ -1,0 +1,31 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Rasalgethi"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. Here he plays a fisherman, one of the disciples in a boat at night; this line: shouting over the wind, scared.",
+   "text": "Peter! The wind is against us!"
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. Here he plays a fisherman, one of the disciples in a boat at night; this line: terrified scream, pointing.",
+   "text": "It is a spirit! It is a spirit!"
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. Here he plays a fisherman, one of the disciples in a boat at night; this line: stunned whisper as the storm goes quiet.",
+   "text": "The wind… it stopped."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. Here he plays a fisherman, one of the disciples in a boat at night; this line: falling to his knees in awe and worship, trembling.",
+   "text": "Of a truth thou art the Son of God."
+  }
+ ]
+}

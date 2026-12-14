@@ -1,0 +1,258 @@
+title: "Eyes on Him (Peter walks on water)"
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 87.3}
+caption_style: story
+emph: ["boat", "sank", "pray", "wind", "spirit", "afraid", "Come", "walking", "water", "save", "immediately", "caught", "doubt", "stopped", "God", "Jesus", "storm", "eyes", "sink", "hand"]
+music:
+  volume: 0.45
+  cap: 0.45
+  duck_ratio: 4
+  gain_db: 11
+  synth: ["0 hook_minor 0.8", "7.3 sad 0.7", "13.7 dread 1.0", "20.6 tense 0.9", "28.2 prophecy 0.9", "33.4 rise 0.8", "39.6 silence 1.0", "41.1 rise 1.0", "45.3 glory 1.0", "49.0 dread 0.9", "51.4 silence 1.0", "53.8 tears 0.9", "57.6 promise 0.8", "62.9 warm 0.9", "68.9 slowmo 0.8", "76.5 tender 0.9", "86.0 end 0.8"]
+tail: 3.6
+outro: {comment: "What storm are you facing right now? One word 🌊"}
+meta: {outcome: "Fear grows when we look at the storm; keep your eyes on Jesus, and he catches you when you sink", setting: "Sea of Galilee at night: Jesus praying on the mountain, the storm, Jesus and Peter on the water, the calm", hook: "the only one brave enough to step out of the boat, and the only one who sank"}
+log:
+  scripture: "Matthew 14:22-33 (KJV). Spoken word for word: 14:26 'It is a spirit' (disciple), 14:27 (Jesus), 14:28 (Peter), 14:29 'Come' (Jesus), 14:30 'Lord, save me' (Peter), 14:31a (narrator) and 14:31b (Jesus), 14:33 (disciple). Written for the video (not in Scripture, consistent with 14:24 and 14:32): 'Peter! The wind is against us!', 'Hold on! Keep pulling! Don't let go!', 'I'm walking... I'm walking on the water!', 'The wind... it stopped.' Fourth watch = about 3-6 AM (common reckoning). Hook says 'the only one who sank' (not 'first'), since only Peter sank."
+  angle: "same wind, different eyes: Peter sank when he looked at the wind instead of at Jesus (14:30)"
+  edits: "v2 standard from the start: characters carry 44% of the spoken time with lip sync; one music mood per beat with held silences on 'Come.' and 'Lord, save me!'; verses word by word; boat drawn in code (props.boat), disciples as silhouettes"
+  cta: "comment-only: one word for the storm you're facing (no links, no brand)"
+cast:
+  jesus: {puppet: jesus}
+  peter: {puppet: peter}
+  boat: {prop: boat}
+  boat2: {prop: boat, crew: 2}
+  boatc: {prop: boat, crew: 0, sail: false}
+callouts:
+  - {fx: fade, text: "STEPPED OUT", from: 2.3, to: 4.6, y: 470, size: 92, color: cream}
+  - {fx: slam, text: "SANK.", from: 6.4, to: 7.3, y: 470, size: 104, color: red}
+  - {fx: fade, text: "MATTHEW 14", label: "he prayed alone", from: 7.6, to: 13.4, y: 380, size: 70, color: gold}
+  - {fx: fade, text: "THE FOURTH WATCH", label: "about 3 to 6 AM", from: 21.1, to: 25.0, y: 380, size: 64, color: cream}
+  - {fx: slam, text: "A GHOST?!", from: 27.3, to: 28.2, y: 430, size: 104, color: red}
+  - {fx: fade, text: "MATTHEW 14:27", from: 28.1, to: 33.3, y: 220, size: 40, color: gold}
+  - {fx: words, text: "Be of good cheer; it is I; be not afraid.", from: 28.27, to: 33.3, y: 390, color: "#ffffff"}
+  - {fx: grow, text: "COME.", from: 39.95, to: 41.1, y: 470, size: 104, color: gold}
+  - {fx: fade, text: "ONE WORD", from: 41.25, to: 43.0, y: 420, size: 88, color: cream}
+  - {fx: stamp, text: "HE WALKED ON WATER", from: 47.4, to: 49.0, y: 420, size: 60, color: gold}
+  - {fx: stamp, text: "EYES OFF JESUS", from: 50.4, to: 51.6, y: 420, size: 70, color: red}
+  - {fx: fade, text: "MATTHEW 14:31", from: 53.8, to: 57.5, y: 330, size: 40, color: gold}
+  - {fx: words, text: "And immediately Jesus stretched forth his hand, and caught him.", from: 53.86, to: 57.5, y: 520, color: "#ffffff"}
+  - {fx: fade, text: "THE WIND CEASED", from: 63.6, to: 65.4, y: 400, size: 72, color: cream}
+  - {fx: stamp, text: "SON OF GOD", from: 67.8, to: 69.3, y: 400, size: 96, color: gold}
+  - {fx: fade, text: "SAME WIND", from: 69.8, to: 72.6, y: 420, size: 96, color: cream}
+  - {fx: stamp, text: "DIFFERENT EYES", from: 73.7, to: 76.4, y: 420, size: 74, color: gold}
+  - {fx: grow, text: "EYES ON HIM", from: 80.2, to: 81.7, y: 430, size: 92, color: gold}
+shots:
+  # 1. hook
+  - id: hook
+    scene: storm_sea
+    mood: storm
+    cut: hard
+    cam: {z: [1.15, 1.25], y: [1100, 1080]}
+    chars: {peter: [560, 1600, 0.72], boat: [540, 1680, 0.8]}
+    do: [boat float start end amp=18 roll=4, peter float start end amp=18 roll=4, peter look start end x=-4]
+    fx: [rain start end, waves start end y=1700 color=#2f6fa3 amp=18]
+  - id: sinkhook
+    scene: storm_sea
+    from: 3.6
+    mood: storm
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {peter: [540, 2080, 1.85]}
+    do: [peter move 4.6 7.3 y=2480 e=in, peter shiver start end, peter sad 5.3 7.3, peter look start end y=-6]
+    fx: [rain start end, waves start end y=1720 color=#2f6fa3 amp=22]
+    sfx: [syn_splash 6.4 -6, syn_impact 6.44 -10]
+  # 2. alone on the mountain
+  - id: alone
+    scene: mountain
+    from: 7.3
+    mood: night
+    cut: hard
+    cam: {z: [1.0, 1.08], y: [1150, 1120]}
+    chars: {jesus: [540, 1950, 1.35]}
+    do: [jesus pray 8.0 13.7]
+    fx: [motes start end x=540 y=900 n=10 color=#c8d8ff]
+  # 3. storm
+  - id: storm
+    scene: storm_sea
+    from: 13.7
+    mood: storm
+    cut: hard
+    cam: {z: [1.05, 1.12], y: [1080, 1060]}
+    chars: {boat: [540, 1700, 0.95]}
+    do: [boat float start end amp=30 roll=7]
+    fx: [rain start end, waves start end y=1720 color=#2f6fa3 amp=26]
+    sfx: [syn_wind 13.7 -8, syn_taiko 13.81 -10]
+  - id: peter_hold
+    scene: storm_sea
+    from: 16.3
+    mood: storm
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {peter: [540, 2080, 1.85], boatc: [460, 1830, 1.7]}
+    do: [peter talk 16.43 17.0, peter talk 17.89 18.7, peter talk 19.59 20.2, boatc float start end amp=14 roll=4, peter shout 16.43 20.2, peter float start end amp=14 roll=4]
+    fx: [rain start end, waves start end y=1930 color=#2f6fa3 amp=20]
+  # 4. someone on the water
+  - id: watch
+    scene: storm_sea
+    from: 20.6
+    mood: storm
+    cam: {z: [1.0, 1.1], y: [1100, 1080]}
+    chars: {jesus: [170, 1560, 0.5], boat: [740, 1700, 0.72]}
+    do: [jesus move start end x=300, jesus float start end amp=4 roll=1, boat float start end amp=22 roll=5]
+    fx: [rain start end, waves start end y=1720 color=#2f6fa3 amp=20]
+  - id: spirit
+    scene: storm_sea
+    from: 26.7
+    mood: storm
+    cut: hard
+    cam: {z: [1.35, 1.45], y: [1000, 980]}
+    chars: {boat: [540, 1700, 0.95]}
+    do: [boat shiver start end, boat float start end amp=20 roll=5]
+    fx: [rain start end, waves start end y=1720 color=#2f6fa3 amp=22, shake 27.39 a=12 d=0.35]
+    sfx: [syn_impact 27.39 -8]
+  # 5. Jesus speaks
+  - id: itisi
+    scene: storm_sea
+    from: 28.2
+    mood: storm
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {jesus: [540, 2080, 1.85]}
+    do: [jesus talk 28.27 29.1, jesus talk 30.39 31.0, jesus talk 32.22 32.95, jesus welcome 29.0 33.4, jesus look start end y=-3]
+    fx: [rays start end x=540 y=700, rain start end, waves start end y=1720 color=#2f6fa3 amp=12]
+  - id: ask
+    scene: storm_sea
+    from: 33.4
+    mood: storm
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {peter: [540, 2080, 1.85], boatc: [460, 1830, 1.7]}
+    do: [boatc float start end amp=10 roll=3, peter talk 33.6 34.2, peter talk 34.93 36.1, peter talk 37.44 39.0, peter look start end x=-6 y=-4, peter float start end amp=10 roll=3]
+    fx: [rain start end, waves start end y=1930 color=#2f6fa3 amp=18]
+  - id: come
+    scene: storm_sea
+    from: 39.6
+    mood: storm
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {jesus: [540, 2080, 1.85]}
+    do: [jesus talk 39.99 40.55, jesus welcome 39.7 41.2, jesus happy 39.7 41.2]
+    fx: [rays start end x=540 y=700]
+    sfx: [syn_bell 39.99 -10]
+  # 6. stepping out, walking
+  - id: stepout
+    scene: storm_sea
+    from: 41.1
+    mood: storm
+    cam: {z: [1.0, 1.08], y: [1100, 1080]}
+    chars: {peter: [700, 1600, 0.7], boat: [700, 1690, 0.78], jesus: [180, 1700, 0.75]}
+    do: [boat float start end amp=18 roll=4, peter move 43.1 45.3 x=420 y=1720 e=io, peter float start end amp=8 roll=3, jesus float start end amp=4 roll=1, jesus welcome start end]
+    fx: [rain start end, waves start end y=1760 color=#2f6fa3 amp=16]
+    sfx: [syn_whoosh 43.45 -10, syn_splash 44.4 -10]
+  - id: walking
+    scene: storm_sea
+    from: 45.3
+    mood: storm
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {peter: [540, 2080, 1.85]}
+    do: [peter talk 45.41 46.5, peter talk 46.59 48.5, peter laugh 45.4 48.6, peter float start end amp=8 roll=2]
+    fx: [rays start end x=540 y=700, motes start end x=540 y=900 n=12 color=#fff3b0, waves start end y=1720 color=#2f6fa3 amp=12]
+    sfx: [syn_sparkle 47.5 -10]
+  # 7. eyes off Jesus, sinking
+  - id: wind
+    scene: storm_sea
+    from: 49.0
+    mood: storm
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {peter: [540, 2080, 1.85]}
+    do: [peter look start end x=9 y=-8, peter shiver 50.4 51.4, peter sad 50.4 51.4]
+    fx: [rain start end, waves start end y=1720 color=#2f6fa3 amp=26, shake 50.46 a=10 d=0.3]
+    sfx: [syn_wind 49.0 -6, syn_heartbeat 50.4 -8]
+  - id: sink
+    scene: storm_sea
+    from: 51.4
+    mood: storm
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {peter: [540, 2080, 1.85]}
+    do: [peter move 51.5 53.8 y=2480 e=in, peter talk 51.6 52.0, peter talk 52.63 53.3, peter shout 51.6 53.3, peter sad 51.5 53.8, peter shiver start end]
+    fx: [rain start end, waves start end y=1720 color=#2f6fa3 amp=24]
+    sfx: [syn_splash 51.6 -6]
+  # 8. caught
+  - id: caught
+    scene: storm_sea
+    from: 53.8
+    mood: storm
+    cut: hard
+    cam: {z: [1.0, 1.05], y: [1100, 1090]}
+    chars: {jesus: [360, 1820, 1.05], peter: [660, 2040, 1.0, -1]}
+    do: [jesus point 54.3 57.7 arm=B, peter move 54.4 56.9 y=1960 e=out, peter sad start 56.8, peter look start end x=-6 y=-6, peter float start end amp=6 roll=2]
+    fx: [rays 56.8 end x=360 y=800, rain start end, waves start end y=1760 color=#2f6fa3 amp=16]
+    sfx: [syn_whoosh 56.8 -10, syn_bell_low 56.82 -12]
+  - id: littlefaith
+    scene: storm_sea
+    from: 57.6
+    mood: storm
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {jesus: [540, 2080, 1.85]}
+    do: [jesus talk 57.76 58.4, jesus talk 59.19 60.0, jesus talk 61.0 62.4, jesus happy 57.7 62.9, jesus look start end x=5 y=3]
+    fx: [waves start end y=1720 color=#2f6fa3 amp=10]
+  # 9. the calm
+  - id: calm
+    scene: calm_sea
+    from: 62.9
+    mood: dawn
+    cut: hard
+    cam: {z: [1.0, 1.08], y: [1100, 1080]}
+    chars: {jesus: [420, 1600, 0.6], peter: [640, 1610, 0.6, -1], boat2: [540, 1690, 0.82]}
+    do: [boat2 float start end amp=5 roll=1, jesus float start end amp=5 roll=1, peter float start end amp=5 roll=1, peter look start end x=-5]
+    fx: [waves start end y=1720 color=#5c9ccc amp=6, motes start end x=540 y=900 n=10 color=#fff3b0]
+    sfx: [syn_cymbal 64.56 -14]
+  - id: worship
+    scene: calm_sea
+    from: 66.4
+    mood: dawn
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {jesus: [540, 2080, 1.85]}
+    do: [jesus happy start end, jesus nod 67.8 68.6]
+    fx: [rays start end x=540 y=700, motes start end x=540 y=900 n=12 color=#fff3b0]
+    sfx: [syn_bell_low 67.86 -10]
+  # 10. the turn
+  - id: samewind
+    scene: storm_sea
+    from: 68.9
+    mood: storm
+    cam: {z: [1.0, 1.1], y: [1100, 1060]}
+    chars: {peter: [420, 1720, 0.85], jesus: [760, 1720, 0.85, -1]}
+    do: [peter float start end amp=8 roll=2, jesus float start end amp=4 roll=1, peter look 68.9 72.7 x=-6, peter look 72.7 76.5 x=8 y=-6, peter move 72.7 76.4 y=1840 e=in]
+    fx: [rain start end, waves start end y=1760 color=#2f6fa3 amp=16]
+  # 11. to you
+  - id: yourstorm
+    scene: apartment_night
+    from: 76.5
+    mood: night
+    cut: hard
+    cam: {z: [1.0, 1.08], y: [1080, 1060]}
+    fx: [rain start end]
+  - id: eyesonhim
+    scene: calm_sea
+    from: 79.6
+    mood: dawn
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {jesus: [540, 2080, 1.85]}
+    do: [jesus welcome start 83.4, jesus point 83.5 86.0 arm=B, jesus happy start end]
+    fx: [rays start end x=540 y=700, motes start end x=540 y=900 n=12 color=#fff3b0]
+  - id: notafraid
+    scene: calm_sea
+    from: 86.0
+    mood: dawn
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {jesus: [540, 2080, 1.85]}
+    do: [jesus talk 86.06 86.84, jesus happy start end]
+    fx: [rays start end x=540 y=700]
