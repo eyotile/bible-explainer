@@ -268,6 +268,34 @@ def mirror(p, o):
             f'<rect x="-60" y="-24" width="120" height="24" rx="8" fill="#a0784e" {S(6)}/></g></g>')
 
 
+def boat(p, o):
+    """A Galilee fishing boat, side view, keel at y=0 (x12). Options: crew=N dark rowers' silhouettes behind the gunwale
+    (default 3; crew=0 none), sail=False hides the mast. Put a puppet before the boat in `chars` to stand it inside the hull."""
+    wood, dark = "#9a6a3c", "#6e4724"
+    rim = _c.STYLE["rim"]
+    hull = "M-380,-170 Q-400,-40 -300,0 L300,0 Q410,-50 420,-190 L380,-170 Z"
+    planks = "".join(f'<path d="M{-388 + i * 6},{-140 + i * 34} L{404 - i * 10},{-150 + i * 34}" stroke="{dark}" stroke-width="5" opacity=".7"/>'
+                     for i in range(4))
+    n = int(o.get("crew", 3))
+    crew = ""
+    for k, x in enumerate((-250, -120, 170, 290)[:n]):
+        h = -228 - (k % 2) * 14
+        crew += (f'<path d="M{x - 52},-150 Q{x - 50},{h + 24} {x},{h + 18} Q{x + 50},{h + 24} {x + 52},-150 Z" fill="#2a2f45" {S(5)}/>'
+                 f'<circle cx="{x}" cy="{h}" r="30" fill="#2a2f45" {S(5)}/>')
+    oars = "".join(f'<path d="M{x},-175 L{x - 150},40" stroke="{_c.INK}" stroke-width="16" stroke-linecap="round"/>'
+                   f'<path d="M{x},-175 L{x - 150},40" stroke="#c08a52" stroke-width="8" stroke-linecap="round"/>' for x in (-200, 120))
+    mast = ""
+    if o.get("sail", True):
+        mast = (f'<path d="M40,-160 L40,-700" {S(14)}/><path d="M40,-160 L40,-700" stroke="{wood}" stroke-width="7"/>'
+                f'<path d="M-170,-640 L250,-680" {S(12)}/><path d="M-170,-640 L250,-680" stroke="{wood}" stroke-width="6"/>'
+                f'<path d="M-160,-640 Q40,-600 240,-676 L236,-650 Q40,-575 -156,-618 Z" fill="#e8dcc0" {S(5)}/>'
+                f'<path d="M40,-700 L-330,-170 M40,-700 L400,-185" stroke="{_c.INK}" stroke-width="3" opacity=".6"/>')
+    body = (mast + crew + oars + f'<path d="{hull}" fill="{wood}" {S(7)}/>' + planks
+            + f'<path d="M-360,-150 Q-370,-50 -290,-12" fill="none" stroke="{rim}" stroke-width="10" stroke-linecap="round" opacity=".5"/>'
+            + f'<path d="M-384,-170 L380,-170 L420,-190" fill="none" {S(12)}/><path d="M-384,-170 L380,-170 L420,-190" fill="none" stroke="#b9854f" stroke-width="5"/>')
+    return f'<g id="{p}"><ellipse cx="0" cy="6" rx="380" ry="22" fill="{_c.STYLE["tint"]}" opacity=".22"/><g id="{p}-up">{body}</g></g>'
+
+
 PROPS = {"sheep": sheep, "lion": lion, "bear": bear, "pip": pip, "ark": ark, "elephant": elephant, "giraffe": giraffe,
          "rabbit": rabbit, "dove": dove, "manger": manger, "camel": camel, "ox": ox, "donkey": donkey, "star": star}
-PROPS.update({"cake": cake, "mirror": mirror})
+PROPS.update({"cake": cake, "mirror": mirror, "boat": boat})

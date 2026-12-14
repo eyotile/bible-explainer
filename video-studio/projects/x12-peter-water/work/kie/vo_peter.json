@@ -1,0 +1,31 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Iapetus"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his thirties, a rugged fisherman. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. This line: shouting over a storm, straining at the oars, urgent.",
+   "text": "Hold on! Keep pulling! Don't let go!"
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his thirties, a rugged fisherman. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. This line: hopeful, daring, a little breathless, calling out over the waves.",
+   "text": "Lord, if it be thou, bid me come unto thee on the water."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his thirties, a rugged fisherman. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. This line: amazed, laughing with disbelief and joy.",
+   "text": "I'm walking… I'm walking on the water!"
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his thirties, a rugged fisherman. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. This line: terrified, sinking, crying out for help.",
+   "text": "Lord, save me! Lord, save me!"
+  }
+ ]
+}

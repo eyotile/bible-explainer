@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sadaltager"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. The story moves from mystery, to a night storm, to wonder, to fear, to rescue, and ends tender and personal, speaking to one listener.",
+   "text": "He was the only one brave enough to step out of the boat… and the only one who sank.\n\nThat night, Jesus sent his disciples across the sea without him, and went up a mountain to pray.\n\nIn the fourth watch of the night, they saw someone… walking on the water.\n\nOne word. And Peter stepped over the side.\n\nUntil he looked at the wind.\n\nAnd immediately Jesus stretched forth his hand, and caught him.\n\nThe wind was there when Peter stepped out. He began to sink when he looked at the wind, instead of at Jesus.\n\nMaybe your storm is loud tonight. Keep your eyes on him. And if you start to sink, his hand is already reaching."
+  }
+ ]
+}
