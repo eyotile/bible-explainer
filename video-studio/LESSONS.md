@@ -88,3 +88,8 @@ Each entry gives the mistake or discovery, then the rule. The source is in brack
 - **Keep heads off the palace throne** (about x 380–700) in close-ups; it reads as a hat. [x14]
 - **Use a night or dim variant of the scene behind word-by-word verses,** or bright windows wash out the text. [x14]
 - **Characters with no puppet can speak over a shot of the person they're talking about** (the plotters over Daniel). [x14]
+- **Modern characters now have a puppet-style version too:** Leah, in `brand/puppets/leah`. Use it in puppet videos and never mix code-drawn and puppet characters in one video. [x11]
+- **Whisper splits hyphenated numbers** ("ninety-eight"). Rejoin them in `tx_*.json` by index. [x11]
+- **Long verse cards:** put the label at y about 215 and the verse at y about 620. [x11]
+- **Set `music.gain_db` from the `mix.gap` that build prints, before rendering**, not after. [x11]
+- **Jesus speaks only his own recorded words** (KJV Luke 15:4–7, 19:10); the narrator carries the rest. That keeps the dialogue faithful and still lets characters carry over 60% of the speech. [x11]
