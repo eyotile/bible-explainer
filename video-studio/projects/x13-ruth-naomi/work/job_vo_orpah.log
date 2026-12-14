@@ -1,0 +1,2 @@
+vo_orpah: task 136d1e89d01e7ce10acbaec18f8a8c94
+{"at": "2026-12-14T11:54:23", "name": "vo_orpah", "model": "google/gemini-3-8-flash-tts", "task": "136d1e89d01e7ce10acbaec18f8a8c94", "state": "success", "credits": 0.18, "fail": null, "url": "https://file.aiquickdraw.com/as/136d1e89d01e7ce10acbaec18f8a8c94_1797249260250.wav", "file": "assets/gen/vo_orpah.wav"}

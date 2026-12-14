@@ -1,0 +1,254 @@
+title: "Where You Go (Ruth and Naomi)"
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 92.1}
+caption_style: story
+emph: [leave, stayed, famine, died, sons, home, nothing, clave, Ruth, Mara, empty, alone, Jesus, loud, you]
+music:
+  volume: 0.45
+  cap: 0.45
+  duck_ratio: 4
+  gain_db: 9
+  synth: ["0 hook_minor 0.75", "4.3 sad 0.8", "10.8 tears 0.8", "24.6 tense 0.85", "31.45 silence 1.0", "34.0 void 0.7", "39.6 slowmo 0.9", "51.7 rise 0.9", "61.9 warm 0.8", "65.3 sad 0.75", "73.8 silence 1.0", "75.1 promise 0.9", "79.0 glory 1.0", "84.9 tender 0.9"]
+tail: 3.6
+outro: {comment: "Tag someone who stayed when it was hard 💬"}
+meta: {outcome: "Loyalty that stays through grief; God weaves it into his story", setting: "Moab road, the parting, Ruth's vow, Bethlehem, the barley fields", hook: "She had every reason to leave. She stayed."}
+log:
+  scripture: "Ruth 1:8, 1:10, 1:11, 1:15, 1:16, 1:20-21 (KJV) spoken word for word by Naomi, Orpah and Ruth (1:15 shortened with an ellipsis); Ruth 1:14 'But Ruth clave unto her' on screen word by word; 1:10 is said by both women in Scripture, voiced here by Orpah; Ruth 2-4 and Matthew 1:5 for the family line (Ruth -> Obed -> Jesse -> David)"
+  angle: "the one who stayed when leaving made sense; maybe someone stayed for you"
+  edits: "v2 standard from the start: characters carry about 47% of the spoken time with lip sync; music scored per beat with silence on 'But Ruth clave unto her'"
+  cta: "comment-only: tag someone who stayed (no links, no brand)"
+cast:
+  ruth: {puppet: ruth}
+  naomi: {puppet: naomi}
+  orpah: {puppet: orpah}
+callouts:
+  - {fx: slam, text: "SHE STAYED.", from: 3.06, to: 4.3, y: 520, size: 104, color: gold}
+  - {fx: map, from: 4.4, to: 7.5, a: "BETHLEHEM", b: "MOAB", ax: 260, ay: 520, bx: 820, by: 420}
+  - {fx: fade, text: "HER HUSBAND", label: "died in Moab", from: 7.7, to: 9.35, y: 420, size: 80, color: cream}
+  - {fx: fade, text: "THEN BOTH SONS", from: 9.4, to: 10.8, y: 420, size: 76, color: cream}
+  - {fx: fade, text: "ORPAH   NAOMI   RUTH", from: 12.9, to: 14.1, y: 420, size: 50, color: cream}
+  - {fx: fade, text: "RUTH 1:8", from: 14.2, to: 17.5, y: 300, size: 40, color: gold}
+  - {fx: stamp, text: "NO HUSBAND", from: 24.64, to: 25.8, y: 460, size: 84, color: cream}
+  - {fx: stamp, text: "NO SONS", from: 25.84, to: 27.2, y: 460, size: 96, color: cream}
+  - {fx: stamp, text: "NOTHING LEFT", from: 27.3, to: 28.7, y: 460, size: 84, color: red}
+  - {fx: fade, text: "ORPAH WENT HOME", from: 29.4, to: 31.4, y: 420, size: 64, color: cream}
+  - {fx: fade, text: "RUTH 1:14", from: 31.5, to: 33.9, y: 330, size: 40, color: gold}
+  - {fx: words, text: "But Ruth clave unto her.", from: 31.59, to: 33.9, y: 500, color: "#ffffff"}
+  - {fx: fade, text: "RUTH 1:16", from: 39.7, to: 56.3, y: 190, size: 40, color: gold}
+  - {fx: words, text: "Intreat me not to leave thee, or to return from following after thee: for whither thou goest, I will go; and where thou lodgest, I will lodge: thy people shall be my people, and thy God my God.", from: 39.83, to: 56.3, y: 580, color: "#ffffff"}
+  - {fx: fade, text: "HER LAND", from: 57.35, to: 58.0, y: 440, size: 90, color: cream}
+  - {fx: fade, text: "HER PEOPLE", from: 58.06, to: 59.0, y: 440, size: 90, color: cream}
+  - {fx: fade, text: "HER GODS", from: 59.04, to: 61.8, y: 440, size: 90, color: gold}
+  - {fx: fade, text: "BETHLEHEM", label: "the whole city was moved", from: 62.6, to: 65.3, y: 420, size: 84, color: gold}
+  - {fx: fade, text: "MARA", label: "means \"bitter\"", from: 68.1, to: 69.5, y: 380, size: 100, color: red}
+  - {fx: slam, text: "EMPTY?", from: 73.97, to: 75.1, y: 480, size: 104, color: cream}
+  - {fx: grow, text: "NOT ALONE", from: 75.2, to: 76.5, y: 480, size: 96, color: gold}
+  - {fx: fade, text: "BARLEY HARVEST", label: "Ruth 2", from: 76.7, to: 78.9, y: 420, size: 72, color: gold}
+  - {fx: fade, text: "OBED  →  JESSE  →  DAVID", label: "Ruth 4:17", from: 80.3, to: 82.3, y: 420, size: 56, color: cream}
+  - {fx: fade, text: "MATTHEW 1:5", from: 82.35, to: 84.9, y: 300, size: 40, color: gold}
+  - {fx: grow, text: "THE LINE OF JESUS", from: 82.35, to: 84.9, y: 440, size: 64, color: gold}
+  - {fx: fade, text: "STAYING IS RARELY LOUD", from: 85.0, to: 88.9, y: 420, size: 58, color: cream}
+shots:
+  - id: hook
+    scene: moab_road
+    mood: golden
+    cam: {z: [1.25, 1.1], y: [1300, 1300]}
+    chars: {naomi: [300, 1860, 0.9], ruth: [460, 1860, 0.9]}
+    do: [naomi walk start end style=tired, naomi move start end x=420 e=lin, ruth walk start end, ruth move start end x=580 e=lin]
+  - id: stayed
+    scene: moab_road
+    mood: golden
+    from: 3.0
+    cut: hard
+    cam: {z: [1.0, 1.06], y: [1080, 1060]}
+    chars: {ruth: [540, 2080, 1.85]}
+    do: [ruth look 3.0 4.3 x=-4 y=2]
+    sfx: [syn_impact 3.06 -10]
+  - id: famine
+    scene: moab_road
+    mood: midday
+    from: 4.3
+    cut: hard
+    cam: {z: [1.0, 1.08], y: [1200, 1180]}
+    sfx: [syn_whoosh 4.3 -12]
+  - id: graves
+    scene: hill_dusk
+    from: 7.6
+    cam: {z: [1.0, 1.06], y: [1150, 1130]}
+    chars: {naomi: [540, 2000, 1.55]}
+    do: [naomi sad 7.6 10.8, naomi look 7.6 10.8 y=5]
+    sfx: [syn_toll 8.4 -12, syn_toll 9.95 -12]
+  - id: three
+    scene: moab_road
+    mood: dusk
+    from: 10.8
+    cam: {z: [1.0, 1.06], y: [1250, 1230]}
+    chars: {orpah: [250, 1880, 1.05], naomi: [540, 1880, 1.05], ruth: [830, 1880, 1.05, -1]}
+    do: [naomi sad 10.8 14.1, orpah look 10.8 14.1 x=5, ruth look 10.8 14.1 x=-5]
+  - id: naomi_go
+    scene: moab_road
+    mood: dusk
+    from: 14.1
+    cut: hard
+    cam: {z: [1.0, 1.08], y: [1080, 1060]}
+    chars: {naomi: [540, 2080, 1.85]}
+    do: [naomi talk 14.12 17.2, naomi sad 14.1 17.6, naomi look 14.1 17.6 x=-4]
+  - id: orpah_line
+    scene: moab_road
+    mood: dusk
+    from: 17.6
+    cut: hard
+    cam: {z: [1.0, 1.06], y: [1080, 1060]}
+    chars: {orpah: [540, 2080, 1.85]}
+    do: [orpah talk 17.64 20.39, orpah sad 17.6 20.9, orpah look 17.6 20.9 x=5]
+  - id: naomi_why
+    scene: moab_road
+    mood: dusk
+    from: 20.9
+    cut: hard
+    cam: {z: [1.0, 1.1], y: [1080, 1050]}
+    chars: {naomi: [540, 2080, 1.85]}
+    do: [naomi talk 20.89 24.1, naomi sad 20.9 24.6, naomi look 20.9 24.6 x=3 y=2]
+  - id: nothing
+    scene: moab_night
+    from: 24.6
+    cut: hard
+    cam: {z: [1.15, 1.0], y: [1300, 1300]}
+    chars: {naomi: [540, 1880, 0.95]}
+    do: [naomi sad 24.6 28.7, naomi look 24.6 28.7 y=6]
+    sfx: [syn_wind 24.6 -14]
+  - id: orpah_leaves
+    scene: moab_road
+    mood: dusk
+    from: 28.7
+    cam: {z: [1.0, 1.04], y: [1250, 1240]}
+    chars: {orpah: [420, 1880, 1.05], naomi: [640, 1880, 1.05, -1], ruth: [860, 1880, 1.05, -1]}
+    do: [orpah turn 29.6 29.7, orpah walk 29.7 31.5 style=tired, orpah move 29.7 31.5 x=-200 e=in, orpah sad 28.7 31.5, naomi sad 28.7 31.5, ruth look 28.7 31.5 x=-6]
+  - id: clave
+    scene: moab_road
+    mood: dusk
+    from: 31.5
+    cut: hard
+    cam: {z: [1.15, 1.22], y: [1250, 1230]}
+    chars: {naomi: [400, 1880, 1.1], ruth: [660, 1880, 1.1, -1]}
+    do: [ruth look 31.5 34.0 x=-6, naomi look 31.5 34.0 x=6]
+    fx: [motes 31.5 34.0 x=540 y=1100 n=10 color=#fff3b0]
+    sfx: [syn_bell 31.8 -10]
+  - id: naomi_behold
+    scene: moab_road
+    mood: dusk
+    from: 34.0
+    cut: hard
+    cam: {z: [1.0, 1.06], y: [1080, 1060]}
+    chars: {naomi: [540, 2080, 1.85]}
+    do: [naomi talk 34.01 36.4, naomi sad 34.0 36.9, naomi look 34.0 36.9 x=4]
+  - id: naomi_behold2
+    scene: moab_road
+    mood: dusk
+    from: 36.9
+    cam: {z: [1.0, 1.04], y: [1250, 1240]}
+    chars: {naomi: [380, 1880, 1.15], ruth: [700, 1880, 1.15, -1]}
+    do: [naomi talk 36.95 39.0, naomi sad 36.9 39.6, ruth look 36.9 39.6 x=-6]
+  - id: vow1
+    scene: hill_dusk
+    from: 39.6
+    cut: hard
+    cam: {z: [1.0, 1.08], y: [1080, 1050]}
+    chars: {ruth: [540, 2080, 1.85]}
+    do: [ruth talk 39.83 44.0, ruth look 39.6 45.0 x=-5]
+    fx: [motes 39.6 45.0 x=540 y=900 n=10 color=#fff3b0]
+  - id: vow2
+    scene: hill_dusk
+    from: 45.0
+    cam: {z: [1.0, 1.05], y: [1250, 1230]}
+    chars: {naomi: [380, 1880, 1.15], ruth: [700, 1880, 1.15, -1]}
+    do: [ruth talk 45.0 47.7, naomi look 45.0 48.5 x=6, ruth look 45.0 48.5 x=-6]
+  - id: vow3
+    scene: hill_dusk
+    from: 48.5
+    cut: hard
+    cam: {z: [1.0, 1.12], y: [1080, 1040]}
+    chars: {ruth: [540, 2080, 1.85]}
+    do: [ruth talk 48.55 55.8, ruth look 48.5 56.4 x=-4 y=-2, ruth happy 54.2 56.4]
+    fx: [rays 48.5 56.4 x=540 y=700, motes 48.5 56.4 x=540 y=900 n=14 color=#fff3b0]
+    sfx: [syn_sparkle 54.5 -9]
+  - id: gaveup
+    scene: moab_road
+    mood: golden
+    from: 56.4
+    cam: {z: [1.1, 1.0], y: [1300, 1300]}
+    chars: {naomi: [200, 1860, 0.9], ruth: [360, 1860, 0.9]}
+    do: [naomi walk start end style=tired, naomi move start end x=560 e=lin, ruth walk start end, ruth move start end x=720 e=lin]
+  - id: bethlehem
+    scene: village
+    mood: golden
+    from: 61.9
+    cut: hard
+    cam: {z: [1.0, 1.06], y: [1250, 1230]}
+    chars: {naomi: [400, 1880, 1.05], ruth: [660, 1880, 1.05, -1]}
+    do: [naomi sad 61.9 65.3, ruth look 61.9 65.3 x=-6]
+    sfx: [syn_whoosh 61.9 -12]
+  - id: mara1
+    scene: village
+    mood: dusk
+    from: 65.3
+    cut: hard
+    cam: {z: [1.0, 1.08], y: [1080, 1060]}
+    chars: {naomi: [540, 2080, 1.85]}
+    do: [naomi talk 65.44 68.7, naomi sad 65.3 69.5]
+  - id: mara2
+    scene: village
+    mood: grey
+    from: 69.5
+    cam: {z: [1.0, 1.1], y: [1080, 1040]}
+    chars: {naomi: [540, 2080, 1.85]}
+    do: [naomi talk 69.6 73.3, naomi sad 69.5 73.8, naomi look 69.5 73.8 y=5]
+  - id: empty
+    scene: village
+    mood: grey
+    from: 73.8
+    cut: hard
+    cam: {z: [1.2, 1.25], y: [1300, 1300]}
+    chars: {naomi: [540, 1880, 1.0]}
+    do: [naomi sad 73.8 75.1]
+    sfx: [syn_impact 73.97 -12]
+  - id: notalone
+    scene: village
+    mood: golden
+    from: 75.1
+    cut: hard
+    cam: {z: [1.0, 1.06], y: [1250, 1230]}
+    chars: {naomi: [400, 1880, 1.1], ruth: [660, 1880, 1.1, -1]}
+    do: [ruth happy 75.1 76.5, naomi look 75.1 76.5 x=6]
+    fx: [rays 75.1 76.5 x=540 y=1000]
+    sfx: [syn_sparkle 75.2 -9]
+  - id: harvest
+    scene: meadow
+    mood: golden
+    from: 76.5
+    cam: {z: [1.0, 1.08], y: [1150, 1130]}
+    chars: {ruth: [540, 1950, 1.45]}
+    do: [ruth happy 76.5 79.0, ruth look 76.5 79.0 y=3]
+    fx: [motes 76.5 79.0 x=540 y=1000 n=12 color=#fff3b0]
+  - id: line
+    scene: valley_gold
+    from: 79.0
+    cut: hard
+    cam: {z: [1.0, 1.1], y: [1250, 1220]}
+    chars: {naomi: [380, 1880, 1.1], ruth: [680, 1880, 1.1, -1]}
+    do: [naomi happy 79.0 84.9, ruth happy 79.0 84.9, naomi look 79.0 84.9 x=6]
+    fx: [rays 79.0 84.9 x=540 y=900, motes 79.0 84.9 x=540 y=1000 n=16 color=#fff3b0]
+    sfx: [syn_cymbal 83.9 -10]
+  - id: turnaway
+    scene: hill_dusk
+    from: 84.9
+    cam: {z: [1.15, 1.0], y: [1300, 1300]}
+    chars: {naomi: [240, 1860, 0.85], ruth: [390, 1860, 0.85]}
+    do: [naomi walk 84.9 88.9 style=tired, naomi move 84.9 88.9 x=520 e=lin, ruth walk 84.9 88.9, ruth move 84.9 88.9 x=670 e=lin]
+  - id: foryou
+    scene: hill_dusk
+    from: 88.9
+    cam: {z: [1.0, 1.15], y: [1250, 1350]}
+    chars: {naomi: [400, 1880, 1.1], ruth: [660, 1880, 1.1, -1]}
+    do: [naomi happy 88.9 end, ruth happy 88.9 end, naomi look 88.9 end x=6, ruth look 88.9 end x=-6]
+    fx: [rays 88.9 end x=540 y=1000, motes 88.9 end x=540 y=1100 n=16 color=#fff3b0]

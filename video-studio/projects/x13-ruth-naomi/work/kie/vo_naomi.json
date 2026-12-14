@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Achernar"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A grieving widow in her late fifties. Low, soft, worn voice, natural and emotionally honest, close to the microphone, never theatrical. Slow and tired; these lines: gently pushing her daughters-in-law away out of love, then pleading, then bitter and broken on coming home.",
+   "text": "Go, return each to her mother's house.\n\nTurn again, my daughters: why will ye go with me?\n\nBehold, thy sister in law is gone back... return thou after thy sister in law.\n\nCall me not Naomi, call me Mara. I went out full, and the LORD hath brought me home again empty."
+  }
+ ]
+}

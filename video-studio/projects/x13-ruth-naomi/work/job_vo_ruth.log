@@ -1,0 +1,2 @@
+vo_ruth: task f3d4b18fbf5ddb44620eb7e43bd25937
+{"at": "2026-12-14T11:54:27", "name": "vo_ruth", "model": "google/gemini-3-8-flash-tts", "task": "f3d4b18fbf5ddb44620eb7e43bd25937", "state": "success", "credits": 0.56, "fail": null, "url": "https://file.aiquickdraw.com/as/f3d4b18fbf5ddb44620eb7e43bd25937_1797249263921.wav", "file": "assets/gen/vo_ruth.wav"}

@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Rasalgethi"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land.; this scene: hushed and intimate at the start, heavy grief for the deaths, a held breath at the parting, quiet wonder at Ruth's choice, warm and rising for the family line of Jesus, tender and personal at the end.",
+   "text": "She had every reason to leave... She stayed.\n\nA famine drove Naomi's family to Moab. There her husband died... then both her sons.\n\nShe turned for home with her sons' widows, Orpah and Ruth.\n\nNo husband. No sons. Nothing left to give.\n\nOrpah kissed her goodbye, and went back. But Ruth clave unto her.\n\nShe gave up her land, her people, her gods... for a widow with nothing.\n\nIn Bethlehem, the whole city was moved.\n\nEmpty. But not alone.\n\nRuth gleaned barley to feed them both. She married Boaz, and became King David's great-grandmother... named in the family line of Jesus.\n\nStaying is rarely loud. It's one more mile beside someone who's hurting. Maybe someone stayed like that for you."
+  }
+ ]
+}

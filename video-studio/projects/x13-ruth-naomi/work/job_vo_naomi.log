@@ -1,0 +1,2 @@
+vo_naomi: task 6ad3cd975403a8f1cc7b2026d94862a6
+{"at": "2026-12-14T11:54:27", "name": "vo_naomi", "model": "google/gemini-3-8-flash-tts", "task": "6ad3cd975403a8f1cc7b2026d94862a6", "state": "success", "credits": 0.81, "fail": null, "url": "https://file.aiquickdraw.com/as/6ad3cd975403a8f1cc7b2026d94862a6_1797249264403.wav", "file": "assets/gen/vo_naomi.wav"}
