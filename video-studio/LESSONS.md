@@ -50,3 +50,35 @@ Each entry gives the mistake or discovery, then the rule. The source is in brack
 - Each session works on its own branch `claude/<project>`. The root merges it.
 - Delivery to Google Drive: run `vs deliver` with `video-studio/style/delivery.json` (target "bible-explainer"). [x06]
 - **At the end of every session**, write `work/SESSION_LOG.md` (every user message verbatim, decisions, problems and fixes, lessons), commit, push, and message the root session. The root adds the lessons to this file.
+
+## From the batch 1 session logs (x06–x10; full histories in each project's `work/SESSION_LOG.md`)
+
+### Voices (Gemini TTS)
+- **Cost:** about 0.27 credits per 100 characters. Quote by characters; 90 s of narration is about 2.8–3 credits. [x06, x08]
+- **Requests:** one request per role. Either use one dialogue turn with all lines as paragraphs, or several turns with per-line emotion in the style ("; this line: terrified"). Six separate turns for one speaker once returned 0.01 s, so test both and check the duration. [x07, x08]
+- **Very short lines** ("I'm staying.") often come back empty. Give the model a little more text and cut it. [x06]
+- **Gemini reads run about 20% long.** Plan on speeding up 1.08–1.2 with `atempo` (store `tempo` in `tx_*.json` so times are scaled once). Estimate the length at 11–12 characters per second, and aim for narration ending at about 87 s for a 1:30 video. [x07, x09, x10]
+- **Reuse paid audio:** re-cut lines from `plan.json` word ranges for a new version, and only pay for new lines. [x06, x07]
+- **Transcribe each role separately**, with `--prompt` set to the script. Check that the word count matches. A gap over 3 s means Whisper skipped quiet speech, so re-transcribe that stretch alone. [x07, x08]
+- **Fix Whisper words by index** in `tx_*.json`, not with `plan.fix` (that changes every occurrence). Re-capitalise first words. [x06, x08]
+- **Let characters say the scripture they actually spoke** (Isaiah 7:14, the angel in Matthew 1:20–21). The narrator says the writer's comments. [x10]
+
+### Picture
+- **Cut to the speaker** in a close-up (puppet scale about 1.8 at y 2080) for their whole line. Split lines over 6 s into a close-up, then a wide with listeners. Use hard cuts for reactions. [x07, x08, x10]
+- **On-screen text must fit at 1.2× scale:** at most about 104 px for short words, 50–68 px for phrases, under about 30 characters. Keep text off faces: where faces sit depends on the camera y, so check `qa_keyframes.jpg` after every framing change. QA does not catch text over faces. [x06, x10]
+- **Check close-ups for background shapes behind heads** (thrones, windows, lamps). At phone size they read as hats or halos. [x08]
+- **Puppet rigs:** the head ellipse must cover the whole beard and crown or turban. Make "holding X" poses from the character's own first image as the reference, so the face stays identical. Pass `--keep` boxes for white inside the figure (beards, eyes, swaddling, teeth). [x08, x09]
+- **Replace spoken signposts with on-screen titles** ("THE PROPHET ISAIAH", "400 YEARS") to save seconds. Use hard cuts plus `syn_impact` on each name in a list. [x10]
+- **Pacing:** about 14 shots a minute, with hard cuts on the hook, the bad news, the choice and the decision. [x06]
+
+### Music and mix
+- **Score each emotional beat** (a mood change about every 4–6 s at the turns), with one sound effect on each key word. The strongest single move was **cutting the music to silence on the reveal line**, then bringing in strings. [x08, x09]
+- **Under constant dialogue,** the default cap of 0.14 plus ducking buries the music. Either use `volume`/`cap` around 0.45 with `duck_ratio` around 4, or pre-render the score louder (+16 dB plus `alimiter` as `music.file`). Keep the voice over music at 16–18 LU (QA needs at least 15). [x07, x09, x10]
+- **Limit the peak of `assets/vo.wav`** after every `dialogue.py` run. If QA still fails the true peak, run `ffmpeg -c:v copy -af loudnorm=I=-14:TP=-1.2:LRA=11` on the post. [x06, x07]
+- **Check that every `sfx:` name exists** in `library/sfx` before building. [x09]
+
+### Process
+- **Keep v1 in `v1/`** before rebuilding v2, for comparison. Commit sources while a render runs, and the build only after QA passes. [x09, x10]
+- **Don't run `story.py qa` while the render is still writing.** It crashes. [x06]
+- **Quote every word in YAML lists** (true/false break too, not only yes/no). [x07]
+- **Drive:** the Drive connector only takes about 7 MB, so use `vs deliver plan/upload`. The Apps Script account must have Editor access to the target folder. Unescape the connector's `res_*.json` before using it. Never commit `res.json`: it holds one-time upload links. [x06]
