@@ -1,22 +1,113 @@
-{"lines": [
- {"who": "narrator", "en": "Everyone remembers Mary. Almost nobody talks about the man who almost walked away.", "am": "ሁሉም ማርያምን ያስታውሳታል። ጥሎ ሊሄድ ስለ ተቃረበው ሰው ግን የሚያወራ የለም ማለት ይቻላል።"},
- {"who": "narrator", "en": "Joseph was a carpenter. Engaged. Saving for a home.", "am": "ዮሴፍ አናጢ ነበር። ታጭቶ ነበር። ለቤት ገንዘብ እያጠራቀመ ነበር።"},
- {"who": "joseph", "en": "A few more months, Mary. Then the house is ready.", "am": "ጥቂት ወራት ብቻ ቀርተዋል ማርያም። ከዚያ ቤቱ ይደርሳል።"},
- {"who": "mary", "en": "Joseph... I need to tell you something. I'm carrying a child.", "am": "ዮሴፍ... አንድ ነገር ልነግርህ እፈልጋለሁ። ልጅ ፀንሻለሁ።"},
- {"who": "joseph", "en": "A child?", "am": "ልጅ?"},
- {"who": "joseph", "en": "Mary... it isn't mine.", "am": "ማርያም... የእኔ አይደለም።"},
- {"who": "narrator", "en": "Every plan he had made... gone in one sentence.", "am": "ያቀደው ሁሉ... በአንድ ዓረፍተ ነገር ጠፋ።"},
- {"who": "joseph", "en": "I won't shame her. I'll end it quietly.", "am": "አላዋርዳትም። በስውር እተዋታለሁ።"},
- {"who": "narrator", "en": "Then, that night, an angel came to him in a dream.", "am": "በዚያች ሌሊት ግን የጌታ መልአክ በሕልም ተገለጠለት።"},
- {"who": "angel", "en": "Joseph, thou son of David, fear not to take unto thee Mary thy wife: for that which is conceived in her is of the Holy Ghost. (Matthew 1:20)", "am": "የዳዊት ልጅ ዮሴፍ ሆይ፥ ከእርስዋ የተፀነሰው ከመንፈስ ቅዱስ ነውና እጮኛህን ማርያምን ለመውሰድ አትፍራ።"},
- {"who": "narrator", "en": "He woke up with a choice. Walk away... and be right. Or stay... and trust God with what he didn't understand.", "am": "ሲነቃ ምርጫ ከፊቱ ነበር። ትቶ መሄድ... እና ትክክል መሆን። ወይስ መቆየት... እና ያልገባውን ለእግዚአብሔር መተው።"},
- {"who": "joseph", "en": "I'm staying.", "am": "አልሄድም። እቆያለሁ።"},
- {"who": "narrator", "en": "He married her. He walked ninety miles beside her. He found the stable.", "am": "አገባት። ከጎኗ መቶ አርባ ኪሎ ሜትር ያህል ተጓዘ። በረቱን አገኘ።"},
- {"who": "mary", "en": "Joseph... he's here.", "am": "ዮሴፍ... ተወለደ።"},
- {"who": "joseph", "en": "Hello, little one. I've got you.", "am": "እንኳን ደህና መጣህ ትንሹ። እኔ አለሁልህ።"},
- {"who": "narrator", "en": "He held the baby that wasn't his... and raised him as his own.", "am": "የእርሱ ያልሆነውን ሕፃን አቀፈ... እንደ ራሱ ልጅም አሳደገው።"},
- {"who": "narrator", "en": "The whole town called Jesus... the carpenter's son.", "am": "የከተማው ሰው ሁሉ ኢየሱስን... የአናጢው ልጅ ብሎ ጠራው።"},
- {"who": "narrator", "en": "God trusted His Son to a man who chose to stay.", "am": "እግዚአብሔር ልጁን ለመቆየት ለመረጠ ሰው በአደራ ሰጠ።"},
- {"who": "narrator", "en": "Maybe someone in your life needs you to stay this Christmas. Not to be right. Just... to stay.", "am": "ምናልባት በዚህ ገና በሕይወትህ ያለ አንድ ሰው እንድትቆይለት ይፈልግ ይሆናል። ትክክል ለመሆን አይደለም። ዝም ብለህ... ለመቆየት።"}
-],
- "outro": "በዚህ ገና ለማን ለመቆየት መርጠሃል? የስሙን የመጀመሪያ ፊደል ጻፍ 💬"}
+{
+ "lines": [
+  {
+   "who": "narrator",
+   "en": "Everyone remembers Mary. Almost nobody talks about the man who almost walked away.",
+   "am": "ሁሉም ማርያምን ያስታውሳታል። ጥሎ ሊሄድ ስለ ተቃረበው ሰው ግን የሚያወራ የለም ማለት ይቻላል።",
+   "emotion": "intriguing, quietly gripping hook, like the start of a film"
+  },
+  {
+   "who": "narrator",
+   "en": "Joseph was a carpenter. Engaged. Saving for a home.",
+   "am": "ዮሴፍ አናጢ ነበር። ታጭቶ ነበር። ለቤት ገንዘብ እያጠራቀመ ነበር።",
+   "emotion": "warm and simple, introducing an ordinary good man"
+  },
+  {
+   "who": "joseph",
+   "en": "A few more months, Mary. Then the house is ready.",
+   "am": "ጥቂት ወራት ብቻ ቀርተዋል ማርያም። ከዚያ ቤቱ ይደርሳል።",
+   "emotion": "hopeful and happy, smiling, dreaming about the home he is building for her"
+  },
+  {
+   "who": "mary",
+   "en": "Joseph... I need to tell you something. I'm carrying a child.",
+   "am": "ዮሴፍ... አንድ ነገር ልነግርህ እፈልጋለሁ። ልጅ ፀንሻለሁ።",
+   "emotion": "nervous, trembling, afraid of how he will react, almost whispering the last words"
+  },
+  {
+   "who": "joseph",
+   "en": "A child? ... Mary... it isn't mine.",
+   "am": "ልጅ?... ማርያም... የእኔ አይደለም።",
+   "emotion": "stunned disbelief on the first word, then a long breath, then quietly heartbroken"
+  },
+  {
+   "who": "narrator",
+   "en": "Every plan he had made... gone in one sentence.",
+   "am": "ያቀደው ሁሉ... በአንድ ዓረፍተ ነገር ጠፋ።",
+   "emotion": "heavy and sad, a life collapsing in one moment"
+  },
+  {
+   "who": "joseph",
+   "en": "I won't shame her. I'll end it quietly.",
+   "am": "አላዋርዳትም። በስውር እተዋታለሁ።",
+   "emotion": "hurt but gentle and kind, quiet decision, holding back tears"
+  },
+  {
+   "who": "narrator",
+   "en": "Then, that night, an angel came to him in a dream.",
+   "am": "በዚያች ሌሊት ግን የጌታ መልአክ በሕልም ተገለጠለት።",
+   "emotion": "hushed and mysterious, night falling, something holy about to happen"
+  },
+  {
+   "who": "angel",
+   "en": "Joseph, thou son of David, fear not to take unto thee Mary thy wife: for that which is conceived in her is of the Holy Ghost. (Matthew 1:20)",
+   "am": "የዳዊት ልጅ ዮሴፍ ሆይ፥ ከእርስዋ የተፀነሰው ከመንፈስ ቅዱስ ነውና እጮኛህን ማርያምን ለመውሰድ አትፍራ።",
+   "emotion": "radiant, calm heavenly authority and comfort, slow and majestic, speaking into a troubled dream"
+  },
+  {
+   "who": "narrator",
+   "en": "He woke up with a choice. Walk away... and be right. Or stay... and trust God with what he didn't understand.",
+   "am": "ሲነቃ ምርጫ ከፊቱ ነበር። ትቶ መሄድ... እና ትክክል መሆን። ወይስ መቆየት... እና ያልገባውን ለእግዚአብሔር መተው።",
+   "emotion": "suspenseful, weighing two roads, slow with pauses on the dots"
+  },
+  {
+   "who": "joseph",
+   "en": "I'm staying.",
+   "am": "አልሄድም። እቆያለሁ።",
+   "emotion": "quiet, certain, deeply resolved, a man choosing love"
+  },
+  {
+   "who": "narrator",
+   "en": "He married her. He walked ninety miles beside her. He found the stable.",
+   "am": "አገባት። ከጎኗ መቶ አርባ ኪሎ ሜትር ያህል ተጓዘ። በረቱን አገኘ።",
+   "emotion": "warm, steady, faithful, a journey of devotion"
+  },
+  {
+   "who": "mary",
+   "en": "Joseph... he's here.",
+   "am": "ዮሴፍ... ተወለደ።",
+   "emotion": "exhausted, tearful joy right after giving birth, soft"
+  },
+  {
+   "who": "joseph",
+   "en": "Hello, little one. I've got you.",
+   "am": "እንኳን ደህና መጣህ ትንሹ። እኔ አለሁልህ።",
+   "emotion": "tender wonder, whispering to a newborn, voice breaking with love"
+  },
+  {
+   "who": "narrator",
+   "en": "He held the baby that wasn't his... and raised him as his own.",
+   "am": "የእርሱ ያልሆነውን ሕፃን አቀፈ... እንደ ራሱ ልጅም አሳደገው።",
+   "emotion": "moving and tender, a father's love"
+  },
+  {
+   "who": "narrator",
+   "en": "The whole town called Jesus... the carpenter's son.",
+   "am": "የከተማው ሰው ሁሉ ኢየሱስን... የአናጢው ልጅ ብሎ ጠራው።",
+   "emotion": "gentle irony and warmth"
+  },
+  {
+   "who": "narrator",
+   "en": "God trusted His Son to a man who chose to stay.",
+   "am": "እግዚአብሔር ልጁን ለመቆየት ለመረጠ ሰው በአደራ ሰጠ።",
+   "emotion": "awe and reverence, slow, letting it land"
+  },
+  {
+   "who": "narrator",
+   "en": "Maybe someone in your life needs you to stay this Christmas. Not to be right. Just... to stay.",
+   "am": "ምናልባት በዚህ ገና በሕይወትህ ያለ አንድ ሰው እንድትቆይለት ይፈልግ ይሆናል። ትክክል ለመሆን አይደለም። ዝም ብለህ... ለመቆየት።",
+   "emotion": "intimate and personal, speaking straight to the viewer's heart, ending soft and hopeful"
+  }
+ ],
+ "outro": "በዚህ ገና ለማን ለመቆየት መርጠሃል? የስሙን የመጀመሪያ ፊደል ጻፍ 💬"
+}

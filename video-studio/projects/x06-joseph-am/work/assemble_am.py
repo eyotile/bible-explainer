@@ -4,8 +4,9 @@ region by character count (Whisper can't time Amharic). Writes assets/vo.wav, wo
 import json, subprocess, sys, pathlib, re
 P = pathlib.Path(__file__).resolve().parents[1]
 d = json.load(open(P / "work/script_am.json"))
-TEMPO = 1.04   # 4% faster: fits 1:30 with the end card, not audible
-PAUSE = [0, .3, .3, .35, .3, .35, .4, .25, .3, .35, .3, .45, .45, .4, .3, .35, .3, .3, .5]
+import os
+TEMPO = float(os.environ.get('TEMPO', '1.15'))   # Gemini reads Amharic slowly: 15% faster fits ~1:30 and sounds natural
+PAUSE = [0, .3, .3, .35, .3, .35, .25, .3, .35, .3, .45, .45, .4, .3, .35, .3, .3, .5]
 LEAD, TAIL = .3, .4
 def voiced(f):
     """start/end of speech via silencedetect"""
@@ -17,7 +18,7 @@ def voiced(f):
     return max(0, s - .04), min(dur, e + .08), out
 t, parts, words, lines = LEAD, [], [], []
 for k, ln in enumerate(d["lines"]):
-    f = P / f"assets/gen/L{k:02d}_{ln['who']}.mp3"
+    f = P / f"assets/gen/c/L{k:02d}_{ln['who']}.wav"
     s0, s1, sil = voiced(f)
     t += PAUSE[k]
     seg = P / f"work/.l{k:02d}.wav"

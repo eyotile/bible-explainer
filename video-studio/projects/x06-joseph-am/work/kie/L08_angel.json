@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Alnilam"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A heavenly messenger, ageless. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. Speaks natural, native Ethiopian Amharic with correct Amharic pronunciation; this line: radiant, calm heavenly authority and comfort, slow and majestic, speaking into a troubled dream",
+   "text": "የዳዊት ልጅ ዮሴፍ ሆይ፥ ከእርስዋ የተፀነሰው ከመንፈስ ቅዱስ ነውና እጮኛህን ማርያምን ለመውሰድ አትፍራ።"
+  }
+ ]
+}
