@@ -1,0 +1,278 @@
+{
+ "lead": 0.4,
+ "tail": 0.4,
+ "lines": [
+  {
+   "who": "narrator",
+   "w": [
+    0,
+    14
+   ],
+   "pause": 0.25
+  },
+  {
+   "who": "narrator",
+   "w": [
+    15,
+    22
+   ],
+   "pause": 0.35
+  },
+  {
+   "who": "narrator",
+   "w": [
+    23,
+    36
+   ],
+   "pause": 0.7
+  },
+  {
+   "who": "narrator",
+   "w": [
+    37,
+    48
+   ],
+   "pause": 0.32
+  },
+  {
+   "who": "narrator",
+   "w": [
+    49,
+    57
+   ],
+   "pause": 0.63
+  },
+  {
+   "who": "narrator",
+   "w": [
+    58,
+    59
+   ],
+   "pause": 0.39
+  },
+  {
+   "who": "narrator",
+   "w": [
+    60,
+    64
+   ],
+   "pause": 0.49
+  },
+  {
+   "who": "narrator",
+   "w": [
+    65,
+    69
+   ],
+   "pause": 0.25
+  },
+  {
+   "who": "narrator",
+   "w": [
+    70,
+    77
+   ],
+   "pause": 0.25
+  },
+  {
+   "who": "narrator",
+   "w": [
+    78,
+    79
+   ],
+   "pause": 0.49
+  },
+  {
+   "who": "narrator",
+   "w": [
+    80,
+    84
+   ],
+   "pause": 0.49
+  },
+  {
+   "who": "narrator",
+   "w": [
+    85,
+    105
+   ],
+   "pause": 0.7
+  },
+  {
+   "who": "narrator",
+   "w": [
+    106,
+    120
+   ],
+   "pause": 0.49
+  },
+  {
+   "who": "narrator",
+   "w": [
+    121,
+    125
+   ],
+   "pause": 0.7
+  },
+  {
+   "who": "narrator",
+   "w": [
+    126,
+    126
+   ],
+   "pause": 0.63
+  },
+  {
+   "who": "narrator",
+   "w": [
+    127,
+    131
+   ],
+   "pause": 0.35
+  },
+  {
+   "who": "narrator",
+   "w": [
+    132,
+    132
+   ],
+   "pause": 0.63
+  },
+  {
+   "who": "narrator",
+   "w": [
+    133,
+    141
+   ],
+   "pause": 0.32
+  },
+  {
+   "who": "narrator",
+   "w": [
+    142,
+    145
+   ],
+   "pause": 0.98
+  },
+  {
+   "who": "narrator",
+   "w": [
+    146,
+    152
+   ],
+   "pause": 0.42
+  },
+  {
+   "who": "narrator",
+   "w": [
+    153,
+    154
+   ],
+   "pause": 0.98
+  },
+  {
+   "who": "narrator",
+   "w": [
+    155,
+    156
+   ],
+   "pause": 0.42
+  },
+  {
+   "who": "narrator",
+   "w": [
+    157,
+    158
+   ],
+   "pause": 0.56
+  },
+  {
+   "who": "narrator",
+   "w": [
+    159,
+    161
+   ],
+   "pause": 0.35
+  },
+  {
+   "who": "narrator",
+   "w": [
+    162,
+    167
+   ],
+   "pause": 0.35
+  },
+  {
+   "who": "narrator",
+   "w": [
+    168,
+    174
+   ],
+   "pause": 0.84
+  },
+  {
+   "who": "narrator",
+   "w": [
+    175,
+    177
+   ],
+   "pause": 0.56
+  },
+  {
+   "who": "narrator",
+   "w": [
+    178,
+    179
+   ],
+   "pause": 0.49
+  },
+  {
+   "who": "narrator",
+   "w": [
+    180,
+    182
+   ],
+   "pause": 0.35
+  },
+  {
+   "who": "narrator",
+   "w": [
+    183,
+    190
+   ],
+   "pause": 0.91
+  },
+  {
+   "who": "narrator",
+   "w": [
+    191,
+    193
+   ],
+   "pause": 0.56
+  },
+  {
+   "who": "narrator",
+   "w": [
+    194,
+    196
+   ],
+   "pause": 0.42
+  },
+  {
+   "who": "narrator",
+   "w": [
+    197,
+    201
+   ],
+   "pause": 0.91
+  },
+  {
+   "who": "narrator",
+   "w": [
+    202,
+    208
+   ],
+   "pause": 0.49
+  }
+ ]
+}

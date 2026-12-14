@@ -9,33 +9,8 @@
  "dialogue_turns": [
   {
    "speaker_id": "Speaker 1",
-   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land.; this line/scene: mysterious and reverent, a quiet question that pulls you in",
-   "text": "One of the three gifts the wise men brought was used to bury the dead. Why bring that to a baby?"
-  },
-  {
-   "speaker_id": "Speaker 1",
-   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land.; this line/scene: storytelling with wonder; a little cold and wary at King Herod; reverent awe at the worship verse",
-   "text": "Wise men from the East saw a star... and travelled for months to find a king.\n\nThey stopped at King Herod's palace first. Wrong king. Herod smiled... and secretly planned to kill the child.\n\nThe star led them on to Bethlehem. They saw the young child with Mary his mother, and fell down, and worshipped him.\n\nThen they opened their treasures."
-  },
-  {
-   "speaker_id": "Speaker 1",
-   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land.; this line/scene: clear, warm teaching, each gift named with weight",
-   "text": "Gold. A gift for a king.\n\nFrankincense. Incense, burned in worship of God."
-  },
-  {
-   "speaker_id": "Speaker 1",
-   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land.; this line/scene: a hush, slower and softer, heavy with meaning",
-   "text": "Myrrh. A spice used to prepare the dead."
-  },
-  {
-   "speaker_id": "Speaker 1",
-   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land.; this line/scene: slow and building, deeply moved, a pause before 'At the cross.'",
-   "text": "Three gifts. One story. A King... who is God... who came to die for us.\n\nAbout thirty years later, myrrh came back. At the cross."
-  },
-  {
-   "speaker_id": "Speaker 1",
-   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land.; this line/scene: warm and personal, an invitation spoken close to the listener",
-   "text": "They gave Him their best. What would you bring Him this Christmas?"
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land.; this line/scene: mysterious and reverent at the opening question, a hush at the myrrh line, slow and moved at the cross, warm and personal at the end",
+   "text": "One of the three gifts the wise men brought was used to bury the dead. Why would anyone bring that... to a baby?\n\nWise men from the East saw a strange new star rise in the sky. So they left everything... and travelled for months to find a king.\n\nThey stopped at King Herod's palace in Jerusalem first. Wrong king. Herod smiled and told them: go and find the child, so I can come and worship him too. But secretly... he planned to kill him.\n\nThe star went on ahead of them, all the way to Bethlehem, and stood over the place where the child was. They saw the young child with Mary his mother, and fell down, and worshipped him.\n\nThen they opened their treasures.\n\nGold. A gift for a king.\n\nFrankincense. Incense, burned in the temple in worship of God.\n\nMyrrh. A bitter spice, used to prepare the dead for burial.\n\nThree gifts. One story. A King... who is God... who came to die for us.\n\nAbout thirty years later, myrrh came back. At the cross. And again, at His burial.\n\nBut the story didn't end in a tomb. Three days later... it was empty.\n\nThey gave Him their best. What would you bring Him this Christmas?"
   }
  ]
 }

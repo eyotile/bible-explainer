@@ -1,0 +1,16 @@
+{
+ "name": "camel",
+ "size": [
+  768,
+  512
+ ],
+ "feet": 491,
+ "top": 10,
+ "cx": 390,
+ "static": true,
+ "skin_at": [
+  300,
+  330
+ ],
+ "height": 460
+}
