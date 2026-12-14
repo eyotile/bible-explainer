@@ -1,0 +1,217 @@
+title: "Immanuel: 700 Years Early (Christmas)"
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 90.0}
+caption_style: story
+emph: [Christmas, name, fear, Isaiah, sign, Immanuel, waited, silence, Bethlehem, written, God, with, forgotten, alone]
+music:
+  volume: 0.085
+  synth: ["0 hook_minor 0.7", "6.3 tense 0.55", "20.9 silent_night 0.8", "37.0 tense 0.5", "44.0 silence 0.6", "51.3 silent_night_full 1.0", "75.4 silent_night 0.9"]
+tail: 3.2
+outro: {comment: "Type IMMANUEL if you need to remember God is with you today 🎄"}
+meta: {outcome: "God keeps his promises: Immanuel, God with us, even in your Christmas", setting: "Jerusalem under threat, Isaiah's house, the empires, the silent years, Bethlehem, the stable, a living room at Christmas", hook: "700 years before Christmas someone already knew the baby's name"}
+log:
+  scripture: "Isaiah 7:14 (KJV) read word for word by Isaiah and shown word by word; Isaiah 7:2 (Ahaz and his people shaken 'as the trees of the wood are moved with the wind'); Matthew 1:23 (Emmanuel, 'God with us'); about 400 years between Malachi and John the Baptist is the common reckoning"
+  angle: "a prophecy kept for seven centuries; the same God is with you this Christmas"
+  edits: "new Isaiah puppet; timeline fx 700 BC -> 0 with the empires popping on it; hard cuts on Babylon/Persia/Greece/Rome; Silent Night music box (public domain), strings at Bethlehem"
+  cta: "comment-only: type IMMANUEL (no links, no brand)"
+cast:
+  star: {prop: star}
+  isaiah: {puppet: isaiah}
+  mary: {puppet: mary}
+  joseph: {puppet: joseph}
+  baby: {puppet: manger}
+  donkey: {puppet: donkey}
+  sh1: {puppet: shepherd}
+  sh2: {puppet: shepherd}
+callouts:
+  - {fx: stamp, text: "700 YEARS EARLY", from: 0.5, to: 6.1, y: 500, size: 96, color: gold}
+  - {fx: type, text: "someone already knew the baby's name", from: 3.6, to: 6.1, y: 690, size: 50, color: cream}
+  - {fx: slam, text: "ENEMY ARMIES", from: 8.1, to: 10.2, y: 520, size: 96, color: red}
+  - {fx: fade, text: "KING AHAZ", label: "shaking like trees in the wind", from: 10.4, to: 14.9, y: 520, size: 90, color: cream}
+  - {fx: fade, text: "THE PROPHET ISAIAH", label: "about 700 BC", from: 17.3, to: 20.6, y: 470, size: 70, color: gold}
+  - {fx: words, text: "Behold, a virgin shall conceive, and bear a son, and shall call his name IMMANUEL.", from: 21.0, to: 30.9, y: 470, color: "#ffffff"}
+  - {fx: fade, text: "ISAIAH 7:14", from: 21.0, to: 31.0, y: 330, size: 40, color: gold}
+  - {fx: timeline, from: 31.5, to: 60.9, until: 59.1, a: "700 BC", b: "0", y: 430, title: "THE WAIT", title_size: 50,
+     marks: [["BABYLON", 0.3, 41.1], ["PERSIA", 0.45, 41.86], ["GREECE", 0.6, 42.38], ["ROME", 0.75, 43.16], ["SILENCE", 0.9, 48.97]]}
+  - {fx: fade, text: "400 YEARS", label: "no new prophet", from: 45.2, to: 50.9, y: 760, size: 100, color: cream}
+  - {fx: stamp, text: "EXACTLY AS WRITTEN", from: 59.1, to: 61.0, y: 760, size: 80, color: gold}
+  - {fx: fade, text: "MATTHEW 1:23", from: 61.2, to: 66.6, y: 330, size: 40, color: gold}
+  - {fx: grow, text: "IMMANUEL", from: 63.4, to: 64.5, y: 520, size: 110, color: gold}
+  - {fx: grow, text: "GOD WITH US", from: 64.55, to: 66.6, y: 560, size: 104, color: gold}
+  - {fx: fade, text: "NOT GOD ABOVE US", from: 66.8, to: 67.9, y: 560, size: 76, color: cream}
+  - {fx: fade, text: "NOT GOD FAR FROM US", from: 68.0, to: 69.5, y: 560, size: 70, color: cream}
+  - {fx: slam, text: "GOD WITH US", from: 69.65, to: 71.25, y: 560, size: 104, color: gold}
+  - {fx: fade, text: "IN THE STABLE", from: 71.35, to: 72.45, y: 520, size: 80, color: cream}
+  - {fx: fade, text: "IN THE MESS", from: 72.55, to: 73.6, y: 520, size: 80, color: cream}
+  - {fx: stamp, text: "IN YOUR CHRISTMAS, TOO", from: 73.7, to: 75.3, y: 520, size: 54, color: gold}
+  - {fx: timeline, from: 75.5, to: 80.6, until: 77.9, a: "700 BC", b: "0", y: 430, title: "PROMISE KEPT", title_size: 50}
+  - {fx: grow, text: "HE HAS NOT FORGOTTEN YOU", from: 78.3, to: 80.6, y: 700, size: 54, color: gold}
+  - {fx: grow, text: "YOU ARE NOT ALONE", from: 82.6, to: 84.9, y: 560, size: 84, color: gold}
+  - {fx: fade, text: "TYPE \"IMMANUEL\"", label: "if you need to remember God is with you", from: 87.9, to: 90.0, y: 560, size: 96, color: gold}
+shots:
+  - id: hook
+    scene: bethlehem_night
+    cut: hard
+    cam: {z: [1.6, 1.25], y: [700, 860]}
+    chars: {star: [700, 420, 0.8]}
+    fx: [twinkle start target=star, motes start end x=540 y=700 n=10 color=#fff3b0]
+  - id: ahaz
+    scene: jerusalem
+    from: 6.3
+    mood: storm
+    cut: hard
+    cam: {z: [1.05, 1.15], y: [1150, 1120]}
+    sfx: [syn_impact 8.1 -10]
+  - id: isaiah_in
+    scene: house_inside
+    from: 15.0
+    mood: lamp
+    cam: {z: [1.0, 1.06], y: [1150, 1130]}
+    chars: {isaiah: [200, 1850, 1.25]}
+    do: [isaiah walk 15.0 17.6, isaiah move 15.0 17.6 x=540 e=out, isaiah look 17.6 20.8 x=3 y=-2, isaiah nod 18.6 19.6]
+  - id: prophecy
+    scene: house_inside
+    from: 20.8
+    mood: glory
+    cam: {z: [1.0, 1.08], y: [1080, 1060]}
+    chars: {isaiah: [540, 2080, 1.85]}
+    do: [isaiah talk 21.08 30.7, isaiah look 20.8 31.4 x=2 y=-4]
+    fx: [rays 20.8 31.4 x=540 y=700, motes 20.8 31.4 x=540 y=900 n=14 color=#fff3b0]
+    sfx: [syn_sparkle start -9]
+  - id: waited
+    scene: village
+    from: 31.4
+    mood: dusk
+    cam: {z: [1.0, 1.06], y: [1220, 1200]}
+    chars: {sh1: [330, 1880, 1.1], sh2: [760, 1880, 1.05, -1]}
+    do: [sh1 look 31.4 37.0 y=-6, sh2 look 31.4 37.0 y=-6, sh1 sad 34.0 37.0, sh2 sad 34.5 37.0]
+  - id: kings
+    scene: palace
+    from: 37.0
+    mood: golden
+    cut: hard
+    cam: {z: [1.0, 1.12], y: [1150, 1120]}
+  - id: empires
+    scene: jerusalem
+    from: 39.0
+    mood: dusk
+    cut: hard
+    cam: {z: [1.15, 1.0], y: [1150, 1150]}
+  - id: babylon
+    scene: palace
+    from: 41.0
+    mood: grey
+    cut: hard
+    cam: {z: [1.3, 1.36], y: [1100, 1100]}
+    sfx: [syn_impact start -12]
+  - id: persia
+    scene: desert
+    from: 41.8
+    mood: golden
+    cut: hard
+    cam: {z: [1.2, 1.26], y: [1150, 1150]}
+    sfx: [syn_impact start -12]
+  - id: greece
+    scene: temple
+    from: 42.33
+    mood: midday
+    cut: hard
+    cam: {z: [1.2, 1.26], y: [1150, 1150]}
+    sfx: [syn_impact start -12]
+  - id: rome
+    scene: jerusalem
+    from: 43.1
+    mood: storm
+    cut: hard
+    cam: {z: [1.25, 1.18], y: [1150, 1150]}
+    sfx: [syn_impact start -11]
+  - id: silent
+    scene: desert_night
+    from: 44.0
+    cam: {z: [1.0, 1.1], y: [1200, 1150]}
+    fx: [motes 44.0 51.3 x=540 y=700 n=6 color=#c8d8ff]
+  - id: bethlehem
+    scene: bethlehem_night
+    from: 51.3
+    cam: {z: [1.05, 1.15], y: [1200, 1170]}
+    chars: {star: [760, 380, 0.8], donkey: [-160, 1860, 1.0], mary: [60, 1860, 1.1], joseph: [-60, 1860, 1.15]}
+    do: [donkey move 51.3 55.6 x=280 e=out, mary walk 51.3 55.6, mary move 51.3 55.6 x=520 e=out, joseph walk 51.3 55.6, joseph move 51.3 55.6 x=740 e=out]
+    fx: [twinkle start target=star]
+  - id: born
+    scene: stable
+    from: 55.6
+    mood: lamp
+    cam: {z: [1.0, 1.1], y: [1250, 1220]}
+    chars: {mary: [250, 1860, 1.15], joseph: [830, 1860, 1.2, -1], baby: [540, 1850, 1.05], donkey: [-40, 1860, 0.9]}
+    do: [mary happy 55.6 61.1, joseph happy 56.4 61.1, mary look 55.6 61.1 x=6 y=4, joseph look 55.6 61.1 x=-6 y=4]
+    fx: [rays 55.6 61.1 x=540 y=1400, motes 55.6 61.1 x=540 y=1500 n=18 color=#fff3b0]
+    sfx: [syn_sparkle start -9]
+  - id: manger
+    scene: stable
+    from: 61.1
+    mood: lamp
+    cam: {z: [1.45, 1.65], y: [1560, 1560]}
+    chars: {baby: [540, 1850, 1.15]}
+    fx: [rays 64.5 66.7 x=540 y=1500, motes 61.1 66.7 x=540 y=1500 n=16 color=#fff3b0]
+    sfx: [syn_sparkle 64.55 -8]
+  - id: above
+    scene: angel_sky
+    from: 66.7
+    cut: hard
+    cam: {z: [1.0, 1.08], y: [900, 860]}
+  - id: far
+    scene: mountain
+    from: 67.95
+    mood: dusk
+    cut: hard
+    cam: {z: [1.12, 1.0], y: [1150, 1150]}
+  - id: withus
+    scene: stable
+    from: 69.6
+    mood: glory
+    cut: hard
+    cam: {z: [1.0, 1.06], y: [1250, 1230]}
+    chars: {mary: [300, 1860, 1.1], joseph: [780, 1860, 1.15, -1], baby: [540, 1850, 1.05]}
+    do: [mary happy 69.6 71.3, joseph happy 69.6 71.3]
+    fx: [rays 69.6 71.3 x=540 y=1400, motes 69.6 71.3 x=540 y=1500 n=14 color=#fff3b0]
+    sfx: [syn_impact 69.65 -11]
+  - id: instable
+    scene: stable
+    from: 71.3
+    mood: lamp
+    cam: {z: [1.5, 1.6], y: [1560, 1560]}
+    chars: {baby: [540, 1850, 1.15]}
+  - id: mess
+    scene: stable
+    from: 72.5
+    mood: lamp
+    cam: {z: [1.25, 1.3], y: [1400, 1400], x: [300, 300]}
+    chars: {donkey: [380, 1860, 1.0], baby: [700, 1850, 1.0]}
+  - id: yourxmas
+    scene: living_xmas
+    from: 73.6
+    mood: lamp
+    cam: {z: [1.0, 1.08], y: [1150, 1130]}
+    fx: [motes 73.6 75.4 x=540 y=1100 n=12 color=#fff3b0]
+  - id: promise
+    scene: house_inside
+    from: 75.4
+    mood: lamp
+    cam: {z: [1.0, 1.06], y: [1150, 1130]}
+    chars: {isaiah: [540, 1850, 1.25]}
+    do: [isaiah happy 75.4 80.7, isaiah nod 77.9 79.0]
+    fx: [motes 75.4 80.7 x=540 y=1100 n=10 color=#fff3b0]
+  - id: alone
+    scene: living_xmas
+    from: 80.7
+    mood: glory
+    cam: {z: [1.08, 1.2], y: [1150, 1130]}
+    fx: [rays 80.7 85.0 x=540 y=900, motes 80.7 85.0 x=540 y=1100 n=16 color=#fff3b0]
+  - id: cta
+    scene: stable
+    from: 85.0
+    mood: lamp
+    cam: {z: [1.0, 1.3], y: [1300, 1500]}
+    chars: {mary: [300, 1860, 1.1], joseph: [780, 1860, 1.15, -1], baby: [540, 1850, 1.05]}
+    do: [mary happy 85.0 end, joseph happy 85.0 end, mary look 85.0 end x=6 y=4, joseph look 85.0 end x=-6 y=4]
+    fx: [rays 85.0 end x=540 y=1400, motes 85.0 end x=540 y=1500 n=18 color=#fff3b0]

@@ -11,6 +11,9 @@ A story file lists them under `callouts:` (times are cues like "@ran", "@ran.e+0
   - {fx: counter, from: "@spends", to: "@friends#2", start: 1000, end: 0, y: 520, label: "COINS"}
   - {fx: map, from: "@leaves", to: "@everything", a: "HOME", b: "FAR COUNTRY"}
   - {fx: grey, from: "@wish", to: "@and"}                             # the picture loses its colour
+  - {fx: timeline, from: "@for", to: "@written.e", a: "700 BC", b: "0", y: 420, until: "@exactly",
+     marks: [["BABYLON", 0.2, "@babylon"], ["PERSIA", 0.4, "@persia"], ...]}   # a dated line draws left to right;
+     a glowing dot travels to `b` by `until` (default: to - 0.4); each mark [label, position 0..1, cue] pops on the line
 Also registers extra props (pig) and scenes (scroll_dark) on import.
 """
 import html, json
@@ -94,6 +97,34 @@ def build(S, cue):
                        f'<text x="{ax}" y="{ay + 70}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="38" fill="#fff" stroke="{INK}" stroke-width="7" paint-order="stroke">{html.escape(c.get("a", ""))}</text>'
                        f'<text id="{cid}bt" x="{bx}" y="{by - 44}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="38" fill="#fff" stroke="{INK}" stroke-width="7" paint-order="stroke" opacity="0">{html.escape(c.get("b", ""))}</text>'
                        f'</svg></div>')
+        elif fx == "timeline":
+            x0, x1, ty = c.get("x0", 130), c.get("x1", 950), c.get("y", 420)
+            lab = lambda x, yy, t, sz, i="", op=1, col="#fff": (
+                f'<text{i} x="{x}" y="{yy}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="{sz}" fill="{col}" '
+                f'stroke="{INK}" stroke-width="8" paint-order="stroke" opacity="{op}">{html.escape(t)}</text>')
+            marks = []
+            d["marks"] = []
+            for i, (label, at, when) in enumerate(c.get("marks", [])):
+                mx = x0 + (x1 - x0) * float(at)
+                up = i % 2 == 0
+                marks.append(f'<g id="{cid}m{i}" opacity="0" style="transform-origin:{mx:.0f}px {ty}px">'
+                             f'<path d="M{mx:.0f},{ty - 24} L{mx:.0f},{ty + 24}" stroke="#fff4dc" stroke-width="8" stroke-linecap="round" style="filter:drop-shadow(0 3px 0 {INK})"/>'
+                             + lab(f"{mx:.0f}", ty - 46 if up else ty + 76, label, c.get("mark_size", 34), col=COL.get(c.get("mark_color", "cream"))) + '</g>')
+                d["marks"].append({"id": f"{cid}m{i}", "t": cue(when)})
+            out.append(f'<div id="{cid}" class="xmap"><svg viewBox="0 0 1080 1920">'
+                       f'<path d="M{x0},{ty} L{x1},{ty}" stroke="{INK}" stroke-width="22" stroke-linecap="round" opacity=".55"/>'
+                       f'<path d="M{x0},{ty} L{x1},{ty}" stroke="#fff4dc" stroke-width="8" stroke-linecap="round" opacity=".35"/>'
+                       f'<path id="{cid}p" d="M{x0},{ty} L{x1},{ty}" stroke="#ffcf5a" stroke-width="12" stroke-dasharray="0 2000" stroke-linecap="round" style="filter:drop-shadow(0 4px 0 {INK})"/>'
+                       + "".join(marks)
+                       + f'<circle cx="{x0}" cy="{ty}" r="18" fill="#fff4dc" stroke="{INK}" stroke-width="7"/>'
+                       f'<circle id="{cid}e" cx="{x1}" cy="{ty}" r="18" fill="#ffcf5a" stroke="{INK}" stroke-width="7" opacity=".45"/>'
+                       f'<circle id="{cid}g" cx="{x0}" cy="{ty}" r="46" fill="#ffcf5a" opacity=".35"/>'
+                       f'<circle id="{cid}d" cx="{x0}" cy="{ty}" r="22" fill="#ffcf5a" stroke="{INK}" stroke-width="7"/>'
+                       + lab(x0, ty + 78, c.get("a", ""), c.get("size", 46))
+                       + lab(x1, ty + 78, c.get("b", ""), c.get("size", 46), i=f' id="{cid}bt"', op=0, col="#ffcf5a")
+                       + (lab(540, ty - 110, c["title"], c.get("title_size", 40), col=COL.get(c.get("title_color", "gold"))) if c.get("title") else "")
+                       + '</svg></div>')
+            d.update({"until": cue(c["until"]) if c.get("until") else round(t1 - .4, 3), "L": x1 - x0, "x0": x0})
         elif fx == "grey":
             pass
         data.append(d)
@@ -132,6 +163,15 @@ function renderX(t) {
     else if (c.fx === 'map') { op *= Math.min(1, l / .2); const p = document.getElementById(c.id + 'p'); const u = ease(l / Math.max(.5, (c.t1 - c.t0) * .7));
       if (p) { const L = p.getTotalLength(); p.setAttribute('stroke-dasharray', `${(L * u).toFixed(1)} ${L}`); }
       const b = document.getElementById(c.id + 'b'), bt = document.getElementById(c.id + 'bt'); if (b) b.setAttribute('opacity', u > .97 ? 1 : 0); if (bt) bt.setAttribute('opacity', u > .97 ? 1 : 0);
+      e.style.opacity = op; e.style.visibility = op > .01 ? 'visible' : 'hidden'; continue; }
+    else if (c.fx === 'timeline') { op *= Math.min(1, l / .25); const u = ease(l / Math.max(.5, c.until - c.t0));
+      const p = document.getElementById(c.id + 'p'); if (p) p.setAttribute('stroke-dasharray', `${(c.L * u).toFixed(1)} 2000`);
+      const x = (c.x0 + c.L * u).toFixed(1), pulse = 1 + .18 * Math.sin(t * 6);
+      for (const k of ['d', 'g']) { const o = document.getElementById(c.id + k); if (o) { o.setAttribute('cx', x); if (k === 'g') o.setAttribute('r', (46 * pulse).toFixed(1)); } }
+      const done = u > .985, ee = document.getElementById(c.id + 'e'), bt = document.getElementById(c.id + 'bt');
+      if (ee) ee.setAttribute('opacity', done ? 1 : .45); if (bt) bt.setAttribute('opacity', done ? Math.min(1, (t - c.until) / .25 + 1) : 0);
+      for (const m of c.marks) { const g = document.getElementById(m.id); if (!g) continue; const lm = t - m.t;
+        const k = lm < 0 ? .4 : lm < .14 ? 1.6 - .6 * (lm / .14) : 1; g.setAttribute('opacity', lm < 0 ? 0 : 1); g.style.transform = `scale(${k.toFixed(3)})`; }
       e.style.opacity = op; e.style.visibility = op > .01 ? 'visible' : 'hidden'; continue; }
     e.style.opacity = op; e.style.visibility = op > .01 ? 'visible' : 'hidden';
     e.style.transform = `translate(calc(-50% + ${dx.toFixed(1)}px), calc(-50% + ${dy.toFixed(1)}px)) scale(${sc.toFixed(3)}) rotate(${rot}deg)`;
