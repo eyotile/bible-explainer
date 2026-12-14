@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Iapetus"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A young man in his twenties, quiet resolve. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical.; this scene: each line is a different moment - hopeful and warm, then stunned and hurt, then quietly broken, then certain, then tender wonder holding a newborn",
+   "text": "A few more months, Mary. Then the house is ready.\n\nA child? Mary... it isn't mine.\n\nI won't shame her. I'll end it quietly.\n\nI'm staying.\n\nHello, little one. I've got you."
+  }
+ ]
+}

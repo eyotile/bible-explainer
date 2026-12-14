@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Leda"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A young woman in her early twenties. Natural, conversational and emotionally honest. Soft and close to the microphone.; this scene: first nervous and trembling, afraid of how he will react; then exhausted, tearful joy right after giving birth",
+   "text": "Joseph... I need to tell you something. I'm carrying a child.\n\nJoseph... he's here."
+  }
+ ]
+}

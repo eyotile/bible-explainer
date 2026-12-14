@@ -1,0 +1,31 @@
+{
+ "id": "joseph",
+ "title": "Joseph's Hardest Christmas - the man who almost walked away (Christmas)",
+ "series": null,
+ "scenes": [
+  "angel_sky",
+  "bedroom_night",
+  "bethlehem_night",
+  "desert",
+  "desert_night",
+  "house_inside",
+  "stable",
+  "village"
+ ],
+ "moods": [
+  "dawn",
+  "dusk",
+  "glory",
+  "golden",
+  "grey",
+  "lamp",
+  "night"
+ ],
+ "verse": null,
+ "outcome": "Joseph chose to stay and trust God; stay for someone this Christmas",
+ "setting": "Nazareth workshop and house, Joseph's dream, the road, the stable",
+ "hook": "everyone remembers Mary; almost nobody talks about the man who almost walked away",
+ "asks": 0,
+ "dur": 90.6,
+ "shots": 22
+}

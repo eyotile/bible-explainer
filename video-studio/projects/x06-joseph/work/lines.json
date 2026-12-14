@@ -1,0 +1,135 @@
+[
+ {
+  "k": 0,
+  "who": "narrator",
+  "s": 0.3,
+  "e": 6.18,
+  "text": "Everyone remembers Mary. Almost nobody talks about the man who almost walked away."
+ },
+ {
+  "k": 1,
+  "who": "narrator",
+  "s": 6.66,
+  "e": 10.62,
+  "text": "Joseph was a carpenter, engaged, saving for a home."
+ },
+ {
+  "k": 2,
+  "who": "joseph",
+  "s": 11.04,
+  "e": 13.54,
+  "text": "A few more months, Mary. Then the house is ready."
+ },
+ {
+  "k": 3,
+  "who": "mary",
+  "s": 14.01,
+  "e": 20.55,
+  "text": "Joseph, I need to tell you something. I'm carrying a child."
+ },
+ {
+  "k": 4,
+  "who": "joseph",
+  "s": 21.03,
+  "e": 21.73,
+  "text": "A child?"
+ },
+ {
+  "k": 5,
+  "who": "joseph",
+  "s": 22.31,
+  "e": 23.87,
+  "text": "Mary, it isn't mine."
+ },
+ {
+  "k": 6,
+  "who": "narrator",
+  "s": 24.45,
+  "e": 28.15,
+  "text": "Every plan he had made, gone in one sentence."
+ },
+ {
+  "k": 7,
+  "who": "joseph",
+  "s": 28.63,
+  "e": 31.31,
+  "text": "I won't shame her. I'll end it quietly."
+ },
+ {
+  "k": 8,
+  "who": "narrator",
+  "s": 31.89,
+  "e": 35.47,
+  "text": "Then, that night, an angel came to him in a dream."
+ },
+ {
+  "k": 9,
+  "who": "angel",
+  "s": 35.89,
+  "e": 47.13,
+  "text": "Joseph, thou son of David, fear not to take unto thee Mary thy wife: for that which is conceived in her is of the Holy Ghost."
+ },
+ {
+  "k": 10,
+  "who": "narrator",
+  "s": 47.71,
+  "e": 55.93,
+  "text": "He woke up with a choice. Walk away, and be right, or stay and trust God with what he didn't understand."
+ },
+ {
+  "k": 11,
+  "who": "joseph",
+  "s": 56.61,
+  "e": 57.19,
+  "text": "I'm staying."
+ },
+ {
+  "k": 12,
+  "who": "narrator",
+  "s": 57.82,
+  "e": 63.4,
+  "text": "He married her. He walked ninety miles beside her. He found the stable."
+ },
+ {
+  "k": 13,
+  "who": "mary",
+  "s": 63.93,
+  "e": 65.79,
+  "text": "Joseph, he's here."
+ },
+ {
+  "k": 14,
+  "who": "joseph",
+  "s": 66.27,
+  "e": 68.69,
+  "text": "Hello, little one. I've got you."
+ },
+ {
+  "k": 15,
+  "who": "narrator",
+  "s": 69.22,
+  "e": 72.74,
+  "text": "He held the baby that wasn't his and raised him as his own."
+ },
+ {
+  "k": 16,
+  "who": "narrator",
+  "s": 73.27,
+  "e": 76.21,
+  "text": "The whole town called Jesus the carpenter's son."
+ },
+ {
+  "k": 17,
+  "who": "narrator",
+  "s": 76.74,
+  "e": 79.58,
+  "text": "God trusted His Son to a man who chose to stay."
+ },
+ {
+  "k": 18,
+  "who": "narrator",
+  "s": 80.31,
+  "e": 87.17,
+  "text": "Maybe someone in your life needs you to stay this Christmas. Not to be right. Just to stay."
+ }
+]

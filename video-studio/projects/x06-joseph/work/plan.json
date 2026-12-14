@@ -1,0 +1,159 @@
+{
+ "lead": 0.3,
+ "tail": 0.4,
+ "fix": {},
+ "lines": [
+  {
+   "who": "narrator",
+   "w": [
+    0,
+    12
+   ],
+   "pause": 0
+  },
+  {
+   "who": "narrator",
+   "w": [
+    13,
+    21
+   ],
+   "pause": 0.3
+  },
+  {
+   "who": "joseph",
+   "w": [
+    0,
+    9
+   ],
+   "pause": 0.3
+  },
+  {
+   "who": "mary",
+   "w": [
+    0,
+    10
+   ],
+   "pause": 0.35
+  },
+  {
+   "who": "joseph",
+   "w": [
+    10,
+    11
+   ],
+   "pause": 0.3
+  },
+  {
+   "who": "joseph",
+   "w": [
+    12,
+    15
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "narrator",
+   "w": [
+    36,
+    44
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "joseph",
+   "w": [
+    16,
+    23
+   ],
+   "pause": 0.3
+  },
+  {
+   "who": "narrator",
+   "w": [
+    72,
+    82
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "angel",
+   "w": [
+    0,
+    25
+   ],
+   "pause": 0.3
+  },
+  {
+   "who": "narrator",
+   "w": [
+    109,
+    129
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "joseph",
+   "w": [
+    24,
+    25
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "narrator",
+   "w": [
+    130,
+    142
+   ],
+   "pause": 0.45
+  },
+  {
+   "who": "mary",
+   "w": [
+    11,
+    13
+   ],
+   "pause": 0.35
+  },
+  {
+   "who": "joseph",
+   "w": [
+    26,
+    31
+   ],
+   "pause": 0.3
+  },
+  {
+   "who": "narrator",
+   "w": [
+    143,
+    155
+   ],
+   "pause": 0.35
+  },
+  {
+   "who": "narrator",
+   "w": [
+    172,
+    179
+   ],
+   "pause": 0.35
+  },
+  {
+   "who": "narrator",
+   "w": [
+    180,
+    190
+   ],
+   "pause": 0.35
+  },
+  {
+   "who": "narrator",
+   "w": [
+    191,
+    208
+   ],
+   "pause": 0.55
+  }
+ ]
+}

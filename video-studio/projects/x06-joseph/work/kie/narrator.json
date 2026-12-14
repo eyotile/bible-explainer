@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Orus"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land.; this scene: tender and reflective, a hushed Christmas story with a hopeful turn at the end",
+   "text": "Everyone remembers Mary. Almost nobody talks about the man who almost walked away.\n\nJoseph was a carpenter. Engaged. Saving for a home. Then Mary told him she was pregnant... and he knew the baby wasn't his.\n\nEvery plan he had made... gone in one sentence.\n\nIn that town, that news could ruin her. Joseph was hurt. But he was kind. He decided to end it quietly, so no one would shame her.\n\nThen, that night, an angel came to him in a dream: Joseph, thou son of David, fear not to take unto thee Mary thy wife: for that which is conceived in her is of the Holy Ghost.\n\nHe woke up with a choice. Walk away... and be right. Or stay... and trust God with what he didn't understand.\n\nHe married her. He walked ninety miles beside her. He found the stable. He held the baby that wasn't his... and raised him as his own.\n\nThe Bible never records a single word Joseph said. But it records what he did. And the whole town called Jesus... the carpenter's son.\n\nGod trusted His Son to a man who chose to stay.\n\nMaybe someone in your life needs you to stay this Christmas. Not to be right. Just... to stay."
+  }
+ ]
+}
