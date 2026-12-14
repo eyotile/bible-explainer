@@ -1,0 +1,59 @@
+{
+ "source": "assets/vo_shepherd.wav",
+ "duration": 4.92,
+ "language": "en",
+ "backend": "faster-whisper",
+ "model": "small",
+ "fast": false,
+ "words": [
+  {
+   "w": "To...",
+   "s": 0.0,
+   "e": 0.22,
+   "p": 0.318
+  },
+  {
+   "w": "us?",
+   "s": 0.22,
+   "e": 1.42,
+   "p": 0.631
+  },
+  {
+   "w": "Good",
+   "s": 2.44,
+   "e": 2.98,
+   "p": 0.953
+  },
+  {
+   "w": "news",
+   "s": 2.98,
+   "e": 3.34,
+   "p": 0.98
+  },
+  {
+   "w": "for",
+   "s": 3.34,
+   "e": 4.26,
+   "p": 0.736
+  },
+  {
+   "w": "us?",
+   "s": 4.26,
+   "e": 4.62,
+   "p": 0.984
+  }
+ ],
+ "segments": [
+  {
+   "s": 0.0,
+   "e": 1.42,
+   "text": "to us?"
+  },
+  {
+   "s": 2.44,
+   "e": 4.62,
+   "text": "Good news for us?"
+  }
+ ],
+ "sped": 1.0
+}

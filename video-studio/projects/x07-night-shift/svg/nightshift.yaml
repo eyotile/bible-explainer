@@ -1,0 +1,204 @@
+title: "The Night Shift - why God told shepherds first (Christmas)"
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 90.0}
+caption_style: story
+emph: ["nobody", "trusted", "sheep", "town", "much", "night", "shift", "changed", "light", "that", "Fear", "joy", "us", "Glory", "Bethlehem", "ran", "true", "Saviour", "born", "preachers", "shepherd", "overlooked", "unqualified", "enough", "first"]
+music:
+  file: ../assets/score.wav
+  volume: 0.14
+  # score pre-rendered from these synth moods (+16 dB, limited) so the music is felt under the dialogue:
+  # synth: ["0 silent_night 0.7", "5.9 sad 0.75", "19.6 tense 0.75", "24.4 slowmo 0.9", "29.8 promise 0.8", "40.2 epic 1.0", "50.7 rise 1.0", "56.4 silent_night_full 0.95", "63.0 triumph 0.85", "72.6 home 0.75", "82.4 promise 0.85", "89.6 end 0.8"]
+tail: 3.4
+outro: {comment: "If you've ever felt overlooked, type ME. You're who He came for. 💬"}
+meta: {outcome: "God announced Christmas first to people nobody trusted; you are not overlooked", setting: "the night fields outside Bethlehem, the sky full of angels, the stable, the streets, Jesus the good shepherd", hook: "God's biggest announcement in history went to the people nobody trusted"}
+log:
+  scripture: "Luke 2:8-20; Luke 2:10, 2:14 and 2:15 (part) and John 10:11 (KJV) quoted word for word; shepherds' low social standing is the common historical reading, worded as 'often counted for very little'"
+  angle: "why God told shepherds first: the overlooked became the first preachers of Christmas"
+  edits: "v2: the characters carry about half the spoken time (two shepherds in dialogue, the angel, Jesus), lip-synced to their own voices; the music changes with every beat (sad, tense, slow-motion, promise, epic, rise, Silent Night, triumph, home); Gemini TTS voices (narrator Sadaltager, angel Iapetus, young shepherd Rasalgethi, old shepherd Algenib, Jesus Charon)"
+  cta: "comment-only: type ME if you've felt overlooked (no links, no brand)"
+cast:
+  star: {prop: star}
+  old: {puppet: shepherd}
+  young: {puppet: shepherd}
+  angel: {puppet: angel}
+  a2: {puppet: angel}
+  a3: {puppet: angel}
+  mary: {puppet: mary}
+  joseph: {puppet: joseph}
+  baby: {puppet: manger}
+  jesus: {puppet: jesus}
+  lamb1: {prop: sheep}
+  lamb2: {prop: sheep}
+  lamb3: {prop: sheep}
+callouts:
+  - {fx: stamp, text: "NOBODY TRUSTED", from: 4.2, to: 5.9, y: 560, size: 84, color: gold}
+  - {fx: stamp, text: "THE NIGHT SHIFT", from: 20.9, to: 23.8, y: 520, size: 88, color: gold}
+  - {fx: words, text: "Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people.", from: 29.9, to: 38.3, y: 400, color: "#ffffff"}
+  - {fx: fade, text: "LUKE 2:10", from: 29.9, to: 38.3, y: 215, size: 40, color: gold}
+  - {fx: words, text: "Glory to God in the highest, and on earth peace, good will toward men.", from: 43.9, to: 50.5, y: 400, color: "#ffffff"}
+  - {fx: fade, text: "LUKE 2:14", from: 43.9, to: 50.5, y: 215, size: 40, color: gold}
+  - {fx: fade, text: "LUKE 2:15", from: 50.9, to: 53.4, y: 380, size: 40, color: gold}
+  - {fx: stamp, text: "THE FIRST PREACHERS", from: 70.6, to: 72.5, y: 560, size: 78, color: gold}
+  - {fx: fade, text: "JOHN 10:11", from: 76.0, to: 82.2, y: 380, size: 40, color: gold}
+  - {fx: grow, text: "PEOPLE LIKE YOU", from: 88.3, to: 90.0, y: 520, size: 76, color: gold}
+shots:
+  - id: hook
+    scene: fields_night
+    cut: hard
+    cam: {z: [1.45, 1.15], y: [900, 1050]}
+    chars: {star: [760, 380, 0.7], old: [360, 1860, 1.1], young: [760, 1860, 1.05, -1], lamb1: [560, 1880, 0.55]}
+    do: [old look start end x=-4, young look start end x=4]
+    fx: [twinkle start target=star]
+  - id: smell
+    scene: fields_night
+    from: 5.9
+    cam: {z: [1.3, 1.38], y: [1300, 1300], x: [420, 440]}
+    chars: {old: [420, 1860, 1.2], lamb1: [700, 1890, 0.6, -1], lamb2: [180, 1900, 0.55]}
+    do: [old look 5.9 11.0 x=4 y=2, old shiver 9.2 10.6]
+  - id: askyoung
+    scene: fields_night
+    from: 11.0
+    cut: hard
+    cam: {z: [1.55, 1.6], y: [1350, 1345], x: [600, 600]}
+    chars: {young: [600, 1860, 1.25, -1], lamb2: [880, 1900, 0.55, -1]}
+    do: [young talk 11.3 14.45, young look 11.0 14.7 x=-4, young sad 13.3 14.7]
+  - id: answerold
+    scene: fields_night
+    from: 14.7
+    cut: hard
+    cam: {z: [1.55, 1.6], y: [1350, 1345], x: [480, 480]}
+    chars: {old: [480, 1860, 1.25], lamb1: [200, 1900, 0.55]}
+    do: [old talk 14.95 16.6, old talk 17.6 19.15, old look 14.7 19.6 x=4, old sad 15.6 19.6, old shake_head 17.6 18.6]
+  - id: nightshift
+    scene: fields_night
+    from: 19.6
+    cam: {z: [1.0, 1.06], y: [1200, 1180]}
+    chars: {star: [760, 380, 0.7], old: [300, 1860, 1.05], young: [800, 1860, 1.0, -1], lamb1: [520, 1890, 0.5], lamb2: [640, 1900, 0.55, -1], lamb3: [120, 1900, 0.5]}
+    do: [old look 19.6 22.0 x=3, young nod 20.0 21.4]
+    fx: [twinkle 19.6 22.0 target=star]
+  - id: changed
+    scene: fields_night
+    from: 21.9
+    cam: {z: [1.45, 1.6], y: [1350, 1330], x: [560, 560]}
+    chars: {young: [560, 1860, 1.2, -1]}
+    do: [young look 21.9 24.4 y=-8]
+  - id: sky
+    scene: angel_sky
+    from: 24.4
+    cut: hard
+    mood: glory
+    cam: {z: [1.2, 1.0], y: [1150, 1170]}
+    chars: {angel: [540, 1360, 1.0], old: [230, 1880, 1.0], young: [860, 1880, 0.95, -1]}
+    do: [angel float 24.4 27.5, old look 24.4 27.5 y=-8, young look 24.4 27.5 y=-8, old shiver 25.6 27.5, young shiver 25.6 27.5]
+    fx: [rays 24.4 27.5 x=540 y=700, motes 24.4 27.5 x=540 y=800 n=20 color=#fff3b0]
+    sfx: [syn_whoosh start -10, syn_sparkle start -8]
+  - id: whatisthat
+    scene: fields_night
+    from: 27.5
+    cut: hard
+    mood: glory
+    cam: {z: [1.6, 1.7], y: [1350, 1340], x: [540, 540]}
+    chars: {young: [540, 1860, 1.3]}
+    do: [young talk 27.58 29.5, young shout 27.6 29.2, young shiver 27.5 29.8, young look 27.5 29.8 y=-8]
+  - id: fearnot
+    scene: angel_sky
+    from: 29.8
+    mood: glory
+    cam: {z: [1.12, 1.2], y: [1300, 1290]}
+    chars: {angel: [540, 1800, 1.2]}
+    do: [angel float 29.8 38.4, angel talk 29.93 30.8, angel talk 31.46 38.05]
+    fx: [rays 29.8 38.4 x=540 y=900, motes 29.8 38.4 x=540 y=1000 n=16 color=#fff3b0]
+  - id: tous
+    scene: fields_night
+    from: 38.4
+    cut: hard
+    mood: glory
+    cam: {z: [1.6, 1.68], y: [1350, 1340], x: [540, 540]}
+    chars: {young: [540, 1860, 1.3]}
+    do: [young talk 38.65 39.75, young look 38.4 40.2 y=-7, young happy 39.3 40.2]
+  - id: army
+    scene: angel_sky
+    from: 40.2
+    cut: hard
+    mood: glory
+    cam: {z: [1.12, 0.96], y: [1100, 1150]}
+    chars: {angel: [540, 1300, 0.95], a2: [210, 1150, 0.75], a3: [870, 1150, 0.75, -1], old: [230, 1900, 0.9], young: [860, 1900, 0.85, -1]}
+    do: [angel float 40.2 43.8, a2 float 40.2 43.8 amp=16, a3 float 40.2 43.8 amp=14, old look 40.2 43.8 y=-8, young look 40.2 43.8 y=-8, old happy 41.5 43.8, young happy 41.5 43.8]
+    fx: [rays 40.2 43.8 x=540 y=600, motes 40.2 43.8 x=540 y=700 n=24 color=#fff3b0]
+    sfx: [syn_sparkle start -8]
+  - id: glory
+    scene: angel_sky
+    from: 43.8
+    mood: glory
+    cam: {z: [1.3, 1.42], y: [1150, 1120]}
+    chars: {angel: [540, 1780, 1.15], a2: [180, 1520, 0.8], a3: [900, 1520, 0.8, -1]}
+    do: [angel float 43.8 50.7, a2 float 43.8 50.7 amp=16, a3 float 43.8 50.7 amp=14, angel talk 43.91 50.25, a2 talk 43.91 50.25, a3 talk 43.91 50.25]
+    fx: [rays 43.8 50.7 x=540 y=800, motes 43.8 50.7 x=540 y=900 n=20 color=#fff3b0]
+  - id: letusgo
+    scene: fields_night
+    from: 50.7
+    cut: hard
+    mood: glory
+    cam: {z: [1.4, 1.3], y: [1330, 1300], x: [460, 500]}
+    chars: {old: [440, 1860, 1.2], young: [760, 1860, 1.1, -1]}
+    do: [old talk 50.89 53.05, old happy 50.7 53.5, old nod 51.5 52.6, young happy 51.6 53.5, young look 50.7 53.5 x=-5]
+  - id: ran
+    scene: fields_night
+    from: 53.5
+    cut: hard
+    cam: {z: [1.0, 1.05], y: [1200, 1180]}
+    chars: {old: [120, 1860, 1.05], young: [-80, 1860, 1.0]}
+    do: [old run 54.2 56.5, old move 54.2 56.5 x=1150 e=in, young run 54.4 56.5, young move 54.4 56.5 x=1000 e=in, old look 53.5 54.2 x=4]
+    sfx: [syn_whoosh 55.4 -12]
+  - id: found
+    scene: stable
+    from: 56.4
+    mood: lamp
+    cam: {z: [1.0, 1.08], y: [1250, 1230]}
+    chars: {old: [130, 1880, 1.0], young: [950, 1880, 0.95, -1], mary: [330, 1860, 1.1], joseph: [760, 1860, 1.15, -1], baby: [540, 1850, 1.0]}
+    do: [old happy 56.4 59.4, young happy 56.4 59.4, mary happy 56.4 59.4, old look 56.4 59.4 x=5 y=4, young look 56.4 59.4 x=-5 y=4, joseph nod 57.5 58.8]
+    fx: [rays 56.4 59.4 x=540 y=1400, motes 56.4 59.4 x=540 y=1500 n=16 color=#fff3b0]
+    sfx: [syn_sparkle start -10]
+  - id: itstrue
+    scene: stable
+    from: 59.4
+    mood: lamp
+    cam: {z: [1.5, 1.6], y: [1350, 1350], x: [760, 740]}
+    chars: {young: [800, 1880, 1.15, -1], baby: [460, 1850, 1.0]}
+    do: [young talk 59.53 60.4, young talk 61.59 62.4, young happy 59.4 63.0, young look 59.4 63.0 x=-6 y=5]
+    fx: [motes 59.4 63.0 x=540 y=1500 n=14 color=#fff3b0]
+  - id: told
+    scene: bethlehem_night
+    from: 63.0
+    cut: hard
+    cam: {z: [1.15, 1.08], y: [1200, 1190]}
+    chars: {old: [330, 1860, 1.1], young: [760, 1860, 1.15, -1]}
+    do: [young talk 64.78 65.8, young talk 66.46 67.65, young shout 64.8 65.8, young cheer 66.4 68.1, old happy 63.0 68.1, old nod 66.0 67.6]
+  - id: preachers
+    scene: bethlehem_night
+    from: 68.1
+    cam: {z: [1.0, 1.08], y: [1180, 1170]}
+    chars: {old: [300, 1860, 1.05], young: [780, 1860, 1.05, -1]}
+    do: [old happy 68.1 72.6, young happy 68.1 72.6, old nod 69.0 70.4, young nod 70.6 72.0]
+  - id: years
+    scene: stable
+    from: 72.6
+    mood: lamp
+    cam: {z: [1.45, 1.62], y: [1560, 1560]}
+    chars: {baby: [540, 1850, 1.15]}
+    fx: [motes 72.6 75.9 x=540 y=1500 n=14 color=#fff3b0]
+  - id: goodshepherd
+    scene: meadow
+    from: 75.9
+    mood: golden
+    cam: {z: [1.15, 1.25], y: [1280, 1300]}
+    chars: {jesus: [460, 1880, 1.2], lamb1: [800, 1900, 0.6, -1], lamb2: [180, 1910, 0.55], lamb3: [960, 1930, 0.5, -1]}
+    do: [jesus talk 76.07 77.75, jesus talk 78.67 81.7, jesus welcome 78.6 82.0, jesus happy 75.9 82.4, jesus look 75.9 82.4 x=3]
+  - id: turn
+    scene: fields_night
+    from: 82.4
+    mood: glory
+    cam: {z: [1.0, 1.3], y: [1150, 1300]}
+    chars: {star: [700, 420, 0.8], old: [330, 1860, 1.1], young: [740, 1860, 1.05, -1], lamb1: [540, 1890, 0.5]}
+    do: [old look 82.4 end y=-6, young look 82.4 end y=-6, old happy 84.5 end, young happy 84.5 end]
+    fx: [twinkle 82.4 end target=star, rays 82.4 end x=700 y=420, motes 82.4 end x=540 y=900 n=16 color=#fff3b0]

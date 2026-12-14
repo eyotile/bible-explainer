@@ -1,0 +1,36 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Rasalgethi"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A rough young shepherd in his twenties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical; this line: tired and lonely, half joking.",
+   "text": "Do you think anyone in town even knows we're out here?"
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A rough young shepherd in his twenties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical; this line: terrified, gasping, frozen with fear.",
+   "text": "What is that?!"
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A rough young shepherd in his twenties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical; this line: stunned and amazed, barely believing it.",
+   "text": "To... us?"
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A rough young shepherd in his twenties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical; this line: hushed awe, tears in his voice, whispering.",
+   "text": "It's true. It's all true."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A rough young shepherd in his twenties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical; this line: bursting with joy, calling out loud to a crowd.",
+   "text": "The Saviour is born! We saw Him with our own eyes!"
+  }
+ ]
+}

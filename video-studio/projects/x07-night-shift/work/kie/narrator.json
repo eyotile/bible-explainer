@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sadaltager"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land.",
+   "text": "God's biggest announcement in history... went to the people nobody trusted.\n\nShepherds smelled like sheep. They slept outside, in the cold, with the animals. People looked down on them. And in that culture, their word often counted for very little.\n\nThey were working the night shift, in the fields outside Bethlehem. Just another long, cold night... the night everything changed.\n\nSuddenly, the sky split open with light. And they were terrified.\n\nThen a whole army of angels filled the sky.\n\nAnd the shepherds didn't wait. They ran. Through the dark streets of Bethlehem... and they found the baby, lying in a manger, just like the angel said.\n\nThen they told everyone. The people nobody listened to... became the first preachers of Christmas.\n\nAnd years later, that baby would grow up and say...\n\nIf you've ever felt overlooked... unqualified... not enough... Christmas was announced to people like you first."
+  }
+ ]
+}
