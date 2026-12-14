@@ -1,0 +1,31 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Charon"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his early thirties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical.; this line: a gentle, inviting question to the people listening, almost smiling",
+   "text": "What man of you, having an hundred sheep, if he lose one of them, doth not leave the ninety and nine in the wilderness, and go after that which is lost, until he find it?"
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his early thirties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical.; this line: warm, glowing with joy",
+   "text": "And when he hath found it, he layeth it on his shoulders, rejoicing."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his early thirties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical.; this line: slow, deeply moved, quiet joy",
+   "text": "I say unto you, That likewise joy shall be in heaven over one sinner that repenteth, more than over ninety and nine just persons, which need no repentance."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his early thirties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical.; this line: tender, quiet certainty, very close",
+   "text": "For the Son of man is come to seek and to save that which was lost."
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "lostsheep",
+ "title": "The One That Wandered (Luke 15:3-7)",
+ "series": null,
+ "scenes": [
+  "bedroom_mirror",
+  "bedroom_morning",
+  "desert_night",
+  "glory",
+  "hill_dusk",
+  "meadow",
+  "mountain",
+  "village"
+ ],
+ "moods": [
+  "dawn",
+  "dusk",
+  "glory",
+  "golden",
+  "grey",
+  "night"
+ ],
+ "verse": null,
+ "outcome": "Jesus goes after the one who wandered, and heaven rejoices when they come home",
+ "setting": "a shepherd's hillside at dusk, the night wilderness, the village, heaven's glory, a young woman's room at night",
+ "hook": "Ninety-nine were safe. He left them all for one.",
+ "asks": 0,
+ "dur": 93.8,
+ "shots": 22
+}

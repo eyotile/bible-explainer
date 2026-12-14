@@ -1,0 +1,9 @@
+{
+ "prompt": "Use the reference image ONLY for the art style: copy its exact flat 2D vector cartoon style, line weight, clean dark-brown outlines, soft flat colours, face style (eyes, nose, smile), head-to-body proportions and lighting. Draw a NEW, different character (not Jesus, no sash, no robe): Leah, a modern young woman in her twenties, warm light skin, long straight dark-brown hair past her shoulders, gentle brown eyes, wearing a soft dusty-blue long-sleeve top, dark jeans and simple white sneakers. She holds a smartphone loosely in one hand at waist height, the other arm hugging herself, a quiet, sad, lonely expression with a small soft mouth. Front view, full body, standing, whole body visible with space around it, plain white background. Respectful and family-friendly. No text, no logo, no watermark, no halo.",
+ "input_urls": [
+  "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000795c81f6adf9ac380f2e3ad0.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}

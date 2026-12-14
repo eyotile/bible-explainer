@@ -1,0 +1,16 @@
+{
+ "name": "lost_lamb",
+ "size": [
+  768,
+  768
+ ],
+ "feet": 701,
+ "top": 64,
+ "cx": 379,
+ "skin_at": [
+  379,
+  144
+ ],
+ "height": 300,
+ "static": true
+}

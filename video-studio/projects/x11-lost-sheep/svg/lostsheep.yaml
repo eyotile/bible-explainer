@@ -1,0 +1,220 @@
+title: "The One That Wandered (Luke 15:3-7)"
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 90.4}
+caption_style: story
+emph: ["missing", "story", "safe", "gone", "losses", "one", "wilderness", "Rocks", "Thorns", "Night", "blame", "Rejoice", "found", "tonight", "drifted", "far", "late", "much", "looking", "comes"]
+music:
+  volume: 0.45
+  cap: 0.45
+  duck_ratio: 4
+  gain_db: 11
+  synth: ["0 hook_minor 0.75", "6.1 silence 0", "7.6 tense 0.75", "15.1 promise 0.8", "25.5 sad 0.75", "31.4 rise 0.9", "34.4 dread 0.95", "40.0 tense 0.85", "42.7 void 0.8", "44.3 silence 0", "45.9 warm 0.85", "55.9 triumph 0.95", "60.8 glory 1.0", "68.8 void 0.75", "72.0 sad 0.8", "77.3 dread 0.9", "81.2 silence 0", "81.6 rise 0.9", "86.3 tender 0.9", "90.2 end 0.8"]
+tail: 3.4
+outro: {comment: "Type 1 if you've ever felt like the one who wandered. 💬"}
+meta: {outcome: "Jesus goes after the one who wandered, and heaven rejoices when they come home", setting: "a shepherd's hillside at dusk, the night wilderness, the village, heaven's glory, a young woman's room at night", hook: "Ninety-nine were safe. He left them all for one."}
+log:
+  scripture: "Luke 15:1-3 summarised by the narrator (publicans and sinners came to hear Him; the Pharisees and scribes murmured 'This man receiveth sinners, and eateth with them'); Jesus speaks Luke 15:4, 15:5, 15:7 and 19:10 (KJV) word for word, 15:4 and 15:7 shortened with an ellipsis; the shepherd speaks Luke 15:6 word for word; his other lines (counting, 'Stay here', 'Where are you?', 'There you are') are written for the video; 'not one word of blame' is accurate: the parable holds no rebuke; Leah's line is a modern parable moment, not a Bible event"
+  angle: "the one who wandered is not written off: He comes looking"
+  edits: "v2 standard from the start: characters carry about 60% of the spoken time with lip sync (Jesus quoting His own parable, the shepherd, Leah); music per beat with held silences on 'Ninety-nine?', 'There you are' and before Luke 19:10; four new puppet images (lost lamb, shepherd searching, shepherd with the lamb on his shoulders, Leah)"
+  cta: "comment-only: type 1 (no links, no brand)"
+cast:
+  jesus: {puppet: jesus}
+  shep: {puppet: shepherd_search}
+  shepS: {puppet: shepherd_shoulders}
+  lamb: {puppet: lost_lamb}
+  leah: {puppet: leah}
+  s1: {prop: sheep}
+  s2: {prop: sheep}
+  s3: {prop: sheep}
+  s4: {prop: sheep}
+  s5: {prop: sheep}
+callouts:
+  - {fx: slam, text: "ONE IS MISSING", from: 6.2, to: 7.6, y: 560, size: 88, color: red}
+  - {fx: fade, text: "LUKE 15:1-3", from: 7.7, to: 14.7, y: 360, size: 40, color: gold}
+  - {fx: fade, text: "LUKE 15:4", from: 15.2, to: 25.1, y: 215, size: 40, color: gold}
+  - {fx: words, text: "What man of you, having an hundred sheep, if he lose one of them, doth not leave the ninety and nine in the wilderness, and go after that which is lost…", from: 15.2, to: 25.1, y: 620, color: "#ffffff"}
+  - {fx: stamp, text: "99 SAFE", from: 25.6, to: 27.6, y: 520, size: 100, color: gold}
+  - {fx: slam, text: "1 LOST", from: 27.65, to: 29.2, y: 520, size: 104, color: red}
+  - {fx: grow, text: "ALONE", from: 42.8, to: 44.3, y: 520, size: 100, color: cream}
+  - {fx: fade, text: "LUKE 15:5", from: 47.4, to: 51.9, y: 360, size: 40, color: gold}
+  - {fx: words, text: "And when he hath found it, he layeth it on his shoulders, rejoicing.", from: 47.4, to: 51.9, y: 540, color: "#ffffff"}
+  - {fx: stamp, text: "NO BLAME", from: 53.9, to: 55.6, y: 520, size: 96, color: gold}
+  - {fx: fade, text: "LUKE 15:6", from: 56.0, to: 60.2, y: 360, size: 40, color: gold}
+  - {fx: fade, text: "LUKE 15:7", from: 61.0, to: 68.4, y: 215, size: 40, color: gold}
+  - {fx: words, text: "…likewise joy shall be in heaven over one sinner that repenteth, more than over ninety and nine just persons…", from: 61.0, to: 68.4, y: 620, color: "#ffffff"}
+  - {fx: slam, text: "TOO FAR", from: 77.4, to: 78.9, y: 520, size: 96, color: cream}
+  - {fx: slam, text: "TOO LATE", from: 78.95, to: 80.35, y: 520, size: 96, color: cream}
+  - {fx: slam, text: "TOO MUCH", from: 80.4, to: 81.4, y: 520, size: 96, color: red}
+  - {fx: fade, text: "LUKE 19:10", from: 81.6, to: 85.9, y: 360, size: 40, color: gold}
+  - {fx: words, text: "For the Son of man is come to seek and to save that which was lost.", from: 81.6, to: 85.9, y: 540, color: "#ffffff"}
+  - {fx: grow, text: "HE COMES LOOKING", from: 89.0, to: 90.4, y: 520, size: 62, color: gold}
+shots:
+  - id: counting
+    scene: hill_dusk
+    cut: hard
+    cam: {z: [1.25, 1.1], y: [1150, 1200]}
+    chars: {shep: [330, 1930, 1.25], s1: [560, 1900, 0.55], s2: [760, 1880, 0.5, -1], s3: [660, 1960, 0.6], s4: [880, 1950, 0.55, -1], s5: [470, 1990, 0.6, -1]}
+    do: [shep talk 0.4 5.33, shep look 0.4 5.4 x=5 y=2, shep nod 2.3 2.8, shep nod 4.2 4.7]
+  - id: missing
+    scene: hill_dusk
+    from: 6.1
+    cut: hard
+    cam: {z: [1.12, 1.18], y: [1080, 1060]}
+    chars: {shep: [540, 2080, 1.85]}
+    do: [shep talk 6.21 6.96, shep look 6.1 7.6 x=-4]
+    sfx: [syn_impact 6.2 -9]
+  - id: table
+    scene: village
+    from: 7.6
+    mood: golden
+    cut: hard
+    cam: {z: [1.0, 1.08], y: [1200, 1180]}
+    chars: {jesus: [540, 1880, 1.25]}
+    do: [jesus look 7.6 15.1 x=-3, jesus nod 13.6 14.3]
+  - id: parable
+    scene: meadow
+    from: 15.1
+    mood: golden
+    cam: {z: [1.0, 1.08], y: [1080, 1060]}
+    chars: {jesus: [540, 2080, 1.85]}
+    do: [jesus talk 15.22 24.95, jesus welcome 18.6 21.0, jesus look 15.1 25.5 x=2]
+  - id: flock
+    scene: hill_dusk
+    from: 25.5
+    cam: {z: [1.15, 1.25], y: [1250, 1300], x: [480, 600]}
+    chars: {s1: [300, 1900, 0.6], s2: [470, 1880, 0.55, -1], s3: [620, 1960, 0.6], s4: [800, 1920, 0.55, -1], s5: [420, 2000, 0.6, -1]}
+  - id: stay
+    scene: hill_dusk
+    from: 31.4
+    cut: hard
+    cam: {z: [1.05, 1.12], y: [1080, 1060]}
+    chars: {shep: [540, 2080, 1.85]}
+    do: [shep talk 31.58 33.88, shep look 31.4 34.4 x=6]
+  - id: wild
+    scene: desert_night
+    from: 34.4
+    cut: hard
+    cam: {z: [1.0, 1.1], y: [1200, 1150]}
+    chars: {shep: [780, 1900, 0.8, -1]}
+    do: [shep walk 34.4 36.5 x=500]
+    sfx: [syn_wind 34.5 -12]
+    fx: [motes 34.4 36.5 x=540 y=800 n=6 color=#c8d8ff]
+  - id: rocks
+    scene: mountain
+    from: 36.5
+    mood: night
+    cut: hard
+    cam: {z: [1.3, 1.36], y: [1250, 1230]}
+    sfx: [syn_impact 36.56 -14]
+  - id: thorns
+    scene: desert_night
+    from: 37.7
+    cut: hard
+    cam: {z: [1.5, 1.6], y: [1500, 1480], x: [300, 320]}
+    chars: {shep: [300, 1900, 1.0]}
+    do: [shep look 37.7 40.0 x=-6]
+    sfx: [syn_impact 37.74 -14]
+  - id: calling
+    scene: desert_night
+    from: 40.0
+    cam: {z: [1.05, 1.12], y: [1080, 1060]}
+    chars: {shep: [540, 2080, 1.85]}
+    do: [shep talk 40.02 42.57, shep look 40.0 42.7 x=-8 y=-3]
+    fx: [motes 40.0 42.7 x=640 y=700 n=8 color=#ffd77a]
+  - id: alone
+    scene: desert_night
+    from: 42.7
+    cut: hard
+    cam: {z: [1.25, 1.4], y: [1600, 1640]}
+    chars: {lamb: [540, 1950, 1.6]}
+    sfx: [syn_heartbeat 42.8 -10]
+  - id: found
+    scene: desert_night
+    from: 44.3
+    mood: dawn
+    cam: {z: [1.15, 1.22], y: [1300, 1300], x: [520, 520]}
+    chars: {shep: [400, 2000, 1.45], lamb: [760, 2000, 1.0, -1]}
+    do: [shep talk 44.45 46.74, shep sad 44.3 45.5, shep happy 45.5 47.4, shep look 44.3 47.4 x=6 y=4]
+    fx: [rays 44.3 47.4 x=540 y=600]
+    sfx: [syn_bell 44.45 -9]
+  - id: shoulders
+    scene: hill_dusk
+    from: 47.4
+    mood: golden
+    cam: {z: [1.0, 1.08], y: [1120, 1100]}
+    chars: {shepS: [540, 1950, 1.5]}
+    do: [shepS happy 47.4 55.9, shepS walk 47.4 52.0 x=40, shepS look 52.3 55.9 x=-3]
+    fx: [motes 47.4 55.9 x=540 y=900 n=12 color=#fff3b0]
+  - id: rejoice
+    scene: village
+    from: 55.9
+    mood: golden
+    cut: hard
+    cam: {z: [1.05, 1.12], y: [1080, 1060]}
+    chars: {shepS: [540, 2080, 1.85]}
+    do: [shepS talk 56.0 60.03, shepS happy 55.9 60.8]
+    fx: [motes 55.9 60.8 x=540 y=700 n=12 color=#fff3b0]
+    sfx: [syn_sparkle 56.0 -10]
+  - id: heaven
+    scene: glory
+    from: 60.8
+    cam: {z: [1.0, 1.1], y: [1080, 1050]}
+    chars: {jesus: [540, 2080, 1.85]}
+    do: [jesus talk 61.01 68.25, jesus look 60.8 68.8 y=-3, jesus happy 65.0 68.8]
+    fx: [rays 60.8 68.8 x=540 y=700, motes 60.8 68.8 x=540 y=900 n=14 color=#fff3b0]
+    sfx: [syn_sparkle 61.0 -8]
+  - id: maybe
+    scene: bedroom_mirror
+    from: 68.8
+    cut: hard
+    cam: {z: [1.0, 1.06], y: [1200, 1180]}
+    chars: {leah: [540, 1900, 1.25]}
+    do: [leah sad 68.8 72.0, leah look 68.8 72.0 y=5]
+  - id: drifted
+    scene: bedroom_mirror
+    from: 72.0
+    cam: {z: [1.05, 1.12], y: [1080, 1060]}
+    chars: {leah: [540, 2080, 1.85]}
+    do: [leah talk 72.1 76.82, leah sad 72.0 77.3, leah look 72.0 77.3 y=4]
+  - id: toofar
+    scene: bedroom_mirror
+    from: 77.3
+    cut: hard
+    mood: grey
+    cam: {z: [1.2, 1.25], y: [1250, 1250]}
+    chars: {leah: [540, 1900, 1.25]}
+    do: [leah sad 77.3 81.4]
+    sfx: [syn_impact 77.4 -11]
+  - id: toolate
+    scene: bedroom_mirror
+    from: 78.9
+    cut: hard
+    mood: grey
+    cam: {z: [1.45, 1.5], y: [1300, 1300]}
+    chars: {leah: [540, 1900, 1.25]}
+    do: [leah sad 78.9 81.4]
+    sfx: [syn_impact 78.95 -11]
+  - id: toomuch
+    scene: bedroom_mirror
+    from: 80.35
+    cut: hard
+    mood: grey
+    cam: {z: [1.75, 1.8], y: [1450, 1450]}
+    chars: {leah: [540, 1900, 1.25]}
+    do: [leah sad 80.35 81.4, leah look 80.35 81.4 y=6]
+    sfx: [syn_impact 80.4 -9]
+  - id: seek
+    scene: bedroom_morning
+    from: 81.4
+    cut: hard
+    cam: {z: [1.05, 1.12], y: [1080, 1060]}
+    chars: {jesus: [540, 2080, 1.85]}
+    do: [jesus talk 81.65 85.74, jesus welcome 83.0 85.7]
+    fx: [rays 81.4 86.3 x=540 y=650]
+  - id: together
+    scene: bedroom_morning
+    from: 86.3
+    cam: {z: [1.0, 1.06], y: [1180, 1160]}
+    chars: {jesus: [360, 1900, 1.25], leah: [740, 1900, 1.2, -1]}
+    do: [jesus welcome 86.3 90.4, leah look 86.3 88.0 x=-6, leah happy 88.0 93.0]
+    fx: [motes 86.3 93.0 x=540 y=900 n=12 color=#fff3b0]

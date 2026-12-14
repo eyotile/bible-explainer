@@ -1,0 +1,9 @@
+{
+ "prompt": "This is the SAME shepherd as in the reference image: keep his face, beard, skin tone, striped cream-and-brown head cloth, brown vest, cream tunic, rust-red sash, sandals and wooden crook exactly identical, same flat 2D vector cartoon style and line weight. Change ONLY his pose and expression: he no longer holds a lamb; his arms are free. He holds the wooden crook in his right hand and raises a small lit clay oil lantern with a warm glowing flame in his left hand, looking ahead with a worried, searching, determined expression. Front view, full body, standing, whole body visible with space around it, plain white background. Respectful and family-friendly. No text, no logo, no watermark, no halo.",
+ "input_urls": [
+  "https://tempfile.aiquickdraw.com/images/chatgpt/file_0000000083988212b1267a7424328b10.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}

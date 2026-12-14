@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Orus"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. The story of a lost sheep: hushed at the start, tender and hopeful at the end.",
+   "text": "Jesus was eating with people everyone had written off. The religious leaders complained. So He told a story.\n\nNinety-nine safe. One gone. Any sensible man would cut his losses.\n\nInto the wilderness. Rocks. Thorns. Night falling.\n\nIn the whole story, not one word of blame.\n\nMaybe tonight, you're the one.\n\nToo far. Too late. Too much.\n\nHe doesn't wait for you to find your way back. He comes looking."
+  }
+ ]
+}

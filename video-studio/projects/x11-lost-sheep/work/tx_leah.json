@@ -1,0 +1,144 @@
+{
+ "source": "assets/vo_leah.wav",
+ "duration": 7.35125,
+ "language": "en",
+ "backend": "faster-whisper",
+ "model": "small",
+ "fast": false,
+ "words": [
+  {
+   "w": "Everyone",
+   "s": 0.0,
+   "e": 0.369,
+   "p": 0.855
+  },
+  {
+   "w": "else",
+   "s": 0.369,
+   "e": 0.563,
+   "p": 0.997
+  },
+  {
+   "w": "seems",
+   "s": 0.563,
+   "e": 0.816,
+   "p": 0.997
+  },
+  {
+   "w": "fine.",
+   "s": 0.816,
+   "e": 1.282,
+   "p": 0.999
+  },
+  {
+   "w": "Everyone",
+   "s": 1.786,
+   "e": 2.019,
+   "p": 0.993
+  },
+  {
+   "w": "else",
+   "s": 2.019,
+   "e": 2.252,
+   "p": 0.999
+  },
+  {
+   "w": "stayed.",
+   "s": 2.252,
+   "e": 2.641,
+   "p": 0.987
+  },
+  {
+   "w": "I'm",
+   "s": 3.437,
+   "e": 3.883,
+   "p": 0.996
+  },
+  {
+   "w": "the",
+   "s": 3.883,
+   "e": 3.961,
+   "p": 0.0
+  },
+  {
+   "w": "one",
+   "s": 3.961,
+   "e": 4.097,
+   "p": 0.997
+  },
+  {
+   "w": "who",
+   "s": 4.097,
+   "e": 4.194,
+   "p": 0.994
+  },
+  {
+   "w": "drifted.",
+   "s": 4.194,
+   "e": 4.718,
+   "p": 0.996
+  },
+  {
+   "w": "I",
+   "s": 5.398,
+   "e": 5.845,
+   "p": 0.504
+  },
+  {
+   "w": "don't",
+   "s": 5.845,
+   "e": 6.019,
+   "p": 0.992
+  },
+  {
+   "w": "even",
+   "s": 6.019,
+   "e": 6.155,
+   "p": 0.982
+  },
+  {
+   "w": "know",
+   "s": 6.155,
+   "e": 6.33,
+   "p": 0.996
+  },
+  {
+   "w": "how",
+   "s": 6.33,
+   "e": 6.466,
+   "p": 0.997
+  },
+  {
+   "w": "to",
+   "s": 6.466,
+   "e": 6.524,
+   "p": 0.02
+  },
+  {
+   "w": "come",
+   "s": 6.524,
+   "e": 6.699,
+   "p": 0.987
+  },
+  {
+   "w": "back.",
+   "s": 6.699,
+   "e": 6.913,
+   "p": 0.994
+  }
+ ],
+ "segments": [
+  {
+   "s": 0.0,
+   "e": 2.72,
+   "text": "Everyone else seems fine. Everyone else stayed."
+  },
+  {
+   "s": 3.54,
+   "e": 7.12,
+   "text": "I'm the one who drifted. I don't even know how to come back."
+  }
+ ],
+ "tempo": 1.0815,
+ "note": "assets/vo_<who>.wav = gen take with atempo=tempo; transcribed at the first tempo, times rescaled once for the second"
+}
