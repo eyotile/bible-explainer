@@ -1,0 +1,107 @@
+[
+ {
+  "k": 0,
+  "who": "narrator",
+  "s": 0.7,
+  "e": 2.46,
+  "text": "She was a young woman in a small town."
+ },
+ {
+  "k": 1,
+  "who": "narrator",
+  "s": 2.99,
+  "e": 6.15,
+  "text": "One sentence changed the world... And it wasn't the angel's."
+ },
+ {
+  "k": 2,
+  "who": "narrator",
+  "s": 6.78,
+  "e": 12.1,
+  "text": "God sent the angel Gabriel to Nazareth, to a virgin named Mary, engaged to Joseph."
+ },
+ {
+  "k": 3,
+  "who": "gabriel",
+  "s": 12.72,
+  "e": 18.64,
+  "text": "Hail, thou that art highly favoured, the Lord is with thee: blessed art thou among women."
+ },
+ {
+  "k": 4,
+  "who": "narrator",
+  "s": 19.22,
+  "e": 22.46,
+  "text": "She was troubled... what kind of greeting was this?"
+ },
+ {
+  "k": 5,
+  "who": "gabriel",
+  "s": 23.09,
+  "e": 32.85,
+  "text": "Fear not, Mary: for thou hast found favour with God. And, behold, thou shalt conceive in thy womb, and bring forth a son, and shalt call his name JESUS."
+ },
+ {
+  "k": 6,
+  "who": "gabriel",
+  "s": 33.43,
+  "e": 39.31,
+  "text": "He shall be great, and shall be called the Son of the Highest... and of his kingdom there shall be no end."
+ },
+ {
+  "k": 7,
+  "who": "mary",
+  "s": 39.98,
+  "e": 42.9,
+  "text": "How shall this be, seeing I know not a man?"
+ },
+ {
+  "k": 8,
+  "who": "gabriel",
+  "s": 43.58,
+  "e": 52.54,
+  "text": "The Holy Ghost shall come upon thee, and the power of the Highest shall overshadow thee: therefore also that holy thing which shall be born of thee shall be called the Son of God."
+ },
+ {
+  "k": 9,
+  "who": "gabriel",
+  "s": 53.17,
+  "e": 61.45,
+  "text": "And, behold, thy cousin Elisabeth, she hath also conceived a son in her old age... For with God nothing shall be impossible."
+ },
+ {
+  "k": 10,
+  "who": "narrator",
+  "s": 62.13,
+  "e": 67.57,
+  "text": "Engaged. Unmarried. Pregnant. In a town where that could cost her everything."
+ },
+ {
+  "k": 11,
+  "who": "mary",
+  "s": 69.05,
+  "e": 72.15,
+  "text": "Behold the handmaid of the Lord; be it unto me according to thy word."
+ },
+ {
+  "k": 12,
+  "who": "narrator",
+  "s": 73.33,
+  "e": 74.81,
+  "text": "And the angel departed from her."
+ },
+ {
+  "k": 13,
+  "who": "narrator",
+  "s": 75.69,
+  "e": 81.51,
+  "text": "No details. No plan. Just a yes... and that yes is where Christmas began."
+ },
+ {
+  "k": 14,
+  "who": "narrator",
+  "s": 82.29,
+  "e": 85.61,
+  "text": "Finish Mary's words for your own life. Be it unto me..."
+ }
+]

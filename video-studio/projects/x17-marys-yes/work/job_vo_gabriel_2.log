@@ -1,0 +1,2 @@
+vo_gabriel: task 60921a96485f7489f03622f114462255
+{"at": "2026-12-15T19:48:18", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "60921a96485f7489f03622f114462255", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}

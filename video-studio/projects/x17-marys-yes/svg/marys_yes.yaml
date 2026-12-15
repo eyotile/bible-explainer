@@ -1,0 +1,232 @@
+title: "Be It Unto Me (Mary's Yes)"
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 86.13}
+caption_style: story
+emph: ["sentence", "angel's", "Gabriel", "favoured", "troubled", "JESUS", "end", "impossible", "Pregnant", "everything", "departed", "yes", "Christmas", "life"]
+music:
+  volume: 0.45
+  cap: 0.45
+  duck_ratio: 4
+  gain_db: 3
+  synth: ["0 hook_minor 0.75", "6.6 dream 0.6", "12.6 glory 0.9", "18.9 tense 0.7", "22.9 promise 0.8", "33.3 rise 0.9", "39.6 tense 0.6", "43.3 glory 0.85", "52.9 promise 0.8", "61.9 dread 0.85", "68.6 silence 1.0", "73.1 slowmo 0.8", "78.0 rise 0.9", "82.0 tender 0.85"]
+tail: 3.6
+outro: {comment: "Finish the sentence: \"Be it unto me…\" 💬"}
+meta: {outcome: "Mary's surrender: trust God's word before you have the details", setting: "Mary's home in Nazareth at dawn, the angel's glory, the dark of the risk, morning after", hook: "One sentence changed the world... and it wasn't the angel's."}
+log:
+  scripture: "Luke 1:28, 1:30-31, 1:32-33 (shortened with an ellipsis), 1:35, 1:36-37 (one clause skipped with an ellipsis) spoken by Gabriel word for word (KJV); Luke 1:34 and 1:38 spoken by Mary word for word; Luke 1:38b 'And the angel departed from her' by the narrator; 1:26-27 and 1:29 paraphrased by the narrator without a reference label; the brief's 'teenager' dropped because Luke gives no age"
+  angle: "the sentence that changed the world was Mary's yes, said before she had details or a plan; finish it for your own life"
+  edits: "batch-3 standard: Gabriel and Mary carry about 60% of the spoken time with lip sync and a close-up on every speaker; new Nazareth room scene in four lights (dawn, glory, dim, after); music cuts to silence on 'Behold the handmaid of the Lord'. Voices on ElevenLabs via kie.ai (user's call) because Gemini TTS was down."
+  cta: "comment-only: finish the sentence 'Be it unto me…' (no links, no brand)"
+cast:
+  mary: {puppet: mary}
+  angel: {puppet: angel}
+callouts:
+  - {fx: slam, text: "ONE SENTENCE.", from: 3.21, to: 4.8, y: 440, size: 96, color: gold}
+  - {fx: fade, text: "NAZARETH", label: "a small town in Galilee", from: 8.6, to: 10.2, y: 420, size: 88, color: gold}
+  - {fx: fade, text: "MARY", label: "engaged to Joseph", from: 10.5, to: 12.5, y: 420, size: 96, color: cream}
+  - {fx: fade, text: "LUKE 1:28", from: 12.75, to: 18.7, y: 300, size: 40, color: gold}
+  - {fx: fade, text: "TROUBLED", from: 19.62, to: 21.1, y: 440, size: 88, color: cream}
+  - {fx: stamp, text: "JESUS", from: 32.35, to: 33.3, y: 440, size: 104, color: gold}
+  - {fx: grow, text: "NO END", from: 38.81, to: 39.6, y: 440, size: 96, color: gold}
+  - {fx: fade, text: "LUKE 1:35", from: 43.6, to: 52.8, y: 300, size: 40, color: gold}
+  - {fx: grow, text: "NOTHING IMPOSSIBLE", from: 59.59, to: 61.9, y: 440, size: 64, color: gold}
+  - {fx: stamp, text: "ENGAGED", from: 62.13, to: 63.3, y: 460, size: 90, color: cream}
+  - {fx: stamp, text: "UNMARRIED", from: 63.7, to: 64.3, y: 460, size: 84, color: cream}
+  - {fx: stamp, text: "PREGNANT", from: 64.47, to: 68.4, y: 460, size: 90, color: red}
+  - {fx: fade, text: "LUKE 1:38", from: 68.9, to: 72.9, y: 190, size: 40, color: gold}
+  - {fx: words, text: "Behold the handmaid of the Lord; be it unto me according to thy word.", from: 69.05, to: 72.9, y: 420, color: "#ffffff"}
+  - {fx: fade, text: "NO DETAILS", from: 75.85, to: 76.6, y: 440, size: 80, color: cream}
+  - {fx: fade, text: "NO PLAN", from: 76.89, to: 77.9, y: 440, size: 88, color: cream}
+  - {fx: grow, text: "JUST A YES", from: 78.11, to: 81.9, y: 440, size: 88, color: gold}
+shots:
+  - id: hook
+    scene: nazareth_dawn
+    mood: dawn
+    cam: {z: [1.05, 1.15], y: [1300, 1290]}
+    chars: {mary: [600, 1880, 1.05, -1]}
+    do: [mary look start end x=-6 y=-2]
+    fx: [motes start end x=220 y=700 n=8 color=#fff3b0]
+  - id: hook_cu
+    scene: nazareth_dawn
+    mood: dawn
+    from: 2.9
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {mary: [540, 2080, 1.85]}
+    do: [mary look start end x=-4 y=-2]
+    sfx: [syn_impact 3.21 -10]
+  - id: town
+    scene: village
+    mood: dawn
+    from: 6.6
+    cut: hard
+    cam: {z: [1.0, 1.08], y: [1200, 1180]}
+    sfx: [syn_whoosh 6.6 -12]
+  - id: room
+    scene: nazareth_dawn
+    mood: dawn
+    from: 10.3
+    cam: {z: [1.0, 1.06], y: [1250, 1240]}
+    chars: {mary: [420, 1880, 1.1]}
+    do: [mary look start end x=5]
+  - id: hail
+    scene: nazareth_glory
+    mood: glory
+    from: 12.6
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {angel: [540, 2080, 1.85, -1]}
+    do: [angel talk 12.72 18.64, angel float start end]
+    fx: [rays start end x=760 y=500, motes start end x=540 y=900 n=14 color=#fff3b0]
+    sfx: [syn_sparkle 12.65 -8, syn_riser 12.2 -14]
+  - id: troubled
+    scene: nazareth_glory
+    mood: glory
+    from: 18.9
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {mary: [540, 2080, 1.85]}
+    do: [mary sad start end, mary look start end x=5 y=-3]
+  - id: fear_not
+    scene: nazareth_glory
+    mood: glory
+    from: 22.9
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {angel: [540, 2080, 1.85, -1]}
+    do: [angel talk 23.09 26.4, angel float start end]
+    fx: [motes start end x=540 y=900 n=10 color=#fff3b0]
+  - id: son
+    scene: nazareth_glory
+    mood: glory
+    from: 26.7
+    cam: {z: [1.0, 1.06], y: [1250, 1240]}
+    chars: {mary: [330, 1880, 1.1], angel: [770, 1830, 1.15, -1]}
+    do: [angel talk 27.05 32.85, angel float start end, mary look start end x=6 y=-3, mary happy 32.3 end]
+    fx: [rays start end x=760 y=500]
+    sfx: [syn_bell 32.35 -10]
+  - id: great
+    scene: nazareth_glory
+    mood: glory
+    from: 33.3
+    cut: hard
+    cam: {z: [1.42, 1.55], y: [1270, 1250]}
+    chars: {angel: [540, 2080, 1.85, -1]}
+    do: [angel talk 33.43 39.01, angel float start end]
+    fx: [rays start end x=540 y=600, motes start end x=540 y=900 n=16 color=#fff3b0]
+    sfx: [syn_cymbal 38.81 -12]
+  - id: how
+    scene: nazareth_glory
+    mood: glory
+    from: 39.6
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {mary: [540, 2080, 1.85]}
+    do: [mary talk 39.98 42.9, mary sad start end, mary look start end x=5 y=-3]
+  - id: ghost
+    scene: nazareth_glory
+    mood: glory
+    from: 43.3
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {angel: [540, 2080, 1.85, -1]}
+    do: [angel talk 43.58 47.6, angel float start end]
+    fx: [rays start end x=540 y=500, motes start end x=540 y=800 n=18 color=#fff3b0]
+  - id: overshadow
+    scene: nazareth_glory
+    mood: glory
+    from: 48.2
+    cam: {z: [1.0, 1.1], y: [1250, 1220]}
+    chars: {mary: [330, 1880, 1.1], angel: [770, 1830, 1.15, -1]}
+    do: [angel talk 48.54 52.4, angel float start end, mary look start end x=6 y=-4]
+    fx: [rays start end x=330 y=300, motes start end x=330 y=1100 n=22 color=#fff3b0]
+    sfx: [syn_sparkle 48.6 -10]
+  - id: elisabeth
+    scene: nazareth_glory
+    mood: glory
+    from: 52.9
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {angel: [540, 2080, 1.85, -1]}
+    do: [angel talk 53.17 58.0, angel float start end]
+  - id: impossible
+    scene: nazareth_glory
+    mood: glory
+    from: 58.4
+    cam: {z: [1.42, 1.58], y: [1270, 1245]}
+    chars: {angel: [540, 2080, 1.85, -1]}
+    do: [angel talk 58.79 61.45, angel float start end]
+    fx: [rays start end x=540 y=600]
+    sfx: [syn_bell 59.59 -10]
+  - id: engaged
+    scene: nazareth_dim
+    mood: night
+    from: 61.9
+    cut: hard
+    cam: {z: [1.0, 1.04], y: [1250, 1240]}
+    chars: {mary: [540, 1880, 1.1]}
+    do: [mary sad start end, mary look start end y=4]
+    sfx: [syn_impact 62.13 -12]
+  - id: unmarried
+    scene: nazareth_dim
+    mood: night
+    from: 63.4
+    cut: hard
+    cam: {z: [1.2, 1.24], y: [1300, 1300]}
+    chars: {mary: [540, 1880, 1.1]}
+    do: [mary sad start end, mary look start end x=-4 y=4]
+    sfx: [syn_impact 63.7 -12]
+  - id: pregnant
+    scene: nazareth_dim
+    mood: night
+    from: 64.4
+    cut: hard
+    cam: {z: [1.42, 1.3], y: [1270, 1280]}
+    chars: {mary: [540, 2080, 1.85]}
+    do: [mary sad start end, mary look start end y=5]
+    sfx: [syn_impact 64.47 -10, syn_heartbeat 65.4 -14]
+  - id: handmaid
+    scene: nazareth_dim
+    mood: lamp
+    from: 68.6
+    cut: hard
+    cam: {z: [1.0, 1.08], y: [1080, 1060]}
+    chars: {mary: [540, 2080, 1.85]}
+    do: [mary talk 69.05 72.15, mary look start end x=4 y=-4, mary happy 71.0 end]
+    fx: [motes start end x=540 y=900 n=10 color=#fff3b0]
+  - id: departed
+    scene: nazareth_glory
+    mood: dawn
+    from: 73.1
+    cut: hard
+    cam: {z: [1.0, 1.04], y: [1250, 1240]}
+    chars: {mary: [330, 1880, 1.1], angel: [770, 1830, 1.15, -1]}
+    do: [angel float start end, angel move 73.6 75.3 y=600 e=in, mary look start end x=6 y=-6]
+    fx: [motes start end x=770 y=900 n=12 color=#fff3b0]
+    sfx: [syn_swish 73.7 -14]
+  - id: no_plan
+    scene: nazareth_after
+    mood: dawn
+    from: 75.4
+    cut: hard
+    cam: {z: [1.05, 1.12], y: [1300, 1290]}
+    chars: {mary: [600, 1880, 1.05, -1]}
+    do: [mary look start end x=-6 y=-2]
+  - id: just_yes
+    scene: nazareth_after
+    mood: golden
+    from: 78.0
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {mary: [540, 2080, 1.85]}
+    do: [mary happy start end, mary look start end x=-3 y=-3]
+    fx: [rays start end x=220 y=600, motes start end x=540 y=900 n=14 color=#fff3b0]
+    sfx: [syn_sparkle 78.49 -9]
+  - id: finish
+    scene: nazareth_after
+    mood: golden
+    from: 82.0
+    cam: {z: [1.0, 1.12], y: [1250, 1300]}
+    chars: {mary: [600, 1880, 1.1, -1]}
+    do: [mary happy start end, mary look start end x=-6 y=-3]
+    fx: [rays start end x=220 y=600, motes start end x=400 y=1000 n=16 color=#fff3b0]

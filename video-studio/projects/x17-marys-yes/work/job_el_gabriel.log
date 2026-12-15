@@ -1,0 +1,2 @@
+vo_gabriel: task d0ff7d3f7a2ae5bb3c2423e2dae2d2eb
+{"at": "2026-12-15T21:30:46", "name": "vo_gabriel", "model": "elevenlabs/text-to-speech-multilingual-v2", "task": "d0ff7d3f7a2ae5bb3c2423e2dae2d2eb", "state": "success", "credits": 12.0, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/d0ff7d3f7a2ae5bb3c2423e2dae2d2eb.mp3", "file": "assets/gen/vo_gabriel.mp3"}
