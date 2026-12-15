@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Algenib"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A weathered older shepherd in his fifties, gruff but warm. Excited and full of wonder, eager to go and see.",
+   "text": "Let us now go even unto Bethlehem, and see this thing which is come to pass!\n\nIt's just as the angel told us!"
+  }
+ ]
+}

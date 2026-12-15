@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Puck"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A young wise man from the east, youthful and eager, warm and full of wonder, a traveller who has come a long way. Clear and bright.",
+   "text": "Where is he that is born King of the Jews? for we have seen his star in the east, and are come to worship him."
+  }
+ ]
+}

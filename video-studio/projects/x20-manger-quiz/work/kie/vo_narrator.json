@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sadaltager"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. Telling a Christmas Bible story to young children: extra warm, playful wonder, a friendly smile in the voice.",
+   "text": "Baby Jesus had some surprise visitors. Can you guess who came first?\n\nOut in the fields, shepherds watched their sheep. Then… an angel!\n\nSo they came with haste, and found the baby in a manger.\n\nLater, wise men followed a star from the east.\n\nThe star stopped over a house. No manger now. Jesus was a young child!\n\nThey fell down and worshipped him.\n\nShepherds and wise men. Near and far. Jesus came for everyone!"
+  }
+ ]
+}
