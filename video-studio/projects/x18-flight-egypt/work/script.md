@@ -1,6 +1,6 @@
 # x18 "The Night They Ran" (Matthew 2:13-23) - script v1 (awaiting user approval)
 
-Voices: Narrator = Orus | Joseph = Iapetus | Mary = Leda | Angel = Alnilam | Herod = Rasalgethi
+Voices (final, ElevenLabs on kie.ai after the Gemini outage): Narrator = Eric | Joseph = Chris | Mary = Lily | Angel = River | Herod = Daniel. (Planned Gemini: Orus, Iapetus, Leda, Alnilam, Rasalgethi.)
 Spoken text: characters 606 chars (52%), narrator 561 chars (48%). Total about 1,170 chars, so about 1:30 at tempo ~1.12.
 Joseph and Mary say no words in Matthew 2, so their short lines are plain-language dialogue with **no** reference label.
 Every labelled line is exact KJV. Herod's order (2:16) is told gently: no violence shown, only a dark, quiet town and the Rachel verse.

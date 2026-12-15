@@ -74,7 +74,7 @@ shot("lie", s(2, -.15), "palace_night", "lamp", "cam: {z: [1.5, 1.62], y: [1250,
 shot("dream", mid(2), "house_inside", "night", WIDE, "joseph: [540, 1880, 1.1]",
      [f"joseph look {mid(2)} {e(2, .3)} y=8"], ["motes {} {} x=540 y=900 n=8 color=#cfe0ff".format(mid(2), e(2, .3))])
 # 3 the angel's warning (MATTHEW 2:13), split close-up / wide
-shot("angel1", s(3, -.3), "angel_sky", "night", CU, cu("angel"),
+shot("angel1", s(3, -.3), "angel_sky", "night", "cam: {z: [2.0, 2.05], y: [1085, 1080]}", cu("angel"),
      [talk("angel", 3, s(3), mid(3)), f"angel look {s(3, -.3)} {mid(3)} y=2"],
      [f"rays {s(3, -.3)} {mid(3)} x=540 y=700", f"motes {s(3, -.3)} {mid(3)} x=540 y=900 n=14 color=#fff3b0"], [f"syn_sparkle {s(3, -.2)} -10"])
 shot("angel2", mid(3), "house_inside", "night", TWO, "joseph: [360, 1880, 1.2], angel: [720, 1880, 1.2, -1]",
@@ -162,7 +162,7 @@ music:
   volume: 0.45
   cap: 0.45
   duck_ratio: 4
-  gain_db: 10
+  gain_db: 1
   synth: [{", ".join(json.dumps(m) for m in music)}]
 tail: 3.6
 outro: {{comment: "Tag someone who's far from home this Christmas 💬"}}

@@ -1,2 +1,2 @@
-vo_herod: task 84a8b0aa4369f95051304f5e92e42383
-{"at": "2026-12-15T20:35:37", "name": "vo_herod", "model": "google/gemini-3-8-flash-tts", "task": "84a8b0aa4369f95051304f5e92e42383", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_herod: task 341691f12b06558bfdacb03e119deba3
+{"at": "2026-12-15T21:31:19", "name": "vo_herod", "model": "elevenlabs/text-to-speech-multilingual-v2", "task": "341691f12b06558bfdacb03e119deba3", "state": "success", "credits": 12.0, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/341691f12b06558bfdacb03e119deba3.mp3", "file": "assets/gen/vo_herod.mp3"}

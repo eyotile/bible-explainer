@@ -1,0 +1,156 @@
+[
+ {
+  "k": 0,
+  "who": "narrator",
+  "s": 0.4,
+  "e": 4.658,
+  "text": "The first Christmas didn't end with presents. It ended with a midnight escape."
+ },
+ {
+  "k": 1,
+  "who": "herod",
+  "s": 5.228,
+  "e": 11.621,
+  "text": "Go and search diligently for the young child... that I may come and worship him also."
+ },
+ {
+  "k": 2,
+  "who": "narrator",
+  "s": 12.201,
+  "e": 15.535,
+  "text": "He never meant to worship. That night, Joseph had a dream."
+ },
+ {
+  "k": 3,
+  "who": "angel",
+  "s": 16.555,
+  "e": 27.14,
+  "text": "Arise, and take the young child and his mother, and flee into Egypt, and be thou there until I bring thee word: for Herod will seek the young child to destroy him."
+ },
+ {
+  "k": 4,
+  "who": "joseph",
+  "s": 28.26,
+  "e": 30.113,
+  "text": "Mary, wake up. We have to go. Tonight."
+ },
+ {
+  "k": 5,
+  "who": "mary",
+  "s": 30.533,
+  "e": 32.546,
+  "text": "Tonight? He's so little."
+ },
+ {
+  "k": 6,
+  "who": "joseph",
+  "s": 33.026,
+  "e": 33.743,
+  "text": "I know. We leave now."
+ },
+ {
+  "k": 7,
+  "who": "narrator",
+  "s": 34.373,
+  "e": 38.227,
+  "text": "He took the young child and his mother by night, and departed into Egypt."
+ },
+ {
+  "k": 8,
+  "who": "mary",
+  "s": 38.907,
+  "e": 40.247,
+  "text": "We don't know anyone in Egypt."
+ },
+ {
+  "k": 9,
+  "who": "joseph",
+  "s": 40.727,
+  "e": 42.055,
+  "text": "God knows the road. He'll keep us."
+ },
+ {
+  "k": 10,
+  "who": "narrator",
+  "s": 43.235,
+  "e": 48.975,
+  "text": "Herod's fury fell on Bethlehem's little ones. Rachel weeping for her children, and would not be comforted."
+ },
+ {
+  "k": 11,
+  "who": "narrator",
+  "s": 50.155,
+  "e": 53.158,
+  "text": "This was no accident. God had said it long before:"
+ },
+ {
+  "k": 12,
+  "who": "narrator",
+  "s": 55.238,
+  "e": 56.304,
+  "text": "Out of Egypt have I called my son."
+ },
+ {
+  "k": 13,
+  "who": "mary",
+  "s": 57.784,
+  "e": 60.294,
+  "text": "Look at him. Sleeping like nothing's wrong."
+ },
+ {
+  "k": 14,
+  "who": "joseph",
+  "s": 60.824,
+  "e": 61.71,
+  "text": "Here, nothing is."
+ },
+ {
+  "k": 15,
+  "who": "mary",
+  "s": 62.39,
+  "e": 63.666,
+  "text": "Will we ever see home again?"
+ },
+ {
+  "k": 16,
+  "who": "narrator",
+  "s": 64.846,
+  "e": 67.777,
+  "text": "When Herod was dead, the angel came again."
+ },
+ {
+  "k": 17,
+  "who": "angel",
+  "s": 68.357,
+  "e": 73.301,
+  "text": "Arise, and take the young child and his mother, and go into the land of Israel."
+ },
+ {
+  "k": 18,
+  "who": "joseph",
+  "s": 73.981,
+  "e": 74.755,
+  "text": "Mary. We're going home."
+ },
+ {
+  "k": 19,
+  "who": "mary",
+  "s": 75.285,
+  "e": 77.529,
+  "text": "Home. Finally, home."
+ },
+ {
+  "k": 20,
+  "who": "narrator",
+  "s": 78.709,
+  "e": 82.261,
+  "text": "They settled in Nazareth. The King of heaven began life far from home."
+ },
+ {
+  "k": 21,
+  "who": "narrator",
+  "s": 83.541,
+  "e": 86.041,
+  "text": "Far from home this Christmas? He's been there too."
+ }
+]
