@@ -1,0 +1,12 @@
+"""Template for a project's own scenes. Copy to scenes_<project>.py (e.g. scenes_x16.py); it loads automatically.
+
+def temple_court(p, night=False):
+    import scenes as S
+    far = S._defs(p) + S._sky(p, "#1e2550", "#5a4a8a") + ...
+    near = '<path d="M-600,1450 L1700,1450 L1700,2600 L-600,2600 Z" fill="#a8744a"/>'
+    return [("far", .35, far), ("near", 1.0, near)]
+
+def register():
+    import scenes
+    scenes.SCENES.setdefault("temple_court", temple_court)
+"""

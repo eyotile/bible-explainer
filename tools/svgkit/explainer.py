@@ -347,6 +347,13 @@ def moab_road(p, night=False):
 
 def register():
     import props, scenes
+    # per-project scene/prop files (scenes_<project>.py with their own register()) load automatically, so
+    # parallel sessions never edit this file and never conflict on merge
+    import importlib, pathlib as _pl
+    for f in sorted(_pl.Path(__file__).resolve().parent.glob("scenes_*.py")):
+        m = importlib.import_module(f.stem)
+        if hasattr(m, "register"):
+            m.register()
     scenes.SCENES.setdefault("babylon_night", babylon_night)
     scenes.SCENES.setdefault("upper_room", upper_room)
     scenes.SCENES.setdefault("upper_room_night", lambda p: upper_room(p, True))
