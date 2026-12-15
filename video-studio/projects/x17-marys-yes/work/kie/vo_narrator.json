@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sadaltager"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land.; this scene: hushed mystery at the start, quiet wonder, tense and heavy at the risk she faces, a held breath after her answer, warm and tender at the end, personal and inviting on the last line.",
+   "text": "She was a young woman in a small town. One sentence changed the world... and it wasn't the angel's.\n\nGod sent the angel Gabriel to Nazareth, to a virgin named Mary, engaged to Joseph.\n\nShe was troubled... what kind of greeting was this?\n\nEngaged. Unmarried. Pregnant. In a town where that could cost her everything.\n\nAnd the angel departed from her.\n\nNo details. No plan. Just a yes... and that yes is where Christmas began.\n\nFinish Mary's words for your own life. Be it unto me..."
+  }
+ ]
+}

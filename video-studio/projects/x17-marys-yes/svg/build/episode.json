@@ -1,0 +1,26 @@
+{
+ "id": "marys_yes",
+ "title": "Be It Unto Me (Mary's Yes)",
+ "series": null,
+ "scenes": [
+  "nazareth_after",
+  "nazareth_dawn",
+  "nazareth_dim",
+  "nazareth_glory",
+  "village"
+ ],
+ "moods": [
+  "dawn",
+  "glory",
+  "golden",
+  "lamp",
+  "night"
+ ],
+ "verse": null,
+ "outcome": "Mary's surrender: trust God's word before you have the details",
+ "setting": "Mary's home in Nazareth at dawn, the angel's glory, the dark of the risk, morning after",
+ "hook": "One sentence changed the world... and it wasn't the angel's.",
+ "asks": 0,
+ "dur": 89.73,
+ "shots": 22
+}

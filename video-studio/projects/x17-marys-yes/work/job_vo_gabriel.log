@@ -1,0 +1,32 @@
+vo_gabriel: task 51cf566e9d421b670e780c6021d38dc4
+{"at": "2026-12-15T19:48:01", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "51cf566e9d421b670e780c6021d38dc4", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task 367aab8f36b6a8a4a4b7a01c86915640
+{"at": "2026-12-15T19:50:24", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "367aab8f36b6a8a4a4b7a01c86915640", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task 0b7d04b8319e8fa032e9264d01c2c7d4
+{"at": "2026-12-15T19:53:33", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "0b7d04b8319e8fa032e9264d01c2c7d4", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task d0734c81069bbf5bbdf024683abc218d
+{"at": "2026-12-15T19:56:41", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "d0734c81069bbf5bbdf024683abc218d", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task adc3319174c771e9fe2015d8fb836823
+{"at": "2026-12-15T19:59:50", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "adc3319174c771e9fe2015d8fb836823", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task c8a2b95035eef06ad486ab94665a00b6
+{"at": "2026-12-15T20:03:01", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "c8a2b95035eef06ad486ab94665a00b6", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task c9bdbaa8d0cba27eb6b4c08aad5e2303
+{"at": "2026-12-15T20:06:13", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "c9bdbaa8d0cba27eb6b4c08aad5e2303", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task cb8dab8e7b8c95054d9d69467d54ca2b
+{"at": "2026-12-15T20:09:26", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "cb8dab8e7b8c95054d9d69467d54ca2b", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task 1bf44773a8d959a9681a0e16af61a54f
+{"at": "2026-12-15T20:12:35", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "1bf44773a8d959a9681a0e16af61a54f", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task 372421f4fa1dfcb9ce482346095b69f2
+{"at": "2026-12-15T20:15:47", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "372421f4fa1dfcb9ce482346095b69f2", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task 46608d0bf2639291d43a45ba9177297b
+{"at": "2026-12-15T20:19:00", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "46608d0bf2639291d43a45ba9177297b", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task 2f85c78e2a43c2370ba91a4913dcd5c1
+{"at": "2026-12-15T20:22:09", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "2f85c78e2a43c2370ba91a4913dcd5c1", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task 93462550c64ddfc1c1538932684ab1d7
+{"at": "2026-12-15T20:25:18", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "93462550c64ddfc1c1538932684ab1d7", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task 7904f1d7797060b3ac3c99f026a2356f
+{"at": "2026-12-15T20:28:27", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "7904f1d7797060b3ac3c99f026a2356f", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task b7b93c172ccbe218321b95235dad7cd5
+{"at": "2026-12-15T20:31:35", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "b7b93c172ccbe218321b95235dad7cd5", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task 6fae131a4c82deaf75f53cd14f29217d
+{"at": "2026-12-15T20:34:44", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "6fae131a4c82deaf75f53cd14f29217d", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}

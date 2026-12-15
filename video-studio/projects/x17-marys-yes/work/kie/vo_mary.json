@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Leda"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A young woman in her early twenties. Natural, conversational and emotionally honest. Soft and close to the microphone.; this scene: first a trembling, honest, bewildered question; then, after a long breath, a quiet, humble, utterly surrendered yes, slow, every phrase lands.",
+   "text": "How shall this be, seeing I know not a man?\n\nBehold the handmaid of the Lord; be it unto me according to thy word."
+  }
+ ]
+}

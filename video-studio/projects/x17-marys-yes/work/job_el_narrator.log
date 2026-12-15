@@ -1,0 +1,2 @@
+vo_narrator: task 1e3e5abcd5a36791a755da06e5fd03b6
+{"at": "2026-12-15T21:30:42", "name": "vo_narrator", "model": "elevenlabs/text-to-speech-multilingual-v2", "task": "1e3e5abcd5a36791a755da06e5fd03b6", "state": "success", "credits": 12.0, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/1e3e5abcd5a36791a755da06e5fd03b6.mp3", "file": "assets/gen/vo_narrator.mp3"}
