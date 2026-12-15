@@ -1,2 +1,2 @@
-vo_narrator: task d06a82d1eaf901f016dc4d8b76c0c6a6
-{"at": "2026-12-15T21:27:52", "name": "vo_narrator", "model": "google/gemini-3-8-flash-tts", "task": "d06a82d1eaf901f016dc4d8b76c0c6a6", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_narrator: task 6aa121f2bfee018c58c2827de78f8330
+{"at": "2026-12-15T21:30:54", "name": "vo_narrator", "model": "elevenlabs/text-to-speech-multilingual-v2", "task": "6aa121f2bfee018c58c2827de78f8330", "state": "success", "credits": 12.0, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/6aa121f2bfee018c58c2827de78f8330.mp3", "file": "assets/gen/vo_narrator.mp3"}

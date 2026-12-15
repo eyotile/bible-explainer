@@ -1,2 +1,2 @@
-vo_john: task c0c58f91f48eb6ab69694c407920fd99
-{"at": "2026-12-15T21:27:52", "name": "vo_john", "model": "google/gemini-3-8-flash-tts", "task": "c0c58f91f48eb6ab69694c407920fd99", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_john: task fb2637b9451b51c356034e5182fc4562
+{"at": "2026-12-15T21:30:46", "name": "vo_john", "model": "elevenlabs/text-to-speech-multilingual-v2", "task": "fb2637b9451b51c356034e5182fc4562", "state": "success", "credits": 12.0, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/fb2637b9451b51c356034e5182fc4562.mp3", "file": "assets/gen/vo_john.mp3"}

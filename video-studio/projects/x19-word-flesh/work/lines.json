@@ -1,0 +1,100 @@
+[
+ {
+  "k": 0,
+  "who": "narrator",
+  "s": 0.4,
+  "e": 6.42,
+  "text": "Before Bethlehem\u2026 before the stars\u2026 before time\u2026 there was the Word."
+ },
+ {
+  "k": 1,
+  "who": "narrator",
+  "s": 7.6,
+  "e": 11.8,
+  "text": "In the beginning was the Word, and the Word was with God, and the Word was God."
+ },
+ {
+  "k": 2,
+  "who": "jesus",
+  "s": 12.82,
+  "e": 17.04,
+  "text": "Verily, verily, I say unto you, Before Abraham was, I am."
+ },
+ {
+  "k": 3,
+  "who": "narrator",
+  "s": 18.22,
+  "e": 21.04,
+  "text": "In him was life, and the life was the light of men."
+ },
+ {
+  "k": 4,
+  "who": "narrator",
+  "s": 21.92,
+  "e": 26.5,
+  "text": "And the light shineth in darkness. And the darkness comprehended it not."
+ },
+ {
+  "k": 5,
+  "who": "narrator",
+  "s": 28.08,
+  "e": 31.06,
+  "text": "And then the Light came down."
+ },
+ {
+  "k": 6,
+  "who": "jesus",
+  "s": 31.94,
+  "e": 36.76,
+  "text": "For I came down from heaven, not to do mine own will, but the will of him that sent me."
+ },
+ {
+  "k": 7,
+  "who": "narrator",
+  "s": 40.14,
+  "e": 43.18,
+  "text": "And the Word was made flesh and dwelt among us."
+ },
+ {
+  "k": 8,
+  "who": "narrator",
+  "s": 45.56,
+  "e": 48.34,
+  "text": "He came unto his own, and his own received him not."
+ },
+ {
+  "k": 9,
+  "who": "john",
+  "s": 50.66,
+  "e": 54.22,
+  "text": "Behold the Lamb of God, which taketh away the sin of the world."
+ },
+ {
+  "k": 10,
+  "who": "john",
+  "s": 55.0,
+  "e": 62.22,
+  "text": "This is he of whom I said, After me cometh a man which is preferred before me, for he was before me."
+ },
+ {
+  "k": 11,
+  "who": "jesus",
+  "s": 63.7,
+  "e": 69.84,
+  "text": "I am the light of the world, he that followeth me shall not walk in darkness, but shall have the light of life."
+ },
+ {
+  "k": 12,
+  "who": "narrator",
+  "s": 71.42,
+  "e": 75.68,
+  "text": "But as many as received him, to them gave he power to become the sons of God."
+ },
+ {
+  "k": 13,
+  "who": "jesus",
+  "s": 77.06,
+  "e": 82.44,
+  "text": "I am come a light into the world, that whosoever believeth on me should not abide in darkness."
+ }
+]

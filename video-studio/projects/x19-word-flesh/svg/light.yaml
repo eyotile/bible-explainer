@@ -7,7 +7,7 @@ music:
   volume: 0.45
   cap: 0.45
   duck_ratio: 4
-  gain_db: 11
+  gain_db: -8
   synth: ["0 void 0.8", "@In prophecy 0.8", "@Verily glory 0.8", "@life rise 0.8", "@shineth dread 0.8", "@then rise 0.9", "@For promise 0.8",
           "@sent.e+0.2 silence 1.0", "@us.e+0.5 silent_night 0.8", "@He sad 0.8", "@Behold promise 0.9", "@This rise 0.9",
           "@light#4-0.7 glory 1.0", "@But#3 tender 0.8", "@come-0.4 tender 0.9", "@darkness#4.e end 0.8"]
@@ -26,9 +26,9 @@ cast:
   joseph: {puppet: joseph}
   manger: {puppet: manger}
 callouts:
-  - {fx: slam, text: "BEFORE BETHLEHEM", from: "@Bethlehem-0.4", to: "@stars-0.6", y: 520, size: 72, color: cream}
-  - {fx: slam, text: "BEFORE THE STARS", from: "@stars-0.4", to: "@time-0.6", y: 520, size: 72, color: cream}
-  - {fx: slam, text: "BEFORE TIME", from: "@time-0.3", to: "@there-0.1", y: 520, size: 88, color: gold}
+  - {fx: slam, text: "BEFORE BETHLEHEM", from: "@Bethlehem-0.4", to: "@stars-0.9", y: 520, size: 72, color: cream}
+  - {fx: slam, text: "BEFORE THE STARS", from: "@stars-0.4", to: "@time-0.8", y: 520, size: 72, color: cream}
+  - {fx: slam, text: "BEFORE TIME", from: "@time-0.3", to: "@there-0.5", y: 520, size: 88, color: gold}
   - {fx: grow, text: "THE WORD", from: "@Word", to: "@Word.e+1.0", y: 520, size: 104, color: gold}
   - {fx: fade, text: "JOHN 1:1", from: "@In", to: "@God#2.e+0.5", y: 1080, size: 40, color: gold}
   - {fx: words, text: "In the beginning was the Word, and the Word was with God, and the Word was God.", from: "@In", to: "@God#2.e+0.5", y: 1260, color: "#ffffff"}
@@ -43,7 +43,7 @@ callouts:
   - {fx: fade, text: "JOHN 1:14", from: "@made-1.0", to: "@us.e+1.4", y: 300, size: 40, color: gold}
   - {fx: words, text: "And the Word was made flesh, and dwelt among us.", from: "@made-1.0", to: "@us.e+1.4", y: 480, color: "#ffffff"}
   - {fx: stamp, text: "RECEIVED HIM NOT", from: "@received", to: "@not#3.e+0.6", y: 480, size: 80, color: red}
-  - {fx: fade, text: "YEARS LATER · THE JORDAN", from: "@Behold-0.8", to: "@Lamb", y: 300, size: 56, color: cream}
+  - {fx: fade, text: "YEARS LATER · THE JORDAN", from: "@Behold-0.8", to: "@Lamb-0.5", y: 300, size: 56, color: cream}
   - {fx: stamp, text: "THE LAMB OF GOD", from: "@Lamb", to: "@world.e+0.3", y: 300, size: 80, color: gold}
   - {fx: stamp, text: "HE WAS BEFORE ME", from: "@before#6-0.7", to: "@me#4.e+0.5", y: 380, size: 72, color: gold}
   - {fx: fade, text: "JOHN 8:12", from: "@light#4-0.7", to: "@life#3.e+0.6", y: 220, size: 40, color: gold}
