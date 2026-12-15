@@ -128,3 +128,11 @@ Each entry gives the mistake or discovery, then the rule. The source is in brack
 - **Root harvest is one command:** `bash tools/harvest.sh <project>` (fetch, contact sheet, lessons, merge).
 - **Amharic versions work** (x06-joseph-am, 1:58, QA ALL PASS): the caption logic handles Ethiopic letters and sentence marks, and stories can set `caption_words` to override caption text. Voices used: Schedar (narrator) and Sulafat (Mary) at natural pace. Full lessons will come with that session's log. [x06-am]
 - **Synthesized SFX in `library/sfx/syn_*.wav` were made twice on different branches.** On a clash keep main's copy so finished videos don't change sound; add new effects under new names. [root merge]
+
+## From batch 3
+- **Voice outage plan:** if Gemini TTS on kie.ai returns `524 generate task timeout` within seconds, it's an outage. Confirm with a one-line probe and the free account check (`GET /api/v1/chat/credit`), stop retrying after about 30 minutes, and ask the user. The only approved fallback so far is ElevenLabs on kie.ai (`elevenlabs/text-to-speech-multilingual-v2`): 12 credits per voice job (up to 1,000 characters), so 5 roles = 60 credits, about 15x Gemini. Voices then differ from the library, so it needs the user's yes. [x18]
+- **Build everything that needs no audio during a wait:** scenes, shot list and a YAML generator anchored to `lines.json` (`work/make_yaml.py`). Voices-to-ship then took 3 minutes. [x18, x19, x20]
+- **ElevenLabs output is quiet** (about -23 LUFS). Loudnorm `assets/vo.wav` to about -16 before reading `mix.gap`, then `gain_db` near 1. [x18]
+- **Close-up framing:** cam z 2.0, y about 1160 with the puppet at scale 1.85, y 2080 (x18). x12 used z 1.45 for waist-up; check the preview sheet. [x18]
+- **A `words` callout's `from` must be the line's first word.** `align.py` works on ElevenLabs reads after converting MP3 to WAV. [x18]
+- **The manger puppet belongs to the Bethlehem birth night only.** In Egypt (and in Matthew 2's house) Jesus is a "young child": show him held or sleeping on a mat, not in the manger. [root review of x18]
