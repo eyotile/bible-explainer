@@ -130,9 +130,12 @@ Each entry gives the mistake or discovery, then the rule. The source is in brack
 - **Synthesized SFX in `library/sfx/syn_*.wav` were made twice on different branches.** On a clash keep main's copy so finished videos don't change sound; add new effects under new names. [root merge]
 
 ## From batch 3
-- **Voice outage plan:** if Gemini TTS on kie.ai returns `524 generate task timeout` within seconds, it's an outage. Confirm with a one-line probe and the free account check (`GET /api/v1/chat/credit`), stop retrying after about 30 minutes, and ask the user. The only approved fallback so far is ElevenLabs on kie.ai (`elevenlabs/text-to-speech-multilingual-v2`): 12 credits per voice job (up to 1,000 characters), so 5 roles = 60 credits, about 15x Gemini. Voices then differ from the library, so it needs the user's yes. [x18]
+- **Voice outage plan:** if Gemini TTS on kie.ai returns `524 generate task timeout` within seconds, it's an outage. Confirm with a one-line probe and the free account check (`GET /api/v1/chat/credit`), stop retrying after about 30 minutes, and ask the user. Fallback: ElevenLabs on kie.ai. **Use `text-to-speech-v4`, about 1.1 credits per 100 characters** (x16: 4 roles for 12.76). **Never `multilingual-v2`**: it bills a flat 12 per job (x18: 5 roles = 60). Voices then differ from the library, so it needs the user's yes. [x18]
 - **Build everything that needs no audio during a wait:** scenes, shot list and a YAML generator anchored to `lines.json` (`work/make_yaml.py`). Voices-to-ship then took 3 minutes. [x18, x19, x20]
 - **ElevenLabs output is quiet** (about -23 LUFS). Loudnorm `assets/vo.wav` to about -16 before reading `mix.gap`, then `gain_db` near 1. [x18]
 - **Close-up framing:** cam z 2.0, y about 1160 with the puppet at scale 1.85, y 2080 (x18). x12 used z 1.45 for waist-up; check the preview sheet. [x18]
 - **A `words` callout's `from` must be the line's first word.** `align.py` works on ElevenLabs reads after converting MP3 to WAV. [x18]
 - **The manger puppet belongs to the Bethlehem birth night only.** In Egypt (and in Matthew 2's house) Jesus is a "young child": show him held or sleeping on a mat, not in the manger. [root review of x18]
+- **ElevenLabs reads at normal speed:** use tempo 1.0 (the Gemini 1.08–1.15 rule doesn't apply). [x16]
+- **New props in a scenes file must be wrapped in `<g id="{p}"><g id="{p}-up">…</g></g>`** or they don't render. [x16]
+- **ElevenLabs voices used in batch 3** (stock voices, not the Gemini library): Eric (narrator), Daniel (Gabriel / Herod), Bill (Zacharias), Matilda (Elisabeth), Chris (Joseph), Lily (Mary), River (angel). Reuse the same voice for the same character in later ElevenLabs posts. [x16, x18]
