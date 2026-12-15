@@ -2,11 +2,11 @@
 
 This is a standalone project. It is not a Hyperscale project, so do not use Hyperscale tools.
 
-## Read before you start
-1. `video-studio/LESSONS.md`: mistakes already made and how not to repeat them.
-2. `video-studio/PLAYBOOK.md`: the proven way to make a video, step by step.
-3. `video-studio/brand/cast.md`: the puppet cast. `video-studio/brand/voices/voices.md`: the voice library.
-4. The newest finished project closest to your task, used as a template (for example `video-studio/projects/x06-joseph`).
+## Read before you start (and nothing more)
+1. `video-studio/FAST.md`: the fast path, one post start to finish. **Follow it.**
+2. `video-studio/LESSONS.md`: mistakes already made and how not to repeat them.
+3. `video-studio/brand/cast.md` and `video-studio/brand/voices/voices.md` when you pick the cast and voices.
+4. The closest finished project's YAML as a template. Do **not** read old SESSION_LOGs; their lessons are in LESSONS.md.
 
 ## Hard rules
 - **Money:** kie.ai is the only paid service, used for Gemini TTS voices and GPT Image 2 art. Before each call, tell the user the exact cost and get a yes. Log every job.
@@ -33,10 +33,12 @@ This is a standalone project. It is not a Hyperscale project, so do not use Hype
 The root session merges your branch and adds your lessons to `video-studio/LESSONS.md`, so the next sessions start from everything you learned.
 
 ## Setup for a fresh session
+Attach `Eyu-tile/video-studio-claude-plugin` with add_repo if it is not cloned yet, then run one command:
 ```bash
-# the plugin (attach Eyu-tile/video-studio-claude-plugin with add_repo first), next to this repo
-cd /home/user && git clone --depth 1 https://github.com/Eyu-tile/video-studio-claude-plugin
-bash video-studio-claude-plugin/plugins/video-studio/bin/vs setup --ai
-ln -sf "$PWD/video-studio-claude-plugin/plugins/video-studio/bin/vs" /usr/local/bin/vs && vs doctor
-python3 -m pip install -q vtracer scipy pyyaml pillow numpy
+bash tools/setup.sh        # plugin, vs, Python packages, HyperFrames, puppet PNG parts; skips what is already there
 ```
+
+## Speed rules
+- Iterate with `story.py build` (compile is cached, lint ~4 s) and the preview sheet. Render the full video once, with `story.py ship`.
+- Run independent steps together: all kie.ai voice jobs at once, all transcriptions at once.
+- Puppets render from PNG parts in `brand/puppets/<name>/raster/` (made automatically). After new art, run `bash tools/setup.sh` or just build.

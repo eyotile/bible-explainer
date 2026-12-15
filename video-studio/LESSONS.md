@@ -118,3 +118,11 @@ Each entry gives the mistake or discovery, then the rule. The source is in brack
 - **Props must fit the moment in the story:** Ruth carries a wheat sheaf on the Moab road, but gleaning only happens in Ruth 2 in Bethlehem. Give a character a prop only in scenes where it belongs. [root review of x13]
 - **Parallel sessions all append new scenes at the end of `explainer.py`,** so merges conflict there. Both sides are new functions plus `setdefault` lines in `register()`: keep both. Better: put a project's new scenes in its own file `tools/svgkit/scenes_<project>.py` and import it from `register()`. [root, batch 2 merge]
 - **Drive delivery, faster path:** fetch the script's `res_*.json` with `download_file_content` (raw bytes, no markdown escapes to undo), not `read_file_content`. Files uploaded by the script belong to the script account, so `search_files` by folder can come back empty; check each upload with `get_file_metadata` on the ids that `vs deliver upload` prints and compare `fileSize`. [root, batch 2 delivery]
+
+## Speed (Dec 2026, root)
+- **Follow `video-studio/FAST.md`.** Setup is `bash tools/setup.sh`; iterate with `story.py build` (cached, ~20 s, 1 s when audio is unchanged); render once with `story.py ship` (build + render + QA, ~3.5 min for 90 s).
+- **Don't read old SESSION_LOGs at the start.** Their lessons are here. Reading five logs cost more time than building.
+- **Puppets render from PNG parts** (`brand/puppets/<name>/raster/`, made from art.svg at 2x). Drawing the traced vector art 3–4 times a frame through masks was the biggest render cost. `puppet_raster: false` restores vector mode if a cut ever looks wrong.
+- **Expensive picture elements:** big repeated vector groups (rain was 340 strokes; now a pattern), full-frame blend modes and blur filters. Prefer patterns, PNGs and pre-baked layers for anything that repeats.
+- **`hyperframes check` takes ~2.5 min;** `story.py build` now runs `lint` (~4 s). Use `story.py check` only when a layout looks wrong.
+- **Root harvest is one command:** `bash tools/harvest.sh <project>` (fetch, contact sheet, lessons, merge).

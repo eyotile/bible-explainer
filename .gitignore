@@ -28,3 +28,8 @@ video-studio/projects/*/svg/build*/*
 
 # frames from other creators' videos: study only, never published
 research/refs/
+# puppet PNG parts and build caches are made on demand (tools/setup.sh or any build)
+video-studio/brand/puppets/*/raster/
+video-studio/brand/puppets/.raster_jobs.json
+**/svg/build/.cache/
+**/svg/build/assets/pp/

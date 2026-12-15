@@ -1,0 +1,43 @@
+# Fast path: one post, start to finish
+
+Read this, `CLAUDE.md` and `LESSONS.md`. That is enough. Do **not** read old SESSION_LOGs: their lessons are already in LESSONS.md. Open one only when you copy that project's YAML as a template.
+
+## 1. Setup (one command, ~35 s, safe to repeat)
+```bash
+bash tools/setup.sh
+```
+
+## 2. Script and quote (one message to the user)
+- Copy the closest finished project's `svg/<name>.yaml` and `work/plan.json` as the template (story: x12/x13; kids quiz: x15).
+- Write `work/script.md`: hook, 5–8 beats, viewer turn, comment question, about 1:30, characters ≥ 40% of speech, KJV quotes exact.
+- Quote: Gemini TTS ≈ 0.27 credits per 100 characters, new puppet art 6 credits each. Ask for one yes covering everything.
+
+## 3. Voices (one batch)
+- One kie.ai request per role, all roles started together. Plan tempo 1.08–1.15 (Gemini reads ~20% long).
+- Word times for each role first: `vs transcribe assets/vo_<who>.wav -o work/tx_<who>` (run all roles at once with `&` and `wait`).
+- Then assemble: `python3 tools/dialogue.py video-studio/projects/<project> video-studio/projects/<project>/work/plan.json`.
+
+## 4. Build, look, fix (fast loop: ~20 s a build, 1 s when only the YAML changed)
+```bash
+python3 tools/svgkit/story.py build svg/<name>.yaml      # compile (cached) + 4 s lint + preview sheet
+```
+Look at `svg/build/preview_sheet.jpg`. Fix the YAML and build again. Set `music.gain_db` from the printed `mix.gap` (target 16–18) **before** rendering.
+Run `story.py check` (~50 s, full layout check) only if text placement looks wrong.
+
+## 5. Ship (one call, ~3.5 min for 90 s)
+```bash
+python3 tools/svgkit/story.py ship svg/<name>.yaml       # build + final render + QA + keyframes
+```
+Read `qa_report.md` (must be ALL PASS) and look at `qa_keyframes.jpg`. Render the full video **once**; do not render drafts to check things a preview sheet shows.
+
+## 6. Finish
+Write `work/SESSION_LOG.md` (CLAUDE.md format), commit, push `claude/<project>`, message `@parent`.
+
+## What is faster now and why (Dec 2026)
+| Step | Before | Now |
+|---|---|---|
+| Setup | ~5 min, often blocked for permission | `tools/setup.sh`, ~35 s; skipped steps cost 0 |
+| Rebuild after a YAML edit | ~3 min (compile 23 s + browser check 152 s + sheet 17 s) | ~20 s; compile 0.8 s when audio is unchanged |
+| Final render | ~4 min | ~3 min: raster puppets, rain pattern, headless shell |
+| QA | 60 s | 23 s (parallel decodes) |
+| Commands per iteration | 4–5 | 1 (`ship`) |

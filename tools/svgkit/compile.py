@@ -54,16 +54,48 @@ def load(spec_path):
 
 
 _PEAKS = {}
+_PEAK_FILE = pathlib.Path.home() / ".cache/svgkit_sfx_peaks.json"
+
+
+def _key(*parts):
+    """Hash of the inputs of a slow step; files count by path, size and mtime."""
+    import hashlib
+    h = hashlib.sha1()
+    for x in parts:
+        if isinstance(x, (str, pathlib.Path)) and pathlib.Path(str(x)).is_file():
+            st = pathlib.Path(str(x)).stat(); h.update(f"{x}:{st.st_size}:{st.st_mtime_ns}".encode())
+        else:
+            h.update(json.dumps(x, sort_keys=True, default=str).encode())
+    return h.hexdigest()
+
+
+def _fresh(out, name, key):
+    f = pathlib.Path(out) / ".cache" / f"{name}.key"
+    return f.exists() and f.read_text() == key
+
+
+def _mark(out, name, key):
+    d = pathlib.Path(out) / ".cache"; d.mkdir(exist_ok=True); (d / f"{name}.key").write_text(key)
 
 
 def sfx_gain(kind, g):
     """Effects are levelled by their peak (files differ by 15 dB), then kept well under the voice: peak -26 dBFS before the
     loudness pass, about 20 dB under the narrator's peaks. The per-cue number can only make a sound quieter, never louder."""
+    if not _PEAKS and _PEAK_FILE.exists():
+        _PEAKS.update(json.loads(_PEAK_FILE.read_text()))
+    f = SFX / f"{kind}.wav"
+    key = f"{kind}:{f.stat().st_size}" if f.exists() else kind
+    if key in _PEAKS:
+        _PEAKS[kind] = _PEAKS[key]
     if kind not in _PEAKS:
         r = subprocess.run(["ffmpeg", "-nostats", "-i", str(SFX / f"{kind}.wav"), "-af", "astats=measure_overall=Peak_level:measure_perchannel=0",
                             "-f", "null", "-"], capture_output=True, text=True)
         m = re.findall(r"Peak level dB:\s+(-?[\d.]+)", r.stderr)
-        _PEAKS[kind] = float(m[-1]) if m else -2.0
+        _PEAKS[kind] = _PEAKS[key] = float(m[-1]) if m else -2.0
+        try:
+            _PEAK_FILE.write_text(json.dumps({k: v for k, v in _PEAKS.items() if ":" in k}))
+        except OSError:
+            pass
     return round(-26.0 - _PEAKS[kind] + min(0.0, g + 6.0), 1)
 
 
@@ -251,6 +283,9 @@ def compile_story(spec):
         starts.append(0.0 if i == 0 else cue(sh.get("from", 0), starts[-1]))
     svg, shots_js, ovl, ovl_html, sfx_cues, verse_windows = [], [], [], [], [], []
     pup_defs = {}
+    _pp.RASTER = S.get("puppet_raster", True)
+    if _pp.RASTER:
+        _pp.ensure_rasters({c["puppet"] for c in S.get("cast", {}).values() if isinstance(c, dict) and "puppet" in c})
     bake_jobs = []
     (out / "assets/bake").mkdir(parents=True, exist_ok=True)
     for i, sh in enumerate(shots):
@@ -319,9 +354,12 @@ def compile_story(spec):
                 col = kv.get("color", "#fff3b0")
                 stage_extra += [f'<circle id="{fid}m{j}" r="{5 + (j * 7) % 9}" fill="{col}" opacity="0"/>' for j in range(n)]
             elif kind == "rain":
-                drops = "".join(f'<path d="M{x},{y} l-14,44" stroke="#cfe8ff" stroke-width="5" stroke-linecap="round" opacity=".7"/>'
-                                for x in range(-200, 1400, 60) for y in range(-600, 2400, 160) if (x // 60 + y // 160) % 3)
-                stage_extra.append(f'<g id="{fid}" opacity="0">{drops}</g>')
+                # one 180x480 tile of the same drop grid, repeated as a pattern (340 separate strokes were ~25 ms a frame)
+                tile = "".join(f'<path d="M{x + 200 + dx},{y + 600 + dy} l-14,44" stroke="#cfe8ff" stroke-width="5" stroke-linecap="round" opacity=".7"/>'
+                               for x in range(-200, -20, 60) for y in range(-600, -120, 160) if (x // 60 + y // 160) % 3
+                               for dx in (-180, 0, 180) for dy in (-480, 0, 480))
+                stage_extra.append(f'<g id="{fid}" opacity="0"><defs><pattern id="{fid}-pat" patternUnits="userSpaceOnUse" x="-200" y="-600" width="180" height="480">{tile}</pattern></defs>'
+                                   f'<rect x="-200" y="-600" width="1600" height="3050" fill="url(#{fid}-pat)"/></g>')
             elif kind == "waves":
                 col = kv.get("color", "#2f6fa3")
                 crest = " ".join("q60,-24 120,0 q60,24 120,0" for _ in range(12))
@@ -423,6 +461,8 @@ def compile_story(spec):
             ovl_html.append(f'<div id="{oid}" class="ov end" style="left:540px;top:{e.get("y", 900)}px"><div class="big">{html.escape(e["big"])}</div>'
                             f'<div class="pill">{html.escape(e["pill"])}</div></div>')
 
+    if _pp.RASTER:
+        _pp.copy_rasters(out)
     if bake_jobs:
         jf = out / "assets/bake/jobs.json"
         jf.write_text(json.dumps(bake_jobs))
@@ -594,7 +634,10 @@ def compile_story(spec):
         for it in mus["synth"]:
             at, mood, *en = it.split()
             items.append(f"{cue(at)}:{mood}:{en[0] if en else 1.0}")
-        subprocess.run([PY, "-I", str(KIT / "synth.py"), "score", str(score), str(dur), *items], check=True, capture_output=True)
+        sk = _key("synth", KIT / "synth.py", dur, items)
+        if not (score.exists() and _fresh(out, "score", sk)):     # the score only changes when its cues or length do
+            subprocess.run([PY, "-I", str(KIT / "synth.py"), "score", str(score), str(dur), *items], check=True, capture_output=True)
+            _mark(out, "score", sk)
         mus = {"file": str(score), "from": 0, "volume": min(mus.get("volume", .10), mus.get("cap", .14)), "duck": mus.get("duck", True),
                "cap": mus.get("cap", .14), "duck_ratio": mus.get("duck_ratio", 20),
                **{k: mus[k] for k in ("duck_threshold", "gain_db") if k in mus}}   # optional: lighter ducking, a louder score
@@ -639,19 +682,30 @@ def compile_story(spec):
     maps = ["-map", "[out]", "-ar", "48000", "-ac", "2", str(out / "assets/mix.wav"), "-map", "[vb]", str(out / "assets/stem_voice.wav")]
     if bed:
         maps += ["-map", "[bb]", str(out / "assets/stem_bed.wav")]
-    subprocess.run(["ffmpeg", "-v", "error", "-y", *inp, "-filter_complex", ";".join(fc), *maps], check=True)
+    mk = _key("mix", fc, maps, *[x for x in inp if x != "-i"])
+    mixfile = out / ".cache/mixstat.json"
+    if _fresh(out, "mix", mk) and mixfile.exists() and (out / "assets/mix.wav").exists():
+        mixstat = json.loads(mixfile.read_text())     # same voice, music, effects and timing: reuse the mix
+        print("mix:", mixstat, "(cached)")
+    else:
+        mixstat = None
+    if mixstat is None:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", *inp, "-filter_complex", ";".join(fc), *maps], check=True)
     # mix check: how far the music + effects sit under the voice (stems before the loudness pass)
-    mixstat = {}
-    for tag in ("voice", "bed"):
+    for tag in (("voice", "bed") if mixstat is None else ()):
+        mixstat = mixstat or {}
         f = out / f"assets/stem_{tag}.wav"
         if f.exists():
             r = subprocess.run(["ffmpeg", "-nostats", "-i", str(f), "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True)
             v = re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr); pk = re.findall(r"Peak:\s+(-?[\d.]+) dBFS", r.stderr)
             mixstat[tag] = float(v[-1]) if v else None
             mixstat[tag + "_peak"] = float(pk[-1]) if pk else None
-    if mixstat.get("bed") is not None:
+    mixstat = mixstat or {}
+    if mixstat.get("bed") is not None and "gap" not in mixstat:
         mixstat["gap"] = round(mixstat["voice"] - mixstat["bed"], 1)
-    print("mix:", mixstat)
+    if not _fresh(out, "mix", mk):
+        print("mix:", mixstat)
+        (out / ".cache").mkdir(exist_ok=True); mixfile.write_text(json.dumps(mixstat)); _mark(out, "mix", mk)
 
     (out / "index.html").write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />

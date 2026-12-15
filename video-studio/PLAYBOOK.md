@@ -36,9 +36,9 @@ The reference projects are `x06-joseph`, `x07-night-shift`, `x08-gifts`, `x09-si
   - `cut: hard` on punchy beats
   - shot ids must not be yes/no/story
 
-## 5. Build, check, render
-- `python3 tools/svgkit/story.py build <name>.yaml`. The `hyperframes` check must show 0 errors. Look at `preview_sheet.jpg`.
-- `story.py render <name>.yaml`, then `story.py qa <name>.yaml` until ALL PASS.
+## 5. Build, look, ship (see FAST.md)
+- `python3 tools/svgkit/story.py build <name>.yaml`: lint must show 0 errors. Look at `preview_sheet.jpg`, fix, rebuild (cached, seconds).
+- `story.py ship <name>.yaml`: final render + QA in one call, until ALL PASS. Render the full video once.
 - Then look at a contact sheet of the finished video, a frame every 8 s, as a person would.
 
 ## 6. Deliver

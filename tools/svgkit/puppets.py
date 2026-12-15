@@ -9,11 +9,118 @@ Each puppet lives in video-studio/brand/puppets/<name>/ with:
 
 Use in a story:  cast: {jesus: {puppet: jesus}}
 """
-import json, pathlib, re
+import json, pathlib, re, shutil, subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parents[2] / "video-studio/brand/puppets"
+KIT = pathlib.Path(__file__).resolve().parent
 INK = "#3a1e10"
 _cache = {}
+# Raster mode (default): each puppet is drawn from pre-cut PNG parts (body with holes, head, arms) made once from
+# art.svg at 2x and cached in <puppet>/raster/. The vector mode redrew the whole traced artwork 3-4 times per frame
+# through masks and clip-paths, which was most of the render time. Set `puppet_raster: false` in a story for vector.
+RASTER = True
+RASTER_SCALE = 2
+RASTER_VERSION = "r2"
+_parts = {}
+
+
+def _stamp(name):
+    import hashlib
+    d = ROOT / name
+    return f'{RASTER_VERSION}-{RASTER_SCALE}-' + hashlib.sha1((d / "art.svg").read_bytes() + (d / "rig.json").read_bytes()).hexdigest()[:16]
+
+
+def ensure_rasters(names):
+    """Make (or reuse) the PNG parts for these puppets. One browser launch rasterises every missing artwork."""
+    names = sorted(set(names))
+    todo = [n for n in names if not ((ROOT / n / "raster/stamp").exists() and (ROOT / n / "raster/stamp").read_text() == _stamp(n))]
+    if todo:
+        jobs = []
+        for n in todo:
+            r = load(n)
+            rd = ROOT / n / "raster"
+            if rd.exists():
+                shutil.rmtree(rd)
+            rd.mkdir()
+            W, H = r["size"]
+            jobs.append({"svg": f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">{r["_inner"]}</svg>',
+                         "out": str(rd / "_src.png"), "w": W, "h": H, "scale": RASTER_SCALE, "jpeg": False})
+        jf = ROOT.parent / ".raster_jobs.json"
+        jf.write_text(json.dumps(jobs))
+        res = subprocess.run(["node", str(KIT / "bake.js"), str(jf)], capture_output=True, text=True, cwd=str(KIT))
+        jf.unlink(missing_ok=True)
+        if res.returncode:
+            raise SystemExit("puppet raster failed: " + res.stderr[-400:])
+        for n in todo:
+            _cut(n)
+    for n in names:
+        _parts[n] = json.load(open(ROOT / n / "raster/parts.json"))
+    return {n: _parts[n] for n in names}
+
+
+def _cut(name):
+    """Cut full.png into body (head and arm holes), head (ellipse) and arms (polygons), each cropped to its pixels."""
+    from PIL import Image, ImageChops, ImageDraw
+    r = load(name)
+    rd = ROOT / name / "raster"
+    full = Image.open(rd / "_src.png").convert("RGBA")
+    k = RASTER_SCALE
+    SS = 4                                                    # supersample masks so cut edges stay smooth
+
+    def mask(draw_fn):
+        m = Image.new("L", (full.width * SS // 2, full.height * SS // 2), 0)   # half-res x SS keeps memory small
+        f = SS * k / 2
+        draw_fn(ImageDraw.Draw(m), f)
+        return m.resize(full.size, Image.LANCZOS)
+
+    def ell(dr, f, h, g=1.0):
+        dr.ellipse([(h["cx"] - h["rx"] * g) * f, (h["cy"] - h["ry"] * g) * f, (h["cx"] + h["rx"] * g) * f, (h["cy"] + h["ry"] * g) * f], fill=255)
+
+    def poly(dr, f, pts):
+        dr.polygon([(x * f, y * f) for x, y in pts], fill=255)
+
+    alpha = full.getchannel("A")
+    parts = {}
+
+    def save(key, m):
+        im = full.copy()
+        im.putalpha(ImageChops.multiply(alpha, m))
+        bb = im.getchannel("A").getbbox()
+        if not bb:
+            return
+        im = im.crop(bb)
+        fn = f"{key}.png"
+        im.save(rd / fn, optimize=False, compress_level=3)
+        parts[key] = {"file": fn, "x": bb[0] / k, "y": bb[1] / k, "w": im.width / k, "h": im.height / k}
+
+    if r.get("static"):
+        save("full", Image.new("L", full.size, 255))
+    else:
+        h, arms = r["head"], r.get("arms", {})
+        holes = mask(lambda dr, f: (ell(dr, f, h, .96), [poly(dr, f, a["poly"]) for a in arms.values()]))
+        save("body", ImageChops.invert(holes))
+        save("head", mask(lambda dr, f: ell(dr, f, h)))
+        for key, a in arms.items():
+            save(f"arm_{key}", mask(lambda dr, f, a=a: poly(dr, f, a["poly"])))
+    (rd / "_src.png").unlink()
+    (rd / "parts.json").write_text(json.dumps(parts))
+    (rd / "stamp").write_text(_stamp(name))
+
+
+def copy_rasters(out):
+    """Put the parts used by this story into <build>/assets/pp/ (paths the page loads)."""
+    dst = pathlib.Path(out) / "assets/pp"
+    dst.mkdir(parents=True, exist_ok=True)
+    for n, parts in _parts.items():
+        for key, pt in parts.items():
+            src, tgt = ROOT / n / "raster" / pt["file"], dst / f'{n}-{pt["file"]}'
+            if not tgt.exists() or tgt.stat().st_mtime < src.stat().st_mtime:
+                shutil.copy2(src, tgt)
+
+
+def _img(name, key):
+    pt = _parts[name][key]
+    return f'<image href="assets/pp/{name}-{pt["file"]}" x="{pt["x"]:.1f}" y="{pt["y"]:.1f}" width="{pt["w"]:.1f}" height="{pt["h"]:.1f}" preserveAspectRatio="none"/>'
 
 
 def load(name):
@@ -36,6 +143,8 @@ def load(name):
 def defs(name):
     """The artwork once, plus the masks and clips that cut it into parts (shared by every instance)."""
     r = load(name)
+    if RASTER:
+        return ""
     if r.get("static"):
         return f'<g id="pps-{name}">{r["_inner"]}</g>'
     W, H = r["size"]
@@ -95,18 +204,26 @@ def instance(p, o):
     to = lambda x, y: ((x - cx) * k, (y - fy) * k)                # art pixels -> character units
     art = f'translate({-cx * k:.2f},{-fy * k:.2f}) scale({k:.4f})'
     use = f'<use href="#pps-{name}"/>'
+    if RASTER:
+        ensure_rasters([name])
+        body, head = _img(name, "full" if r.get("static") else "body"), (_img(name, "head") if not r.get("static") else "")
+        arm = lambda key: _img(name, f"arm_{key}")
+    else:
+        body = f'<g mask="url(#ppm-{name}-body)">{use}</g>'
+        head = f'<g clip-path="url(#ppc-{name}-head)">{use}</g>'
+        arm = lambda key: f'<g clip-path="url(#ppc-{name}-{key})">{use}</g>'
     if r.get("static"):     # a prop drawn as artwork (manger, donkey): breathes and bobs, no face
         W = (r["size"][0] * .3) * k
         return (f'<g id="{p}"><ellipse cx="0" cy="4" rx="{W:.0f}" ry="14" fill="#000" opacity=".16"/>'
-                f'<g id="{p}-up"><g transform="{art}">{use}</g></g></g>')
-    parts = [f'<g transform="{art}"><g mask="url(#ppm-{name}-body)">{use}</g></g>']
+                f'<g id="{p}-up"><g transform="{art}">{body if RASTER else use}</g></g></g>')
+    parts = [f'<g transform="{art}">{body}</g>']
     for key, a in r.get("arms", {}).items():
         px, py = to(*a["pivot"])
         parts.append(f'<g transform="translate({px:.1f},{py:.1f})"><g id="{p}-pa{key}"><g transform="translate({-px:.1f},{-py:.1f})">'
-                     f'<g transform="{art}"><g clip-path="url(#ppc-{name}-{key})">{use}</g></g></g></g></g>')
+                     f'<g transform="{art}">{arm(key)}</g></g></g></g>')
     nx, ny = to(*r["head"]["neck"])
     parts.append(f'<g transform="translate({nx:.1f},{ny:.1f})"><g id="{p}-head"><g transform="translate({-nx:.1f},{-ny:.1f})">'
-                 f'<g transform="{art}"><g clip-path="url(#ppc-{name}-head)">{use}</g>{_lids(p, r)}{_mouths(p, r)}</g></g></g></g>')
+                 f'<g transform="{art}">{head}{_lids(p, r)}{_mouths(p, r)}</g></g></g></g>')
     W = (r["size"][0] * .28) * k
     shadow = f'<ellipse cx="0" cy="4" rx="{W:.0f}" ry="16" fill="#000" opacity=".16"/>'
     return f'<g id="{p}">{shadow}<g id="{p}-up">{"".join(parts)}</g></g>'

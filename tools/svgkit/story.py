@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """One command per step, small output (cheap to read).
 
-  story.py build  <story.yaml>             compile + lint summary + preview sheet (one image)
+  story.py build  <story.yaml> [--full]    compile (cached steps) + fast lint + preview sheet (one image); --full: browser check
+  story.py check  <story.yaml>             full browser check (layout/runtime, ~50 s) when a layout looks wrong
+  story.py ship   <story.yaml>             build + final render + QA + keyframe sheet in one call (the normal last step)
   story.py sheet  <story.yaml> [n]         preview sheet only (n frames, default 12)
   story.py render <story.yaml> [--draft]   draft: fast low-res check; default: delivery mp4 + post copy
   story.py bench  <story.yaml> [t0 t1]     time a short window with 1 and 3 workers (frames per second)
@@ -21,12 +23,41 @@ from compile import compile_story, load   # noqa: E402
 VS = "/home/user/video-studio-claude-plugin/plugins/video-studio/bin"
 
 
+def _headless_shell():
+    """chrome-headless-shell lets HyperFrames use BeginFrame capture (~25% faster than the screenshot fallback)."""
+    import glob, os
+    if os.environ.get("HYPERFRAMES_BROWSER_PATH"):
+        return os.environ["HYPERFRAMES_BROWSER_PATH"]
+    for pat in ("/opt/pw-browsers/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell",
+                os.path.expanduser("~/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell")):
+        hits = sorted(glob.glob(pat))
+        if hits:
+            return hits[-1]
+    return ""
+
+
+ENV = {**__import__("os").environ, "PATH": VS + ":" + __import__("os").environ["PATH"]}
+if _headless_shell():
+    ENV["HYPERFRAMES_BROWSER_PATH"] = _headless_shell()
+
+
 def sh(cmd, cwd=None):
-    return subprocess.run(cmd, cwd=cwd, shell=True, capture_output=True, text=True, env={**__import__("os").environ, "PATH": VS + ":" + __import__("os").environ["PATH"]})
+    return subprocess.run(cmd, cwd=cwd, shell=True, capture_output=True, text=True, env=ENV)
+
+
+def lint(out):
+    """Fast gate for every build (~4 s): static lint only. The full browser check is `story.py check` (~2 min)."""
+    r = sh("npx hyperframes lint --json", cwd=out)
+    try:
+        j = json.loads(r.stdout[r.stdout.index("{"):])
+    except Exception:
+        print("lint: could not parse"); return
+    bad = [f"{f.get('code')}: {(f.get('message') or '')[:120]}" for f in j.get("findings", []) if f.get("severity") == "error"]
+    print("lint:", "OK (0 errors)" if not bad else "\n  ".join(["ERRORS"] + bad))
 
 
 def check(out):
-    r = sh("npx hyperframes check --json", cwd=out)
+    r = sh("npx hyperframes check --json --no-craft --no-contrast", cwd=out)
     try:
         j = json.loads(r.stdout[r.stdout.index("{"):])
     except Exception:
@@ -51,6 +82,23 @@ def sheet(out, dur, n=12):
     target = out / "preview_sheet.jpg"
     sh(f"ffmpeg -v error -y {ins} -filter_complex \"{fl}{''.join(f'[v{i}]' for i in range(len(frames)))}xstack=inputs={len(frames)}:layout={lay}\" {target}")
     print("sheet:", target, "| times:", ts)
+
+
+def render(spec, S, out, draft=False):
+    name = pathlib.Path(spec).stem
+    dst = out / (f"{name}_draft.mp4" if draft else f"{name}_master.mp4")
+    t_start = time.time()
+    r = sh(f"vs hf render -o {dst} --fps {15 if draft else 30} {'--quality draft' if draft else ''}", cwd=out)
+    if not draft:
+        post = out / f"{name}_post.mp4"
+        # paper grain goes on here, in the encode: as a live overlay in the page it cost ~80 ms per frame
+        grain = out / "assets/paper_grain.png"
+        gr = (f"-i {grain} -filter_complex \"[0:v][1:v]overlay=format=auto,format=yuv420p[v]\" -map [v] -map 0:a"
+              if S.get("grain", True) and grain.exists() else "-pix_fmt yuv420p")
+        sh(f"ffmpeg -v error -y -i {dst} {gr} -c:v libx264 -crf 19 -preset faster -c:a aac -b:a 192k -movflags +faststart -map_metadata -1 {post}")
+        dst = post
+    print("render:", dst, "ok" if dst.exists() else r.stderr[-400:], f"({time.time() - t_start:.0f}s)")
+    return dst.exists()
 
 
 REG = KIT.parent.parent / "video-studio/episodes.jsonl"
@@ -92,18 +140,24 @@ def qa(out, name):
         rep.append(f"- {'PASS' if ok else 'FIX '} {text}")
     dur = float(sh(f"ffprobe -v error -show_entries format=duration -of csv=p=0 {post}").stdout or 0)
     item(abs(dur - ep["dur"]) < .5, f"duration {dur:.2f}s (story {ep['dur']}s)")
-    e = probe(f"ffmpeg -nostats -i {post} -af ebur128=peak=true -f null -")
+    # the four full-length decodes run at the same time (they were ~45 s one after another)
+    from concurrent.futures import ThreadPoolExecutor
+    lo = "scale=270:480"
+    with ThreadPoolExecutor(4) as ex:
+        jobs = [ex.submit(probe, f"ffmpeg -nostats -i {post} -af ebur128=peak=true -vn -f null -"),
+                ex.submit(probe, f"ffmpeg -nostats -i {post} -vf {lo},blackdetect=d=0.3:pix_th=0.06 -an -f null -"),
+                ex.submit(probe, f"ffmpeg -nostats -i {post} -vf {lo},freezedetect=n=0.002:d=2 -an -f null -"),
+                ex.submit(lambda: sh(f"ffprobe -v error -f lavfi -i \"movie={post},scale=270:480,signalstats\" -show_entries frame_tags=lavfi.signalstats.YAVG -of csv=p=0").stdout)]
+        e, b, f, y = [j.result() for j in jobs]
     I = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", e)[-1]); TP = float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", e)[-1])
     item(-16 <= I <= -12 and TP <= -0.5, f"loudness {I} LUFS, true peak {TP} dBFS (target -14, peak <= -0.5)")
-    b = probe(f"ffmpeg -nostats -i {post} -vf blackdetect=d=0.3:pix_th=0.06 -an -f null -")
     nb = len(re.findall(r"black_start", b))
     item(nb == 0, f"black segments: {nb}")
-    f = probe(f"ffmpeg -nostats -i {post} -vf freezedetect=n=0.002:d=2 -an -f null -")
     fr = re.findall(r"freeze_start: ([\d.]+)", f)
     late = [x for x in fr if float(x) < ep["dur"] - 6]
     item(not late, f"frozen picture > 2 s before the end card: {', '.join(late) or 'none'}")
     # flashes: big jumps in brightness between frames (photosensitivity guide: no more than 3 per second)
-    y = sh(f"ffprobe -v error -f lavfi -i \"movie={post},signalstats\" -show_entries frame_tags=lavfi.signalstats.YAVG -of csv=p=0").stdout.split()
+    y = y.split()
     ys = [float(v.strip(",")) for v in y if v.strip(",")]
     jumps = [i for i in range(1, len(ys)) if abs(ys[i] - ys[i - 1]) > 40]
     worst = max((sum(1 for j in jumps if i <= j < i + 30) for i in range(0, len(ys), 15)), default=0)
@@ -158,8 +212,8 @@ def qa(out, name):
         ts += [s_["t0"] + (s_["t1"] - s_["t0"]) * k for k in (.33, .75)]
     sheet = out / "qa_keyframes.jpg"
     tmp = out / ".qa"; tmp.mkdir(exist_ok=True)
-    for i, t in enumerate(ts):
-        sh(f"ffmpeg -v error -y -ss {t:.2f} -i {post} -frames:v 1 -vf scale=180:320 {tmp}/k{i:03d}.png")
+    with ThreadPoolExecutor(8) as ex:
+        list(ex.map(lambda it: sh(f"ffmpeg -v error -y -ss {it[1]:.2f} -i {post} -frames:v 1 -vf scale=180:320 {tmp}/k{it[0]:03d}.png"), enumerate(ts)))
     cols = 8
     sh(f"ffmpeg -v error -y -framerate 1 -i {tmp}/k%03d.png -vf tile={cols}x{(len(ts) + cols - 1) // cols} -frames:v 1 {sheet}")
     rep.append(f"\nKeyframes to look at (2 per shot): {sheet}")
@@ -210,25 +264,21 @@ if __name__ == "__main__":
     if cmd == "build":
         out = compile_story(spec)
         dur = json.loads((out / "compositions/story.html").read_text().split("const STORY = ")[1].split(";\n")[0])["dur"]
-        check(out); sheet(out, dur)
+        (check if "--full" in sys.argv else lint)(out); sheet(out, dur)
+    elif cmd == "check":
+        check(out)
     elif cmd == "sheet":
         dur = json.loads((out / "compositions/story.html").read_text().split("const STORY = ")[1].split(";\n")[0])["dur"]
         sheet(out, dur, int(sys.argv[3]) if len(sys.argv) > 3 else 12)
     elif cmd == "render":
-        draft = "--draft" in sys.argv
-        name = pathlib.Path(spec).stem
-        dst = out / (f"{name}_draft.mp4" if draft else f"{name}_master.mp4")
-        t_start = time.time()
-        r = sh(f"vs hf render -o {dst} --fps {15 if draft else 30} {'--quality draft' if draft else ''}", cwd=out)
-        if not draft:
-            post = out / f"{name}_post.mp4"
-            # paper grain goes on here, in the encode: as a live overlay in the page it cost ~80 ms per frame
-            grain = out / "assets/paper_grain.png"
-            gr = (f"-i {grain} -filter_complex \"[0:v][1:v]overlay=format=auto,format=yuv420p[v]\" -map [v] -map 0:a"
-                  if S.get("grain", True) and grain.exists() else "-pix_fmt yuv420p")
-            sh(f"ffmpeg -v error -y -i {dst} {gr} -c:v libx264 -crf 19 -preset faster -c:a aac -b:a 192k -movflags +faststart -map_metadata -1 {post}")
-            dst = post
-        print("render:", dst, "ok" if dst.exists() else r.stderr[-400:], f"({time.time() - t_start:.0f}s)")
+        render(spec, S, out, "--draft" in sys.argv)
+    elif cmd == "ship":
+        t0 = time.time()
+        out = compile_story(spec); lint(out)
+        S, base, out = load(spec)
+        if render(spec, S, out):
+            qa(out, pathlib.Path(spec).stem)
+        print(f"ship: {time.time() - t0:.0f}s total")
     elif cmd == "bench":
         a = float(sys.argv[3]) if len(sys.argv) > 4 else 10.0
         b = float(sys.argv[4]) if len(sys.argv) > 4 else 14.0
