@@ -30,7 +30,10 @@ python3 tools/svgkit/story.py ship svg/<name>.yaml       # build + final render 
 ```
 Read `qa_report.md` (must be ALL PASS) and look at `qa_keyframes.jpg`. Render the full video **once**; do not render drafts to check things a preview sheet shows.
 
-## 6. Finish
+## 6. Caption
+Write `work/caption.txt` for the post: the hook line, the key verse quoted exactly with "(Book c:v, KJV)" (check it with `python3 tools/verse.py "<ref>"`), one or two sentences of story, the CTA, then hashtags. No links or brand. Template: `video-studio/projects/x13-ruth-naomi/work/caption.txt`. The root uploads it to Drive with the video.
+
+## 7. Finish
 Write `work/SESSION_LOG.md` (CLAUDE.md format), commit, push `claude/<project>`, message `@parent`.
 
 ## What is faster now and why (Dec 2026)
