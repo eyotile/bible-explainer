@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Algenib"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "An old priest in his seventies, weathered and gentle, a little hoarse. Natural and emotionally honest, close to the microphone, never theatrical. These lines: first startled and doubtful, almost a tired laugh of disbelief; then, after months of silence, his first words, overflowing with trembling joy and praise.",
+   "text": "Whereby shall I know this? for I am an old man, and my wife well stricken in years.\n\nBlessed be the Lord God of Israel; for he hath visited and redeemed his people."
+  }
+ ]
+}

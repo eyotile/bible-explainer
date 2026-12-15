@@ -1,0 +1,8 @@
+vo_narrator: task 52bee26aa1dfde7af0ffd09a43ce7cef
+{"at": "2026-12-15T19:51:58", "name": "vo_narrator", "model": "google/gemini-3-8-flash-tts", "task": "52bee26aa1dfde7af0ffd09a43ce7cef", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_narrator: task 89b35348e4a5b6bf3eb6c8f442753cfc
+{"at": "2026-12-15T19:54:10", "name": "vo_narrator", "model": "google/gemini-3-8-flash-tts", "task": "89b35348e4a5b6bf3eb6c8f442753cfc", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_narrator: task b8f8489c68d969f7079d7ca48e7b4881
+{"at": "2026-12-15T19:56:19", "name": "vo_narrator", "model": "google/gemini-3-8-flash-tts", "task": "b8f8489c68d969f7079d7ca48e7b4881", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_narrator: task 1f575517c916a6d8ae210ff800f88215
+{"at": "2026-12-15T19:58:28", "name": "vo_narrator", "model": "google/gemini-3-8-flash-tts", "task": "1f575517c916a6d8ae210ff800f88215", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
