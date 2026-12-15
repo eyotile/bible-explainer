@@ -76,7 +76,18 @@ def judea_home(p, night=False):
     return [("far", .4, far), ("near", 1.0, near)]
 
 
+def tablet(p, o=None):
+    """A wooden writing table (Luke 1:63) with a wax face, base at y=0, 760 x 540. Write on it with a `words` fx."""
+    import scenes as S
+    return (f'<g id="{p}"><g id="{p}-up"><rect x="-380" y="-540" width="760" height="540" rx="26" fill="#9a6a3c" stroke="{S.INK}" stroke-width="10"/>'
+            f'<rect x="-330" y="-490" width="660" height="440" rx="12" fill="#e8c98a" stroke="#6e4724" stroke-width="8"/>'
+            '<path d="M-300,-470 L300,-470" stroke="#f6e2b0" stroke-width="8" opacity=".7"/>'
+            f'<path d="M260,-20 L420,-300" stroke="#6e4724" stroke-width="16" stroke-linecap="round"/></g></g>')
+
+
 def register():
+    import props
+    props.PROPS.setdefault("tablet", tablet)
     import scenes
     scenes.SCENES.setdefault("holy_place", holy_place)
     scenes.SCENES.setdefault("holy_place_glory", lambda p: holy_place(p, True))

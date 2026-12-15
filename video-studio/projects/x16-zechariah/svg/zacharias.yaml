@@ -1,0 +1,236 @@
+title: "The Priest Who Couldn't Speak (Zacharias)"
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 85.3}
+caption_style: story
+emph: [prayer, believe, childless, angel, Fear, heard, John, dumb, believest, speak, conceived, reproach, opened, Blessed, Jesus, word, praying]
+music:
+  volume: 0.45
+  cap: 0.45
+  duck_ratio: 4
+  gain_db: 5.5
+  synth: ["0 hook_minor 0.75", "5.6 sad 0.8", "11.9 prophecy 0.8", "14.6 glory 0.9", "26.2 tense 0.85", "32.6 dread 0.9", "43.3 void 0.7", "46.8 tender 0.8", "55.9 tense 0.8", "61.9 silence 1.0", "65.1 rise 0.9", "68.1 glory 1.0", "74.3 promise 0.9", "82.3 tender 0.9"]
+tail: 3.6
+outro: {comment: "What have you stopped praying for? Type it in one word 💬"}
+meta: {outcome: "God keeps His word even when we doubt; the silence ends in praise", setting: "the holy place of the temple, Zacharias' home in the hill country", hook: "An old priest's prayer was finally answered... and he didn't believe it."}
+log:
+  scripture: "Luke 1:13, 1:18, 1:20, 1:25, 1:60, 1:68 (KJV) spoken word for word by Gabriel, Zacharias and Elisabeth; 1:20 shown word by word; 1:63 'His name is John.' written on the tablet word by word in silence; 1:64 'And his mouth was opened immediately' read by the narrator; 1:5-12, 1:21-24, 1:57-62 summarised by the narrator."
+  angle: "an answered prayer he couldn't believe; God kept His word anyway"
+  edits: "batch-3 standard: characters 55% of the spoken time with lip sync, a close-up on every speaker, music cut to silence on the tablet reveal"
+  cta: "one word: what have you stopped praying for? (no links, no brand)"
+cast:
+  zacharias: {puppet: zacharias}
+  elisabeth: {puppet: elisabeth}
+  angel: {puppet: angel}
+  baby: {puppet: manger}
+  john: {puppet: john}
+  tab: {prop: tablet}
+callouts:
+  - {fx: slam, text: "HE DIDN'T BELIEVE IT.", from: 4.1, to: 5.6, y: 470, size: 76, color: gold}
+  - {fx: fade, text: "ZACHARIAS   ELISABETH", from: 5.8, to: 8.9, y: 400, size: 52, color: cream}
+  - {fx: stamp, text: "NO CHILD", from: 9.22, to: 10.4, y: 460, size: 96, color: cream}
+  - {fx: stamp, text: "TOO OLD", from: 10.9, to: 11.9, y: 460, size: 96, color: red}
+  - {fx: fade, text: "THE HOLY PLACE", label: "the altar of incense", from: 12.5, to: 14.5, y: 380, size: 66, color: gold}
+  - {fx: fade, text: "GABRIEL", label: "Luke 1:19", from: 16.7, to: 18.5, y: 330, size: 76, color: gold}
+  - {fx: stamp, text: "THY PRAYER IS HEARD", from: 18.9, to: 21.0, y: 470, size: 64, color: gold}
+  - {fx: fade, text: "LUKE 1:20", from: 32.7, to: 42.8, y: 215, size: 40, color: gold}
+  - {fx: words, text: "And, behold, thou shalt be dumb, and not able to speak, until the day that these things shall be performed, because thou believest not my words.", from: 32.77, to: 42.8, y: 560, color: "#ffffff"}
+  - {fx: slam, text: "SPEECHLESS.", from: 45.6, to: 46.8, y: 470, size: 100, color: cream}
+  - {fx: fade, text: "MONTHS OF SILENCE", from: 46.9, to: 48.7, y: 400, size: 62, color: cream}
+  - {fx: fade, text: "\"ZACHARIAS\"?", label: "after his father (Luke 1:59)", from: 57.6, to: 58.9, y: 380, size: 72, color: cream}
+  - {fx: fade, text: "LUKE 1:63", from: 62.1, to: 65.1, y: 420, size: 44, color: gold}
+  - {fx: words, text: "His name is John.", from: 62.3, to: 65.1, y: 1050, color: "#3a2414"}
+  - {fx: fade, text: "JOHN THE BAPTIST", label: "Luke 1:76", from: 75.2, to: 78.5, y: 380, size: 66, color: gold}
+  - {fx: fade, text: "GOD KEPT HIS WORD", from: 79.0, to: 82.2, y: 400, size: 66, color: gold}
+shots:
+  - id: hook
+    scene: holy_place
+    cam: {z: [1.15, 1.25], y: [1300, 1290]}
+    chars: {zacharias: [470, 1880, 1.05]}
+    do: [zacharias look start end x=5 y=-2]
+    fx: [motes start end x=900 y=1200 n=10 color=#fff3b0]
+  - id: doubt
+    scene: holy_place
+    from: 3.84
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {zacharias: [540, 2080, 1.85]}
+    do: [zacharias sad start end, zacharias look start end x=-4 y=3]
+    sfx: [syn_impact 4.1 -10]
+  - id: couple
+    scene: judea_home
+    from: 5.6
+    cut: hard
+    cam: {z: [1.0, 1.06], y: [1250, 1230]}
+    chars: {zacharias: [380, 1880, 1.1], elisabeth: [700, 1880, 1.05, -1]}
+    do: [zacharias look start end x=6, elisabeth look start end x=-6]
+    sfx: [syn_whoosh 5.6 -12]
+  - id: childless
+    scene: judea_home
+    from: 9.06
+    cut: hard
+    cam: {z: [1.42, 1.48], y: [1270, 1260]}
+    chars: {elisabeth: [540, 2080, 1.85]}
+    do: [elisabeth sad start end, elisabeth look start end y=5]
+    sfx: [syn_toll 9.22 -13]
+  - id: temple
+    scene: holy_place
+    from: 11.9
+    cut: hard
+    cam: {z: [1.0, 1.08], y: [1250, 1230]}
+    chars: {zacharias: [430, 1880, 1.0]}
+    do: [zacharias look start end x=6]
+    fx: [motes start end x=900 y=1250 n=8 color=#fff3b0]
+  - id: appears
+    scene: holy_place_glory
+    from: 14.6
+    cut: hard
+    cam: {z: [1.0, 1.06], y: [1250, 1230]}
+    chars: {zacharias: [300, 1880, 1.0], angel: [760, 1800, 1.15, -1]}
+    do: [zacharias look start end x=6]
+    fx: [rays start end x=760 y=900, motes start end x=760 y=1100 n=14 color=#fff3b0]
+    sfx: [syn_sparkle 14.9 -8]
+  - id: fearnot
+    scene: holy_place_glory
+    from: 16.6
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {angel: [540, 2080, 1.85]}
+    do: [angel talk 16.69 20.4, angel look start end x=-3]
+    fx: [rays start end x=540 y=700]
+  - id: ason
+    scene: holy_place_glory
+    from: 20.6
+    cam: {z: [1.0, 1.05], y: [1250, 1235]}
+    chars: {zacharias: [320, 1880, 1.05], angel: [760, 1800, 1.15, -1]}
+    do: [angel talk 20.73 25.85, zacharias look start end x=6 y=-2]
+    fx: [rays start end x=760 y=900, motes start end x=540 y=1100 n=10 color=#fff3b0]
+  - id: whereby
+    scene: holy_place
+    from: 26.2
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {zacharias: [540, 2080, 1.85]}
+    do: [zacharias talk 26.37 32.19, zacharias look start end x=4 y=-2]
+  - id: sentence
+    scene: holy_place
+    from: 32.6
+    cut: hard
+    cam: {z: [1.0, 1.04], y: [1300, 1300]}
+    chars: {zacharias: [320, 1880, 1.0], angel: [760, 1800, 1.1, -1]}
+    do: [angel talk 32.77 37.2, zacharias sad start end, zacharias look start end x=6]
+    fx: [rays start end x=760 y=900]
+    sfx: [syn_toll 35.07 -11]
+  - id: sentence2
+    scene: holy_place
+    from: 37.3
+    cam: {z: [1.0, 1.06], y: [1300, 1290]}
+    chars: {zacharias: [540, 1950, 1.25]}
+    do: [zacharias sad start end, zacharias look start end y=5]
+  - id: crowd
+    scene: temple
+    from: 42.9
+    cut: hard
+    cam: {z: [1.0, 1.05], y: [1250, 1240]}
+    chars: {zacharias: [300, 1880, 1.05]}
+    do: [zacharias walk start 45.2, zacharias move start 45.2 x=540 e=lin, zacharias sad start end]
+    sfx: [syn_whoosh 42.9 -12]
+  - id: mute
+    scene: temple
+    from: 45.27
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {zacharias: [540, 2080, 1.85]}
+    do: [zacharias sad start end, zacharias look start end x=-5 y=3]
+    sfx: [syn_impact 45.6 -9]
+  - id: conceived
+    scene: judea_home
+    from: 46.8
+    cut: hard
+    cam: {z: [1.1, 1.18], y: [1260, 1250]}
+    chars: {elisabeth: [540, 1900, 1.25]}
+    do: [elisabeth happy start end, elisabeth look start end y=-3]
+    fx: [motes start end x=540 y=1000 n=12 color=#fff3b0]
+    sfx: [syn_sparkle 47.8 -10]
+  - id: reproach
+    scene: judea_home
+    from: 48.7
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {elisabeth: [540, 2080, 1.85]}
+    do: [elisabeth talk 48.83 52.75, elisabeth happy start end, elisabeth look start end y=-2]
+    fx: [motes start end x=540 y=900 n=10 color=#fff3b0]
+  - id: reproach2
+    scene: judea_home
+    from: 52.75
+    cam: {z: [1.0, 1.05], y: [1250, 1240]}
+    chars: {zacharias: [380, 1880, 1.1], elisabeth: [700, 1880, 1.05, -1]}
+    do: [elisabeth talk 52.77 55.39, elisabeth happy start end, zacharias happy start end, zacharias look start end x=6]
+  - id: naming
+    scene: judea_home
+    from: 55.9
+    cut: hard
+    cam: {z: [1.0, 1.06], y: [1250, 1235]}
+    chars: {elisabeth: [270, 1880, 1.0], baby: [540, 1880, 0.9], zacharias: [810, 1880, 1.0, -1]}
+    do: [elisabeth look start end x=6, zacharias look start end x=-6]
+    sfx: [syn_whoosh 55.9 -12]
+  - id: notso
+    scene: judea_home
+    from: 58.9
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {elisabeth: [540, 2080, 1.85]}
+    do: [elisabeth talk 59.08 61.8, elisabeth look start end x=4]
+  - id: tablet
+    scene: judea_home_night
+    from: 61.9
+    cut: hard
+    cam: {z: [1.0, 1.04], y: [1100, 1100]}
+    chars: {tab: [540, 1500, 1.15]}
+    sfx: [syn_swish 62.3 -16]
+  - id: opened
+    scene: judea_home
+    from: 65.1
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {zacharias: [540, 2080, 1.85]}
+    do: [zacharias happy 66.6 end, zacharias look start end y=-3]
+    fx: [rays 66.6 end x=540 y=700]
+    sfx: [syn_riser 65.2 -12, syn_cymbal 66.6 -10]
+  - id: blessed
+    scene: judea_home
+    from: 68.1
+    cam: {z: [1.42, 1.5], y: [1265, 1250]}
+    chars: {zacharias: [540, 2080, 1.85]}
+    do: [zacharias talk 68.27 71.2, zacharias happy start end, zacharias look start end y=-4]
+    fx: [rays start end x=540 y=700, motes start end x=540 y=900 n=14 color=#fff3b0]
+  - id: blessed2
+    scene: judea_home
+    from: 71.2
+    cut: hard
+    cam: {z: [1.0, 1.06], y: [1250, 1235]}
+    chars: {elisabeth: [270, 1880, 1.0], baby: [540, 1880, 0.9], zacharias: [810, 1880, 1.05, -1]}
+    do: [zacharias talk 71.35 73.77, zacharias happy start end, elisabeth happy start end, elisabeth look start end x=6]
+    fx: [rays start end x=540 y=900, motes start end x=540 y=1100 n=16 color=#fff3b0]
+  - id: baptist
+    scene: brook
+    from: 74.3
+    cut: hard
+    cam: {z: [1.0, 1.08], y: [1250, 1225]}
+    chars: {john: [540, 1900, 1.2]}
+    do: [john look start end y=-2]
+    fx: [rays start end x=540 y=800]
+    sfx: [syn_whoosh 74.3 -12]
+  - id: keptword
+    scene: judea_home_night
+    from: 78.6
+    cut: hard
+    cam: {z: [1.0, 1.08], y: [1250, 1230]}
+    chars: {elisabeth: [300, 1880, 1.0], baby: [540, 1880, 0.9], zacharias: [780, 1880, 1.0, -1]}
+    do: [zacharias happy start end, elisabeth happy start end, zacharias look start end x=-6, elisabeth look start end x=6]
+    fx: [motes start end x=540 y=1100 n=14 color=#fff3b0]
+  - id: askyou
+    scene: holy_place
+    from: 82.3
+    cut: hard
+    cam: {z: [1.0, 1.15], y: [1300, 1350]}
+    fx: [motes start end x=930 y=1150 n=12 color=#fff3b0]

@@ -1,0 +1,2 @@
+vo_gabriel: task 9e600e810fdd25926162eb779c73300a
+{"at": "2026-12-15T21:30:53", "name": "vo_gabriel", "model": "elevenlabs/text-to-speech-v4", "task": "9e600e810fdd25926162eb779c73300a", "state": "success", "credits": 3.02, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/9e600e810fdd25926162eb779c73300a.mp3", "file": "assets/gen/vo_gabriel.mp3"}

@@ -1,0 +1,24 @@
+{
+ "id": "zacharias",
+ "title": "The Priest Who Couldn't Speak (Zacharias)",
+ "series": null,
+ "scenes": [
+  "brook",
+  "holy_place",
+  "holy_place_glory",
+  "judea_home",
+  "judea_home_night",
+  "temple"
+ ],
+ "moods": [
+  "glory",
+  "midday"
+ ],
+ "verse": null,
+ "outcome": "God keeps His word even when we doubt; the silence ends in praise",
+ "setting": "the holy place of the temple, Zacharias' home in the hill country",
+ "hook": "An old priest's prayer was finally answered... and he didn't believe it.",
+ "asks": 0,
+ "dur": 88.9,
+ "shots": 25
+}
