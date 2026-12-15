@@ -1,0 +1,29 @@
+{
+ "id": "light",
+ "title": "The Light Came Down (John 1)",
+ "series": null,
+ "scenes": [
+  "apartment_night",
+  "apartment_warm",
+  "bethlehem_dark",
+  "bethlehem_light",
+  "cosmos_first",
+  "cosmos_glory",
+  "cosmos_stars",
+  "cosmos_void",
+  "jordan",
+  "stable"
+ ],
+ "moods": [
+  "golden",
+  "lamp",
+  "night"
+ ],
+ "verse": null,
+ "outcome": "Jesus is the eternal Word who came down as the light of the world; whoever follows him does not walk in darkness",
+ "setting": "Before creation, the stars, Bethlehem, the Jordan, a dark room today",
+ "hook": "Before Bethlehem, before the stars, before time, there was the Word",
+ "asks": 0,
+ "dur": 86.34,
+ "shots": 17
+}

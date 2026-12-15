@@ -1,0 +1,31 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Charon"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his early thirties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. This line: calm, timeless authority, quiet and certain, a soft weight on I am.",
+   "text": "Verily, verily, I say unto you, Before Abraham was, I am."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his early thirties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. This line: gentle and humble, steady, full of purpose.",
+   "text": "For I came down from heaven, not to do mine own will, but the will of him that sent me."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his early thirties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. This line: radiant and warm, inviting, a smile in the voice, strong enough to carry.",
+   "text": "I am the light of the world: he that followeth me shall not walk in darkness, but shall have the light of life."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his early thirties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. This line: tender and close, speaking to one person in a dark room.",
+   "text": "I am come a light into the world, that whosoever believeth on me should not abide in darkness."
+  }
+ ]
+}

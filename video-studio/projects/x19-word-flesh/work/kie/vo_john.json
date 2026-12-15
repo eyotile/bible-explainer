@@ -1,0 +1,21 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Rasalgethi"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A rugged prophet of the wilderness in his early thirties. Strong, clear, ringing voice, fervent and sincere, full of awe. Measured pace, proclaiming across a river crowd, never shouting harshly. This line: pointing in awe at a man walking toward him, ringing and joyful.",
+   "text": "Behold the Lamb of God, which taketh away the sin of the world."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A rugged prophet of the wilderness in his early thirties. Strong, clear, ringing voice, fervent and sincere, full of awe. Measured pace, proclaiming across a river crowd, never shouting harshly. This line: urgent and humble, telling the crowd this is the one, rising on the last words.",
+   "text": "This is he of whom I said, After me cometh a man which is preferred before me: for he was before me."
+  }
+ ]
+}

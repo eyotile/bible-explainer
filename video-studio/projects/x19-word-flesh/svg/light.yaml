@@ -1,0 +1,201 @@
+title: "The Light Came Down (John 1)"
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json}
+caption_style: story
+emph: ["Word", "God", "light", "darkness", "flesh", "life", "Lamb", "world", "heaven", "received", "Abraham", "before"]
+music:
+  volume: 0.45
+  cap: 0.45
+  duck_ratio: 4
+  gain_db: -8
+  synth: ["0 void 0.8", "@In prophecy 0.8", "@Verily glory 0.8", "@life rise 0.8", "@shineth dread 0.8", "@then rise 0.9", "@For promise 0.8",
+          "@sent.e+0.2 silence 1.0", "@us.e+0.5 silent_night 0.8", "@He sad 0.8", "@Behold promise 0.9", "@This rise 0.9",
+          "@light#4-0.7 glory 1.0", "@But#3 tender 0.8", "@come-0.4 tender 0.9", "@darkness#4.e end 0.8"]
+tail: 3.6
+outro: {comment: "If His light reached you this year, drop a 🕯️"}
+meta: {outcome: "Jesus is the eternal Word who came down as the light of the world; whoever follows him does not walk in darkness", setting: "Before creation, the stars, Bethlehem, the Jordan, a dark room today", hook: "Before Bethlehem, before the stars, before time, there was the Word"}
+log:
+  scripture: "KJV word for word. Narrator: John 1:1, 1:4, 1:5, 1:14a, 1:11, 1:12a. Jesus (his own recorded words): John 8:58, 6:38, 8:12, 12:46. John the Baptist: John 1:29 and 1:30 (1:30 is the same saying as 1:15, said at the Jordan scene shown). Written for the video: hook line ('before the stars' rests on John 1:1-3), 'And then… the Light came down.' Title 'YEARS LATER' (Jesus about thirty, Luke 3:23)."
+  angle: "the Word before time came down into the dark: cosmos → Bethlehem → Jordan → today"
+  edits: "batch 3 standard: characters 52% of the text with lip sync and close-ups; music silent on 'the Word was made flesh'; verses word by word; new scenes in scenes_x19.py (cosmos_void, cosmos_first, cosmos_glory, cosmos_stars, bethlehem_light, bethlehem_dark, jordan)"
+  cta: "emoji: drop a 🕯️ (no links, no brand)"
+cast:
+  jesus: {puppet: jesus}
+  john: {puppet: john}
+  mary: {puppet: mary}
+  joseph: {puppet: joseph}
+  manger: {puppet: manger}
+callouts:
+  - {fx: slam, text: "BEFORE BETHLEHEM", from: "@Bethlehem-0.4", to: "@stars-0.9", y: 520, size: 72, color: cream}
+  - {fx: slam, text: "BEFORE THE STARS", from: "@stars-0.4", to: "@time-0.8", y: 520, size: 72, color: cream}
+  - {fx: slam, text: "BEFORE TIME", from: "@time-0.3", to: "@there-0.5", y: 520, size: 88, color: gold}
+  - {fx: grow, text: "THE WORD", from: "@Word", to: "@Word.e+1.0", y: 520, size: 104, color: gold}
+  - {fx: fade, text: "JOHN 1:1", from: "@In", to: "@God#2.e+0.5", y: 1080, size: 40, color: gold}
+  - {fx: words, text: "In the beginning was the Word, and the Word was with God, and the Word was God.", from: "@In", to: "@God#2.e+0.5", y: 1260, color: "#ffffff"}
+  - {fx: fade, text: "JOHN 8:58", from: "@Verily", to: "@am.e+0.4", y: 220, size: 40, color: gold}
+  - {fx: words, text: "Before Abraham was, I am.", from: "@Before#4", to: "@am.e+0.4", y: 390, color: "#ffffff"}
+  - {fx: fade, text: "LIFE", from: "@life", to: "@light-0.4", y: 520, size: 104, color: gold}
+  - {fx: fade, text: "THE LIGHT OF MEN", from: "@light-0.2", to: "@men.e+0.5", y: 520, size: 72, color: cream}
+  - {fx: fade, text: "JOHN 1:5", from: "@shineth-0.6", to: "@not.e+0.5", y: 330, size: 40, color: gold}
+  - {fx: words, text: "And the light shineth in darkness; and the darkness comprehended it not.", from: "@shineth-0.6", to: "@not.e+0.5", y: 520, color: "#ffffff"}
+  - {fx: grow, text: "THE LIGHT CAME DOWN", from: "@came", to: "@down.e+0.8", y: 520, size: 80, color: gold}
+  - {fx: fade, text: "JOHN 6:38", from: "@For", to: "@sent.e+0.3", y: 220, size: 40, color: gold}
+  - {fx: fade, text: "JOHN 1:14", from: "@made-1.0", to: "@us.e+1.4", y: 300, size: 40, color: gold}
+  - {fx: words, text: "And the Word was made flesh, and dwelt among us.", from: "@made-1.0", to: "@us.e+1.4", y: 480, color: "#ffffff"}
+  - {fx: stamp, text: "RECEIVED HIM NOT", from: "@received", to: "@not#3.e+0.6", y: 480, size: 80, color: red}
+  - {fx: fade, text: "YEARS LATER · THE JORDAN", from: "@Behold-0.8", to: "@Lamb-0.5", y: 300, size: 56, color: cream}
+  - {fx: stamp, text: "THE LAMB OF GOD", from: "@Lamb", to: "@world.e+0.3", y: 300, size: 80, color: gold}
+  - {fx: stamp, text: "HE WAS BEFORE ME", from: "@before#6-0.7", to: "@me#4.e+0.5", y: 380, size: 72, color: gold}
+  - {fx: fade, text: "JOHN 8:12", from: "@light#4-0.7", to: "@life#3.e+0.6", y: 220, size: 40, color: gold}
+  - {fx: words, text: "I am the light of the world: he that followeth me shall not walk in darkness, but shall have the light of life.", from: "@light#4-0.7", to: "@life#3.e+0.6", y: 420, color: "#ffffff"}
+  - {fx: fade, text: "STILL SHINING", from: "@But#3-0.9", to: "@But#3+1.2", y: 460, size: 88, color: gold}
+shots:
+  # 1. hook: before time
+  - id: hook
+    scene: cosmos_void
+    mood: night
+    cut: hard
+    cam: {z: [1.0, 1.12], y: [1100, 1060]}
+    fx: [motes start end x=540 y=900 n=8 color=#c8d8ff]
+    sfx: [syn_drone 0.2 -14, syn_impact @Bethlehem-0.4 -14, syn_impact @stars-0.4 -14, syn_impact @time-0.3 -12, syn_bell_low @Word -10]
+  # 2. one point of light (John 1:1)
+  - id: first
+    scene: cosmos_first
+    from: "@In-0.3"
+    mood: night
+    cam: {z: [1.0, 1.15], y: [1000, 960]}
+    fx: [rays start end x=540 y=760, motes start end x=540 y=760 n=14 color=#fff3b0]
+    sfx: [syn_riser start -16]
+  # 3. Jesus in glory (John 8:58)
+  - id: iam
+    scene: cosmos_glory
+    from: "@Verily-0.2"
+    mood: night
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {jesus: [540, 2080, 1.85]}
+    do: [jesus talk @Verily @am.e, jesus welcome start end, jesus look start end y=-3]
+    fx: [rays start end x=540 y=900, motes start end x=540 y=900 n=14 color=#fff3b0]
+    sfx: [syn_bell @am -12]
+  # 4. life, the light of men
+  - id: life
+    scene: cosmos_stars
+    from: "@In-0.2"
+    mood: night
+    cut: hard
+    cam: {z: [1.15, 1.0], y: [1000, 1100]}
+    fx: [rays start end x=540 y=1520, motes start end x=540 y=1300 n=14 color=#fff3b0]
+    sfx: [syn_sparkle @life -12]
+  # 5. the light shineth in darkness
+  - id: dark
+    scene: cosmos_first
+    from: "@shineth-0.7"
+    mood: night
+    cut: hard
+    cam: {z: [1.3, 1.0], y: [900, 1000]}
+    fx: [rays start end x=540 y=760]
+    sfx: [syn_wind start -14, syn_heartbeat @darkness -12]
+  # 6. and then… the Light came down
+  - id: camedown
+    scene: bethlehem_light
+    from: "@then-0.5"
+    mood: night
+    cut: hard
+    cam: {z: [1.0, 1.08], y: [700, 1000]}
+    fx: [rays start end x=540 y=160, motes start end x=540 y=500 n=16 color=#fff3b0]
+    sfx: [syn_whoosh @came -10, syn_sparkle @down -10]
+  # 7. Jesus: I came down from heaven (John 6:38)
+  - id: fromheaven
+    scene: cosmos_glory
+    from: "@For-0.2"
+    mood: night
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {jesus: [540, 2080, 1.85]}
+    do: [jesus talk @For @sent.e, jesus happy start end, jesus look start end y=4]
+    fx: [rays start end x=540 y=900, motes start end x=540 y=900 n=12 color=#fff3b0]
+  # 8. silence: the light over Bethlehem, then the Word made flesh
+  - id: beam
+    scene: bethlehem_light
+    from: "@sent.e+0.3"
+    mood: night
+    cam: {z: [1.0, 1.12], y: [900, 1150]}
+    fx: [rays start end x=540 y=160, motes start end x=540 y=700 n=18 color=#fff3b0]
+  - id: flesh
+    scene: stable
+    from: "@made-1.0"
+    mood: lamp
+    cam: {z: [1.15, 1.3], y: [1350, 1420]}
+    chars: {mary: [320, 1820, 0.95], joseph: [780, 1820, 0.95, -1], manger: [540, 1880, 0.75]}
+    do: [mary happy start end, joseph happy start end, mary look start end x=6 y=6, joseph look start end x=-6 y=6]
+    fx: [motes start end x=540 y=1500 n=16 color=#fff3b0]
+    sfx: [syn_bell_low @flesh -14]
+  # 9. received him not
+  - id: notreceived
+    scene: bethlehem_dark
+    from: "@He-0.4"
+    mood: night
+    cut: hard
+    cam: {z: [1.1, 1.0], y: [1150, 1150]}
+    sfx: [syn_toll @received -12]
+  # 10. the Jordan: Behold the Lamb of God
+  - id: behold
+    scene: jordan
+    from: "@Behold-0.8"
+    mood: golden
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {john: [540, 2080, 1.85]}
+    do: [john talk @Behold @world.e, john happy start end, john look start end x=-6]
+    sfx: [syn_bell @Lamb -12]
+  - id: thisishe
+    scene: jordan
+    from: "@This-0.2"
+    mood: golden
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {john: [540, 2080, 1.85]}
+    do: [john talk @This @preferred.e, john nod @said @said+0.8]
+  - id: twoshot
+    scene: jordan
+    from: "@for-0.2"
+    mood: golden
+    cut: hard
+    cam: {z: [1.05, 1.12], y: [1200, 1180]}
+    chars: {john: [300, 1900, 1.15], jesus: [1250, 1900, 1.15, -1]}
+    do: [john talk start @me.e, john look start end x=8, jesus move start end x=800 e=out, jesus happy start end]
+  # 11. Jesus: I am the light of the world (John 8:12)
+  - id: lightworld
+    scene: cosmos_glory
+    from: "@light-0.7"
+    mood: night
+    cut: hard
+    cam: {z: [1.42, 1.52], y: [1270, 1255]}
+    chars: {jesus: [540, 2080, 1.85]}
+    do: [jesus talk start+0.1 @life.e, jesus welcome start end, jesus happy start end]
+    fx: [rays start end x=540 y=900, motes start end x=540 y=900 n=18 color=#fff3b0]
+    sfx: [syn_cymbal start -14]
+  # 12. today: a dark room, then warm
+  - id: today
+    scene: apartment_night
+    from: "@But#2-0.9"
+    mood: night
+    cut: hard
+    cam: {z: [1.0, 1.08], y: [1080, 1060]}
+  - id: warm
+    scene: apartment_warm
+    from: "@power-0.2"
+    mood: lamp
+    cam: {z: [1.08, 1.16], y: [1060, 1040]}
+    fx: [motes start end x=540 y=1100 n=16 color=#fff3b0]
+    sfx: [syn_sparkle @power -12]
+  # 13. Jesus: I am come a light into the world (John 12:46)
+  - id: comealight
+    scene: cosmos_glory
+    from: "@come-0.5"
+    mood: night
+    cut: hard
+    cam: {z: [1.42, 1.5], y: [1270, 1255]}
+    chars: {jesus: [540, 2080, 1.85]}
+    do: [jesus talk start+0.05 @darkness.e, jesus welcome start end, jesus happy start end]
+    fx: [rays start end x=540 y=900, motes start end x=540 y=900 n=14 color=#fff3b0]

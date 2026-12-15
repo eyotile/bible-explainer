@@ -1,0 +1,2 @@
+vo_jesus: task 5b89406c7e39a26392306605bcdce84e
+{"at": "2026-12-15T21:30:41", "name": "vo_jesus", "model": "elevenlabs/text-to-speech-multilingual-v2", "task": "5b89406c7e39a26392306605bcdce84e", "state": "fail", "credits": 0.0, "fail": "Invalid voice_id JBFqnCBsd6RMkjVDRZzb"}
