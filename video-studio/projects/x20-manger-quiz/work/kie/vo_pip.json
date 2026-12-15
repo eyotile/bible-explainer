@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sulafat"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A young woman in her early twenties voicing a cute, cheerful little lamb character for a children's show. Bright, bouncy and playful, full of excitement and a smile in every word, but natural, not squeaky. Close to the microphone.",
+   "text": "Hi, I'm Pip! Who came to see Baby Jesus first? Shepherds… or wise men?\n\nQuiz time again! Count with me: how many kinds of gifts did they bring?\n\nWhich visitor would you be? Comment your emoji!"
+  }
+ ]
+}

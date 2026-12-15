@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Leda"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A young woman in her early twenties. Natural, conversational and emotionally honest. Soft and close to the microphone. Gentle, tender and smiling, a new mother speaking softly to welcome visitors.",
+   "text": "Shh… he's sleeping. His name is Jesus.\n\nWelcome! You came such a long way to see him."
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "id": "visitors",
+ "title": "Who Came to See the Baby? (Kids' Corner)",
+ "series": null,
+ "scenes": [
+  "angel_sky",
+  "desert_night",
+  "fields_night",
+  "house_inside",
+  "house_star",
+  "stable"
+ ],
+ "moods": [
+  "glory",
+  "lamp",
+  "night"
+ ],
+ "verse": null,
+ "outcome": "Shepherds came first, on the birth night, to the manger; wise men came later, to a house, with gifts: Jesus came for everyone",
+ "setting": "the stable at Bethlehem, the night fields, the desert under the star, the house",
+ "hook": "Baby Jesus had some surprise visitors. Can you guess who came first?",
+ "asks": 2,
+ "dur": 91.73,
+ "shots": 24
+}
