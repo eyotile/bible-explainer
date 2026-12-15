@@ -1,0 +1,119 @@
+{
+ "lead": 0.4,
+ "tail": 0.3,
+ "fix": {},
+ "lines": [
+  {
+   "who": "narrator",
+   "w": [
+    0,
+    10
+   ],
+   "pause": 0
+  },
+  {
+   "who": "narrator",
+   "w": [
+    11,
+    27
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "jesus",
+   "w": [
+    0,
+    10
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "narrator",
+   "w": [
+    28,
+    39
+   ],
+   "pause": 0.6
+  },
+  {
+   "who": "narrator",
+   "w": [
+    40,
+    51
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "narrator",
+   "w": [
+    52,
+    57
+   ],
+   "pause": 0.9
+  },
+  {
+   "who": "jesus",
+   "w": [
+    11,
+    30
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "narrator",
+   "w": [
+    58,
+    67
+   ],
+   "pause": 2.2
+  },
+  {
+   "who": "narrator",
+   "w": [
+    68,
+    78
+   ],
+   "pause": 1.6
+  },
+  {
+   "who": "john",
+   "w": [
+    0,
+    12
+   ],
+   "pause": 0.9
+  },
+  {
+   "who": "john",
+   "w": [
+    13,
+    34
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "jesus",
+   "w": [
+    31,
+    53
+   ],
+   "pause": 0.6
+  },
+  {
+   "who": "narrator",
+   "w": [
+    79,
+    95
+   ],
+   "pause": 1.0
+  },
+  {
+   "who": "jesus",
+   "w": [
+    54,
+    71
+   ],
+   "pause": 0.6
+  }
+ ]
+}

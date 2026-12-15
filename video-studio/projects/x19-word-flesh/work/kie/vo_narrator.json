@@ -1,0 +1,51 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sadaltager"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. This line: hushed, slow, full of wonder, long pauses at each ellipsis, like opening an ancient mystery.",
+   "text": "Before Bethlehem… before the stars… before time… there was the Word."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. This line: reverent and majestic, slow, each phrase landing.",
+   "text": "In the beginning was the Word, and the Word was with God, and the Word was God."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. This line: warm and glowing, rising with wonder.",
+   "text": "In him was life; and the life was the light of men."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. This line: low and grave on darkness, then quiet strength on the last words.",
+   "text": "And the light shineth in darkness; and the darkness comprehended it not."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. This line: a hushed pause, then a wondering whisper.",
+   "text": "And then… the Light came down."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. This line: barely above a whisper, trembling with awe, very slow, a long pause after flesh.",
+   "text": "And the Word was made flesh, and dwelt among us."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. This line: quiet sorrow, heavy and slow.",
+   "text": "He came unto his own, and his own received him not."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. This line: tender, warm, full of hope, as a gift to the listener.",
+   "text": "But as many as received him, to them gave he power to become the sons of God."
+  }
+ ]
+}
