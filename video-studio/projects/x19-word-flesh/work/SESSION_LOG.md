@@ -52,6 +52,7 @@
 - **Post was 51.7 MB.** Re-encoded at CRF 23 to 33 MB; QA re-run, ALL PASS.
 
 ## Lessons for next sessions
+- **Cost mistake (root info after delivery):** ElevenLabs `text-to-speech-v4` on kie.ai is about 1.1 credits per 100 characters, so this script (988 characters) would have cost about 11 credits. I used `multilingual-v2` (flat 12 per job), which cost 36, because that was the model in the older project logs. Never use multilingual-v2; quote v4 by characters.
 - Write the YAML on `@word` cues while waiting for voices, and test it with a fake transcript: the even word timing comes from the script and `plan.json` pauses, plus a quiet sine `vo.wav`. It all carried over to the real audio unchanged.
 - Before writing `@word#n`, print every occurrence of each cue word from `vo_tx.json`. Remember shot and act cues are relative to the shot start.
 - ElevenLabs on kie.ai is a flat 12 credits per job (up to ~1,000 characters), so quote it per role. Voice ids can be refused; try the voice name.
