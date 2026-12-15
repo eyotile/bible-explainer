@@ -37,7 +37,7 @@
 
 ## Lessons for the next sessions
 - **When kie.ai Gemini TTS returns 524 "generate task timeout" within seconds, it's an outage, not your input.** Check one task's `recordInfo` (`failCode 524`, `creditsConsumed 0`) and stop retrying after a few rounds; ask the user about ElevenLabs on kie.ai instead of looping.
-- **ElevenLabs on kie.ai (multilingual-v2) costs 12 credits per started 1,000 characters per job.** One job per role, so a 3-role video costs 36 even with 112 characters for one role. It came back first try, with no empty takes, and reads close to 1.0× pace (about 84 s raw for 1,231 characters), so no atempo was needed.
+- **Use `elevenlabs/text-to-speech-v4`, not multilingual-v2.** v4 bills about 1.1 credits per 100 characters (these 1,231 characters would have been about 13.5 credits); multilingual-v2 bills a flat 12 per job. I picked multilingual-v2 from old logs and spent 36, about 22.5 more than needed (the root confirmed the v4 rate from x16). Quote v4 by characters. Old note on multilingual-v2: it costs 12 credits per started 1,000 characters per job. One job per role, so a 3-role video costs 36 even with 112 characters for one role. It came back first try, with no empty takes, and reads close to 1.0× pace (about 84 s raw for 1,231 characters), so no atempo was needed.
 - **ElevenLabs output is about 6 LU quieter than Gemini's.** Run `loudnorm I=-16:TP=-1.5` on `assets/vo.wav` right after `dialogue.py`, before the first build, so the `gain_db` you set from mix.gap stays valid.
 - **Quote every word in `emph:` too** (`"yes"`).
 - **A single 1080×1920 90 s post can render above 50 MB;** re-encode at CRF 22 (`-c:a copy`) and re-run `story.py qa`.
