@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Leda"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A young woman in her early twenties. Natural, conversational and emotionally honest. Soft and close to the microphone. Lines in order: startled and afraid, whispering; worried on a long road; tender, smiling at her sleeping baby; homesick and wistful; finally overjoyed, tearful relief.",
+   "text": "Tonight? He's so little.\n\nWe don't know anyone in Egypt.\n\nLook at him. Sleeping like nothing's wrong.\n\nWill we ever see home again?\n\nHome. Finally, home."
+  }
+ ]
+}

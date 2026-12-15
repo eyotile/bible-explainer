@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Alnilam"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A heavenly messenger, ageless. A warm, gentle man, low soft voice, calm and steady, majestic but kind, close to the microphone, never theatrical. First line: urgent warning in the night. Second line: peaceful, the danger is over.",
+   "text": "Arise, and take the young child and his mother, and flee into Egypt, and be thou there until I bring thee word: for Herod will seek the young child to destroy him.\n\nArise, and take the young child and his mother, and go into the land of Israel."
+  }
+ ]
+}

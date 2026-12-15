@@ -1,0 +1,254 @@
+title: "The Night They Ran (The Flight to Egypt)"
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 104.09}
+caption_style: story
+emph: [escape, worship, dream, Egypt, Tonight, night, little, Rachel, accident, son, home, Nazareth, far, too]
+music:
+  volume: 0.45
+  cap: 0.45
+  duck_ratio: 4
+  gain_db: 10
+  synth: ["0 hook_minor 0.75", "6.75 tense 0.8", "14.04 dread 0.85", "18.75 prophecy 0.9", "32.04 tense 0.9", "39.72 war 0.85", "46.04 tense 0.8", "48.8 promise 0.8", "51.86 tears 0.85", "60.82 void 0.7", "66.06 silence 1.0", "69.58 rise 0.9", "69.98 warm 0.8", "75.74 sad 0.75", "78.5 prophecy 0.85", "82.33 glory 0.95", "89.0 rise 0.9", "93.36 glory 1.0", "99.55 tender 0.9"]
+tail: 3.6
+outro: {comment: "Tag someone who's far from home this Christmas 💬"}
+meta: {outcome: "Jesus began life as a refugee; he knows the road far from home", setting: "Herod's palace, the Bethlehem house at night, the moonlit desert road, a dark Bethlehem, Egypt at dawn, the road to Nazareth", hook: "The first Christmas didn't end with presents. It ended with a midnight escape."}
+log:
+  scripture: "Matthew 2:8 (Herod), 2:13 and 2:20 (the angel), 2:14, 2:15, 2:18 (narrator), KJV word for word where labelled; 2:20 ends at 'Israel'; Joseph's and Mary's short lines are plain dialogue with no label (Matthew records no words from them); 2:16 is told gently with no violence shown"
+  angle: "the first Christmas ended with a midnight escape; if you're far from home, he's been there too"
+  edits: "batch-3 standard: characters 52% of spoken text, close-up on every speaker, lip sync on every line, silence on 'Out of Egypt have I called my son'"
+  cta: "comment-only: tag someone who's far from home this Christmas (no links, no brand)"
+cast:
+  joseph: {puppet: joseph}
+  mary: {puppet: mary}
+  angel: {puppet: angel}
+  herod: {puppet: herod}
+  donkey: {puppet: donkey}
+  manger: {puppet: manger}
+callouts:
+  - {fx: slam, text: "MIDNIGHT ESCAPE", from: 5.3, to: 6.7, y: 480, size: 84, color: gold}
+  - {fx: fade, text: "KING HEROD", label: "Matthew 2:8", from: 6.85, to: 13.69, y: 330, size: 56, color: cream}
+  - {fx: stamp, text: "HE LIED", from: 14.04, to: 16.12, y: 420, size: 96, color: red}
+  - {fx: fade, text: "MATTHEW 2:13", from: 18.85, to: 31.79, y: 120, size: 40, color: gold}
+  - {fx: words, text: "Arise, and take the young child and his mother, and flee into Egypt, and be thou there until I bring thee word: for Herod will seek the young child to destroy him.", from: 19.05, to: 31.79, y: 400, color: "#ffffff"}
+  - {fx: fade, text: "MATTHEW 2:14", from: 39.92, to: 45.84, y: 230, size: 40, color: gold}
+  - {fx: words, text: "He took the young child and his mother by night, and departed into Egypt.", from: 40.02, to: 45.84, y: 420, color: "#ffffff"}
+  - {fx: fade, text: "MATTHEW 2:18", from: 56.14, to: 60.72, y: 300, size: 40, color: gold}
+  - {fx: words, text: "Rachel weeping for her children, and would not be comforted.", from: 56.14, to: 60.72, y: 520, color: "#ffffff"}
+  - {fx: fade, text: "MATTHEW 2:15", from: 66.26, to: 69.88, y: 300, size: 40, color: gold}
+  - {fx: words, text: "Out of Egypt have I called my son.", from: 66.66, to: 69.88, y: 470, color: "#ffffff"}
+  - {fx: fade, text: "MATTHEW 2:20", from: 82.43, to: 88.8, y: 230, size: 40, color: gold}
+  - {fx: words, text: "Arise, and take the young child and his mother, and go into the land of Israel.", from: 82.53, to: 88.8, y: 380, color: "#ffffff"}
+  - {fx: fade, text: "NAZARETH", label: "Matthew 2:23", from: 93.66, to: 99.25, y: 420, size: 84, color: gold}
+  - {fx: fade, text: "FAR FROM HOME?", from: 99.85, to: 104.09, y: 420, size: 72, color: cream}
+shots:
+  - id: hook
+    scene: desert_moon
+    mood: night
+    from: 0
+    cam: {z: [1.2, 1.05], y: [1300, 1300]}
+    chars: {donkey: [160, 1880, 0.95], joseph: [330, 1870, 0.95], mary: [470, 1870, 0.95]}
+    do: [donkey walk start end, donkey move start end x=520 e=lin, joseph walk start end, joseph move start end x=690 e=lin, mary walk start end, mary move start end x=830 e=lin]
+    fx: [motes start end x=780 y=380 n=8 color=#dfe8ff]
+    sfx: [syn_wind 0 -16]
+  - id: herod
+    scene: palace_night
+    mood: lamp
+    from: 6.75
+    cut: hard
+    cam: {z: [2.0, 2.08], y: [1160, 1150]}
+    chars: {herod: [540, 2080, 1.85]}
+    do: [herod talk 6.95 13.49, herod look 6.75 18.45 x=4 y=1]
+    sfx: [syn_toll 6.85 -12]
+  - id: lie
+    scene: palace_night
+    mood: lamp
+    from: 13.84
+    cut: hard
+    cam: {z: [1.5, 1.62], y: [1250, 1230]}
+    chars: {herod: [540, 2080, 1.85]}
+    do: [herod look 13.84 16.22 x=-6 y=3]
+    sfx: [syn_impact 14.04 -10]
+  - id: dream
+    scene: house_inside
+    mood: night
+    from: 16.22
+    cut: hard
+    cam: {z: [1.0, 1.06], y: [1250, 1230]}
+    chars: {joseph: [540, 1880, 1.1]}
+    do: [joseph look 16.22 18.75 y=8]
+    fx: [motes 16.22 18.75 x=540 y=900 n=8 color=#cfe0ff]
+  - id: angel1
+    scene: angel_sky
+    mood: night
+    from: 18.75
+    cut: hard
+    cam: {z: [2.0, 2.08], y: [1160, 1150]}
+    chars: {angel: [540, 2080, 1.85]}
+    do: [angel talk 19.05 25.32, angel look 18.75 25.32 y=2]
+    fx: [rays 18.75 25.32 x=540 y=700, motes 18.75 25.32 x=540 y=900 n=14 color=#fff3b0]
+    sfx: [syn_sparkle 18.85 -10]
+  - id: angel2
+    scene: house_inside
+    mood: night
+    from: 25.32
+    cut: hard
+    cam: {z: [1.15, 1.2], y: [1300, 1290]}
+    chars: {joseph: [360, 1880, 1.2], angel: [720, 1880, 1.2, -1]}
+    do: [angel talk 25.32 31.59, joseph look 25.32 31.89 x=6 y=-3]
+    fx: [rays 25.32 31.89 x=720 y=900, motes 25.32 31.89 x=720 y=1100 n=10 color=#fff3b0]
+  - id: wake
+    scene: house_inside
+    mood: lamp
+    from: 32.04
+    cut: hard
+    cam: {z: [2.0, 2.08], y: [1160, 1150]}
+    chars: {joseph: [540, 2080, 1.85]}
+    do: [joseph talk 32.29 35.21, joseph look 32.04 35.41 x=-5]
+    sfx: [syn_heartbeat 32.04 -12]
+  - id: mary_tonight
+    scene: house_inside
+    mood: lamp
+    from: 35.46
+    cut: hard
+    cam: {z: [2.0, 2.08], y: [1160, 1150]}
+    chars: {mary: [540, 2080, 1.85, -1]}
+    do: [mary talk 35.61 37.46, mary sad 35.46 37.61]
+  - id: leave_now
+    scene: house_inside
+    mood: lamp
+    from: 37.71
+    cut: hard
+    cam: {z: [1.15, 1.2], y: [1300, 1290]}
+    chars: {joseph: [380, 1880, 1.2], mary: [700, 1880, 1.2, -1]}
+    do: [joseph talk 37.86 39.47, mary sad 37.71 39.77, joseph look 37.71 39.77 x=6]
+  - id: flight
+    scene: desert_moon
+    mood: night
+    from: 39.72
+    cut: hard
+    cam: {z: [1.1, 1.0], y: [1300, 1300]}
+    chars: {donkey: [140, 1880, 0.95], joseph: [310, 1870, 0.95], mary: [450, 1870, 0.95]}
+    do: [donkey walk start end, donkey move start end x=430 e=lin, joseph walk start end, joseph move start end x=600 e=lin, mary walk start end, mary move start end x=740 e=lin]
+    sfx: [syn_whoosh 39.72 -12]
+  - id: mary_road
+    scene: desert_moon
+    mood: night
+    from: 46.04
+    cut: hard
+    cam: {z: [2.0, 2.08], y: [1160, 1150]}
+    chars: {mary: [540, 2080, 1.85, -1]}
+    do: [mary talk 46.24 48.55, mary sad 46.04 48.75, mary look 46.04 48.75 x=-4]
+  - id: joseph_road
+    scene: desert_moon
+    mood: night
+    from: 48.8
+    cut: hard
+    cam: {z: [2.0, 2.08], y: [1160, 1150]}
+    chars: {joseph: [540, 2080, 1.85]}
+    do: [joseph talk 48.95 51.56, joseph look 48.8 51.86 x=-5 y=-2]
+    fx: [motes 48.8 51.86 x=540 y=700 n=8 color=#dfe8ff]
+  - id: rama
+    scene: bethlehem_mourning
+    mood: night
+    from: 51.86
+    cut: hard
+    cam: {z: [1.0, 1.1], y: [1150, 1180]}
+    sfx: [syn_toll 52.06 -14]
+  - id: noaccident
+    scene: egypt_dawn
+    mood: dawn
+    from: 60.82
+    cut: hard
+    cam: {z: [1.2, 1.1], y: [1300, 1300]}
+    chars: {donkey: [180, 1880, 0.9], joseph: [360, 1870, 0.9], mary: [500, 1870, 0.9]}
+    do: [donkey walk start end, donkey move start end x=330 e=lin, joseph walk start end, joseph move start end x=510 e=lin, mary walk start end, mary move start end x=650 e=lin]
+  - id: outofegypt
+    scene: egypt_dawn
+    mood: glory
+    from: 66.06
+    cut: hard
+    cam: {z: [1.0, 1.12], y: [1250, 1200]}
+    chars: {joseph: [400, 1880, 1.05], mary: [660, 1880, 1.05, -1]}
+    do: [joseph look 66.06 69.88 x=-4 y=-6, mary look 66.06 69.88 x=4 y=-6]
+    fx: [rays 66.06 69.88 x=300 y=1060, motes 66.06 69.88 x=540 y=1000 n=16 color=#fff3b0]
+    sfx: [syn_bell 66.66 -10]
+  - id: asleep
+    scene: egypt_room
+    mood: dawn
+    from: 69.98
+    cut: hard
+    cam: {z: [1.15, 1.2], y: [1300, 1290]}
+    chars: {manger: [300, 1900, 0.9], mary: [700, 1880, 1.2, -1]}
+    do: [mary talk 70.28 73.58, mary happy 69.98 73.78, mary look 69.98 73.78 x=-7 y=5]
+    fx: [motes 69.98 73.78 x=300 y=1500 n=8 color=#fff3b0]
+  - id: nothing_is
+    scene: egypt_room
+    mood: dawn
+    from: 73.88
+    cut: hard
+    cam: {z: [2.0, 2.08], y: [1160, 1150]}
+    chars: {joseph: [540, 2080, 1.85]}
+    do: [joseph talk 74.03 75.34, joseph happy 73.88 75.54]
+  - id: home_again
+    scene: egypt_room
+    mood: dawn
+    from: 75.74
+    cut: hard
+    cam: {z: [2.0, 2.08], y: [1160, 1150]}
+    chars: {mary: [540, 2080, 1.85, -1]}
+    do: [mary talk 75.94 78.1, mary sad 75.74 78.5, mary look 75.74 78.5 x=-4 y=-3]
+  - id: again
+    scene: egypt_room
+    mood: night
+    from: 78.5
+    cut: hard
+    cam: {z: [1.0, 1.06], y: [1250, 1230]}
+    chars: {joseph: [540, 1880, 1.1]}
+    do: [joseph look 78.5 82.33 y=8]
+    fx: [motes 78.5 82.33 x=540 y=900 n=10 color=#cfe0ff]
+    sfx: [syn_sparkle 78.8 -11]
+  - id: angel3
+    scene: angel_sky
+    mood: glory
+    from: 82.33
+    cut: hard
+    cam: {z: [2.0, 2.08], y: [1160, 1150]}
+    chars: {angel: [540, 2080, 1.85]}
+    do: [angel talk 82.53 88.6, angel happy 82.33 88.9]
+    fx: [rays 82.33 88.9 x=540 y=700, motes 82.33 88.9 x=540 y=900 n=14 color=#fff3b0]
+  - id: going_home
+    scene: egypt_room
+    mood: dawn
+    from: 89.0
+    cut: hard
+    cam: {z: [2.0, 2.08], y: [1160, 1150]}
+    chars: {joseph: [540, 2080, 1.85]}
+    do: [joseph talk 89.2 90.97, joseph happy 89.0 91.17]
+  - id: finally
+    scene: egypt_room
+    mood: dawn
+    from: 91.27
+    cut: hard
+    cam: {z: [2.0, 2.08], y: [1160, 1150]}
+    chars: {mary: [540, 2080, 1.85, -1]}
+    do: [mary talk 91.42 92.96, mary happy 91.27 93.36]
+    fx: [motes 91.27 93.36 x=540 y=1000 n=10 color=#fff3b0]
+  - id: nazareth
+    scene: valley_gold
+    from: 93.36
+    cut: hard
+    cam: {z: [1.1, 1.0], y: [1300, 1300]}
+    chars: {donkey: [140, 1870, 0.9], joseph: [310, 1860, 0.9], mary: [450, 1860, 0.9]}
+    do: [donkey walk start end, donkey move start end x=420 e=lin, joseph walk start end, joseph move start end x=590 e=lin, mary walk start end, mary move start end x=730 e=lin]
+    fx: [rays 93.36 99.35 x=540 y=900]
+    sfx: [syn_whoosh 93.36 -12]
+  - id: foryou
+    scene: desert_moon
+    mood: night
+    from: 99.55
+    cut: hard
+    cam: {z: [1.0, 1.12], y: [1250, 1330]}
+    chars: {donkey: [250, 1880, 1.0], joseph: [470, 1880, 1.05], mary: [700, 1880, 1.05, -1]}
+    do: [joseph happy start end, mary happy start end, joseph look start end x=6, mary look start end x=-6]
+    fx: [motes start end x=780 y=380 n=12 color=#fff3b0]
+    sfx: [syn_sparkle 100.05 -11]

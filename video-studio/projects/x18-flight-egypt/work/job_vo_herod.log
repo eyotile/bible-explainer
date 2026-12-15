@@ -1,0 +1,2 @@
+vo_herod: task 84a8b0aa4369f95051304f5e92e42383
+{"at": "2026-12-15T20:35:37", "name": "vo_herod", "model": "google/gemini-3-8-flash-tts", "task": "84a8b0aa4369f95051304f5e92e42383", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}

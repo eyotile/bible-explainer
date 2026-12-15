@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Rasalgethi"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "An old king in his sixties. Smooth, polite and charming on the surface, but cold and calculating underneath; a quiet false smile in the voice. Measured, close to the microphone, never shouting.",
+   "text": "Go and search diligently for the young child... that I may come and worship him also."
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Orus"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. This story: a night escape, urgent and hushed at first, tender and grieving for Bethlehem, awed and slow on the prophecy, warm and hopeful at the end.",
+   "text": "The first Christmas didn't end with presents. It ended with a midnight escape.\n\nHe never meant to worship. That night, Joseph had a dream.\n\nHe took the young child and his mother by night, and departed into Egypt.\n\nHerod's fury fell on Bethlehem's little ones. Rachel weeping for her children, and would not be comforted.\n\nThis was no accident. God had said it long before: Out of Egypt have I called my son.\n\nWhen Herod was dead, the angel came again.\n\nThey settled in Nazareth. The King of heaven began life far from home.\n\nFar from home this Christmas? He's been there too."
+  }
+ ]
+}

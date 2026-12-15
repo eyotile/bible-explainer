@@ -1,0 +1,29 @@
+{
+ "id": "flight",
+ "title": "The Night They Ran (The Flight to Egypt)",
+ "series": null,
+ "scenes": [
+  "angel_sky",
+  "bethlehem_mourning",
+  "desert_moon",
+  "egypt_dawn",
+  "egypt_room",
+  "house_inside",
+  "palace_night",
+  "valley_gold"
+ ],
+ "moods": [
+  "dawn",
+  "glory",
+  "golden",
+  "lamp",
+  "night"
+ ],
+ "verse": null,
+ "outcome": "Jesus began life as a refugee; he knows the road far from home",
+ "setting": "Herod's palace, the Bethlehem house at night, the moonlit desert road, a dark Bethlehem, Egypt at dawn, the road to Nazareth",
+ "hook": "The first Christmas didn't end with presents. It ended with a midnight escape.",
+ "asks": 0,
+ "dur": 107.69,
+ "shots": 24
+}

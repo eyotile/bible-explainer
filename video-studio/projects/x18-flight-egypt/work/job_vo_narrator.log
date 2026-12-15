@@ -1,0 +1,2 @@
+vo_narrator: task e8bdcd128126e16d9c7a365a7bb490fa
+{"at": "2026-12-15T19:48:13", "name": "vo_narrator", "model": "google/gemini-3-8-flash-tts", "task": "e8bdcd128126e16d9c7a365a7bb490fa", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}

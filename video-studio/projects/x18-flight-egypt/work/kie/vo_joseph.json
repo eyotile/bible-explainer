@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Iapetus"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A young man in his twenties, quiet resolve. Low, soft voice, natural and emotionally honest, close to the microphone, never theatrical. Lines in order: an urgent whisper waking his wife in the night; firm and calm; reassuring on a dark road; tender and peaceful at dawn; finally joyful, almost laughing with relief.",
+   "text": "Mary, wake up. We have to go. Tonight.\n\nI know. We leave now.\n\nGod knows the road. He'll keep us.\n\nHere, nothing is.\n\nMary. We're going home."
+  }
+ ]
+}

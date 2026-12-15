@@ -1,0 +1,2 @@
+vo_mary: task 6043181ba2e9b8dce1a0fe06187d920a
+{"at": "2026-12-15T19:48:14", "name": "vo_mary", "model": "google/gemini-3-8-flash-tts", "task": "6043181ba2e9b8dce1a0fe06187d920a", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
