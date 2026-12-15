@@ -139,3 +139,7 @@ Each entry gives the mistake or discovery, then the rule. The source is in brack
 - **ElevenLabs reads at normal speed:** use tempo 1.0 (the Gemini 1.08–1.15 rule doesn't apply). [x16]
 - **New props in a scenes file must be wrapped in `<g id="{p}"><g id="{p}-up">…</g></g>`** or they don't render. [x16]
 - **ElevenLabs voices used in batch 3** (stock voices, not the Gemini library): Eric (narrator), Daniel (Gabriel / Herod), Bill (Zacharias), Matilda (Elisabeth), Chris (Joseph), Lily (Mary), River (angel). Reuse the same voice for the same character in later ElevenLabs posts. [x16, x18]
+- **ElevenLabs takes come back at about -22 LUFS:** loudnorm `vo.wav` to -16 first; then `gain_db` lands between -5 and 1 depending on the score. [x20, x18]
+- **`@word` cues written before audio:** check that a global cue word isn't also in another speaker's line ("for", "which", "bring"); use `@word#n` or a speaker-specific word. [x20]
+- **`twinkle` fx needs `target=`.** An ellipsis ("…") doesn't end a caption phrase next to a verse window. Keep characters at x ≥ 430 while Pip is on screen. [x20]
+- **More ElevenLabs voices:** Brian (kids narrator), Will (young wise man), Laura (Pip). [x20]
