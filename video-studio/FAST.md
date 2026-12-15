@@ -2,7 +2,7 @@
 
 Read this, `CLAUDE.md` and `LESSONS.md`. That is enough. Do **not** read old SESSION_LOGs: their lessons are already in LESSONS.md. Open one only when you copy that project's YAML as a template.
 
-## 1. Setup (one command, ~35 s, safe to repeat)
+## 1. Setup (preinstalled by the environment; if `vs doctor` shows a gap, run this, ~35 s, safe to repeat)
 ```bash
 bash tools/setup.sh
 ```

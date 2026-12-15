@@ -33,7 +33,7 @@ This is a standalone project. It is not a Hyperscale project, so do not use Hype
 The root session merges your branch and adds your lessons to `video-studio/LESSONS.md`, so the next sessions start from everything you learned.
 
 ## Setup for a fresh session
-Attach `Eyu-tile/video-studio-claude-plugin` with add_repo if it is not cloned yet, then run one command:
+The cloud environment's setup script already installs everything when a new session starts (plugin clone, `vs setup`, this setup). Check with `vs doctor`; only if something is missing, run:
 ```bash
 bash tools/setup.sh        # plugin, vs, Python packages, HyperFrames, puppet PNG parts; skips what is already there
 ```
