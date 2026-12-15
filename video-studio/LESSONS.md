@@ -126,3 +126,5 @@ Each entry gives the mistake or discovery, then the rule. The source is in brack
 - **Expensive picture elements:** big repeated vector groups (rain was 340 strokes; now a pattern), full-frame blend modes and blur filters. Prefer patterns, PNGs and pre-baked layers for anything that repeats.
 - **`hyperframes check` takes ~2.5 min;** `story.py build` now runs `lint` (~4 s). Use `story.py check` only when a layout looks wrong.
 - **Root harvest is one command:** `bash tools/harvest.sh <project>` (fetch, contact sheet, lessons, merge).
+- **Amharic versions work** (x06-joseph-am, 1:58, QA ALL PASS): the caption logic handles Ethiopic letters and sentence marks, and stories can set `caption_words` to override caption text. Voices used: Schedar (narrator) and Sulafat (Mary) at natural pace. Full lessons will come with that session's log. [x06-am]
+- **Synthesized SFX in `library/sfx/syn_*.wav` were made twice on different branches.** On a clash keep main's copy so finished videos don't change sound; add new effects under new names. [root merge]
