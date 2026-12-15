@@ -1,0 +1,62 @@
+vo_gabriel: task 9e4ec374fb4688ea721454f4fd5ed364
+{"at": "2026-12-15T19:51:57", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "9e4ec374fb4688ea721454f4fd5ed364", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task de61e57ff40a1d5de5f16d6445d83eaf
+{"at": "2026-12-15T19:54:06", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "de61e57ff40a1d5de5f16d6445d83eaf", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task 31b96dd8ef11d2f3d4173f0bff40d2a1
+{"at": "2026-12-15T19:56:19", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "31b96dd8ef11d2f3d4173f0bff40d2a1", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task 5e8894aab0f5926cfbc33a7423ce8cd1
+{"at": "2026-12-15T19:58:28", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "5e8894aab0f5926cfbc33a7423ce8cd1", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task 96f9126dbf6fb8d4308522b1b4dfc753
+{"at": "2026-12-15T20:00:37", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "96f9126dbf6fb8d4308522b1b4dfc753", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task d5cceb13331a48ca347b35bd922f9276
+{"at": "2026-12-15T20:02:50", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "d5cceb13331a48ca347b35bd922f9276", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task 4716380984dbe4053ee00478bf3f6405
+{"at": "2026-12-15T20:05:00", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "4716380984dbe4053ee00478bf3f6405", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task 3a0f7c9fb531accc34ceeda21bcdf29a
+{"at": "2026-12-15T20:07:12", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "3a0f7c9fb531accc34ceeda21bcdf29a", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task 8d9870ed88d3ff1180f5725e3c5b0655
+{"at": "2026-12-15T20:09:25", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "8d9870ed88d3ff1180f5725e3c5b0655", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task 64c3b7226bae5c9bb1bfd5eb24c4ceeb
+{"at": "2026-12-15T20:11:33", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "64c3b7226bae5c9bb1bfd5eb24c4ceeb", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task f710272b728f98a7f7e5dc08e90cbdb4
+{"at": "2026-12-15T20:13:42", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "f710272b728f98a7f7e5dc08e90cbdb4", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task e5dc86fff1b9011ea336972802153344
+{"at": "2026-12-15T20:15:51", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "e5dc86fff1b9011ea336972802153344", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task 9ec27fda93ddf5546253254a5b3ed7c7
+{"at": "2026-12-15T20:18:00", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "9ec27fda93ddf5546253254a5b3ed7c7", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task d12534fe302d12c6c11e067cc580c4e9
+{"at": "2026-12-15T20:20:13", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "d12534fe302d12c6c11e067cc580c4e9", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task 6bddfed430aa59bbeedd60eac8fec698
+{"at": "2026-12-15T20:22:22", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "6bddfed430aa59bbeedd60eac8fec698", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task bca1f0037bc3f56bb90c67cda3ccf8a0
+{"at": "2026-12-15T20:24:34", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "bca1f0037bc3f56bb90c67cda3ccf8a0", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task f1a44ce824a0f951de611b8b81b90583
+{"at": "2026-12-15T20:26:43", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "f1a44ce824a0f951de611b8b81b90583", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task bedc2fe8e8a15a284e5039fd90c5f772
+{"at": "2026-12-15T20:28:52", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "bedc2fe8e8a15a284e5039fd90c5f772", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task 651123b7d0fbde554bf3e68cd0e5704f
+{"at": "2026-12-15T20:31:01", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "651123b7d0fbde554bf3e68cd0e5704f", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task 0d8cefe697fae7e868fb0d770019596c
+{"at": "2026-12-15T20:33:10", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "0d8cefe697fae7e868fb0d770019596c", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task ca6debd7ccc427c2882d31616fa82c7a
+{"at": "2026-12-15T20:35:31", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "ca6debd7ccc427c2882d31616fa82c7a", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task b0acaa77a5ee1082bae6032bd30d8d66
+{"at": "2026-12-15T20:40:40", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "b0acaa77a5ee1082bae6032bd30d8d66", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task 67436254b73e6617b308dd036d801dc5
+{"at": "2026-12-15T20:45:49", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "67436254b73e6617b308dd036d801dc5", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task c5ce175c796bac446ae22df41a710387
+{"at": "2026-12-15T20:51:01", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "c5ce175c796bac446ae22df41a710387", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task a87d89e535142483c57200418dc394e9
+{"at": "2026-12-15T20:56:10", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "a87d89e535142483c57200418dc394e9", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task 2a25e566ee76bcf3d7a16ac9525c1a1b
+{"at": "2026-12-15T21:01:19", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "2a25e566ee76bcf3d7a16ac9525c1a1b", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task 5f47bf19e64fea454ae84b5d470d8be3
+{"at": "2026-12-15T21:06:32", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "5f47bf19e64fea454ae84b5d470d8be3", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task 09d96a5cd909a9e2e4b12e01438c8c3f
+{"at": "2026-12-15T21:11:41", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "09d96a5cd909a9e2e4b12e01438c8c3f", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task 9567711ba799eb284759899ebd0885e4
+{"at": "2026-12-15T21:16:53", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "9567711ba799eb284759899ebd0885e4", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task e4df4e3aaa5834d475c4a5b3497be4e0
+{"at": "2026-12-15T21:22:06", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "e4df4e3aaa5834d475c4a5b3497be4e0", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_gabriel: task 2fc39ef3dded4e2ede9159e419cd1b69
+{"at": "2026-12-15T21:27:15", "name": "vo_gabriel", "model": "google/gemini-3-8-flash-tts", "task": "2fc39ef3dded4e2ede9159e419cd1b69", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}

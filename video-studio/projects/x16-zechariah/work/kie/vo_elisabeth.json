@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sulafat"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "An older woman in her sixties, warm and gentle, a soft mature voice, natural and emotionally honest, close to the microphone, never theatrical. These lines: first quiet grateful tears of joy after years of shame; then calm and firm, gently but certainly correcting her relatives.",
+   "text": "Thus hath the Lord dealt with me in the days wherein he looked on me, to take away my reproach among men.\n\nNot so; but he shall be called John."
+  }
+ ]
+}

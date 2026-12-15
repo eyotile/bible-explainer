@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Alnilam"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A heavenly messenger, ageless. A strong, warm, resonant male voice, calm authority, clear and unhurried, never theatrical. Close to the microphone. These lines: first gentle and glad, bringing good news to a frightened old man; then grave and firm, a solemn sentence of silence.",
+   "text": "Fear not, Zacharias: for thy prayer is heard; and thy wife Elisabeth shall bear thee a son, and thou shalt call his name John.\n\nAnd, behold, thou shalt be dumb, and not able to speak, until the day that these things shall be performed, because thou believest not my words."
+  }
+ ]
+}

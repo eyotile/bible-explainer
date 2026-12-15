@@ -1,0 +1,2 @@
+vo_narrator: task f5f5405d660f4295b94cb4367e7fad54
+{"at": "2026-12-15T21:30:57", "name": "vo_narrator", "model": "elevenlabs/text-to-speech-v4", "task": "f5f5405d660f4295b94cb4367e7fad54", "state": "success", "credits": 6.38, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/f5f5405d660f4295b94cb4367e7fad54.mp3", "file": "assets/gen/vo_narrator.mp3"}

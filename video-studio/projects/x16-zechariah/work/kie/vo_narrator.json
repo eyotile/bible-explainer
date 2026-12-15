@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Orus"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land.; this scene: a hushed mystery hook, gentle sorrow for the childless couple, awe in the temple, stunned quiet when he cannot speak, tender for the pregnancy, tense at the naming, a breathless whisper when his mouth opens, warm and rising for John, personal and gentle at the end.",
+   "text": "An old priest's prayer was finally answered... and he didn't believe it.\n\nZacharias and Elisabeth were righteous before God... but childless, and both well stricken in years.\n\nIn the temple, burning incense, he saw an angel by the altar.\n\nHe walked out to the crowd... and could not speak.\n\nThen Elisabeth conceived.\n\nAt his birth, they wanted to name him Zacharias.\n\nAnd his mouth was opened immediately.\n\nThat son was John the Baptist, who would prepare the way for Jesus.\n\nGod kept His word, even when Zacharias doubted it. So... what have you stopped praying for?"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sulafat"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "An older woman in her sixties, warm and gentle, soft mature voice, natural and emotionally honest.",
+   "text": "Thus hath the Lord dealt with me in the days wherein he looked on me, to take away my reproach among men.\n\nNot so; but he shall be called John."
+  }
+ ]
+}

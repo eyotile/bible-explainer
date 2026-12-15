@@ -1,0 +1,2 @@
+vo_zacharias: task 31c2b183e210d43fa46cc31ebb5a37e4
+{"at": "2026-12-15T21:30:53", "name": "vo_zacharias", "model": "elevenlabs/text-to-speech-v4", "task": "31c2b183e210d43fa46cc31ebb5a37e4", "state": "success", "credits": 1.79, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/31c2b183e210d43fa46cc31ebb5a37e4.mp3", "file": "assets/gen/vo_zacharias.mp3"}
