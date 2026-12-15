@@ -1,0 +1,121 @@
+[
+ {
+  "k": 0,
+  "who": "narrator",
+  "s": 0.4,
+  "e": 4.2,
+  "text": "Baby Jesus had some surprise visitors. Can you guess who came first?"
+ },
+ {
+  "k": 1,
+  "who": "pip",
+  "s": 4.82,
+  "e": 10.28,
+  "text": "Hi, I'm Pip! Who came to see Baby Jesus first? Shepherds\u2026 or wise men?"
+ },
+ {
+  "k": 2,
+  "who": "narrator",
+  "s": 10.96,
+  "e": 15.38,
+  "text": "Out in the fields, shepherds watched their sheep. Then, an angel."
+ },
+ {
+  "k": 3,
+  "who": "angel",
+  "s": 15.9,
+  "e": 27.08,
+  "text": "Fear not, for, behold, I bring you good tidings of great joy\u2026 For unto you is born this day in the city of David a Saviour, which is Christ the Lord."
+ },
+ {
+  "k": 4,
+  "who": "shepherd",
+  "s": 29.8,
+  "e": 33.82,
+  "text": "Let us now go even unto Bethlehem, and see this thing which is come to pass!"
+ },
+ {
+  "k": 5,
+  "who": "narrator",
+  "s": 34.45,
+  "e": 37.13,
+  "text": "So they came with haste and found the baby in a manger."
+ },
+ {
+  "k": 6,
+  "who": "joseph",
+  "s": 37.7,
+  "e": 40.32,
+  "text": "Welcome, friends! Come in, come and see him."
+ },
+ {
+  "k": 7,
+  "who": "mary",
+  "s": 40.9,
+  "e": 44.38,
+  "text": "Shh\u2026 he's sleeping. His name is Jesus."
+ },
+ {
+  "k": 8,
+  "who": "shepherd",
+  "s": 44.96,
+  "e": 46.7,
+  "text": "It's just as the angel told us!"
+ },
+ {
+  "k": 9,
+  "who": "narrator",
+  "s": 47.58,
+  "e": 50.22,
+  "text": "Later, wise men followed a star from the east."
+ },
+ {
+  "k": 10,
+  "who": "wise",
+  "s": 50.79,
+  "e": 56.83,
+  "text": "Where is he that is born King of the Jews? for we have seen his star in the east, and are come to worship him."
+ },
+ {
+  "k": 11,
+  "who": "narrator",
+  "s": 57.51,
+  "e": 62.21,
+  "text": "The star stopped over a house. No manger now. Jesus was a young child."
+ },
+ {
+  "k": 12,
+  "who": "mary",
+  "s": 62.84,
+  "e": 65.44,
+  "text": "Welcome! You came such a long way to see him."
+ },
+ {
+  "k": 13,
+  "who": "pip",
+  "s": 66.07,
+  "e": 70.15,
+  "text": "Quiz time again! Count with me! How many kinds of gifts did they bring?"
+ },
+ {
+  "k": 14,
+  "who": "narrator",
+  "s": 70.83,
+  "e": 72.53,
+  "text": "They fell down and worshipped him."
+ },
+ {
+  "k": 15,
+  "who": "narrator",
+  "s": 73.31,
+  "e": 77.51,
+  "text": "Shepherds and wise men, near and far. Jesus came for everyone."
+ },
+ {
+  "k": 16,
+  "who": "pip",
+  "s": 78.19,
+  "e": 80.53,
+  "text": "Which visitor would you be? Comment your emoji!"
+ }
+]

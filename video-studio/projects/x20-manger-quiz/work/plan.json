@@ -1,0 +1,143 @@
+{
+ "lead": 0.4,
+ "tail": 0.3,
+ "fix": {},
+ "lines": [
+  {
+   "who": "narrator",
+   "w": [
+    0,
+    11
+   ],
+   "pause": 0
+  },
+  {
+   "who": "pip",
+   "w": [
+    0,
+    13
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "narrator",
+   "w": [
+    12,
+    22
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "angel",
+   "w": [
+    0,
+    30
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "shepherd",
+   "w": [
+    0,
+    15
+   ],
+   "pause": 2.6
+  },
+  {
+   "who": "narrator",
+   "w": [
+    23,
+    34
+   ],
+   "pause": 0.45
+  },
+  {
+   "who": "joseph",
+   "w": [
+    0,
+    7
+   ],
+   "pause": 0.45
+  },
+  {
+   "who": "mary",
+   "w": [
+    0,
+    6
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "shepherd",
+   "w": [
+    16,
+    22
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "narrator",
+   "w": [
+    35,
+    43
+   ],
+   "pause": 0.7
+  },
+  {
+   "who": "wise",
+   "w": [
+    0,
+    24
+   ],
+   "pause": 0.45
+  },
+  {
+   "who": "narrator",
+   "w": [
+    44,
+    57
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "mary",
+   "w": [
+    7,
+    16
+   ],
+   "pause": 0.45
+  },
+  {
+   "who": "pip",
+   "w": [
+    14,
+    27
+   ],
+   "pause": 0.45
+  },
+  {
+   "who": "narrator",
+   "w": [
+    58,
+    63
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "narrator",
+   "w": [
+    64,
+    74
+   ],
+   "pause": 0.6
+  },
+  {
+   "who": "pip",
+   "w": [
+    28,
+    35
+   ],
+   "pause": 0.5
+  }
+ ]
+}
