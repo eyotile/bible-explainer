@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Schedar"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "An even, steady documentary male storyteller. Slow and unhurried, warm emotion that builds. Speaks natural, native Ethiopian Amharic with correct pronunciation. Finish every sentence fully and let the last word fall gently; a real pause at every ። ; never rushed. This line: warm, steady, faithful, a journey of devotion",
+   "text": "አገባት። ከጎኗ መቶ አርባ ኪሎ ሜትር ያህል ተጓዘ። በረቱን አገኘ።"
+  }
+ ]
+}

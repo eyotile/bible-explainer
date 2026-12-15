@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Algieba"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "smooth, warm baritone male voice. A slow cinematic storyteller. Warm emotion that builds. Speaks natural, native Ethiopian Amharic with correct pronunciation. Finish every sentence fully and let the last word fall gently; a real pause at every ። ; never rushed.",
+   "text": "ሁሉም ማርያምን ያስታውሳታል። ጥሎ ሊሄድ ስለ ተቃረበው ሰው ግን የሚያወራ የለም ማለት ይቻላል።\n\nእግዚአብሔር ልጁን ለመቆየት ለመረጠ ሰው በአደራ ሰጠ።"
+  }
+ ]
+}

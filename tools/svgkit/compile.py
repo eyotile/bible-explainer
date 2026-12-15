@@ -569,8 +569,8 @@ def compile_story(spec):
                 continue
             cur.append(w)
             gap = W[k + 1]["s"] - w["e"] if k + 1 < len(W) else 9
-            mx = 7 if S.get("caption_style") == "story" else 3
-            end = r"[.?!]$" if S.get("caption_style") == "story" and len(cur) < 4 else r"[.,?!;:]$"
+            mx = S.get("caption_words", 7 if S.get("caption_style") == "story" else 3)   # optional: words per caption phrase
+            end = r"[.?!\u1362\u1367]$" if S.get("caption_style") == "story" and len(cur) < 4 else r"[.,?!;:\u1362-\u1367]$"   # + Ethiopic marks
             if len(cur) >= mx or re.search(end, w["w"]) or gap > .35:
                 caps.append({"t0": cur[0]["s"] - .05, "emph": True, "t1": min(w["e"] + .35, (W[k + 1]["s"] - .02) if k + 1 < len(W) else w["e"] + .5),
                              "w": [{"w": html.escape(x["w"].strip(",.;:")), "s": x["s"], "e": x["e"]} for x in cur]})
@@ -585,7 +585,7 @@ def compile_story(spec):
     ci = 0
     for k, c in enumerate(caps):
         c.pop("emph", None)
-        clean = [re.sub(r"[^a-z']", "", x["w"].lower()) for x in c["w"]]
+        clean = [re.sub(r"[^a-z'\u1200-\u135f\u1380-\u139f]", "", x["w"].lower()) for x in c["w"]]   # Latin + Ethiopic letters
         pick = [i for i, x in enumerate(clean) if x in mine or (style != "story" and x in STRONG) or (style == "story" and x in STRONG - {"you", "no"})]
         if not pick and style != "story" and k % 2 == 0:
             long = max(range(len(clean)), key=lambda i: len(clean[i]))

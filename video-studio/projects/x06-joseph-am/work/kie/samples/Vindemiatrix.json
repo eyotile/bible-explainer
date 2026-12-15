@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Vindemiatrix"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "gentle, polite female voice. A calm, polite, respectful elder telling a sacred story. Gentle and unhurried. Speaks natural, native Ethiopian Amharic with correct pronunciation. Every sentence finished softly; a clear pause at each ። ; never rushed.",
+   "text": "ሁሉም ማርያምን ያስታውሳታል። ጥሎ ሊሄድ ስለ ተቃረበው ሰው ግን የሚያወራ የለም ማለት ይቻላል።\n\nእግዚአብሔር ልጁን ለመቆየት ለመረጠ ሰው በአደራ ሰጠ።"
+  }
+ ]
+}

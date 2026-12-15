@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Iapetus"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A young man in his twenties, quiet resolve. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. Speaks natural, native Ethiopian Amharic with correct Amharic pronunciation; this line: hopeful and happy, smiling, dreaming about the home he is building for her",
+   "text": "ጥቂት ወራት ብቻ ቀርተዋል ማርያም። ከዚያ ቤቱ ይደርሳል።"
+  }
+ ]
+}

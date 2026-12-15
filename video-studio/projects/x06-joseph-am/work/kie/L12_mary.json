@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sulafat"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm young woman, gentle and emotionally honest, soft and close to the microphone. Speaks natural, native Ethiopian Amharic with correct pronunciation. Finish every sentence fully; never rushed. This line: exhausted, tearful joy right after giving birth, soft",
+   "text": "ዮሴፍ... ተወለደ።"
+  }
+ ]
+}
