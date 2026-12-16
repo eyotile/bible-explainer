@@ -1,94 +1,95 @@
 {
- "account": "biblyn_story",
- "note": "Instagram Reels, 03:00 Ethiopia = 19:00 US East the evening before. Approve before scheduling.",
- "posts": [
-  {
-   "day": "2026-12-17",
-   "project": "x16-zechariah",
-   "post_at_utc": "2026-12-18T00:00:00Z",
-   "post_at_ethiopia": "2026-12-18 03:00"
-  },
-  {
-   "day": "2026-12-18",
-   "project": "x17-marys-yes",
-   "post_at_utc": "2026-12-19T00:00:00Z",
-   "post_at_ethiopia": "2026-12-19 03:00"
-  },
-  {
-   "day": "2026-12-19",
-   "project": "x06-joseph",
-   "post_at_utc": "2026-12-20T00:00:00Z",
-   "post_at_ethiopia": "2026-12-20 03:00"
-  },
-  {
-   "day": "2026-12-20",
-   "project": "x20-manger-quiz",
-   "post_at_utc": "2026-12-21T00:00:00Z",
-   "post_at_ethiopia": "2026-12-21 03:00"
-  },
-  {
-   "day": "2026-12-21",
-   "project": "x07-night-shift",
-   "post_at_utc": "2026-12-22T00:00:00Z",
-   "post_at_ethiopia": "2026-12-22 03:00"
-  },
-  {
-   "day": "2026-12-22",
-   "project": "x11-lost-sheep",
-   "post_at_utc": "2026-12-23T00:00:00Z",
-   "post_at_ethiopia": "2026-12-23 03:00"
-  },
-  {
-   "day": "2026-12-23",
-   "project": "x08-gifts",
-   "post_at_utc": "2026-12-24T00:00:00Z",
-   "post_at_ethiopia": "2026-12-24 03:00"
-  },
-  {
-   "day": "2026-12-24",
-   "project": "x05-no-room",
-   "post_at_utc": "2026-12-25T00:00:00Z",
-   "post_at_ethiopia": "2026-12-25 03:00"
-  },
-  {
-   "day": "2026-12-25",
-   "project": "x19-word-flesh",
-   "post_at_utc": "2026-12-26T00:00:00Z",
-   "post_at_ethiopia": "2026-12-26 03:00"
-  },
-  {
-   "day": "2026-12-26",
-   "project": "x12-peter-water",
-   "post_at_utc": "2026-12-27T00:00:00Z",
-   "post_at_ethiopia": "2026-12-27 03:00"
-  },
-  {
-   "day": "2026-12-27",
-   "project": "x09-simeon",
-   "post_at_utc": "2026-12-28T00:00:00Z",
-   "post_at_ethiopia": "2026-12-28 03:00"
-  },
-  {
-   "day": "2026-12-28",
-   "project": "x18-flight-egypt",
-   "post_at_utc": "2026-12-29T00:00:00Z",
-   "post_at_ethiopia": "2026-12-29 03:00"
-  },
-  {
-   "day": "2026-12-29",
-   "project": "x13-ruth-naomi",
-   "post_at_utc": "2026-12-30T00:00:00Z",
-   "post_at_ethiopia": "2026-12-30 03:00"
-  },
-  {
-   "day": "2026-12-31",
-   "project": "x14-daniel-window",
-   "post_at_utc": "2027-01-01T00:00:00Z",
-   "post_at_ethiopia": "2027-01-01 03:00"
-  }
- ],
- "already_posted_manually": [
-  "x10-immanuel",
-  "x15-david-stones"
- ]
+  "account": "biblyn_story",
+  "note": "Instagram Reels, 03:00 Ethiopia = 19:00 US East the evening before. Approve before scheduling.",
+  "posts": [
+    {
+      "day": "2026-12-17",
+      "project": "x16-zechariah",
+      "post_at_utc": "2026-12-16T19:05:00Z",
+      "post_at_ethiopia": "2026-12-18 03:00"
+    },
+    {
+      "day": "2026-12-18",
+      "project": "x17-marys-yes",
+      "post_at_utc": "2026-12-17T00:00:00Z",
+      "post_at_ethiopia": "2026-12-19 03:00"
+    },
+    {
+      "day": "2026-12-19",
+      "project": "x06-joseph",
+      "post_at_utc": "2026-12-17T13:00:00Z",
+      "post_at_ethiopia": "2026-12-20 03:00"
+    },
+    {
+      "day": "2026-12-20",
+      "project": "x20-manger-quiz",
+      "post_at_utc": "2026-12-17T17:00:00Z",
+      "post_at_ethiopia": "2026-12-21 03:00"
+    },
+    {
+      "day": "2026-12-21",
+      "project": "x07-night-shift",
+      "post_at_utc": "2026-12-18T00:00:00Z",
+      "post_at_ethiopia": "2026-12-22 03:00"
+    },
+    {
+      "day": "2026-12-22",
+      "project": "x11-lost-sheep",
+      "post_at_utc": "2026-12-18T13:00:00Z",
+      "post_at_ethiopia": "2026-12-23 03:00"
+    },
+    {
+      "day": "2026-12-23",
+      "project": "x08-gifts",
+      "post_at_utc": "2026-12-18T17:00:00Z",
+      "post_at_ethiopia": "2026-12-24 03:00"
+    },
+    {
+      "day": "2026-12-24",
+      "project": "x05-no-room",
+      "post_at_utc": "2026-12-19T00:00:00Z",
+      "post_at_ethiopia": "2026-12-25 03:00"
+    },
+    {
+      "day": "2026-12-25",
+      "project": "x19-word-flesh",
+      "post_at_utc": "2026-12-19T13:00:00Z",
+      "post_at_ethiopia": "2026-12-26 03:00"
+    },
+    {
+      "day": "2026-12-26",
+      "project": "x12-peter-water",
+      "post_at_utc": "2026-12-19T17:00:00Z",
+      "post_at_ethiopia": "2026-12-27 03:00"
+    },
+    {
+      "day": "2026-12-27",
+      "project": "x09-simeon",
+      "post_at_utc": "2026-12-20T00:00:00Z",
+      "post_at_ethiopia": "2026-12-28 03:00"
+    },
+    {
+      "day": "2026-12-28",
+      "project": "x18-flight-egypt",
+      "post_at_utc": "2026-12-20T13:00:00Z",
+      "post_at_ethiopia": "2026-12-29 03:00"
+    },
+    {
+      "day": "2026-12-29",
+      "project": "x13-ruth-naomi",
+      "post_at_utc": "2026-12-20T17:00:00Z",
+      "post_at_ethiopia": "2026-12-30 03:00"
+    },
+    {
+      "day": "2026-12-31",
+      "project": "x14-daniel-window",
+      "post_at_utc": "2026-12-21T00:00:00Z",
+      "post_at_ethiopia": "2027-01-01 03:00"
+    }
+  ],
+  "already_posted_manually": [
+    "x10-immanuel",
+    "x15-david-stones"
+  ],
+  "cadence": "3 a day: 13:00, 17:00, 00:00 UTC (scheduled tasks in the auto-poster session)"
 }
