@@ -75,3 +75,6 @@ The brief came from the root session (batch 2, brief #1 in `batch2_briefs.md`), 
 - **Thumbnail:** the first try (a 2x crop of the 52.8 s frame) was soft and mostly empty sky. Rebuilt the frame from the full-resolution `shepherd_shoulders` puppet over the blurred scene (`work/thumb_frame.png`), passed it with `--frame`. Title "HE LEFT 99 FOR ONE", tag "Luke 15".
 - **Lesson:** when the best emotional frame has a small figure, compose the thumbnail frame from the puppet's own art.png instead of zooming the video. The result is sharp and the face fills the upper half.
 - Kept the root's YouTube title; replaced its thumbnail (worried shepherd with lantern, 2x crop) with the sharper found-lamb version.
+| 7 | user | "post it to instagram now" | Ran `ig_post.py preview` (cover pointed at main's old thumbnail, so used `IG_REF=claude/x11-lost-sheep`), `whoami` (biblyn_story), then `post --approved`. Posted: https://www.instagram.com/reel/DhBXbO1CMg2/. Told the root to drop x11 from the 23 Dec schedule. |
+
+- **Lesson:** `ig_post.py` reads files from main first; when your branch has a newer cover, set `IG_REF=<your branch>` and check the preview URLs before posting.
