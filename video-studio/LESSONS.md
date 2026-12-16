@@ -149,3 +149,8 @@ Each entry gives the mistake or discovery, then the rule. The source is in brack
 - **Keep each `_post.mp4` under 50 MB:** re-encode at CRF 22 if larger, then re-run QA. [x17]
 - **Taste:** on Mary's story, avoid blunt red stickers like "PREGNANT"; use a soft word ("A CHILD") or none. A verse label (e.g. "LUKE 1:35") should come with its verse card, not over the spoken caption alone. [root review of x17]
 - **Batch 3 speed:** once voices existed, voices-to-ship took 3–6 minutes and each final ship 177–230 s. The kie.ai Gemini outage (19:48 to after 21:27 UTC) cost ~1.5–1.75 h per post. [batch 3]
+
+## Publishing
+- **Shorts and Reels thumbnails are vertical (1080×1920),** with the key image and text in the middle square (some views crop to a square). Never make a horizontal thumbnail for a Short. [root]
+- **A quiz thumbnail must not show the answer** (the first Five Stones draft showed 5 stones). Same rule as the video: ask, don't tell. [root]
+- **Mark kids' quiz Shorts "Not made for kids"** when the call to action is a comment; "Made for kids" turns comments off. [root]
