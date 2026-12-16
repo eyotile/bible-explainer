@@ -9,8 +9,9 @@ saved once as an environment secret). Nothing posts without the user's approval 
   python3 tools/ig_post.py post <project> --approved      post now (only after the user said yes to this post/plan)
   python3 tools/ig_post.py plan [plan.json]               list the approved schedule and what is already posted
 
-Video and cover are read by Instagram from the public GitHub repo (eyotile/bible-explainer, main branch), so the
-post's files must be committed and pushed first. Caption = description + Instagram hashtags from work/social.md.
+Video and cover are read by Instagram from the public GitHub repo (eyotile/bible-explainer: main, else this
+session's branch), so the post's files must be committed and pushed first. Before posting, the tool also checks the
+live account for a post with the same first caption line, so two sessions can never post the same video. Caption = description + Instagram hashtags from work/social.md.
 Each post is logged to video-studio/posting/instagram_log.jsonl (permalink, media id, time); a project already in
 the log is never posted twice unless --again is given.
 """
@@ -20,7 +21,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 PROJ = ROOT / "video-studio/projects"
 LOG = ROOT / "video-studio/posting/instagram_log.jsonl"
 PLAN = ROOT / "video-studio/posting/instagram_plan.json"
-RAW = "https://raw.githubusercontent.com/eyotile/bible-explainer/main/"
+RAW = "https://raw.githubusercontent.com/eyotile/bible-explainer/"
 API = "https://graph.facebook.com/v23.0"
 CFG = ROOT / "video-studio/posting/ig_config.json"   # {"ig_user_id": "...", "username": "..."} (not secret)
 
@@ -75,10 +76,19 @@ def caption(soc):
     return f"{desc}\n\n{tags}"
 
 
+def branch():
+    b = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--abbrev-ref", "HEAD"], capture_output=True, text=True).stdout.strip()
+    return b or "main"
+
+
 def tracked(path):
+    """Instagram reads files from raw.githubusercontent.com, so they must be pushed: main first, else this session's branch."""
     rel = path.relative_to(ROOT).as_posix()
-    ok = subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", f"origin/main:{rel}"], capture_output=True).returncode == 0
-    return rel, ok
+    for ref in ("main", branch()):
+        subprocess.run(["git", "-C", str(ROOT), "fetch", "-q", "origin", ref], capture_output=True)
+        if subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", f"origin/{ref}:{rel}"], capture_output=True).returncode == 0:
+            return f"{ref}/{rel}", True
+    return f"main/{rel}", False
 
 
 def posted():
@@ -98,16 +108,27 @@ def preview(project):
     return out
 
 
+def live_duplicate(ig, cap):
+    """Many sessions post to one account and each keeps its own log, so also check the account itself:
+    a recent post whose caption starts with the same first line is treated as this post."""
+    first = cap.strip().splitlines()[0][:80]
+    media = call("GET", f"{API}/{ig['ig_user_id']}/media?fields=caption,permalink&limit=50").get("data", [])
+    return next((m.get("permalink") for m in media if (m.get("caption") or "").strip().startswith(first)), None)
+
+
 def post(project, again=False):
     if project in posted() and not again:
         sys.exit(f"{project} is already posted: {posted()[project].get('permalink')} (use --again to post it twice)")
     pv = preview(project)
+    ig = ig_user()
+    dup = live_duplicate(ig, pv["caption"])
+    if dup and not again:
+        sys.exit(f"{project} is already on the account: {dup} (use --again to post it twice)")
     if not pv["video_on_github"] or not pv.get("cover_on_github", True):
         sys.exit("video or cover is not on origin/main yet: commit and push first")
     data = {"media_type": "REELS", "video_url": pv["video_url"], "caption": pv["caption"], "share_to_feed": "true"}
     if pv.get("cover_url"):
         data["cover_url"] = pv["cover_url"]
-    ig = ig_user()
     c = call("POST", f"{API}/{ig['ig_user_id']}/media", data)
     cid = c["id"]
     print("container", cid, "uploading...")

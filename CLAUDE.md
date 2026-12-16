@@ -10,6 +10,7 @@ This is a standalone project. It is not a Hyperscale project, so do not use Hype
 
 ## Hard rules
 - **Money:** kie.ai is the only paid service, used for Gemini TTS voices and GPT Image 2 art. Before each call, tell the user the exact cost and get a yes. Log every job.
+- **Posting:** everything goes to ONE Instagram account (biblyn_story) through `tools/ig_post.py`. Never post without the user's yes to that exact post; never ask for or print the token.
 - **Content:** no website, Biblyn mention or links in the video unless the user asks. End on a comment-prompt card. Scripture is KJV, quoted word for word when labelled.
 - **Identity:**
   - Use only the puppet cast and the voice library.
@@ -23,6 +24,7 @@ This is a standalone project. It is not a Hyperscale project, so do not use Hype
 
 ## End of every session (mandatory)
 0. Make the post's **9:16 thumbnail and social description** with `tools/social.py` (FAST.md step 7) and look at the thumbnail. A post is not finished without them.
+0b. **Instagram:** after the user has watched the final video, offer to post it to the one Bible Explainer account (biblyn_story) with `tools/ig_post.py` (FAST.md step 8). Post or schedule only after their explicit yes to that exact post.
 1. Write `video-studio/projects/<project>/work/SESSION_LOG.md` with these four parts:
    - every user message verbatim, each with what you did in response
    - every decision and why

@@ -43,7 +43,20 @@ python3 tools/social.py <project> --t <sec> --focus <x>,<y> --zoom 1.4 --title "
 - Look at `svg/build/<name>_thumb.jpg` (face above the title, no stray caption text), then read `work/social.md` and fix anything that reads oddly.
 - Commit both. The root uploads them to the post's Drive folder with the video.
 
-## 8. Finish
+## 8. Post to Instagram (after the user has watched it and said yes)
+All Bible Explainer posts go to ONE Instagram account, **biblyn_story**, through `tools/ig_post.py` (setup and token:
+`video-studio/posting/INSTAGRAM_SETUP.md`; the token is a Network secret, never ask for it).
+1. Push the post, thumbnail and `work/social.md` to your branch first (Instagram reads them from GitHub).
+2. `python3 tools/ig_post.py preview <project>`: show the user the caption and send them the thumbnail.
+3. Ask one question: **"Post to Instagram now, or schedule it for the next 03:00 Ethiopia time (19:00 US East)?"**
+   Nothing is posted without an explicit yes to this exact post. Approving the video is not approval to post.
+4. Now: `python3 tools/ig_post.py post <project> --approved`. Scheduled: `send_later` a message to this session at the
+   slot that runs that same command. Report the permalink.
+5. If the project is already in `video-studio/posting/instagram_plan.json`, the root session schedules it: don't
+   post it yourself unless the user asks. The tool refuses anything already on the account (log + live check).
+6. Commit `video-studio/posting/instagram_log.jsonl` with your session log.
+
+## 9. Finish
 Write `work/SESSION_LOG.md` (CLAUDE.md format), commit, push `claude/<project>`, message `@parent`.
 
 ## What is faster now and why (Dec 2026)
