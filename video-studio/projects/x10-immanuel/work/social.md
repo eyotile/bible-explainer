@@ -1,14 +1,15 @@
 # Social: x10-immanuel
 
-**YouTube title:** 700 Years Before Christmas, Someone Knew His Name #Shorts
+**YouTube title:** Someone Knew His Name 700 Years Early #Shorts
 
 **Description (Instagram caption and YouTube description):**
 
-700 years before Christmas... someone already knew the baby's name. ✨
-"Behold, a virgin shall conceive, and bear a son, and shall call his name Immanuel." (Isaiah 7:14)
+700 years before Christmas, someone already knew the baby's name. ✨
+"Therefore the Lord himself shall give you a sign; Behold, a virgin shall conceive, and bear a son, and shall call his name Immanuel." (Isaiah 7:14, KJV)
+Kings came and went. Empires rose and fell. And then, in a stable in Bethlehem, it happened exactly as written. Immanuel: God with us. In the stable, in the mess, in your Christmas too.
 Type IMMANUEL if you need to remember God is with you today 🎄
 
-**Instagram hashtags (8):** #Christmas #Immanuel #GodWithUs #Isaiah714 #Matthew123 #Jesus #ChristmasStory #ChristianReels
+**Instagram hashtags (8):** #Christmas #Immanuel #GodWithUs #Isaiah #Nativity #BibleStory #Christian #Bible
 
 **YouTube hashtags (3, add under the description):** #Christmas #Immanuel #GodWithUs
 
