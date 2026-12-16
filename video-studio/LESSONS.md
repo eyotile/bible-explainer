@@ -157,3 +157,7 @@ Each entry gives the mistake or discovery, then the rule. The source is in brack
 - **Every finished post ships with a 9:16 thumbnail (`*_thumb.jpg`) and `work/social.md`,** made by `tools/social.py`. Crop in on one face (`--focus`, `--zoom` 1.25-1.6) so the face sits above the title; the tool blurs the burned-in caption band. Thumbnails with two small figures or a wide shot read poorly at feed size. [root]
 - **The thumbnail face must match the title's emotion:** "The only one who sank" needs Peter worried and sinking, not laughing (the user asked for a remake). Check the expression, not just that a face is visible. [x12, user feedback]
 - **When the face sits low in the frame,** `--zoom` runs past the bottom and leaves a hard edge: shift the frame up yourself and pass it with `--frame`. [x12]
+
+### Scheduled Instagram posts (Dec 16)
+- A scheduled task firing into a session other than the one where the user approved the posts is blocked by that session's permission check, because a scheduled message is not user approval. Point each scheduled post at the session where the user asked for it, and post from there.
+- One-shot schedules: at most 10 created per minute. Wait 60 s, then create the rest.
