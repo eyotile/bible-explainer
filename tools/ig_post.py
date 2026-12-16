@@ -27,7 +27,7 @@ CFG = ROOT / "video-studio/posting/ig_config.json"   # {"ig_user_id": "...", "us
 
 def call(method, url, data=None):
     """curl through the session proxy; the proxy replaces the placeholder token with the saved secret."""
-    cmd = ["curl", "-sS", "-X", method, url, "-H", "Authorization: Bearer PROXY_INJECTED"]
+    cmd = ["curl", "-sS", "-g", "-X", method, url, "-H", "Authorization: Bearer PROXY_INJECTED"]
     for k, v in (data or {}).items():
         cmd += ["--data-urlencode", f"{k}={v}"]
     r = subprocess.run(cmd, capture_output=True, text=True)
