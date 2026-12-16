@@ -22,13 +22,14 @@ This is a standalone project. It is not a Hyperscale project, so do not use Hype
 - **Secrets:** API keys are injected by the environment. Never write them into files.
 
 ## End of every session (mandatory)
+0. Make the post's **9:16 thumbnail and social description** with `tools/social.py` (FAST.md step 7) and look at the thumbnail. A post is not finished without them.
 1. Write `video-studio/projects/<project>/work/SESSION_LOG.md` with these four parts:
    - every user message verbatim, each with what you did in response
    - every decision and why
    - every problem and its fix
    - lessons for the next sessions
 2. Commit it and push it to your branch.
-3. Message the root session (send_message to `@parent`) with the video path, length, QA result, credits spent and the commit id.
+3. Message the root session (send_message to `@parent`) with the video path, the thumbnail path, length, QA result, credits spent and the commit id.
 
 The root session merges your branch and adds your lessons to `video-studio/LESSONS.md`, so the next sessions start from everything you learned.
 

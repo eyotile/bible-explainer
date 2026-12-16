@@ -33,7 +33,17 @@ Read `qa_report.md` (must be ALL PASS) and look at `qa_keyframes.jpg`. Render th
 ## 6. Caption
 Write `work/caption.txt` for the post: the hook line, the key verse quoted exactly with "(Book c:v, KJV)" (check it with `python3 tools/verse.py "<ref>"`), one or two sentences of story, the CTA, then hashtags. No links or brand. Template: `video-studio/projects/x13-ruth-naomi/work/caption.txt`. The root uploads it to Drive with the video.
 
-## 7. Finish
+## 7. Thumbnail and social text (mandatory for every finished post)
+Every post goes to Instagram Reels and YouTube Shorts, so every post ships with a 9:16 thumbnail and one short description for both:
+```bash
+python3 tools/social.py <project> --t <sec> --focus <x>,<y> --zoom 1.4 --title "2-5 word hook" --tag "Book 1:2" [--kids] --yt-title "Hook-style title #Shorts"
+```
+- Pick the frame from `qa_keyframes.jpg`: one clear face, the strongest emotion, no verse card. `--focus` is that face in the video (1080×1920 px).
+- Title: 2-5 words, the hook, never a quiz answer. Kids' quizzes use `--kids`.
+- Look at `svg/build/<name>_thumb.jpg` (face above the title, no stray caption text), then read `work/social.md` and fix anything that reads oddly.
+- Commit both. The root uploads them to the post's Drive folder with the video.
+
+## 8. Finish
 Write `work/SESSION_LOG.md` (CLAUDE.md format), commit, push `claude/<project>`, message `@parent`.
 
 ## What is faster now and why (Dec 2026)

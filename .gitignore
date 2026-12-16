@@ -33,3 +33,6 @@ video-studio/brand/puppets/*/raster/
 video-studio/brand/puppets/.raster_jobs.json
 **/svg/build/.cache/
 **/svg/build/assets/pp/
+
+# thumbnails ship with every post
+!**/svg/build*/*_thumb.jpg
