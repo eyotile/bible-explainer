@@ -15,7 +15,7 @@ live account for a post with the same first caption line, so two sessions can ne
 Each post is logged to video-studio/posting/instagram_log.jsonl (permalink, media id, time); a project already in
 the log is never posted twice unless --again is given.
 """
-import argparse, datetime, json, pathlib, re, subprocess, sys, time
+import os, argparse, datetime, json, pathlib, re, subprocess, sys, time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PROJ = ROOT / "video-studio/projects"
@@ -84,7 +84,9 @@ def branch():
 def tracked(path):
     """Instagram reads files from raw.githubusercontent.com, so they must be pushed: main first, else this session's branch."""
     rel = path.relative_to(ROOT).as_posix()
-    for ref in ("main", branch()):
+    # IG_REF=<branch> looks on that branch first (e.g. when the session's branch has a newer cover than main)
+    refs = ([os.environ["IG_REF"]] if os.environ.get("IG_REF") else []) + ["main", branch()]
+    for ref in refs:
         subprocess.run(["git", "-C", str(ROOT), "fetch", "-q", "origin", ref], capture_output=True)
         if subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", f"origin/{ref}:{rel}"], capture_output=True).returncode == 0:
             return f"{ref}/{rel}", True
