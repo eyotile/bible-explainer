@@ -3,12 +3,6 @@
  "note": "Instagram Reels, 03:00 Ethiopia = 19:00 US East the evening before. Approve before scheduling.",
  "posts": [
   {
-   "day": "2026-12-16",
-   "project": "x10-immanuel",
-   "post_at_utc": "2026-12-17T00:00:00Z",
-   "post_at_ethiopia": "2026-12-17 03:00"
-  },
-  {
    "day": "2026-12-17",
    "project": "x16-zechariah",
    "post_at_utc": "2026-12-18T00:00:00Z",
@@ -94,6 +88,7 @@
   }
  ],
  "already_posted_manually": [
+  "x10-immanuel",
   "x15-david-stones"
  ]
 }
