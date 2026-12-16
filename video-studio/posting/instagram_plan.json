@@ -87,16 +87,13 @@
    "post_at_ethiopia": "2026-12-30 03:00"
   },
   {
-   "day": "2026-12-30",
-   "project": "x15-david-stones",
-   "post_at_utc": "2026-12-31T00:00:00Z",
-   "post_at_ethiopia": "2026-12-31 03:00"
-  },
-  {
    "day": "2026-12-31",
    "project": "x14-daniel-window",
    "post_at_utc": "2027-01-01T00:00:00Z",
    "post_at_ethiopia": "2027-01-01 03:00"
   }
+ ],
+ "already_posted_manually": [
+  "x15-david-stones"
  ]
 }
