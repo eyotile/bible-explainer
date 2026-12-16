@@ -33,12 +33,6 @@
       "post_at_ethiopia": "2026-12-22 03:00"
     },
     {
-      "day": "2026-12-22",
-      "project": "x11-lost-sheep",
-      "post_at_utc": "2026-12-18T13:00:00Z",
-      "post_at_ethiopia": "2026-12-23 03:00"
-    },
-    {
       "day": "2026-12-23",
       "project": "x08-gifts",
       "post_at_utc": "2026-12-18T17:00:00Z",
@@ -89,7 +83,8 @@
   ],
   "already_posted_manually": [
     "x10-immanuel",
-    "x15-david-stones"
+    "x15-david-stones",
+    "x11-lost-sheep"
   ],
   "cadence": "3 a day: 13:00, 17:00, 00:00 UTC (scheduled tasks in the auto-poster session)"
 }
