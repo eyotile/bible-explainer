@@ -17,6 +17,8 @@ The brief came from the root session, not the user: brief #2 of `batch2_briefs.m
 | 3 | `Permission granted for this exact command only, as one whole string: "git add tools/svgkit/props.py library/sfx/syn_splash.wav video-studio/projects/x12-peter-water/assets video-studio/projects/x12-peter-water/svg/peter.yaml video-studio/projects/x12-peter-water/work && git commit -qm \"x12-peter-water: voices, dialogue plan, story file, boat prop, splash sfx\n\n…\" && git push -q origin claude/x12-peter-water 2>&1 \| tail -2; git log --oneline -1". This does not approve any other command, …` | Ran it once (commit a258bcf). |
 | – | Stop hook: untracked files (the build being rendered) | Left the build uncommitted until QA passed (lesson from x09/x10). |
 | – | render finished | QA ALL PASS. Checked `qa_keyframes.jpg` and an 8 s contact sheet. Sent the video and caption. Wrote this log, committed, pushed, messaged @parent. |
+| – | Root message: main has the fast path; merge main, or reply "pulled"/"idle" | Replied "idle" (x12 was finished). |
+| 4 | `generate the tumblaine` | Merged origin/main (fast-forward to de40a8e, which added `tools/social.py` and a first `peter_thumb.jpg` from a laughing, eyes-closed frame that didn't fit "who sank"). Remade the thumbnail from the sinking moment (53.65 s: Peter chest-deep, worried, no caption burned in). The face sat too low for `--zoom 1.4` (the crop ran past the frame and left a hard edge), so I shifted the frame up 300 px (bottom filled with mirrored water) and passed it with `--frame`, `--focus 530,955`. Kept the root's `social.md` (with "#Shorts" in the YouTube title). Sent the thumbnail, committed, pushed. |
 
 ## 2. Decisions and why
 
@@ -76,3 +78,4 @@ The brief came from the root session, not the user: brief #2 of `batch2_briefs.m
 5. **Two held silences** ("Come." and "Lord, save me!") give the story its two turning points without adding words.
 6. **`gain_db` around 11** brings a 17-cue synth score into the 16–18 LU window under constant dialogue.
 7. **The stop hook will keep asking for commits.** Commit sources while the render runs (with the user's OK) and the build only after QA.
+8. **Thumbnail (`tools/social.py`):** pick a frame that tells the title (here: sinking, worried), with no caption burned in (between two lines). If the face sits low, `--zoom` runs past the frame bottom; shift the frame up and pass it with `--frame`. `social.py` rewrites `work/social.md`, so diff it and keep hand edits.
