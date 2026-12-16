@@ -155,3 +155,5 @@ Each entry gives the mistake or discovery, then the rule. The source is in brack
 - **A quiz thumbnail must not show the answer** (the first Five Stones draft showed 5 stones). Same rule as the video: ask, don't tell. [root]
 - **Mark kids' quiz Shorts "Not made for kids"** when the call to action is a comment; "Made for kids" turns comments off. [root]
 - **Every finished post ships with a 9:16 thumbnail (`*_thumb.jpg`) and `work/social.md`,** made by `tools/social.py`. Crop in on one face (`--focus`, `--zoom` 1.25-1.6) so the face sits above the title; the tool blurs the burned-in caption band. Thumbnails with two small figures or a wide shot read poorly at feed size. [root]
+- **The thumbnail face must match the title's emotion:** "The only one who sank" needs Peter worried and sinking, not laughing (the user asked for a remake). Check the expression, not just that a face is visible. [x12, user feedback]
+- **When the face sits low in the frame,** `--zoom` runs past the bottom and leaves a hard edge: shift the frame up yourself and pass it with `--frame`. [x12]
