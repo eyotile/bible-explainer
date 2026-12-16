@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Instagram auto-poster (free, official Instagram API with Instagram Login). Posts a finished Reel with its caption
+"""Instagram auto-poster (free, official Instagram API via Meta's Unified login / system user). Posts a finished Reel with its caption
 and cover. The access token is never in this file or in the repo: the cloud proxy adds it to every request to
-graph.instagram.com (saved once as an environment secret). Nothing posts without the user's approval of the plan.
+graph.facebook.com (a never-expiring system-user token from the Biblyn business portfolio,
+saved once as an environment secret). Nothing posts without the user's approval of the plan.
 
   python3 tools/ig_post.py whoami                         check the connected account (read-only)
   python3 tools/ig_post.py preview <project>              show exactly what would be posted (nothing is sent)
@@ -20,7 +21,8 @@ PROJ = ROOT / "video-studio/projects"
 LOG = ROOT / "video-studio/posting/instagram_log.jsonl"
 PLAN = ROOT / "video-studio/posting/instagram_plan.json"
 RAW = "https://raw.githubusercontent.com/eyotile/bible-explainer/main/"
-API = "https://graph.instagram.com/v23.0"
+API = "https://graph.facebook.com/v23.0"
+CFG = ROOT / "video-studio/posting/ig_config.json"   # {"ig_user_id": "...", "username": "..."} (not secret)
 
 
 def call(method, url, data=None):
@@ -37,6 +39,20 @@ def call(method, url, data=None):
         e = j["error"]
         sys.exit(f"instagram error {e.get('code')}/{e.get('error_subcode')}: {e.get('message')}")
     return j
+
+
+def ig_user():
+    """The Instagram account id: saved in ig_config.json after the first successful lookup."""
+    if CFG.exists():
+        return json.loads(CFG.read_text())
+    pages = call("GET", f"{API}/me/accounts?fields=name,instagram_business_account{{id,username}}").get("data", [])
+    hits = [p["instagram_business_account"] for p in pages if p.get("instagram_business_account")]
+    if not hits:
+        sys.exit("no Instagram account reachable with this token: assign the Biblyn Page and biblyn_story to the system user "
+                 "(pages_show_list + instagram_basic), or write video-studio/posting/ig_config.json with its ig_user_id")
+    ig = {"ig_user_id": hits[0]["id"], "username": hits[0].get("username", "")}
+    CFG.parent.mkdir(parents=True, exist_ok=True); CFG.write_text(json.dumps(ig, indent=1))
+    return ig
 
 
 def files(project):
@@ -91,8 +107,8 @@ def post(project, again=False):
     data = {"media_type": "REELS", "video_url": pv["video_url"], "caption": pv["caption"], "share_to_feed": "true"}
     if pv.get("cover_url"):
         data["cover_url"] = pv["cover_url"]
-    me = call("GET", f"{API}/me?fields=user_id,username")
-    c = call("POST", f"{API}/{me['user_id']}/media", data)
+    ig = ig_user()
+    c = call("POST", f"{API}/{ig['ig_user_id']}/media", data)
     cid = c["id"]
     print("container", cid, "uploading...")
     for i in range(60):   # Instagram fetches and processes the video (usually 30 s to 3 min)
@@ -104,12 +120,12 @@ def post(project, again=False):
         time.sleep(10)
     else:
         sys.exit(f"timed out waiting for container {cid}; check later with: curl {API}/{cid}?fields=status_code")
-    pub = call("POST", f"{API}/{me['user_id']}/media_publish", {"creation_id": cid})
+    pub = call("POST", f"{API}/{ig['ig_user_id']}/media_publish", {"creation_id": cid})
     mid = pub["id"]
     link = call("GET", f"{API}/{mid}?fields=permalink").get("permalink", "")
     LOG.parent.mkdir(parents=True, exist_ok=True)
     with LOG.open("a") as f:
-        f.write(json.dumps({"project": project, "media_id": mid, "permalink": link, "account": me.get("username"),
+        f.write(json.dumps({"project": project, "media_id": mid, "permalink": link, "account": ig.get("username"),
                             "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}) + "\n")
     print("posted:", link)
 
@@ -120,7 +136,8 @@ def main():
     a.add_argument("--approved", action="store_true"); a.add_argument("--again", action="store_true")
     x = a.parse_args()
     if x.cmd == "whoami":
-        print(json.dumps(call("GET", f"{API}/me?fields=user_id,username,account_type"), indent=1))
+        ig = ig_user()
+        print(json.dumps(call("GET", f"{API}/{ig['ig_user_id']}?fields=id,username,name,followers_count,media_count"), indent=1))
     elif x.cmd == "preview":
         print(json.dumps(preview(x.arg), indent=1, ensure_ascii=False))
     elif x.cmd == "post":
