@@ -1,6 +1,6 @@
 # Social: x11-lost-sheep
 
-**YouTube title:** He left 99 sheep for just one 🐑 #Shorts
+**YouTube title:** Ninety-Nine Were Safe. He Left Them All for One #Shorts
 
 **Description (Instagram caption and YouTube description):**
 

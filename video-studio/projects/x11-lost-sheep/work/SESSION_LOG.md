@@ -70,7 +70,8 @@ The brief came from the root session (batch 2, brief #1 in `batch2_briefs.md`), 
 | # | From | Message (verbatim) | What I did |
 |---|---|---|---|
 | 5 | root | (update: fast path on main, Instagram posting via tools/ig_post.py; x11 already in the root's posting plan) | Replied "idle"; nothing posted. |
-| 6 | user | "lets check if we have created the tumbnail and the description text" | Neither existed (only `caption.txt`). Merged `origin/main` to get `tools/social.py`, made `svg/build/lostsheep_thumb.jpg` and `work/social.md`, added an 8th Instagram hashtag. No credits. |
+| 6 | user | "lets check if we have created the tumbnail and the description text" | My first check (before merging main) found neither; the root had already made both on main (de40a8e). Merged `origin/main` to get `tools/social.py`, made `svg/build/lostsheep_thumb.jpg` and `work/social.md`, added an 8th Instagram hashtag. No credits. |
 
 - **Thumbnail:** the first try (a 2x crop of the 52.8 s frame) was soft and mostly empty sky. Rebuilt the frame from the full-resolution `shepherd_shoulders` puppet over the blurred scene (`work/thumb_frame.png`), passed it with `--frame`. Title "HE LEFT 99 FOR ONE", tag "Luke 15".
 - **Lesson:** when the best emotional frame has a small figure, compose the thumbnail frame from the puppet's own art.png instead of zooming the video. The result is sharp and the face fills the upper half.
+- Kept the root's YouTube title; replaced its thumbnail (worried shepherd with lantern, 2x crop) with the sharper found-lamb version.
