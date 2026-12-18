@@ -1,0 +1,21 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Charon"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his early thirties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. This line: just woken in a boat in a violent storm, he stands and speaks to the wind and the sea with quiet, total authority. Firm, calm, unhurried, a little louder than normal so it carries over the wind, never shouting.",
+   "text": "Peace, be still."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his early thirties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. This line: the storm is gone; short, soft and gentle, almost a smile, speaking to frightened friends. Not a rebuke.",
+   "text": "Why are ye so fearful? how is it that ye have no faith?"
+  }
+ ]
+}

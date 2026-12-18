@@ -1,0 +1,21 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Iapetus"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his thirties, a rugged fisherman. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. This line: shouting over a roaring storm, panicked and desperate, waking his master, the boat filling with water. Loud, raw, urgent, almost breaking.",
+   "text": "Master, carest thou not that we perish?"
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his thirties, a rugged fisherman. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. This line: a hushed, trembling whisper of awe to his friends after the storm suddenly stopped, barely breathing, amazed and a little afraid.",
+   "text": "What manner of man is this, that even the wind and the sea obey him?"
+  }
+ ]
+}
