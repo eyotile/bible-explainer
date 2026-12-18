@@ -171,4 +171,14 @@ Full study and numbered rules E1–E27: `video-studio/research/instagram_inspira
 - Picture: shot 1 is a pushing-in close-up, no establishing wide. Cut every 1.5–2.5 s in the first 6 s, and hold one shot 4 s or more on the turn.
 - Sound: the music drops to silence on the turn line. One SFX each on the hook, the turn and the payoff.
 - CTA: these accounts grow on shares, not comments. A/B test a "Send this to someone who…" card against our comment card, 4 posts each. The post caption opens with the hook as a question.
+- **Update Dec 18 (@christthroughai deep study, 10 reels with transcripts):** see `video-studio/research/account_christthroughai.md`. Where it disagrees with the earlier sample study, trust it until the other two accounts are studied:
+  - A defiant hook to God or Jesus averaged 8.4× the plays of a lament hook. For Biblyn, use a KJV complaint, e.g. Martha, the storm, Gideon.
+  - Dialogue only, no narrator.
+  - A 0.6–1.2 s gap between lines.
+  - A wordless action stretch of about 4–10 s.
+  - Runtime 25–45 s, about 32 s.
+  - Open on a wide or two-shot showing the conflict.
+  - Music runs throughout, dipping under the voice rather than going silent.
+  - Whole-line captions.
+  - End on a verse card.
 - Status: these rules are inferred from standard analysis (no transcripts). Treat them as tests and log the results per post.
