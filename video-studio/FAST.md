@@ -1,6 +1,6 @@
 # Fast path: one post, start to finish
 
-> **Before writing any script:** follow the engagement playbook in `video-studio/research/instagram_inspiration.md` §(e) (summary in LESSONS.md, "Engagement playbook"). Target 35–50 s, a voice hook within 0.3 s, and the turn at 50–65% of the runtime.
+> **Before writing any script:** read playbook v2 at the top of `video-studio/research/instagram_inspiration.md`. Pick a format (defiant dialogue about 32 s, KJV confession, or wordless moment), put a voice hook at 0.0 s, and use a dipping music bed at −14 LUFS.
 
 Read this, `CLAUDE.md` and `LESSONS.md`. That is enough. Do **not** read old SESSION_LOGs: their lessons are already in LESSONS.md. Open one only when you copy that project's YAML as a template.
 

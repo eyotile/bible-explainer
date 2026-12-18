@@ -162,23 +162,13 @@ Each entry gives the mistake or discovery, then the rule. The source is in brack
 - A scheduled task firing into a session other than the one where the user approved the posts is blocked by that session's permission check, because a scheduled message is not user approval. Point each scheduled post at the session where the user asked for it, and post from there.
 - One-shot schedules: at most 10 created per minute. Wait 60 s, then create the rest.
 
-## Engagement playbook (Dec 18, from 3 top faith-animation accounts)
-Full study and numbered rules E1–E27: `video-studio/research/instagram_inspiration.md` (read section (e) before writing a script). Techniques only: never copy their characters, art, names or lines, and especially nothing from @christthroughai's character designs.
-- Hook: the first sound is a voice by 0.3 s. Open on a crisis plus an open question, in 9 words or fewer. Name the viewer's feeling in the first 3 s. Bible characters speak only KJV; if no KJV line fits, the narrator says the hook.
-- Length: 35–50 s, 120 spoken words or fewer, at most 3 KJV lines, other lines 12 words or fewer. (Our old videos ran 85–90 s, at 3.1 words a second.)
-- Arc: hook, then pressure, then a turn at 50–65% of the runtime, then a held payoff, then an echo plus the CTA. Start the story late.
-- Voice: narrator 25% of the time or less, at 2.6–2.9 words a second. Jesus at 2.2–2.5. Write silences into the script.
-- Picture: shot 1 is a pushing-in close-up, no establishing wide. Cut every 1.5–2.5 s in the first 6 s, and hold one shot 4 s or more on the turn.
-- Sound: the music drops to silence on the turn line. One SFX each on the hook, the turn and the payoff.
-- CTA: these accounts grow on shares, not comments. A/B test a "Send this to someone who…" card against our comment card, 4 posts each. The post caption opens with the hook as a question.
-- **Update Dec 18 (@christthroughai deep study, 10 reels with transcripts):** see `video-studio/research/account_christthroughai.md`. Where it disagrees with the earlier sample study, trust it until the other two accounts are studied:
-  - A defiant hook to God or Jesus averaged 8.4× the plays of a lament hook. For Biblyn, use a KJV complaint, e.g. Martha, the storm, Gideon.
-  - Dialogue only, no narrator.
-  - A 0.6–1.2 s gap between lines.
-  - A wordless action stretch of about 4–10 s.
-  - Runtime 25–45 s, about 32 s.
-  - Open on a wide or two-shot showing the conflict.
-  - Music runs throughout, dipping under the voice rather than going silent.
-  - Whole-line captions.
-  - End on a verse card.
-- Status: these rules are inferred from standard analysis (no transcripts). Treat them as tests and log the results per post.
+## Engagement playbook v2 (Dec 18): deep study of 3 accounts, 32 reels
+**Before any script, read the top section of `video-studio/research/instagram_inspiration.md`** (playbook v2). The account files under `video-studio/research/` hold the evidence. Use techniques only: never their characters, art or lines. KJV only in Bible characters' mouths.
+- **Choose one format.** (1) Defiant dialogue, 28–40 s, the default. (2) KJV confession monologue, 25–35 s. (3) Wordless music moment, 12–18 s.
+- **Hook.** A voice at 0.0 s, aimed at God or Jesus, defiant or charged, in KJV (Luke 10:40, Mark 4:38, Judg 6:13). Spoken does 18× better than text-only; defiant does 8× better than a lament.
+- **Spine.** Hook, then a short KJV question from Jesus, then one pushback, then a 4–10 s wordless action stretch, then the shortest-line payoff, an embrace, and a 4 s verse card.
+- **Picture.** One physical metaphor. Lit, painted scenes. Jesus drawn with a glow layer. Close-ups of hands and objects every 1–2 shots.
+- **Timing.** A 0.6–1.2 s gap after each line, and no narrator.
+- **Sound.** −14 LUFS. The music bed dips under the voice and never goes silent; the voice sits about 11 LU over it.
+- **Captions.** Whole lines in white bold at about 70% of the frame height. Jesus and verse lines in gold.
+- **Post.** Never re-upload a cut. Comment prompts don't work, so test a specific share line or no CTA.

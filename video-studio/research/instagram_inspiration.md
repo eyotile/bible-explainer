@@ -1,3 +1,58 @@
+# Biblyn engagement playbook v2 (Dec 18): read this first
+
+Based on deep studies of 3 accounts, 32 reels with transcripts, cut timing and loudness:
+- `account_christthroughai.md` (rules C1–C15, median 226K plays)
+- `account_anchornsoul.md` (A1–A17, median 48K)
+- `account_askjesus.md` (Q1–Q14, median 10.5K)
+
+Where they conflict, christthroughai wins, because it reaches 5–20× more people. The older sample-based rules E1–E27 further down are superseded where they differ. Use techniques only, never their characters, art, names or lines. KJV only in Bible characters' mouths.
+
+## Pick ONE format per video
+| Format | When | Runtime | Shots/min | Source |
+|---|---|---|---|---|
+| **1. Defiant dialogue** (default) | A Bible character pushes back at God or Jesus in KJV; Jesus answers | 28–40 s (aim 32) | 20–25 | C |
+| **2. Confession monologue** | First-person KJV confession (Ps 51, Luke 15:18–21, Peter); no answer, ends on the ache or a verse | 25–35 s | 10–18 | A |
+| **3. Wordless moment** | Music only; one look, one tear (Luke 22:61–62, the woman at His feet) | 12–18 s | about 12 | A |
+
+## Hook (all formats)
+1. A voice at 0.0 s, spoken, not just shown as text (18× better). The one exception is format 3.
+2. The first line is aimed at God or Jesus by name and is **defiant or charged**, not a soft lament (8.4× better).
+   Good KJV openers: "Lord, dost thou not care…" (Luke 10:40); "Master, carest thou not that we perish?" (Mark 4:38); "Oh my Lord, if the LORD be with us, why then is all this befallen us?" (Judg 6:13); "Depart from me; for I am a sinful man, O Lord" (Luke 5:8).
+3. A specific, emotionally loaded topic beats a generic one (58×). Relationships, shame, fear and doubt travel.
+
+## Spine (format 1)
+- **Hook:** the defiant line.
+- **Jesus answers with a short question:** a KJV question, e.g. "Why are ye fearful?", "What seek ye?", "Lovest thou me?"
+- **One pushback** from the character.
+- **A 4–10 s wordless action stretch** that carries the metaphor: the journey, the door, the storm stilled.
+- **Shortest-line payoff:** the person visibly changes (light warms, mud gone).
+- **Embrace or hand.**
+- **Verse card** for about 4 s after the last word.
+
+## Picture
+- Use **one physical metaphor** (an object or place) per video.
+- Use **lit, painted scenes** (lamp light, golden hour); flat or paper backgrounds underperform. **Draw Jesus as a different material**: a warm-white glow layer against warm-toned humans.
+- Open on a wide or two-shot showing the conflict (format 1), or hold the first shot 3–8 s (formats 2 and 3). In format 1 the first cut comes at about 1.8 s.
+- Put close-ups of hands or objects every 1–2 shots. Use over-the-shoulder shots for dialogue.
+
+## Voice and timing
+- Each line is spoken at a natural pace (3.5–5 words a second inside the line), with a **0.6–1.2 s gap** after each line.
+- No narrator in formats 1 and 2. Jesus has a low male voice (about 90–110 Hz), warm and unhurried.
+
+## Sound
+- Master at **−14 LUFS**. The music bed is continuous and **dips** 5–10 dB under the voice, never going to silence; keep the voice about 11 LU over the music.
+- Put an SFX on the hook, the turn and the payoff.
+
+## Captions
+- Show whole lines, white bold, with a shadow, at about 70% of the frame height.
+- Jesus's lines and the verse can be tinted gold, from askjesus' speaker colours.
+- Show a small verse-reference label at the top while Scripture is quoted.
+
+## Post
+- **Never re-upload** the same cut; it got 6% of the original's reach.
+- **Comment prompts don't work** (≤ 0.06% comments). Test a specific share line at the end of the caption, e.g. "Send this to someone who is tired of waiting." Or use no CTA at all, like christthroughai.
+- Caption: the hook as a question, then 4 hashtags. A hidden recurring easter egg of our own design (e.g. a small dove in the set) is optional.
+
 # Instagram inspiration: what makes three faith-animation accounts work, and what Biblyn should do about it
 
 Researched 2026-12-18 for the request "learn the visuals, narration, story building, voicing and animation style from these reels".
