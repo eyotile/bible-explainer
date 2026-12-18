@@ -210,7 +210,7 @@ function render(t) {
   if (cap) { const ph = STORY.caps.find(c => t >= c.t0 && t < c.t1);
     if (!ph) cap.style.opacity = 0;
     else { const story = cap.classList.contains('story'), age = t - ph.t0;
-      cap.style.opacity = story ? Math.min(1, age / .22) : 1;
+      cap.style.opacity = story ? Math.min(1, age / .22) : 1; cap.classList.toggle('gold', !!ph.g);
       cap.style.transform = story ? `translateY(${(14 * Math.max(0, 1 - age / .22)).toFixed(1)}px)` : '';
       if (cap.dataset.k !== String(ph.t0)) { cap.dataset.k = String(ph.t0);
         cap.innerHTML = ph.w.map((w, i) => `<span id="cw${i}"${w.c >= 0 ? ` class="em c${w.c}"` : ''}>${w.w}</span>`).join(' '); }

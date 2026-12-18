@@ -241,7 +241,7 @@ svg{position:absolute;inset:0}
 .share .g b{display:block;width:96px;height:96px;margin:0 auto 4px;border-radius:50%;border:6px solid #4a2c1a;color:#fff;font:900 50px/84px 'Nunito',sans-serif}
 .sendbox{white-space:normal;width:820px;text-align:center;background:#fffaf0;border:8px solid #4a2c1a;border-radius:30px;padding:18px 26px 22px;
   box-shadow:0 12px 0 rgba(74,44,26,.9)}.sendbox .a{font:900 70px/1 'Nunito',sans-serif;color:#ef4b3c}.sendbox .b{margin-top:8px;font:900 40px/1.15 'Nunito',sans-serif;color:#4a2c1a}
-#caption.story{top:1340px;font:800 56px/1.22 'Montserrat',sans-serif;letter-spacing:0;text-transform:none;-webkit-text-stroke:7px rgba(20,12,24,.92);text-shadow:0 2px 3px rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.55)}#caption.story .hot,#caption.story .said,#caption.story .tbd{color:#fff}#caption.story .tbd{opacity:.6}#caption.story .em.hot,#caption.story .em.said{color:#ffcf7a}#caption.story span{margin:0 .02em}
+#caption.story{top:1340px;font:800 56px/1.22 'Montserrat',sans-serif;letter-spacing:0;text-transform:none;-webkit-text-stroke:7px rgba(20,12,24,.92);text-shadow:0 2px 3px rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.55)}#caption.story .hot,#caption.story .said,#caption.story .tbd{color:#fff}#caption.story .tbd{opacity:.6}#caption.story .em.hot,#caption.story .em.said{color:#ffcf7a}#caption.story span{margin:0 .02em}#caption.story.gold .hot,#caption.story.gold .said,#caption.story.gold .tbd{color:#ffcf5a}
 .outro{white-space:normal;width:860px;text-align:center;background:rgba(20,12,8,.62);border-radius:44px;padding:54px 30px 58px}.outro .logo{font:900 120px/1 'Nunito',sans-serif;color:#fff;letter-spacing:.01em;text-shadow:0 6px 24px rgba(0,0,0,.45)}.outro .logo b{color:#ffd23f}.outro .line{margin-top:26px;font:800 48px/1.2 'Nunito',sans-serif;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}.outro.comment .ic{margin-bottom:18px}.outro.comment .q{font:800 54px/1.25 'Montserrat',sans-serif;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}.outro.comment .hint{margin-top:30px;display:inline-block;border:4px solid #ffd23f;color:#ffd23f;border-radius:999px;padding:10px 30px;font:800 32px/1 'Montserrat',sans-serif;letter-spacing:.12em}
 .outro .cta{display:inline-block;margin-top:34px;background:#ffd23f;color:#2a1a10;border-radius:999px;padding:18px 40px;font:900 44px/1.1 'Nunito',sans-serif}
 #caption .tbd{opacity:.0}
@@ -572,7 +572,7 @@ def compile_story(spec):
             mx = S.get("caption_words", 7 if S.get("caption_style") == "story" else 3)   # optional: words per caption phrase
             end = r"[.?!\u1362\u1367]$" if S.get("caption_style") == "story" and len(cur) < 4 else r"[.,?!;:\u1362-\u1367]$"   # + Ethiopic marks
             if len(cur) >= mx or re.search(end, w["w"]) or gap > .35:
-                caps.append({"t0": cur[0]["s"] - .05, "emph": True, "t1": min(w["e"] + .35, (W[k + 1]["s"] - .02) if k + 1 < len(W) else w["e"] + .5),
+                caps.append({"t0": cur[0]["s"] - .05, "emph": True, **({"g": 1} if cur[0].get("who") in S.get("gold_speakers", []) else {}), "t1": min(w["e"] + .35, (W[k + 1]["s"] - .02) if k + 1 < len(W) else w["e"] + .5),
                              "w": [{"w": html.escape(x["w"].strip(",.;:")), "s": x["s"], "e": x["e"]} for x in cur]})
                 cur = []
 
