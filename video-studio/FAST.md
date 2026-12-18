@@ -1,5 +1,7 @@
 # Fast path: one post, start to finish
 
+> **Before writing any script:** follow the engagement playbook in `video-studio/research/instagram_inspiration.md` §(e) (summary in LESSONS.md, "Engagement playbook"). Target 35–50 s, a voice hook within 0.3 s, and the turn at 50–65% of the runtime.
+
 Read this, `CLAUDE.md` and `LESSONS.md`. That is enough. Do **not** read old SESSION_LOGs: their lessons are already in LESSONS.md. Open one only when you copy that project's YAML as a template.
 
 ## 1. Setup (preinstalled by the environment; if `vs doctor` shows a gap, run this, ~35 s, safe to repeat)

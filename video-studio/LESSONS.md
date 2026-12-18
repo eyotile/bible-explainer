@@ -161,3 +161,14 @@ Each entry gives the mistake or discovery, then the rule. The source is in brack
 ### Scheduled Instagram posts (Dec 16)
 - A scheduled task firing into a session other than the one where the user approved the posts is blocked by that session's permission check, because a scheduled message is not user approval. Point each scheduled post at the session where the user asked for it, and post from there.
 - One-shot schedules: at most 10 created per minute. Wait 60 s, then create the rest.
+
+## Engagement playbook (Dec 18, from 3 top faith-animation accounts)
+Full study and numbered rules E1–E27: `video-studio/research/instagram_inspiration.md` (read section (e) before writing a script). Techniques only: never copy their characters, art, names or lines, and especially nothing from @christthroughai's character designs.
+- Hook: the first sound is a voice by 0.3 s. Open on a crisis plus an open question, in 9 words or fewer. Name the viewer's feeling in the first 3 s. Bible characters speak only KJV; if no KJV line fits, the narrator says the hook.
+- Length: 35–50 s, 120 spoken words or fewer, at most 3 KJV lines, other lines 12 words or fewer. (Our old videos ran 85–90 s, at 3.1 words a second.)
+- Arc: hook, then pressure, then a turn at 50–65% of the runtime, then a held payoff, then an echo plus the CTA. Start the story late.
+- Voice: narrator 25% of the time or less, at 2.6–2.9 words a second. Jesus at 2.2–2.5. Write silences into the script.
+- Picture: shot 1 is a pushing-in close-up, no establishing wide. Cut every 1.5–2.5 s in the first 6 s, and hold one shot 4 s or more on the turn.
+- Sound: the music drops to silence on the turn line. One SFX each on the hook, the turn and the payoff.
+- CTA: these accounts grow on shares, not comments. A/B test a "Send this to someone who…" card against our comment card, 4 posts each. The post caption opens with the hook as a question.
+- Status: these rules are inferred from standard analysis (no transcripts). Treat them as tests and log the results per post.
