@@ -232,8 +232,27 @@ def counter_day(p):
     return [("far", .4, far), ("near", 1.0, near)]
 
 
+_ICONS = {
+    "bread": '<svg viewBox="-100 -100 200 200"><ellipse cx="0" cy="30" rx="86" ry="40" fill="#d8904e" stroke="#1a1020" stroke-width="9"/>'
+             '<ellipse cx="0" cy="8" rx="70" ry="34" fill="#f0b46a" stroke="#1a1020" stroke-width="9"/>'
+             '<path d="M-36,0 q10,-14 20,0 M-6,-4 q10,-14 20,0 M24,0 q10,-14 20,0" stroke="#a8602e" stroke-width="7" fill="none" stroke-linecap="round"/></svg>',
+    "water": '<svg viewBox="-100 -100 200 200"><path d="M-50,80 Q-80,20 -46,-30 L-30,-60 L30,-60 L46,-30 Q80,20 50,80 Z" fill="#e0784a" stroke="#1a1020" stroke-width="9" stroke-linejoin="round"/>'
+             '<rect x="-36" y="-74" width="72" height="18" rx="6" fill="#c8643a" stroke="#1a1020" stroke-width="7"/>'
+             '<path d="M0,-96 q-16,22 0,30 q16,-8 0,-30 Z" fill="#5ab8ff" stroke="#1a1020" stroke-width="6"/>'
+             '<path d="M-40,10 Q0,30 40,10" stroke="#5ab8ff" stroke-width="12" fill="none" stroke-linecap="round"/></svg>',
+    "dishes": '<svg viewBox="-100 -100 200 200">' + "".join(
+              f'<ellipse cx="{dx}" cy="{60 - i * 26}" rx="{78 - i * 6}" ry="18" fill="{c}" stroke="#1a1020" stroke-width="8"/>'
+              for i, (dx, c) in enumerate(((0, "#f3dcb0"), (8, "#e8c890"), (-6, "#f3dcb0"), (10, "#e8c890"), (-4, "#f3dcb0"), (6, "#e8c890")))) + '</svg>',
+    "heart": '<svg viewBox="-100 -100 200 200"><path d="M0,78 C-90,20 -96,-40 -54,-64 C-26,-80 -6,-60 0,-40 C6,-60 26,-80 54,-64 C96,-40 90,20 0,78 Z" '
+             'fill="#ff5a6e" stroke="#1a1020" stroke-width="10" stroke-linejoin="round"/>'
+             '<path d="M-52,-40 Q-60,-14 -40,8" stroke="#ffc0c8" stroke-width="12" fill="none" stroke-linecap="round"/></svg>',
+}
+
+
 def register():
-    import props, scenes
+    import props, scenes, explainer
+    for k, v in _ICONS.items():
+        explainer.ICONS.setdefault(k, v)
     scenes.SCENES.setdefault("kitchen", kitchen)
     scenes.SCENES.setdefault("kitchen_warm", lambda p: kitchen(p, True))
     scenes.SCENES.setdefault("counter", counter)
