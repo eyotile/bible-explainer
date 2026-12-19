@@ -1,0 +1,169 @@
+{
+ "lead": 0.4,
+ "tail": 0.3,
+ "fix": {
+  "gaveest": "gavest"
+ },
+ "lines": [
+  {
+   "who": "narrator",
+   "w": [
+    0,
+    12
+   ],
+   "pause": 0
+  },
+  {
+   "who": "narrator",
+   "w": [
+    13,
+    20
+   ],
+   "pause": 0.7
+  },
+  {
+   "who": "narrator",
+   "w": [
+    21,
+    30
+   ],
+   "pause": 0.6
+  },
+  {
+   "who": "narrator",
+   "w": [
+    31,
+    36
+   ],
+   "pause": 0.6
+  },
+  {
+   "who": "narrator",
+   "w": [
+    37,
+    53
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "narrator",
+   "w": [
+    54,
+    62
+   ],
+   "pause": 0.6
+  },
+  {
+   "who": "simon",
+   "w": [
+    0,
+    25
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "jesus",
+   "w": [
+    0,
+    7
+   ],
+   "pause": 0.9
+  },
+  {
+   "who": "simon",
+   "w": [
+    26,
+    28
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "jesus",
+   "w": [
+    8,
+    48
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "simon",
+   "w": [
+    29,
+    37
+   ],
+   "pause": 0.8
+  },
+  {
+   "who": "jesus",
+   "w": [
+    49,
+    52
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "narrator",
+   "w": [
+    63,
+    68
+   ],
+   "pause": 0.8
+  },
+  {
+   "who": "jesus",
+   "w": [
+    53,
+    86
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "jesus",
+   "w": [
+    87,
+    97
+   ],
+   "pause": 0.7
+  },
+  {
+   "who": "jesus",
+   "w": [
+    98,
+    101
+   ],
+   "pause": 0.9
+  },
+  {
+   "who": "narrator",
+   "w": [
+    69,
+    73
+   ],
+   "pause": 0.8
+  },
+  {
+   "who": "guest",
+   "w": [
+    0,
+    6
+   ],
+   "pause": 0.3
+  },
+  {
+   "who": "jesus",
+   "w": [
+    102,
+    109
+   ],
+   "pause": 0.8
+  },
+  {
+   "who": "narrator",
+   "w": [
+    75,
+    98
+   ],
+   "pause": 1.0
+  }
+ ]
+}

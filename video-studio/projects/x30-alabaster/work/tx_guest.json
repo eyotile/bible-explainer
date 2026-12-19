@@ -1,0 +1,59 @@
+{
+ "source": "assets/vo_guest.wav",
+ "duration": 2.88,
+ "language": "en",
+ "backend": "faster-whisper",
+ "model": "small",
+ "fast": false,
+ "words": [
+  {
+   "w": "Who",
+   "s": 0.0,
+   "e": 0.22,
+   "p": 0.881
+  },
+  {
+   "w": "is",
+   "s": 0.22,
+   "e": 0.42,
+   "p": 0.991
+  },
+  {
+   "w": "this",
+   "s": 0.42,
+   "e": 0.76,
+   "p": 0.99
+  },
+  {
+   "w": "that",
+   "s": 0.76,
+   "e": 1.04,
+   "p": 0.967
+  },
+  {
+   "w": "forgiveth",
+   "s": 1.04,
+   "e": 1.62,
+   "p": 0.916
+  },
+  {
+   "w": "sins",
+   "s": 1.62,
+   "e": 1.96,
+   "p": 0.995
+  },
+  {
+   "w": "also?",
+   "s": 1.96,
+   "e": 2.44,
+   "p": 0.965
+  }
+ ],
+ "segments": [
+  {
+   "s": 0.0,
+   "e": 2.44,
+   "text": "Who is this that forgiveth sins also?"
+  }
+ ]
+}

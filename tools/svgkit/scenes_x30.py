@@ -206,7 +206,7 @@ def _court(p):
     mid = wall + awning
     rug = ('<path d="M120,1560 L960,1560 L1060,1880 L20,1880 Z" fill="#2f6fb8"/>'
            '<path d="M160,1590 L920,1590 L1006,1850 L74,1850 Z" fill="none" stroke="#ffd35a" stroke-width="10"/>'
-           + "".join(f'<path d="M{x},1620 l30,60 l-30,60 l-30,-60 Z" fill="#e8574a"/>' for x in (300, 540, 780)))
+           + "".join(f'' for x in ()))
     pot = lambda x, s: (f'<g transform="translate({x},1640) scale({s})"><path d="M-70,0 L70,0 L52,150 L-52,150 Z" fill="#d0683a"/><rect x="-80" y="-16" width="160" height="22" rx="8" fill="#b9552c"/>'
                         f'<path d="M0,0 L-6,-210" stroke="#7a5a3a" stroke-width="14"/>' + _leaves(0, -300, 70, 130, int(x)) + '</g>')
     near = (f'<path d="M-600,1440 L1700,1440 L1700,2600 L-600,2600 Z" fill="url(#{p}-floor)"/>'
