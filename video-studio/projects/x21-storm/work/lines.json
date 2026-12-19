@@ -3,28 +3,126 @@
   "k": 0,
   "who": "peter",
   "s": 0.15,
-  "e": 2.85,
+  "e": 3.83,
   "text": "Master, carest thou not that we perish?"
  },
  {
   "k": 1,
-  "who": "jesus",
-  "s": 4.17,
-  "e": 5.85,
-  "text": "Peace, be still."
+  "who": "narrator",
+  "s": 4.65,
+  "e": 11.53,
+  "text": "The men who knew this sea best were sure they were about to drown. And the one man who could save them\u2026 was asleep."
  },
  {
   "k": 2,
-  "who": "jesus",
-  "s": 12.03,
-  "e": 15.87,
-  "text": "Why are ye so fearful? how is it that ye have no faith?"
+  "who": "narrator",
+  "s": 12.61,
+  "e": 17.85,
+  "text": "It began as a quiet evening. Jesus had taught the crowds all day by the shore."
  },
  {
   "k": 3,
+  "who": "jesus",
+  "s": 18.57,
+  "e": 20.91,
+  "text": "Let us pass over unto the other side."
+ },
+ {
+  "k": 4,
+  "who": "narrator",
+  "s": 21.69,
+  "e": 26.49,
+  "text": "So they took him even as he was in the ship, and pushed off across the Sea of Galilee."
+ },
+ {
+  "k": 5,
   "who": "peter",
-  "s": 17.05,
-  "e": 21.95,
-  "text": "What manner of man is this, that even the wind and the sea obey him?"
+  "s": 27.27,
+  "e": 29.95,
+  "text": "Calm water tonight. We'll be over before dark."
+ },
+ {
+  "k": 6,
+  "who": "narrator",
+  "s": 30.83,
+  "e": 35.67,
+  "text": "But this lake lies low between the hills, and the wind can fall on it in minutes."
+ },
+ {
+  "k": 7,
+  "who": "narrator",
+  "s": 36.45,
+  "e": 42.83,
+  "text": "And there arose a great storm of wind, and the waves beat into the ship, so that it was now full."
+ },
+ {
+  "k": 8,
+  "who": "peter",
+  "s": 43.51,
+  "e": 46.31,
+  "text": "Bail! Get the water out! Hold that rope!"
+ },
+ {
+  "k": 9,
+  "who": "narrator",
+  "s": 47.29,
+  "e": 51.99,
+  "text": "And Jesus? He was in the hinder part of the ship, asleep on a pillow."
+ },
+ {
+  "k": 10,
+  "who": "peter",
+  "s": 52.67,
+  "e": 56.33,
+  "text": "Master, carest thou not that we perish?"
+ },
+ {
+  "k": 11,
+  "who": "narrator",
+  "s": 57.31,
+  "e": 61.39,
+  "text": "And he arose, and rebuked the wind, and said unto the sea,"
+ },
+ {
+  "k": 12,
+  "who": "jesus",
+  "s": 62.27,
+  "e": 64.11,
+  "text": "Peace, be still."
+ },
+ {
+  "k": 13,
+  "who": "narrator",
+  "s": 65.19,
+  "e": 68.83,
+  "text": "And the wind ceased\u2026 and there was a great calm."
+ },
+ {
+  "k": 14,
+  "who": "jesus",
+  "s": 72.51,
+  "e": 76.29,
+  "text": "Why are ye so fearful? how is it that ye have no faith?"
+ },
+ {
+  "k": 15,
+  "who": "narrator",
+  "s": 77.27,
+  "e": 81.57,
+  "text": "And they feared exceedingly\u2026 more than they had feared the storm."
+ },
+ {
+  "k": 16,
+  "who": "peter",
+  "s": 82.55,
+  "e": 87.35,
+  "text": "What manner of man is this\u2026 that even the wind and the sea obey him?"
+ },
+ {
+  "k": 17,
+  "who": "narrator",
+  "s": 88.73,
+  "e": 97.05,
+  "text": "They thought he didn't care. But he was in the boat the whole time. Whatever storm you're in tonight\u2026 he is in the boat with you."
  }
 ]

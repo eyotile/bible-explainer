@@ -91,10 +91,103 @@ def galilee_calm(p):
     return [("far", .35, far), ("near", 1.0, near)]
 
 
+# ---------------------------------------------------------------- v2: bright, colourful Galilee (user direction: no dim "cozy" grade)
+def _hills(y, spots, fill, snow=None):
+    out = ""
+    for x, w, h in spots:
+        out += f'<path d="M{x - w},{y} Q{x - w * .45:.0f},{y - h * .9:.0f} {x},{y - h} Q{x + w * .45:.0f},{y - h * .9:.0f} {x + w},{y} Z" fill="{fill}" {_s(6)}/>'
+    return out
+
+
+def _sparkles(y0, y1, color, n=26, seed=3):
+    import random
+    rnd = random.Random(seed)
+    return "".join(f'<path d="M{x},{y} l14,0" stroke="{color}" stroke-width="6" stroke-linecap="round" opacity="{rnd.uniform(.5, .95):.2f}"/>'
+                   for x, y in ((rnd.randint(-300, 1380), rnd.randint(y0, y1)) for _ in range(n)))
+
+
+def _sun(cx, cy, r, core="#fff6c8", halo="#ffd36b"):
+    return (f'<circle cx="{cx}" cy="{cy}" r="{r * 2.6:.0f}" fill="{halo}" opacity=".18"/><circle cx="{cx}" cy="{cy}" r="{r * 1.7:.0f}" fill="{halo}" opacity=".28"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{core}" stroke="#ffb347" stroke-width="6"/>')
+
+
+def _puffs(spots, fill, shade):
+    return "".join(f'<g><ellipse cx="{x}" cy="{y + w * .08:.0f}" rx="{w * 1.05:.0f}" ry="{w * .34:.0f}" fill="{shade}"/>'
+                   f'<ellipse cx="{x}" cy="{y}" rx="{w}" ry="{w * .32:.0f}" fill="{fill}"/>'
+                   f'<ellipse cx="{x - w * .35:.0f}" cy="{y - w * .18:.0f}" rx="{w * .45:.0f}" ry="{w * .36:.0f}" fill="{fill}"/>'
+                   f'<ellipse cx="{x + w * .3:.0f}" cy="{y - w * .24:.0f}" rx="{w * .52:.0f}" ry="{w * .42:.0f}" fill="{fill}"/></g>'
+                   for x, y, w in spots)
+
+
+def galilee_shore(p):
+    """Golden late afternoon on the shore of Galilee: warm sky, sun, violet hills, turquoise water, sandy beach with reeds."""
+    from scenes import _defs, _sky, _sea
+    far = (_defs(p) + _sky(p, "#7ec8f2", "#ffd59a") + _sun(820, 620, 80)
+           + _puffs([(180, 330, 130), (640, 250, 110), (1000, 420, 120)], "#fff4e6", "#ffd2b8")
+           + _hills(1180, [(120, 300, 220), (560, 260, 160), (980, 320, 240)], "#a98ad6")
+           + _hills(1200, [(340, 260, 120), (800, 280, 140)], "#8b72c8")
+           + '<path d="M-600,1190 L1680,1190 L1680,2600 L-600,2600 Z" fill="#3fc1c9" stroke="#2a1a10" stroke-width="6"/>'
+           + _sparkles(1210, 1380, "#e9fffb"))
+    near = ('<path d="M-600,1430 Q200,1380 700,1420 Q1100,1450 1680,1400 L1680,2600 L-600,2600 Z" fill="#f4d58d" stroke="#2a1a10" stroke-width="6"/>'
+            + '<path d="M-600,1440 Q200,1396 700,1434 Q1100,1462 1680,1414" fill="none" stroke="#ffffff" stroke-width="10" opacity=".7"/>'
+            + "".join(f'<path d="M{x},{y} q-8,-90 {d},-150" fill="none" stroke="#6fae4a" stroke-width="9" stroke-linecap="round"/>'
+                      for x, y, d in [(40, 1560, -20), (70, 1570, 18), (100, 1565, 30), (980, 1540, -25), (1010, 1550, 10), (1045, 1545, 28)])
+            + "".join(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r * .55:.0f}" fill="#d9b46a" {_s(4)}/>' for x, y, r in [(260, 1760, 26), (760, 1880, 34), (520, 2060, 22)]))
+    return [("far", .35, far), ("near", 1.0, near)]
+
+
+def galilee_sunset(p):
+    """Open water at sunset: peach-pink sky, low sun on the horizon, violet far shore, turquoise sea with a golden sun path."""
+    from scenes import _defs, _sky
+    path_ = "".join(f'<rect x="{540 - w / 2:.0f}" y="{y}" width="{w}" height="12" rx="6" fill="#ffe08a" opacity="{a}"/>'
+                    for y, w, a in ((1215, 70, .95), (1250, 130, .85), (1295, 190, .7), (1350, 250, .6), (1420, 320, .5)))
+    far = (_defs(p) + _sky(p, "#6fa8f0", "#ffb38a") + _sun(540, 1120, 110, "#fff3b0", "#ff9e6b")
+           + _puffs([(160, 420, 140), (920, 360, 150), (520, 220, 100)], "#ffe4ec", "#f7a9c0")
+           + _hills(1180, [(60, 320, 150), (1040, 340, 170)], "#9a74c9")
+           + '<path d="M-600,1180 L1680,1180 L1680,2600 L-600,2600 Z" fill="#2fb3c4" stroke="#2a1a10" stroke-width="6"/>'
+           + path_ + _sparkles(1200, 1450, "#fff2c0", n=30, seed=7))
+    near = ('<path d="M-600,1560 q80,-22 160,0 q80,22 160,0 q80,-22 160,0 q80,22 160,0 q80,-22 160,0 q80,22 160,0 q80,-22 160,0 q80,22 160,0 q80,-22 160,0 q80,22 160,0 q80,-22 160,0 q80,22 160,0 q80,-22 160,0 q80,22 160,0 L1680,2600 L-600,2600 Z" fill="#1d9bb5" stroke="#2a1a10" stroke-width="6"/>'
+            + _sparkles(1600, 2200, "#bff6ff", n=22, seed=11))
+    return [("far", .35, far), ("near", 1.0, near)]
+
+
+def storm_vivid(p):
+    """The storm, in colour: indigo-to-teal sky, violet storm clouds, saturated teal sea with white foam. Readable, not murky."""
+    from scenes import _defs, _sky, _sea
+    clouds = _puffs([(-20, 260, 300), (560, 180, 280), (1120, 300, 300), (260, 520, 220), (900, 560, 240)], "#6a63c9", "#4a43a6")
+    foam = "".join(f'<path d="M{x},{y} q30,-26 60,0 q30,-26 60,0" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>'
+                   for x, y in [(-120, 1262), (340, 1250), (820, 1266), (1180, 1254)])
+    far = _defs(p) + _sky(p, "#3a3d9e", "#47a6d6") + clouds + _sea(1250, "#1f8fb8", "#9feaff", amp=34) + foam
+    mid = _sea(1400, "#1679a6", "#b8f2ff", amp=40)
+    near = _sea(1700, "#12668f", "#e6fbff", amp=48)
+    return [("far", .35, far), ("mid", .7, mid), ("near", 1.0, near)]
+
+
+def galilee_bright(p):
+    """The great calm: clouds pulled apart, golden rays, an aqua-to-gold sky and a glassy turquoise sea with a sun path."""
+    from scenes import _defs, _sky
+    rays = "".join(f'<path d="M540,640 L{540 + dx - 60},1300 L{540 + dx + 60},1300 Z" fill="#fff3b0" opacity=".22"/>' for dx in (-620, -380, -150, 150, 380, 620))
+    path_ = "".join(f'<rect x="{540 - w / 2:.0f}" y="{y}" width="{w}" height="12" rx="6" fill="#fff0a8" opacity="{a}"/>'
+                    for y, w, a in ((1215, 80, .95), (1250, 150, .85), (1295, 210, .7), (1350, 280, .6), (1420, 360, .5), (1500, 440, .4)))
+    far = (_defs(p) + _sky(p, "#5cc8f0", "#ffe39a") + rays + _sun(540, 640, 90, "#fffbe0", "#ffe27a")
+           + _puffs([(-60, 380, 220), (1140, 340, 240), (60, 700, 150), (1020, 720, 160)], "#ffffff", "#ffd9e6")
+           + _hills(1180, [(80, 300, 130), (1000, 320, 150)], "#b494e0")
+           + '<path d="M-600,1180 L1680,1180 L1680,2600 L-600,2600 Z" fill="#40d0d0" stroke="#2a1a10" stroke-width="6"/>'
+           + path_ + _sparkles(1200, 1500, "#ffffff", n=30, seed=5))
+    near = ('<path d="M-600,1600 Q0,1592 540,1600 Q1080,1608 1680,1600 L1680,2600 L-600,2600 Z" fill="#22b6c4" stroke="#2a1a10" stroke-width="6"/>'
+            + _sparkles(1640, 2200, "#ffffff", n=18, seed=9))
+    return [("far", .35, far), ("near", 1.0, near)]
+
+
 def register():
     import props, scenes, palette
     palette.MOODS.setdefault("moonwarm", dict(top="#1f2a55", bot="#7a6a8a", haze="#6a5a7a", rim="#ffd9a0", tint="#3a2a5a",
                                               ink="#2a1d30", grade="#ffb070", g=0.14))
     scenes.SCENES.setdefault("galilee_calm", galilee_calm)
+    for k, f in (("galilee_shore", galilee_shore), ("galilee_sunset", galilee_sunset), ("storm_vivid", storm_vivid), ("galilee_bright", galilee_bright)):
+        scenes.SCENES.setdefault(k, f)
+    # bright moods: light grade only, so the colours stay clean
+    palette.MOODS.setdefault("stormvivid", dict(top="#3a3d9e", bot="#47a6d6", haze="#7fb8e6", rim="#e6f4ff", tint="#2a2f8a", ink="#1e2050", grade="#5a8cff", g=0.06))
+    palette.MOODS.setdefault("sunny", dict(top="#7ec8f2", bot="#ffd59a", haze="#ffe6c0", rim="#fff1c8", tint="#6a4aa0", ink="#4a2c1a", grade="#ffffff", g=0.0))
     for k, f in (("glow", glow), ("bolt", bolt), ("flash", flash), ("rope_hands", rope_hands), ("pillow", pillow)):
         props.PROPS.setdefault(k, f)

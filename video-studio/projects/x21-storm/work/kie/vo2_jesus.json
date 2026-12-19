@@ -1,0 +1,26 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Charon"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his early thirties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace. Intimate, never preachy or theatrical. Friendly, an easy evening instruction to his friends.",
+   "text": "Let us pass over unto the other side."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his early thirties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace. Intimate, never preachy or theatrical. Quiet total authority, speaking to the wind and sea, not shouting.",
+   "text": "Peace, be still."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his early thirties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace. Intimate, never preachy or theatrical. Soft and gentle, a caring question to frightened friends.",
+   "text": "Why are ye so fearful? how is it that ye have no faith?"
+  }
+ ]
+}

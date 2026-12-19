@@ -1,0 +1,36 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Iapetus"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A rugged fisherman in his thirties, warm voice, a little rough. Shouting over a violent storm, panicked, desperate.",
+   "text": "Master, carest thou not that we perish?"
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A rugged fisherman in his thirties, warm voice, a little rough. Relaxed and cheerful at sunset.",
+   "text": "Calm water tonight. We'll be over before dark."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A rugged fisherman in his thirties, warm voice, a little rough. Shouting orders in a storm, frantic.",
+   "text": "Bail! Get the water out! Hold that rope!"
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A rugged fisherman in his thirties, warm voice, a little rough. Shouting, desperate, voice breaking.",
+   "text": "Master, carest thou not that we perish?"
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A rugged fisherman in his thirties, warm voice, a little rough. A hushed, trembling whisper of awe.",
+   "text": "What manner of man is this, that even the wind and the sea obey him?"
+  }
+ ]
+}

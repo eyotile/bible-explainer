@@ -1,6 +1,6 @@
 # Social: x21-storm
 
-**YouTube title:** He told the storm to stop #Shorts
+**YouTube title:** Jesus told the storm: Peace, be still #Shorts
 
 **Description (Instagram caption and YouTube description):**
 

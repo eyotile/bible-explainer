@@ -42,3 +42,27 @@ thumbnail `svg/build/storm_thumb.jpg`, `work/social.md`, `work/caption.txt`. QA:
 - "what is wrong with the svg animation it wierd and we building maxmum of 2 min post like we did before and don't or use this coszy color for allour posts we can use or make a colorful thing that is pleasant to watch don't miss to make the character take part i mean let them talk in synch style like we did previously and a voice over the root narrator thing"
   -> Found the lip-sync tool path in compile.py pointed at another session's scratchpad, so every build here fell back to loudness mouth-flapping (not synced to words). Fixed: TOON_PREFIX / ~/.cache/toon, setup.sh installs @anime-studio/cli@0.6.2. Told root the standing directions.
 - Standing directions from the user (all posts): up to 2 min, narrator voice-over plus characters who speak with lip sync, bright colourful pleasant palette (not the dim navy/purple "cozy" grade).
+
+## v2 rebuild (narrated, colourful, lip sync), 1:41
+- "Rebuild storm post" -> Gemini TTS still down (3 jobs, 0 credits). Asked; user chose "ElevenLabs now". 18 per-line ElevenLabs v4 jobs (narrator Eric, Jesus George, Peter Liam): 13.55 credits (7 hit a 429 rate limit with no charge and were rerun 4 s apart).
+- Final: svg/build/storm_post.mp4 (100.97 s, 45.9 MB after CRF 22), thumbnail "HE WAS ASLEEP?!" (Mark 4:38, sleeping frame), work/social.md. QA ALL PASS (-14.2 LUFS, gap 17.1 LU).
+- Session credits total: 2.12 (v1 test) + 13.55 (v2) = 15.67.
+
+### Decisions
+- Script: hook (Peter, 4:38) -> narrator frame -> golden shore flashback -> 4:35-41 with Jesus and Peter speaking their lines -> "he is in the boat with you" -> comment card ("What storm do you need him to calm? One word").
+- Bright palette: new code-drawn scenes galilee_shore, galilee_sunset, storm_vivid, galilee_bright and moods sunny, stormvivid (light grade only). Even the storm is saturated indigo/teal, not murky.
+- One ElevenLabs job per line, loudnormed per line (shouts -15, whisper -19); words mapped to lines by time, then replaced with the known script text (KJV casing).
+- Engine (shared, additive): acts `fear` (lowered brows, tremble, worried mouth when silent) and `yell` (shout pose without freezing the mouth) so lip sync keeps working; `shout` freezes the mouth open.
+
+### Problems and fixes
+- Lip sync tool path was hard-coded to another session's scratchpad -> TOON_PREFIX / ~/.cache/toon + setup.sh install. Lip sync now runs (no fallback warning).
+- Peter's resting grin in storm/awe shots -> `fear` act.
+- Beached boat overlapped Peter on the shore -> moved off to x 1120. "IN THE BOAT WITH YOU" ran off the frame -> size 58.
+- 64.7 MB render -> CRF 22 re-encode (45.9 MB), QA re-run ALL PASS.
+- First thumbnail crops cut the face / sticker -> t 50.0 (before the ASLEEP?! sticker), focus 380,900, zoom 1.2.
+
+### Lessons
+- Check the build log for "lipsync: toon not available" every time; without it, mouths flap to loudness.
+- kie.ai ElevenLabs rejects bursts: start jobs ~4 s apart.
+- Puppet resting mouth is a grin: for fear/awe beats use a non-grin mouth when not talking.
+- Palette moods only grade; a bright look needs bright scene art.

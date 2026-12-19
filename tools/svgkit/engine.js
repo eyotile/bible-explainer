@@ -44,6 +44,9 @@ const ACT = {
   pray(P, w) { P.shA = P.shA * (1 - w) + 22 * w; P.elA = P.elA * (1 - w) + 118 * w; P.shB = P.shB * (1 - w) - 22 * w; P.elB = P.elB * (1 - w) - 118 * w; P.head += 8 * w; if (w > .5) P.eyes = 'C'; },
   shout(P, w, lt) { P.mouth = w > .3 ? 3 : P.mouth; P.head += Math.sin(lt * 26) * 2 * w; P.shA = P.shA * (1 - w) + 40 * w; P.shB = P.shB * (1 - w) - 40 * w; P.brow += 4 * w; },
   laugh(P, w, lt) { P.mouth = w > .3 ? 3 : P.mouth; P.head -= (6 + Math.sin(lt * 18) * 4) * w; P.dy -= Math.abs(Math.sin(lt * 9)) * 8 * w; P.eyes = w > .5 ? 'C' : P.eyes; },
+  /* fear / yell keep lip sync: they never set P.mouth (shout does, which freezes the mouth open). */
+  fear(P, w, lt) { P.brow += 7 * w; P.head += Math.sin(lt * 21) * 1.6 * w; if (w > .3 && P.talk < .3) P.mouth = 4; },
+  yell(P, w, lt) { P.head += Math.sin(lt * 26) * 2 * w; P.shA = P.shA * (1 - w) + 40 * w; P.shB = P.shB * (1 - w) - 40 * w; P.brow += 6 * w; },
   sad(P, w) { P.mouth = w > .3 ? 4 : P.mouth; P.head += 6 * w; P.brow += 3 * w; P.tear = w; },
   happy(P, w) { if (w > .3) P.mouth = 2; P.brow -= 3 * w; },
   nod(P, w, lt) { P.head += Math.sin(lt * 9) * 6 * w; },
