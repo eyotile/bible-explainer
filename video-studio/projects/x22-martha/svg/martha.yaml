@@ -6,18 +6,18 @@ grain: false
 twos: false
 emph: [everything, noticed, Martha, Mary, enough, twice, needful, heart, Lazarus, believe, you]
 music:
+  file: ../assets/music.mp3
   volume: 0.45
   cap: 0.45
   duck_ratio: 4
-  gain_db: 0
-  synth: ["0 hook_lite 0.75", "5.2 home 0.8", "11.9 groove 0.8", "20.4 tense 0.85", "29.6 tender 0.8", "39.3 promise 0.85", "46.9 warm 0.8", "51.4 sad 0.8", "57.7 prophecy 0.9", "60.9 rise 0.9", "66.9 glory 0.95", "70.0 tender 0.9"]
+  gain_db: -2.5
 tail: 3.6
 outro: {comment: "Are you more of a Martha or a Mary? 💬"}
 meta: {outcome: "Jesus wants your heart more than your help; busy Martha becomes believing Martha", setting: "a bright Bethany kitchen by day, green hills on the way in, Lazarus' tomb at dawn", hook: "Have you ever done everything for everyone... and felt like nobody noticed?"}
 log:
   scripture: "Luke 10:40 (Martha), 10:41-42 (Jesus), John 11:25 first clause (Jesus), John 11:27 first part (Martha), KJV word for word; narrator lines are plain retelling"
   angle: "the busy one became the believing one: he's not asking for more from you, he's asking for you"
-  edits: "v2 remake: root narrator voice + lip-synced characters (~37% character speech), colourful daylight palette (kitchen_day, counter_day, meadow, tomb_dawn), no glow over Jesus' face, close-up on every speaker"
+  edits: "v3: composed instrumental (Suno V6 via kie.ai), grain off, full frame rate, soft dissolves on every cut, no sliding walks (camera pans instead), kinetic text + icon motion graphics on key beats, 25 sfx; narrator + lip-synced characters, colourful daylight palette"
   cta: "comment-only: Martha or Mary?"
 cast:
   jesus: {puppet: jesus}

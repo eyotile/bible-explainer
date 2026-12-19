@@ -12,5 +12,5 @@
 
 - **scripture**: Luke 10:40 (Martha), 10:41-42 (Jesus), John 11:25 first clause (Jesus), John 11:27 first part (Martha), KJV word for word; narrator lines are plain retelling
 - **angle**: the busy one became the believing one: he's not asking for more from you, he's asking for you
-- **edits**: v2 remake: root narrator voice + lip-synced characters (~37% character speech), colourful daylight palette (kitchen_day, counter_day, meadow, tomb_dawn), no glow over Jesus' face, close-up on every speaker
+- **edits**: v3: composed instrumental (Suno V6 via kie.ai), grain off, full frame rate, soft dissolves on every cut, no sliding walks (camera pans instead), kinetic text + icon motion graphics on key beats, 25 sfx; narrator + lip-synced characters, colourful daylight palette
 - **cta**: comment-only: Martha or Mary?

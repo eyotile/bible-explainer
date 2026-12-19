@@ -102,3 +102,50 @@ Thumbnail `svg/build/martha_thumb.jpg`; `work/social.md`; `work/caption.txt`. Cr
 - Video `svg/build/martha_post.mp4`: 77.5 s, −14.3 LUFS, 22 shots (17 cuts/min), voice gap 18.4 LU. QA ALL PASS.
 - Thumbnail `svg/build/martha_thumb.jpg`. Caption `work/caption.txt`, `work/social.md`.
 - Credits: 9.30 this part; 23.43 session total.
+
+---
+
+## Part 3: v3 polish, a rule for all future ads (2026-12-19)
+
+### User messages (verbatim) and what I did
+1. "i want you to make the animation to be perfect no glithch no scrathc . accurate movemnt no graphic cut all over the video and ad a background music that goes with the story and sfx in needed part and ad motion graphics to make more visualy stunning this has to be as a rule for all the ads"
+   - Found the causes in the engine options:
+     - `grain` (a paper-grain overlay, on by default) looked like scratches
+     - `twos` (characters stepped at 15 fps, on by default) looked jerky
+     - `cut: hard` on every shot
+     - raster puppets "walking" with `move` slid across the floor (no leg animation)
+   - Fixed in the YAML: `grain: false`, `twos: false`, no hard cuts (0.25 s dissolves), no walk/move glides (camera `x` pans and push-ins instead), and Martha starts seated rather than sinking behind the table.
+   - Motion graphics (explainer callouts):
+     - `type` "EVERYTHING FOR EVERYONE"
+     - `slam` "NOBODY NOTICED?"
+     - `icons` bread / water / dishes, timed to the words
+     - `stamp` "ENOUGH!"
+     - `grow` "TWICE", "ONE THING", "I BELIEVE"
+     - a heart icon on "heart"
+     - `type` "YEARS LATER..."
+     - `slam` "BUSY → BELIEVING"
+     - with sparkle and rays fx on the reveals
+   - New icons (bread, water, dishes, heart) are registered into `explainer.ICONS` from `scenes_x22.register()`.
+   - 25 sfx: pops on the icons, an impact on "Enough", bells and sparkles on the reveals, wind on the road, a riser before "I believe".
+   - Asked about real music for 12 credits.
+2. "Generate music track"
+   - kie.ai `ai-music-api/generate` (Suno V6), instrumental, custom mode, duration 82, with a style prompt.
+   - 12.0 credits; 2 takes of 81.6 s. kie.py could not parse this result shape, so I used a one-off script that collects the mp3 URLs.
+   - Picked take 2 (`assets/music.mp3`): it dips during Jesus' answer and peaks at the tomb.
+   - `music.file` with gain_db −2.5 gave a 16.8 LU gap.
+   - Shipped; QA ALL PASS.
+
+### Lessons (RULE for every future ad, per the user)
+- Always set `grain: false` and `twos: false`.
+- No `cut: hard`; use the default dissolves.
+- Never move a raster puppet with walk/move across the ground (it skates). Keep characters planted and move the camera (`cam.x`/`z`), or cut.
+- Motion graphics on every key beat: type / slam / stamp / grow / icons callouts, plus sparkle or rays.
+- Background music composed for the story: Suno V6 on kie.ai, 12 credits for 2 instrumental takes, `duration` set to the video length. Quote first.
+- Sound effects on every key word and graphic.
+- Never put sad/happy/shout on a talking span (it freezes the lip sync).
+- Suno results: `resultJson.data[].audio_url` (not `resultUrls`), so kie.py needs a small branch for music.
+
+### Result
+- Video `svg/build/martha_post.mp4`: 77.5 s, −14.3 LUFS, voice gap 16.8 LU. QA ALL PASS.
+- Thumbnail refreshed.
+- Credits: 12.0 this part; 35.43 session total.
