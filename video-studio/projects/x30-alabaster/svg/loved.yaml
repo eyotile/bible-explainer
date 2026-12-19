@@ -2,6 +2,8 @@ title: "She Loved Much (Luke 7)"
 out: build_v2
 narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 99.22, lipsync: toon}
 caption_style: story
+grain: false
+twos: false
 emph: [invited, alabaster, weeping, sinner, Simon, five, fifty, forgave, most, woman, forgiven, faith, peace, shame, Nobody]
 music:
   volume: 0.45
@@ -164,7 +166,7 @@ shots:
     from: 49.0
     cam: {z: [2.0, 2.1], y: [1170, 1160]}
     chars: {jesus: [540, 2080, 1.85]}
-    do: [jesus talk 49.0 51.3, jesus happy start end, jesus look start end x=4 y=1]
+    do: [jesus talk 49.0 51.3, jesus look start end x=4 y=1]
     fx: [sparkle 49.6 x=540 y=700]
     sfx: [syn_sparkle 49.6 -16]
   # 15. "which of them will love him most?" Simon listening
@@ -230,7 +232,7 @@ shots:
     from: 74.4
     cam: {z: [1.85, 2.1], y: [1180, 1160]}
     chars: {jesus: [540, 2080, 1.85]}
-    do: [jesus talk 74.86 78.7, jesus talk 79.78 81.0, jesus happy start end, jesus look start 79.4 x=-4 y=3, jesus look 79.4 end x=-5 y=7]
+    do: [jesus talk 74.86 78.7, jesus talk 79.78 81.0, jesus look start 79.4 x=-4 y=3, jesus look 79.4 end x=-5 y=7]
     fx: [rays start end x=540 y=900, motes start end x=540 y=1000 n=14 color=#fff3cf, sparkle 80.9 x=540 y=760]
     sfx: [syn_bell 80.9 -14, syn_sparkle 80.9 -12]
   # 24. the guests whisper
@@ -249,7 +251,7 @@ shots:
     from: 86.6
     cam: {z: [1.55, 1.62], x: [560, 560], y: [1260, 1250]}
     chars: {lift: [380, 1800, 1.0], jesus: [740, 1780, 1.05, -1]}
-    do: [jesus talk 87.1 89.7, jesus happy start end, lift look start end x=7 y=-4]
+    do: [jesus talk 87.1 89.7, lift look start end x=7 y=-4]
     fx: [motes start end x=560 y=1000 n=10 color=#fffbe0]
     sfx: [syn_bell_low 89.6 -16]
   # 26. her face in the light
