@@ -1,0 +1,9 @@
+{
+ "prompt": "Use the reference image: keep this EXACT same character, Elijah, identical art style, line weight, colours, face, hair, beard, camel-brown tunic, brown leather belt, dark-olive mantle and sandals. Change ONLY the pose: he has pulled the dark-olive mantle up over his head like a hood and is holding its edge across the lower half of his face with one hand, so his mouth and beard are hidden by the cloth and only his eyes and brow show, head slightly bowed in awe and reverence; the other arm hangs at his side. Front view, full body, standing, whole body visible with space around it, plain white background. No text, no logo, no watermark, no halo.",
+ "input_urls": [
+  "https://tempfile.aiquickdraw.com/images/chatgpt/file_0000000025b481f5a76276684ef3ee0a.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}

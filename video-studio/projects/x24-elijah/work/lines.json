@@ -1,0 +1,30 @@
+[
+ {
+  "k": 0,
+  "who": "elijah",
+  "s": 0.05,
+  "e": 3.6,
+  "text": "It is enough; now, O LORD, take away my life"
+ },
+ {
+  "k": 1,
+  "who": "god",
+  "s": 4.5,
+  "e": 6.6,
+  "text": "What doest thou here, Elijah?"
+ },
+ {
+  "k": 2,
+  "who": "elijah",
+  "s": 7.5,
+  "e": 10.9,
+  "text": "I, even I only, am left; and they seek my life"
+ },
+ {
+  "k": 3,
+  "who": "god",
+  "s": 19.8,
+  "e": 21.5,
+  "text": "Go, return on thy way"
+ }
+]
