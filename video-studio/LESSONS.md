@@ -420,3 +420,19 @@ User's words: "make the animation to be perfect no glitch no scratch. accurate m
 - **Gemini TTS:** single short lines time out far more often. Put 2–3 takes in one request.
 - **Shot `from:` cues:** cue #n counts from the previous shot's start, so use unique words.
 - **File size:** renders of about 105 s can exceed 50 MB. Re-encode at 3.3 Mb/s (or CRF 22–23).
+
+### Cinetic study (Dec 19, MIT license, ideas only, no code copied): new opt-in engine keys on local main
+- **`fx: rise` for callouts:** the title snaps on and settles, so it's legible at once. **Use it by default** for callouts and titles.
+- **`camera: {ease: carry, live}`:** the camera keeps moving through dissolves at an even zoom, with a slight drift on holds. Use it.
+- **`transition: {d, ease: smooth}`, per-shot `xf`, and `cut: dip`.**
+  - A 0.6 s smooth dissolve still ghosts two centred faces (seen on x12 at 7.0 s). Dissolve only between shots that don't share a subject.
+  - `dip` fixes ghosting but dips to **black**. Keep it short (≤ 0.4 s), or later add a dip-to-colour (warm white) for the bright palette.
+- **`motion_blur: {samples: 4, shutter: 180}`** (native renderer only): natural blur on fast moves and rain, while captions stay sharp. It costs about 3× raster time (a full ship takes about 5–6 min). Use it for final renders of action-heavy videos.
+- **Gotcha:** `tools/fastrender/render.mjs` with a relative build path silently drops captions. `story.py` passes absolute paths, so it's fine through `story.py`.
+- **Next ideas** (not built yet; full ranked list in `research/cinetic_study.md`):
+  - drop the slam shake;
+  - blur only the frames that move;
+  - hue bloom on rays;
+  - transitions that carry the subject;
+  - keyframed camera;
+  - a QA check for "dead seconds".
