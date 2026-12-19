@@ -349,3 +349,15 @@ User's words: "make the animation to be perfect no glitch no scratch. accurate m
 - **SFX on every key word and graphic hit.**
 - **Never** use sad, happy or shout during a `talk` span.
 - (x23) **Fire fx ignores `t0`:** give the flames their own shot. That needs a root engine fix.
+
+### Engine upgrades waiting on unpushed branches (merge these FIRST when GitHub works)
+- **claude/x26-job (4549a54), approved by the user:**
+  - Story default `transition: {type: dissolve, d: 0.6}`. Per shot: `cut: dissolve|push|flash|hard` plus `xf` seconds.
+  - `motion: {leaks: 0.3}` adds light leaks.
+  - **Lip sync now overrides `sad`.** Before, any sad character never moved its mouth.
+  - `RASTER_SCALE` 3, for sharper close-ups. Keep cam z ≤ 3 on puppets.
+  - Paper grain is off by default; `grain: true` turns it back on.
+  - kie.py supports Suno (`ai-music-api/generate`, 12 credits, saves `music_a`/`music_b`).
+- **claude/x21-storm:** `gold_speakers`, the lip-sync path fix, the `fear`/`yell` acts, and bright Galilee scenes.
+- **Merge order:** x21 → x26 → the others. Expect conflicts in compile.py, engine.js, FAST.md and CLAUDE.md, because several sessions edited the rules sections.
+- (x26) **Never dissolve between two framings of the same character in the same scene;** it ghosts a double image. Use one shot with a camera push instead.
