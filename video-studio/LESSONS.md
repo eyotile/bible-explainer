@@ -301,3 +301,12 @@ The user, in the x21 session: "maximum of 2 min post like we did before… don't
 - **Bright night skies:** avoid the night mood's multiply grade. Draw the bright night sky into the scene art instead.
 - **Ending:** end on the verse card (current rule), not a comment outro.
 - **Voices (ElevenLabs):** narrator Eric, Jonah Callum, God Bill.
+
+### From x26-job (Dec 19: narrated, 1:23, real lip sync, QA pass, 17.48 credits)
+- **ElevenLabs v4 costs about 1.13 credits per 100 characters** (982 characters = 11.10). Count the characters before you quote the user.
+- **Gemini outages:** switch to the fallback after 3 rounds of timeouts.
+- **Several takes for one role:** join them with 0.8 s silence into `assets/vo_<who>.wav`, then use word ranges in `plan.json`.
+- **Mix level:** with ElevenLabs voices levelled to −16 LUFS, music `gain_db: -3` gives a gap of about 17 LU.
+- **Whisper misspells KJV words** (hideest, wasst, seeeth) and hears "eye" as "I". Use the plan fix map, and patch homophones in `vo_tx.json`.
+- **Captions:** `caption_words: 8` keeps story captions in the safe zone; 14 failed QA.
+- **Wardrobe:** Job's puppet wears rags, so the prosperity and restoration shots show the land and flocks instead of him.
