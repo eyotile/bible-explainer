@@ -26,11 +26,18 @@ python3 tools/svgkit/story.py build svg/<name>.yaml      # compile (cached) + 4 
 Look at `svg/build/preview_sheet.jpg`. Fix the YAML and build again. Set `music.gain_db` from the printed `mix.gap` (target 16–18) **before** rendering.
 Run `story.py check` (~50 s, full layout check) only if text placement looks wrong.
 
-## 5. Ship (one call, ~3.5 min for 90 s)
+## 5. Ship (one call, ~2.5 min for 90 s)
 ```bash
-python3 tools/svgkit/story.py ship svg/<name>.yaml       # build + final render + QA + keyframes
+python3 tools/svgkit/story.py ship svg/<name>.yaml       # build + final render + QA + keyframes (+ parity check)
 ```
 Read `qa_report.md` (must be ALL PASS) and look at `qa_keyframes.jpg`. Render the full video **once**; do not render drafts to check things a preview sheet shows.
+
+**Render engine.** `ship`/`render` use the **native** engine (`tools/fastrender`, built by `tools/setup.sh`) and fall back to
+HyperFrames on their own when it isn't built or fails. Native draws the scene without a browser and the captions/overlays from
+Chrome screenshots taken once per look, with HyperFrames' own fonts. `ship` then compares 6 frames with HyperFrames
+(`parity: PASS`, full-frame SSIM ≥ 0.98, worst frame in `svg/build/parity_worst.jpg`) and re-renders with HyperFrames on a FAIL.
+- Force an engine: `--engine hf` (the reference; use it if a native frame ever looks wrong) or `--engine native`.
+- Check by hand: `python3 tools/svgkit/story.py parity svg/<name>.yaml [n]`.
 
 ## 6. Caption
 Write `work/caption.txt` for the post: the hook line, the key verse quoted exactly with "(Book c:v, KJV)" (check it with `python3 tools/verse.py "<ref>"`), one or two sentences of story, the CTA, then hashtags. No links or brand. Template: `video-studio/projects/x13-ruth-naomi/work/caption.txt`. The root uploads it to Drive with the video.
@@ -66,6 +73,7 @@ Write `work/SESSION_LOG.md` (CLAUDE.md format), commit, push `claude/<project>`,
 |---|---|---|
 | Setup | ~5 min, often blocked for permission | `tools/setup.sh`, ~35 s; skipped steps cost 0 |
 | Rebuild after a YAML edit | ~3 min (compile 23 s + browser check 152 s + sheet 17 s) | ~20 s; compile 0.8 s when audio is unchanged |
-| Final render | ~4 min | ~3 min: raster puppets, rain pattern, headless shell |
+| Final render | ~4 min | ~3 min with HyperFrames; **~1.9 min native** (x12 112 s vs 228 s, x19 125 s vs 210 s) |
+| Ship (build + render + QA) | ~4.5 min | **~2.5 min native** (x12 151 s vs 261 s, x19 156 s vs 241 s) |
 | QA | 60 s | 23 s (parallel decodes) |
 | Commands per iteration | 4–5 | 1 (`ship`) |

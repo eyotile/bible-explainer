@@ -139,3 +139,24 @@ A bug found on the way: gradients defined inside a layer's `<defs>` but used at 
 - **HyperFrames features** we would have to rebuild if a story ever uses them: video clips, shader transitions, colour-grading attributes, composition variables and HF's audio mixing. Today we mux `mix.wav` as is.
 - **Portability.** `target-cpu=native` binaries must be built on each machine (setup.sh). A portable build costs roughly 1.3–2× on the layer draw.
 - **Two engines to keep in sync** (HF and native). The SSIM reference gate in QA limits the drift.
+
+## 7. Stage 1 result (built, Dec 2026)
+
+Native engine is the default for `story.py render/ship` (fallback and reference: `--engine hf`).
+
+- **Overlays:** each overlay "unit" (overlay box, caption word, any element engine.js moves with a CSS transform) is
+  screenshotted by Chrome once per distinct look, with HyperFrames' own embedded fonts (taken from a one-frame
+  `--debug` render), emoji included. Frames carry only the unit's matrix and opacity, read from Chrome's computed styles
+  while engine.js poses the page. x12: 316 sprites, overlay pass ~10 s cold, cached afterwards.
+- **Delivery:** paper grain is composited per frame and the post is encoded once (the hf path re-encodes the master, ~60 s).
+- **Timing fix:** HyperFrames renders frame f at round(f/30·1000)/1000 s; using f/30 put every 6th frame's characters
+  one "two" off.
+
+| | hf render | native render | hf ship | native ship | parity (12 frames, full-frame SSIM) | post vs post SSIM |
+|---|---|---|---|---|---|---|
+| x12-peter-water (90.9 s) | 228 s | **112 s** | 261 s | **151 s** | PASS, mean 0.9941, min 0.9905 | 0.9806 |
+| x19-word-flesh (86.3 s, gold callouts, verse words, 🕯️ outro) | 210 s | **125 s** (overlays cold) | 241 s | **156 s** | PASS, mean 0.9950, min 0.9935 | 0.9805 |
+
+Post-vs-post SSIM is lower because both files carry grain and lossy H.264; frame-level parity compares lossless PNGs.
+Side by side (HF | native, captions and verse words included): `fastrender_stage1_side_by_side.jpg`.
+Native ship includes a 6-frame parity check (HF snapshot, ~25 s) run next to QA.
