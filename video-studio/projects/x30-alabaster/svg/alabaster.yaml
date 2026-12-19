@@ -1,0 +1,82 @@
+title: "She Loved Much (Luke 7)"
+out: build
+# wordless format 3: the music bed, the seal-crack hit, the payoff shimmer and Jesus's one line are pre-mixed in vo.wav
+# by work/make_audio.py (bed dips 8 dB under the line, voice 11.4 LU over it). No `music:` block on purpose.
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, to: 23.4, lipsync: loud}
+caption_style: story
+tail: 2.0
+meta: {outcome: "A sinful woman pours out her love at Jesus's feet and hears Thy sins are forgiven", setting: "Simon the Pharisee's house, a feast at night under oil lamps", hook: "A woman walks into a Pharisee's feast carrying an alabaster box, and every eye turns"}
+log:
+  scripture: "KJV word for word. Spoken: Luke 7:48 'Thy sins are forgiven.' (Jesus). Verse card: Luke 7:47 trimmed to 'Her sins, which are many, are forgiven; for she loved much' (exact substring, checked with verse.py). Action from Luke 7:37-38: she brought an alabaster box, stood at his feet behind him weeping, washed his feet with tears, wiped them with her hair, anointed them."
+  accuracy: "User chose 'open it': Luke 7 never says she broke the box (that is Mark 14:3, Bethany), so she opens the sealed flask; the hit is the seal snapping."
+  angle: "wordless moment (playbook v2 format 3): music only until the single spoken payoff, the room warms and brightens on 'forgiven'"
+  edits: "new puppets woman_alabaster and woman_alabaster_kneel; two painted inserts (hands and flask, hair and glowing perfume); scenes, table, Pharisee silhouette, guests and Jesus glow in tools/svgkit/scenes_x30.py; soundtrack pre-mixed so the bed can run at full level in the wordless stretch"
+  cta: "none on screen (comment prompts dropped in playbook v2); share line in the post caption"
+cast:
+  jesus: {puppet: jesus}
+  woman: {puppet: woman_alabaster}
+  kneel: {puppet: woman_alabaster_kneel}
+  lift: {puppet: woman_alabaster_lift}
+  table: {prop: x30_table}
+  simon: {prop: x30_pharisee}
+  guests: {prop: x30_guests}
+  glow: {prop: x30_glow}
+  glow2: {prop: x30_glow, r: 300}
+callouts:
+  - {fx: fade, text: "LUKE 7:47 · KJV", from: 19.2, to: 25.4, y: 300, size: 40, color: gold}
+  - {fx: words, text: "Her sins, which are many, are forgiven; for she loved much", from: 19.5, to: 25.4, y: 520, color: "#ffffff"}
+shots:
+  # 1. the feast at night: she walks in behind Jesus with the alabaster box; the host stares (held 4.8 s)
+  - id: feast
+    scene: x30_hall
+    mood: lamp
+    cam: {z: [1.0, 1.07], y: [1010, 990]}
+    chars: {guests: [560, 1450, 0.75], woman: [-220, 1560, 0.92], glow: [680, 1690, 1.0], jesus: [680, 1690, 1.0], table: [620, 1730, 1.0], simon: [1010, 1760, 0.95, -1]}
+    do: [woman walk 0.5 3.9 style=tired, woman move 0.5 3.9 x=330 e=lin, woman sad start end, woman look start end x=6 y=4, jesus look start end x=-3 y=3]
+    fx: [motes start end x=420 y=700 n=10 color=#ffd27a]
+  # 2. close: her hands on the flask, tears falling
+  - id: hands
+    scene: x30_ins_hands
+    from: 4.8
+    mood: glory
+    cut: hard
+    cam: {z: [1.0, 1.12], y: [960, 900]}
+    fx: [motes start end x=560 y=900 n=10 color=#ffe7a8]
+  # 3. at his feet, weeping, pouring
+  - id: feet
+    scene: x30_hall
+    from: 7.6
+    mood: lamp
+    cut: hard
+    cam: {z: [1.75, 1.85], y: [1420, 1440], x: [630, 620]}
+    chars: {glow2: [810, 1760, 1.05], jesus: [810, 1760, 1.05], kneel: [480, 1790, 1.15]}
+    do: [kneel sad start end, jesus look start end x=-8 y=7, jesus happy start end]
+    fx: [motes start end x=700 y=1700 n=12 color=#ffd27a]
+  # 4. close: her hair over his feet, the opened flask, the perfume glowing (the seal-crack hit at 10.42 s)
+  - id: hair
+    scene: x30_ins_hair
+    from: 10.4
+    mood: glory
+    cut: hard
+    cam: {z: [1.0, 1.14], y: [1000, 1180]}
+    fx: [rays 10.5 end x=820 y=1600, motes 10.5 end x=820 y=1560 n=16 color=#ffe08a]
+  # 5. Jesus, close, in his glow: "Thy sins are forgiven." (Luke 7:48)
+  - id: forgiven
+    scene: x30_close_glow
+    from: 13.8
+    mood: glory
+    cut: hard
+    cam: {z: [1.95, 2.02], y: [1170, 1160]}
+    chars: {glow: [540, 2080, 1.85], jesus: [540, 2080, 1.85]}
+    do: [jesus talk @Thy @forgiven.e, jesus happy start end, jesus look start end x=-5 y=7]
+    fx: [rays start end x=540 y=1000, motes start end x=540 y=1100 n=12 color=#fff3cf]
+  # 6. payoff: she looks up into the warm light; verse card
+  - id: lifted
+    scene: x30_close_payoff
+    from: 17.5
+    mood: glory
+    cut: hard
+    cam: {z: [1.9, 2.05], x: [540, 540], y: [1300, 1270]}
+    chars: {lift: [540, 2420, 2.4]}
+    do: [lift look 17.5 18.3 x=2 y=2, lift look 18.3 end x=6 y=-14, lift lean 18.2 end deg=-5]
+    fx: [rays start end x=820 y=300, motes start end x=640 y=900 n=16 color=#fff3cf]

@@ -1,0 +1,41 @@
+{
+ "source": "assets/gen/vo_jesus.wav",
+ "duration": 2.07,
+ "language": "en",
+ "backend": "faster-whisper",
+ "model": "small",
+ "fast": false,
+ "words": [
+  {
+   "w": "Thy",
+   "s": 0.0,
+   "e": 0.12,
+   "p": 0.632
+  },
+  {
+   "w": "sins",
+   "s": 0.12,
+   "e": 0.5,
+   "p": 0.995
+  },
+  {
+   "w": "are",
+   "s": 0.5,
+   "e": 1.4,
+   "p": 0.985
+  },
+  {
+   "w": "forgiven.",
+   "s": 1.4,
+   "e": 1.74,
+   "p": 0.99
+  }
+ ],
+ "segments": [
+  {
+   "s": 0.0,
+   "e": 1.74,
+   "text": "Thy sins are forgiven."
+  }
+ ]
+}

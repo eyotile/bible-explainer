@@ -1,0 +1,26 @@
+{
+ "source": "assets/vo.wav",
+ "note": "Jesus's line placed at 14.6 s in the pre-mixed soundtrack; times read from the loudness envelope of vo_jesus.wav (Whisper's were off), scaled for atempo 0.88; 'are' end stretched to 15.72 so the caption shows the whole line (engine splits phrases on gaps > 0.35 s; lips follow loudness, not these times)",
+ "words": [
+  {
+   "w": "Thy",
+   "s": 14.6,
+   "e": 14.75
+  },
+  {
+   "w": "sins",
+   "s": 14.77,
+   "e": 15.26
+  },
+  {
+   "w": "are",
+   "s": 15.28,
+   "e": 15.72
+  },
+  {
+   "w": "forgiven.",
+   "s": 16.02,
+   "e": 16.85
+  }
+ ]
+}

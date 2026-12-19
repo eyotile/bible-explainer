@@ -1,0 +1,9 @@
+{
+ "prompt": "Use the reference image ONLY for the art style: copy its exact flat 2D vector cartoon style, line weight, clean dark-brown outlines, soft flat colours, face style (eyes, nose), head-to-body proportions and lighting. Draw a NEW, different character (not Jesus, no sash): a young woman in her twenties from first-century Galilee, gentle sorrowful face with soft brown eyes and long flowing dark-brown hair uncovered over her shoulders, a deep plum-violet robe over a soft rose underdress, a thin gold-ochre belt, holding a small closed white alabaster perfume flask (a slim round-bellied jar with a narrow sealed neck) against her chest with both hands, eyes lowered, humble quiet pose. Front view, full body, standing, whole body visible with space around it. Plain white background. Biblical-era clothing, modest, respectful and reverent, family-friendly. No text, no logo, no watermark, no halo.",
+ "input_urls": [
+  "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000795c81f6adf9ac380f2e3ad0.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}

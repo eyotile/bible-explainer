@@ -1,0 +1,2 @@
+vo_jesus: task 8f727fea21cd1654ebda043c7a0bdd94
+{"at": "2026-12-19T11:02:40", "name": "vo_jesus", "model": "google/gemini-3-8-flash-tts", "task": "8f727fea21cd1654ebda043c7a0bdd94", "state": "success", "credits": 0.07, "fail": null, "url": "https://file.aiquickdraw.com/as/8f727fea21cd1654ebda043c7a0bdd94_1797678156266.wav", "file": "assets/gen/vo_jesus.wav"}
