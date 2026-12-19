@@ -166,6 +166,8 @@ export function makePlanner(scene, cacheDir, W = 1080, H = 1920) {
         p.svg = `<svg ${NS} viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${rootDefs}${shotDefs}${p.svgBody}</svg>`; delete p.svgBody; }
       shots.push({ op: Number(g.getAttribute('opacity') ?? 1), passes });
     }
-    return { shots };
+    // the explainer's 'grey' beat sets a CSS filter on the whole scene
+    const f = (scene.svg.getAttribute('style') || '').match(/grayscale\(([\d.]+)\)\s*brightness\(([\d.]+)\)/);
+    return f ? { shots, grey: [+f[1], +f[2]] } : { shots };
   };
 }

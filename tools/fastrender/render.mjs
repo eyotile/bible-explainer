@@ -15,25 +15,32 @@ const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : d; };
 
 if (args[0] === '--chunk') {   // worker mode
-  const [, build, f0, f1, fps, seg, cacheDir] = args;
+  const [, build, f0, f1, fps, seg, cacheDir, ovlFile] = args;
+  const ovl = ovlFile && ovlFile !== '-' ? fs.readFileSync(ovlFile, 'utf8').split('\n') : null;
   const { loadScene } = await import('./scene.mjs');
   const { makePlanner } = await import('./compose.mjs');
   const scene = loadScene(path.join(build, 'compositions/story.html'));
   const frame = makePlanner(scene, cacheDir);
   const ras = spawn(RASTER, ['1080', '1920', build], { stdio: ['pipe', 'pipe', 'inherit'] });
-  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', '1080x1920', '-r', fps, '-i', '-',
-    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', '-threads', '1', seg], { stdio: ['pipe', 'inherit', 'inherit'] });
+  // f0 may be "list:300,451,..." (single frames, e.g. for the parity check); a seg ending in .png writes PNG frames
+  const list = f0.startsWith('list:') ? f0.slice(5).split(',').map(Number) : null;
+  const enc = seg.endsWith('.png') ? ['-f', 'image2', '-start_number', '0'] : ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', '-threads', '1'];
+  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', '1080x1920', '-r', fps, '-i', '-', ...enc, seg],
+    { stdio: ['pipe', 'inherit', 'inherit'] });
   ras.stdout.pipe(ff.stdin);
   let tPlan = 0;
-  for (let f = +f0; f < +f1; f++) {
+  const todo = list || Array.from({ length: +f1 - +f0 }, (_, i) => +f0 + i);
+  for (const f of todo) {
     const a = performance.now();
-    const line = JSON.stringify(frame(f / +fps)) + '\n';
+    const fr = frame(Math.round(f / +fps * 1000) / 1000);   // HyperFrames seeks in whole milliseconds (matters for floor(t*15) "twos")
+    if (ovl) fr.shots.push({ op: 1, overlay: true, passes: JSON.parse(ovl[f] || '[]').map(([img, a, b, c, d, e, g, x, y, w, h, op]) => ({ img, m: [a, b, c, d, e, g], x, y, w, h, op })) });
+    const line = JSON.stringify(fr) + '\n';
     tPlan += performance.now() - a;
     if (!ras.stdin.write(line)) await new Promise((r) => ras.stdin.once('drain', r));
   }
   ras.stdin.end();
   await new Promise((r) => ff.on('close', r));
-  console.error(`chunk ${f0}-${f1}: scene+plan ${(tPlan / (f1 - f0)).toFixed(1)} ms/frame`);
+  if (!list) console.error(`chunk ${f0}-${f1}: scene+plan ${(tPlan / (f1 - f0)).toFixed(1)} ms/frame`);
   process.exit(0);
 }
 
@@ -42,6 +49,14 @@ const fps = +opt('fps', 30), workers = +opt('workers', os.availableParallelism()
 const dur = JSON.parse(fs.readFileSync(path.join(build, 'compositions/story.html'), 'utf8').match(/const STORY = (\{.*?\});\n/s)[1]).dur;
 const start = +opt('start', 0), end = +opt('end', dur);
 const F0 = Math.round(start * fps), F1 = Math.round(end * fps);
+const tStart = performance.now();
+let ovlFile = '-';
+if (!args.includes('--no-overlays')) {
+  const { buildOverlays } = await import('./overlays.mjs');
+  const a = performance.now();
+  ovlFile = await buildOverlays(build, { fps });
+  console.error(`fastrender: overlay pass ${((performance.now() - a) / 1000).toFixed(1)} s`);
+}
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fastrender-'));
 const cacheDir = path.join(build, '.fastrender-cache');
 const t0 = performance.now();
@@ -50,7 +65,7 @@ const segs = [];
 await Promise.all(Array.from({ length: n }, (_, i) => {
   const a = F0 + i * per, b = Math.min(F1, a + per), seg = path.join(tmp, `seg${String(i).padStart(3, '0')}.mp4`);
   segs.push(seg);
-  return new Promise((res) => spawn(process.execPath, [fileURLToPath(import.meta.url), '--chunk', build, String(a), String(b), String(fps), seg, cacheDir],
+  return new Promise((res) => spawn(process.execPath, [fileURLToPath(import.meta.url), '--chunk', build, String(a), String(b), String(fps), seg, cacheDir, ovlFile],
     { stdio: 'inherit' }).on('close', res));
 }));
 const t1 = performance.now();
@@ -60,5 +75,5 @@ spawnSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', pa
   ...(fs.existsSync(mix) ? ['-ss', String(start), '-t', String(end - start), '-i', mix, '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '192k'] : []),
   '-c:v', 'copy', '-movflags', '+faststart', out], { stdio: 'inherit' });
 const t2 = performance.now();
-console.error(`fastrender: ${F1 - F0} frames with ${n} workers: render+encode ${((t1 - t0) / 1000).toFixed(1)} s, join+audio ${((t2 - t1) / 1000).toFixed(1)} s, total ${((t2 - t0) / 1000).toFixed(1)} s = ${((F1 - F0) / ((t2 - t0) / 1000)).toFixed(1)} fps`);
+console.error(`fastrender: ${F1 - F0} frames with ${n} workers: render+encode ${((t1 - t0) / 1000).toFixed(1)} s, join+audio ${((t2 - t1) / 1000).toFixed(1)} s, total ${((t2 - tStart) / 1000).toFixed(1)} s = ${((F1 - F0) / ((t2 - tStart) / 1000)).toFixed(1)} fps`);
 fs.rmSync(tmp, { recursive: true, force: true });

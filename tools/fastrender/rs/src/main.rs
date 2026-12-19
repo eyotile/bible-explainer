@@ -97,6 +97,20 @@ fn project(dst: &mut tiny_skia::Pixmap, src: &tiny_skia::Pixmap, m: &[f32], op: 
     true
 }
 
+/// CSS `grayscale(g) brightness(b)` on the scene (the explainer's grey beat), applied before overlays.
+fn grey(frame: &mut tiny_skia::Pixmap, j: &serde_json::Value) {
+    let Some(g) = j["grey"].as_array() else { return };
+    let (gr, br) = (g[0].as_f64().unwrap_or(0.0) as f32, g[1].as_f64().unwrap_or(1.0) as f32);
+    for px in frame.data_mut().chunks_exact_mut(4) {
+        let (r, gg, b) = (px[0] as f32, px[1] as f32, px[2] as f32);
+        // the CSS grayscale matrix
+        let nr = (0.2126 + 0.7874 * (1.0 - gr)) * r + (0.7152 - 0.7152 * (1.0 - gr)) * gg + (0.0722 - 0.0722 * (1.0 - gr)) * b;
+        let ng = (0.2126 - 0.2126 * (1.0 - gr)) * r + (0.7152 + 0.2848 * (1.0 - gr)) * gg + (0.0722 - 0.0722 * (1.0 - gr)) * b;
+        let nb = (0.2126 - 0.2126 * (1.0 - gr)) * r + (0.7152 - 0.7152 * (1.0 - gr)) * gg + (0.0722 + 0.9278 * (1.0 - gr)) * b;
+        px[0] = (nr * br).clamp(0.0, 255.0) as u8; px[1] = (ng * br).clamp(0.0, 255.0) as u8; px[2] = (nb * br).clamp(0.0, 255.0) as u8;
+    }
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let (w, h, res_dir) = (args[1].parse::<u32>().unwrap(), args[2].parse::<u32>().unwrap(), args[3].clone());
@@ -118,7 +132,9 @@ fn main() {
         }
         let j: serde_json::Value = serde_json::from_str(&line).expect("bad json");
         frame.fill(tiny_skia::Color::BLACK);
+        let mut greyed = false;
         for s in j["shots"].as_array().unwrap() {
+            if s["overlay"].as_bool() == Some(true) && !greyed { grey(&mut frame, &j); greyed = true; }
             let op = s["op"].as_f64().unwrap_or(1.0) as f32;
             // a dissolving shot is drawn on its own canvas, then blended in with its opacity
             let target: &mut tiny_skia::Pixmap = if op < 0.999 {
@@ -197,6 +213,7 @@ fn main() {
                 frame.draw_pixmap(0, 0, shot.as_ref(), &paint, tiny_skia::Transform::identity(), None);
             }
         }
+        if !greyed { grey(&mut frame, &j); }
         out.write_all(frame.data()).unwrap();
         n += 1;
     }

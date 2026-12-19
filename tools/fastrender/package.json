@@ -5,6 +5,7 @@
   "description": "PoC: browser-free renderer for svgkit builds (fframes-style layer cache). See video-studio/research/fframes_render_speed.md",
   "dependencies": {
     "@resvg/resvg-js": "2.6.2",
-    "linkedom": "0.18.5"
+    "linkedom": "0.18.5",
+    "playwright-core": "^1.63.0"
   }
 }
