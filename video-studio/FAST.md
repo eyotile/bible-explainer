@@ -1,5 +1,7 @@
 # Fast path: one post, start to finish
 
+> **USER RULE (Dec 19):** posts run 60–120 s with a narrator VO plus characters who speak with real lip sync, in a bright, colourful, pleasant palette (no dim cozy grade). See LESSONS.md, "USER STANDING DIRECTION".
+
 > **Before writing any script:** read playbook v2 at the top of `video-studio/research/instagram_inspiration.md`. Pick a format (defiant dialogue about 32 s, KJV confession, or wordless moment), put a voice hook at 0.0 s, and use a dipping music bed at −14 LUFS.
 
 Read this, `CLAUDE.md` and `LESSONS.md`. That is enough. Do **not** read old SESSION_LOGs: their lessons are already in LESSONS.md. Open one only when you copy that project's YAML as a template.

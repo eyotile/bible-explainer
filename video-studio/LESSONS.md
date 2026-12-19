@@ -254,3 +254,17 @@ Each entry gives the mistake or discovery, then the rule. The source is in brack
 - **Raster cutouts:** check `--keep` boxes for white gaps between hair strands.
 - **Captions over white robes:** white captions over Jesus's white robe are weak. Add an engine `gold_speakers` option (x21 has it, still unpushed) or a darker shadow. **Merge x21 first** when GitHub is back.
 - **Voices:** Martha = ElevenLabs "Alice". Gemini TTS timed out again on Dec 19.
+
+
+## ⚠️ USER STANDING DIRECTION (Dec 19), overrides playbook v2 where they differ
+The user, in the x21 session: "maximum of 2 min post like we did before… don't use this cozy color… colorful… pleasant to watch… let them talk in synch style… and a voice over the root narrator thing".
+- **Length:** about 60–120 s (the ~90 s format like x12, x18, x19). Don't make 30 s hook clips.
+- **Voices:** a **narrator voice-over** carries the story, and **characters speak their KJV lines with real lip sync**.
+- **Colour:** **bright, colourful and pleasant**. Drop the dim navy/purple "cozy" grade, including for night: use lighter, saturated blue-teal with warm accents.
+- **Keep from playbook v2:**
+  - the hook in the first second (a character's charged KJV line, or the narrator's question);
+  - a wordless beat;
+  - a share-line CTA in the caption;
+  - the verse card at the end;
+  - the mix: −14 LUFS, voice ≥ 15 LU over the music.
+- **Lip-sync bug, fixed Dec 19:** `compile.py` had the lip-sync tool path hard-coded to the root's scratchpad, so every other session fell back to loudness flapping. It now uses `TOON_PREFIX`, defaulting to `~/.cache/toon`, and `tools/setup.sh` installs `@anime-studio/cli@0.6.2`. A build that prints "lipsync: toon not available" is a FAIL: fix it, don't ship.
