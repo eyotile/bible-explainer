@@ -1,0 +1,9 @@
+{
+ "prompt": "Painted background illustration matching the flat 2D vector cartoon style of the reference image (clean dark-brown outlines, soft painted shading), but with NO people. Vertical 2:3 composition. A simple first-century upper room in Jerusalem at night, interior: warm clay plaster walls, wooden ceiling beams, a heavy wooden door in the centre of the back wall shut and barred with a thick wooden beam across it, a small high window on the left showing blue-violet night sky and a few stars, two clay oil lamps on a low wooden ledge and a wall niche glowing amber, a low table with bread and a cup at the side, woven rugs on the floor. Warm amber lamplight against cool blue-violet shadows, soft rim light, gentle bloom, rich but soft colours, not dark or murky. Empty open floor in the lower-middle third (characters will stand there). No people, no text, no logo, no watermark.",
+ "input_urls": [
+  "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000795c81f6adf9ac380f2e3ad0.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}

@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Rasalgethi"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A man in his thirties. Clear, natural male voice, emotionally honest, close to the microphone.; this line: stubborn, wounded and defiant, arms crossed, refusing, firm and a little bitter, not shouting",
+   "text": "Except I shall see in his hands the print of the nails... I will not believe."
+  }
+ ]
+}
