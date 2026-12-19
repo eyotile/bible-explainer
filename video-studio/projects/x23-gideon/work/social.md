@@ -1,6 +1,6 @@
 # Social: x23-gideon
 
-**YouTube title:** Where be all his miracles? Gideon in the winepress #Shorts
+**YouTube title:** Where be all his miracles? Gideon and the fire from the rock #Shorts
 
 **Description (Instagram caption and YouTube description):**
 

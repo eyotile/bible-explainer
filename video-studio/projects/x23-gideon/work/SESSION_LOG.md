@@ -1,8 +1,9 @@
 # x23-gideon: "Where Be All His Miracles" (session log)
 
-**Result:** `svg/build/gideon_post.mp4`: 31.9 s, 1080×1920, 18.9 MB. `story.py qa` **ALL PASS** (−14.2 LUFS / TP −1.5 dBFS, voice over music 15.5 LU, 22.6 shots/min, captions bottom y 1476).
-**Thumbnail:** `svg/build/gideon_thumb.jpg` (Gideon looking up into the light, "WHERE BE ALL HIS MIRACLES?", tag Judges 6:13). **Social:** `work/social.md`. **Caption:** `work/caption.txt`.
-**Credits:** 8.58 kie.ai (GPT Image 2 Gideon art 6.00 + ElevenLabs v4 voices 2.58; 4 Gemini TTS attempts failed at 0). Approved cap: 13.2.
+**Result (v2, current):** `svg/build/gideon_post.mp4`: 1:52.7, 1080×1920, 42.5 MB (re-encoded at 2.9 Mb/s from 59 MB). `story.py qa` **ALL PASS** (−14.1 LUFS / TP −1.1 dBFS, voice over music 15.8 LU, 14.4 shots/min, 27 shots, captions bottom y 1476).
+**Thumbnail:** `svg/build/gideon_thumb.jpg`. **Social:** `work/social.md`. **Caption:** `work/caption.txt`.
+**Credits:** 21.70 kie.ai total (v1 8.58; v2: ElevenLabs Will/River new lines 4.71 + Eric narrator 8.41; ~24 Gemini attempts failed at 0).
+v1 (32 s, no narrator) is superseded; its notes stay below for the record.
 
 ## 1. Messages and what I did
 1. **Root session (brief, verbatim summary of the batch-4 prompt):** "You are a Bible Explainer (brand Biblyn) project session, batch 4. Project **x23-gideon**, 'Where Be All His Miracles'… Format 1, defiant dialogue, about 32 s. Gideon threshes wheat, hidden in a winepress (Judges 6:11). HOOK at 0.0 s… 'Oh my Lord, if the LORD be with us, why then is all this befallen us?'… The greeting as irony… WORDLESS, 4–8 s… PAYOFF: 'have not I sent thee?'… Verse card: Judges 6:14. Metaphor: hiding in the winepress, then stepping out. Cast: angel (existing), new gideon." plus the batch-4 rules (playbook v2, colour, sound, captions, no shared-engine edits, KJV, credits, ship checklist, no Instagram posting).
@@ -12,7 +13,21 @@
 3. **User (fallback question):** "Yes, use ElevenLabs v4 now"
    → Stopped the free Gemini retry loop; ran 3 ElevenLabs `text-to-speech-v4` jobs (Will = Gideon, River = angel; only text/voice/stability/similarity_boost/language_code; `--ext mp3`): 1.46 + 0.56 + 0.56 credits. Trimmed and loudnormed each line to −16 LUFS, aligned with `align.py`, assembled with `dialogue.py`, built, fixed, shipped, made the thumbnail and social text.
 
+4. **User (after watching v1):** "what is wrong with the svg animation it wierd and we building maxmum of 2 min post like we did before and don't or use this coszy color for allour posts we can use or make a colorful thing that is pleasant to watch don't miss to make the character take part i mean let them talk in synch style like we did previously and a voice over the root narrator thing"
+   → Diagnosed from frame strips: Gideon's mouth never moved (see problems), stiff figures gliding up from behind the wall, odd crops, a sun-like glow disc, a muted palette. Wrote a v2 script (Judges 6:11–24: narrator + Gideon 6:13/15/17/22 + angel 6:12/14/16/23) and quoted: new Gideon 284 chars + angel 124 chars on ElevenLabs (~4.5) + narrator 754 chars on Gemini Orus (~2.0), or Eric (~8.3).
+5. **User:** "Yes Gemini narrator"
+   → Ran all 9 jobs at once: 5 ElevenLabs character lines succeeded (4.71); all 4 Gemini narrator jobs timed out (0). Ran a free retry loop (20 more failures) while repainting the scenes and aligning the character lines; then asked about Eric.
+6. **User:** "Use Eric now" (after a stop hook asked me to commit: WIP commit 0b0e8cb; push 403)
+   → Stopped the Gemini loop first (so it could not also charge), ran 4 Eric jobs (8.41), aligned, assembled 13 lines with `dialogue.py`, wrote the 27-shot YAML, built, reframed, shipped, re-encoded under 50 MB, QA ALL PASS, thumbnail, caption, social.
+
 ## 2. Decisions and why
+- **v2 spine (1:53):** Gideon's 6:13 hook at 0.0 → narrator (Midianites, Gideon hiding) → angel 6:12 → narrator (the irony; "God was looking at who Gideon would become", light pours in) → wordless 2.6 s swell → angel 6:14 "Go in this thy might… have not I sent thee?" → Gideon climbs out, 6:15 → angel 6:16 → Gideon 6:17 → narrator (offering, fire from the rock, the angel gone) → Gideon 6:22 → the LORD's 6:23 as a voice from above over glory rays → narrator (altar Jehovahshalom, "God does not wait for you to feel brave") → verse card 6:14. Characters speak ~49 s of ~107 s of voice (46%).
+- **Voices:** characters kept on ElevenLabs Will/River so they match the paid v1 takes; narrator Eric (user's choice during the Gemini outage).
+- **Palette:** rebuilt `scenes_x23.py` on the house helpers (`scenes._sky/_clouds/_hills/_defs`): blue sky, clouds, sun, green hills, golden wheat, green oak, sandstone winepress. New scenes `ophrah`, `ophrah_raid` (Midianite tents in the mid layer), `ophrah_gold`, `field`/`field_gold` (no pit, for close-ups and the offering), `press_inside`/`press_lit` (sandstone, blue-sky opening), `oak_close`, `verse_bg` (sunrise). New props `offering` (option `burnt`) and `altar`.
+- **6:23 is spoken by "the LORD"** after the angel departed, so it plays off-screen over Gideon in glory light (no lip sync needed).
+- **Close-ups** at cam z ≈ 2.0, y ≈ 1160, puppet 1.85 at y 2080; in the field the puppet and camera sit at x 760 so the oak frames the left edge instead of sitting behind the head.
+
+
 - **Spine (32 s):** Gideon's 6:13 hook from 0.00 to 8.83 → 0.97 s gap → the angel's 6:12 greeting (9.80–13.06) as irony over a man hiding → **7.6 s wordless** (Gideon cowers behind the wall, trembling hand, pan down to the hidden wheat, then light breaks through the opening onto his face) → "Go in this thy might…" (20.64–22.25) → 1.13 s gap → the payoff **"have not I sent thee?"** (23.38–24.54, the shortest line, over Gideon's face in gold light) → Gideon rises out of the press, steps out and the camera pushes in to the angel's open hand beside him → **verse card Judges 6:14** (27.9–31.8, 3.9 s).
 - **No 6:15 pushback:** it comes after 6:14 in the text; placing it before the payoff would reorder Scripture. The greeting acts as the turn instead.
 - **Scripture:** 6:13 trimmed after "told us of" (a clean clause); I capitalised "And" for the second sentence of speech (wording unchanged). 6:14 is spoken as two clauses; the full verse is on the card. Labels "JUDGES 6:13 / 6:12 / 6:14" sit small at the top while each is spoken.
@@ -34,7 +49,18 @@
 - **Loudness −15.2 after ship; one-pass loudnorm only reached −15.0** → `volume=1dB,alimiter=limit=0.82` → −14.2 LUFS, TP −1.5, QA ALL PASS.
 - `story.py build` prints an `npm error enoent`; harmless, the build and lint complete.
 
+- **v1 "weird" animation, root cause:** `gideon sad` ran during `gideon talk`. The `sad` act forces mouth shape 4 (a frown) and overrides the lip-sync flaps, so his mouth was frozen for the whole hook. Removed every sad/happy act from talking spans → visible flaps (checked with a frame strip).
+- **Gemini outage all session:** ~24 "generate task timeout" failures (0 credits) → user chose Eric.
+- **`social.py` takes the project NAME** (`x23-gideon`), not a path; with a path it looks for `projects/video-studio/projects/...`.
+- **`_post.mp4` was 59 MB at 1:53** → `libx264 -b:v 2900k -maxrate 3600k` → 42.5 MB, no visible loss.
+- **Push to origin returns 403** in this session (WIP commit kept locally).
+
 ## 4. Lessons for next sessions
+- **Never put `sad` or `happy` on a puppet while it talks:** both set the mouth shape every frame and silently kill lip sync. Put the emotion before or after the line, and check a 0.1 s frame strip of a talking close-up before shipping.
+- **The user wants (Dec 19): posts up to 2 min (about 1:30–1:55), a narrator who links the scenes, characters talking with lip sync (~40–50%), and bright, colourful scenes like the kids' house style, not muted "cozy" palettes.** Build project scenes on `scenes._sky/_clouds/_hills/_defs` to match.
+- **Stop a free retry loop before paying for a fallback**, or a late success charges twice.
+- **A ~1:50 post renders to ~60 MB;** plan a 2.9 Mb/s re-encode to stay under 50 MB.
+
 - **Gemini outage again (Dec 19, ~11:03 UTC):** fast "generate task timeout" = outage. Ask for the ElevenLabs v4 fallback in the same message as the first failure report; v4 cost 1.46 credits for a 131-character line and 0.56 for each short line.
 - **QA voice gap ≥ 15 LU overrides the playbook's "about 11 LU"** until QA changes; target 15–16.
 - **After ship, a one-pass `loudnorm` on a 30 s post with a long music tail undershoots** (−15.0). Use `volume=+XdB,alimiter=limit=0.82` and re-run QA.

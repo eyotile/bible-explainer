@@ -1,6 +1,15 @@
 {"lead": 0.0, "tail": 0.6, "lines": [
  {"who": "gideon", "w": [0, 27], "pause": 0.0},
- {"who": "angel", "w": [0, 9], "pause": 0.85},
- {"who": "angel", "w": [10, 14], "pause": 7.4},
- {"who": "angel", "w": [15, 19], "pause": 0.95}
+ {"who": "narrator", "w": [0, 33], "pause": 0.7},
+ {"who": "angel", "w": [0, 9], "pause": 0.9},
+ {"who": "narrator", "w": [34, 61], "pause": 1.2},
+ {"who": "angel", "w": [10, 14], "pause": 2.6},
+ {"who": "angel", "w": [15, 19], "pause": 0.8},
+ {"who": "gideon", "w": [28, 51], "pause": 1.0},
+ {"who": "angel", "w": [20, 34], "pause": 0.7},
+ {"who": "gideon", "w": [52, 70], "pause": 0.7},
+ {"who": "narrator", "w": [62, 102], "pause": 0.8},
+ {"who": "gideon", "w": [71, 87], "pause": 0.6},
+ {"who": "angel", "w": [35, 44], "pause": 0.7},
+ {"who": "narrator", "w": [103, 148], "pause": 1.0}
 ]}

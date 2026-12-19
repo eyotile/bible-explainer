@@ -42,7 +42,7 @@ def _flowers(spots):
                    f'<circle cx="{x + 18}" cy="{y - 32}" r="8" fill="{c}"/></g>' for x, y, c in spots)
 
 
-def _ophrah(p, mode="day"):
+def _ophrah(p, mode="day", pit=True):
     """Ophrah, Gideon's farm: blue sky, clouds, green hills with golden wheat, the great oak at the left,
     the winepress pit (sandstone) in the right foreground. mode: day | raid (Midianite tents and dust on the hills) | gold."""
     top, bot = {"day": ("#5fb8f0", "#e8f6ff"), "raid": ("#6ab0e0", "#ffe0b0"), "gold": ("#f6b26b", "#ffe7b0")}[mode]
@@ -50,21 +50,22 @@ def _ophrah(p, mode="day"):
            + f'<circle cx="840" cy="430" r="240" fill="url(#{p}-sun)"/><circle cx="840" cy="430" r="64" fill="#fffbe6"/>'
            + _sc._clouds(p, [(180, 320, 130), (620, 230, 100), (1000, 360, 110)])
            + _sc._hills("#9fd08a", 1180, 120))
-    if mode == "raid":     # the enemy: striped Midianite tents and camels' dust spread over the far hills
-        far += "".join(f'<g><path d="M{x},1150 l46,-70 l46,70 Z" fill="{c}" stroke="{INK}" stroke-width="5"/>'
-                       f'<path d="M{x + 46},1080 l0,70" stroke="{INK}" stroke-width="4"/></g>'
-                       for x, c in ((80, "#c0504a"), (200, "#e0a040"), (330, "#c0504a"), (690, "#8a5ab0"), (820, "#e0a040"), (940, "#c0504a")))
-        far += "".join(f'<ellipse cx="{x}" cy="1130" rx="{r}" ry="{r * .45:.0f}" fill="#e8c89a" opacity=".75"/>' for x, r in ((260, 150), (560, 110), (880, 160)))
     mid = (_sc._hills("#7cc35e", 1350, 50, 2)
            + '<path d="M300,1290 Q700,1240 1700,1300 L1700,1420 L300,1420 Z" fill="#f2cf6a"/>' + _wheatfield(1330, 320, 1700, 30, 34))
+    if mode == "raid":     # the enemy: striped Midianite tents, camels' dust, trampled wheat
+        mid += "".join(f'<ellipse cx="{x}" cy="1250" rx="{r}" ry="{r * .4:.0f}" fill="#f0d8a8" opacity=".85"/>' for x, r in ((520, 170), (860, 200), (1180, 150)))
+        mid += "".join(f'<g transform="translate({x},1330) scale({k})"><path d="M-80,0 L0,-120 L80,0 Z" fill="{c}" stroke="{INK}" stroke-width="6"/>'
+                       f'<path d="M-40,0 L0,-120 L40,0" fill="none" stroke="#fff3d8" stroke-width="10"/><path d="M0,-120 l0,-30 l26,10 l-26,10" fill="#ffd34d" stroke="{INK}" stroke-width="4"/></g>'
+                       for x, c, k in ((470, "#d0504a", 1.0), (640, "#e8a040", .85), (820, "#8a5ab0", 1.1), (1000, "#d0504a", .9), (1160, "#e8a040", 1.0)))
     near = ('<path d="M-600,1450 Q-100,1410 400,1450 Q800,1480 1700,1440 L1700,2600 L-600,2600 Z" fill="#8fd16a"/>'
             '<path d="M-600,1620 Q200,1580 700,1630 Q1100,1660 1700,1610 L1700,2600 L-600,2600 Z" fill="#7cc35e" opacity=".7"/>'
             + _oak(200, 1470, 1.0)
+            + ("" if pit else _wheatfield(1500, 420, 1700, 40, 46))
             # the winepress pit: a sandstone basin in the right foreground (back rim; the front wall is the prop press_wall)
-            + '<ellipse cx="720" cy="1720" rx="430" ry="120" fill="#c98a52" stroke="#4a2c1a" stroke-width="7"/>'
-            + '<ellipse cx="720" cy="1712" rx="396" ry="96" fill="#9a6238"/>'
-            + '<path d="M300,1700 Q720,1570 1140,1700" fill="none" stroke="#e8b878" stroke-width="40" stroke-linecap="round"/>'
-            + '<path d="M330,1690 Q720,1586 1110,1690" fill="none" stroke="#ffe0a8" stroke-width="8" stroke-linecap="round"/>'
+            + ('<ellipse cx="720" cy="1720" rx="430" ry="120" fill="#c98a52" stroke="#4a2c1a" stroke-width="7"/>'
+               '<ellipse cx="720" cy="1712" rx="396" ry="96" fill="#9a6238"/>'
+               '<path d="M300,1700 Q720,1570 1140,1700" fill="none" stroke="#e8b878" stroke-width="40" stroke-linecap="round"/>'
+               '<path d="M330,1690 Q720,1586 1110,1690" fill="none" stroke="#ffe0a8" stroke-width="8" stroke-linecap="round"/>' if pit else "")
             + _flowers([(40, 1600, "#ff7aa2"), (430, 1880, "#ffd34d"), (960, 1960, "#b48cff"), (120, 1980, "#ff9f4a")]))
     return [("far", .35, far), ("mid", .65, mid), ("near", 1.0, near)]
 
@@ -196,6 +197,8 @@ def register():
     scenes.SCENES.setdefault("ophrah", lambda p: _ophrah(p, "day"))
     scenes.SCENES.setdefault("ophrah_raid", lambda p: _ophrah(p, "raid"))
     scenes.SCENES.setdefault("ophrah_gold", lambda p: _ophrah(p, "gold"))
+    scenes.SCENES.setdefault("field", lambda p: _ophrah(p, "day", False))
+    scenes.SCENES.setdefault("field_gold", lambda p: _ophrah(p, "gold", False))
     scenes.SCENES.setdefault("press_inside", lambda p: _press_inside(p, False))
     scenes.SCENES.setdefault("press_lit", lambda p: _press_inside(p, True))
     scenes.SCENES.setdefault("oak_close", oak_close)
