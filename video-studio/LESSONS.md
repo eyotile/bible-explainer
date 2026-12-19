@@ -371,3 +371,12 @@ User's words: "make the animation to be perfect no glitch no scratch. accurate m
 - **Motion-graphic set:** icons, map, type, grey, burst, words-verse.
 - **Final check:** a 3 fps contact sheet over the whole video, to catch glitches between keyframes.
 - **Hard cuts:** only on 1–2 punch beats per video.
+
+### From x27-thomas v2 (Dec 19: narrated 1:37, real lip sync with 611 cues, QA pass, 36.89 credits)
+- **Silent ending under a held shot:** the engine's sidechain ducking stops when the voice stream ends. Pre-duck the bed with a volume envelope built from `lines.json` (−8 dB, 0.25 s ramps; see `x27/work/make_bed.py`). Don't use a compressor; it dropped the bed below −45 dB. Fix this in the engine.
+- **ElevenLabs transcript junk:** prefixes ("194Thomas", "subsequThomas") and ghost words. Clean them before `plan.json`.
+- **`twinkle` and `sparkle` fx need `target=`,** or the build crashes.
+- **Callout titles of about 18 characters need `size` ≤ 60.**
+- **File size:** a 96 s `_post.mp4` came out at 66.9 MB. Re-encode at CRF 22 to get under 50 MB.
+- **Paths:** kie.py needs the FULL project path, or the log write fails after a paid job.
+- **Voices (ElevenLabs):** narrator Eric, Thomas Roger, Peter Will, Jesus George.
