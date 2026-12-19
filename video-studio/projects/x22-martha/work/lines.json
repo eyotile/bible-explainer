@@ -1,0 +1,20 @@
+[
+ {
+  "who": "martha",
+  "s": 0.0,
+  "e": 6.5,
+  "text": "Lord, dost thou not care that my sister hath left me to serve alone? bid her therefore that she help me."
+ },
+ {
+  "who": "jesus",
+  "s": 7.45,
+  "e": 12.23,
+  "text": "Martha, Martha, thou art careful and troubled about many things."
+ },
+ {
+  "who": "jesus",
+  "s": 22.2,
+  "e": 23.76,
+  "text": "But one thing is needful."
+ }
+]

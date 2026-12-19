@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sulafat"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A woman in her early thirties, natural and emotionally honest, close to the microphone. This line: exasperated and overworked, close to tears, sharp and charged, a complaint thrown straight at him; the second sentence quicker and firmer, almost an order.",
+   "text": "Lord, dost thou not care that my sister hath left me to serve alone? bid her therefore that she help me."
+  }
+ ]
+}

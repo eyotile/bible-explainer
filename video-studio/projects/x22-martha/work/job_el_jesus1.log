@@ -1,0 +1,2 @@
+vo_jesus1: task 1da51470277885e361089142bba5c7fc
+{"at": "2026-12-19T11:05:59", "name": "vo_jesus1", "model": "elevenlabs/text-to-speech-v4", "task": "1da51470277885e361089142bba5c7fc", "state": "success", "credits": 0.67, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/1da51470277885e361089142bba5c7fc.mp3", "file": "assets/gen/vo_jesus1.mp3"}

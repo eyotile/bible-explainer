@@ -1,0 +1,23 @@
+{
+ "id": "martha",
+ "title": "Lord, Dost Thou Not Care (Martha and Mary)",
+ "series": null,
+ "scenes": [
+  "counter",
+  "counter_warm",
+  "kitchen",
+  "kitchen_warm"
+ ],
+ "moods": [
+  "glory",
+  "golden",
+  "lamp"
+ ],
+ "verse": null,
+ "outcome": "Stop serving long enough to sit with Him: one thing is needful",
+ "setting": "Martha's kitchen in Bethany at dusk, lamplight against a blue window",
+ "hook": "Lord, dost thou not care that my sister hath left me to serve alone?",
+ "asks": 0,
+ "dur": 32.4,
+ "shots": 12
+}
