@@ -1,0 +1,9 @@
+{
+ "prompt": "Use the reference image ONLY for the art style: copy its exact flat 2D vector cartoon style, line weight, clean dark-brown outlines, soft flat colours, face style (eyes, nose), head-to-body proportions and lighting. Draw a NEW, different character (not Jesus, no red sash): Simon the Pharisee, a well-off Jewish religious teacher in his fifties from first-century Galilee, neat greying dark beard, slightly raised eyebrows and a proud, doubtful but not evil expression, mouth closed, eyes open looking forward. He wears a fine deep teal-blue robe with a cream inner tunic, a white-and-blue striped prayer shawl over his shoulders with tassels at the corners, a small cream turban-style head wrap, one hand resting on his chest, the other relaxed at his side. Front view, full body, standing, whole body visible with space around it. Plain white background. Biblical-era clothing, respectful, family-friendly. No text, no logo, no watermark, no halo.",
+ "input_urls": [
+  "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000795c81f6adf9ac380f2e3ad0.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}

@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sadaltager"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. This story: hushed suspense as she walks in, tender as she weeps, warm and hopeful at the end.",
+   "text": "She wasn't invited. And everyone in that room knew exactly who she was.\n\nSimon the Pharisee had asked Jesus to dinner. Then she walked in, carrying an alabaster box of perfume.\n\nShe knelt at his feet, weeping. She washed his feet with her tears, wiped them with her hair, and poured out the perfume.\n\nSimon said nothing out loud. But in his heart...\n\nThen Jesus turned to the woman.\n\nThe guests began to whisper.\n\nShe came in with a jar of perfume and a lifetime of shame. She walked out forgiven. Nobody is too far gone for him."
+  }
+ ]
+}
