@@ -1,0 +1,2 @@
+vo_god_spare: task 02bd350ceec590a9bce900c6e66c7d71
+{"at": "2026-12-19T11:22:16", "name": "vo_god_spare", "model": "google/gemini-3-8-flash-tts", "task": "02bd350ceec590a9bce900c6e66c7d71", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}

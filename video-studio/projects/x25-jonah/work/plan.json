@@ -1,0 +1,7 @@
+{"lead": 0.05, "tail": 0.3, "fix": {},
+ "lines": [
+  {"who": "jonah", "w": [0, 20], "pause": 0.0},
+  {"who": "god", "w": [0, 5], "pause": 0.9},
+  {"who": "jonah", "w": [21, 29], "pause": 7.2},
+  {"who": "god", "w": [6, 14], "pause": 1.1}
+ ]}

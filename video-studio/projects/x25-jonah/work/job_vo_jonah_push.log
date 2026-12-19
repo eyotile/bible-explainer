@@ -1,0 +1,2 @@
+vo_jonah_push: task 3560f044e96e4e43b0ed09abe3b591a7
+{"at": "2026-12-19T11:03:07", "name": "vo_jonah_push", "model": "google/gemini-3-8-flash-tts", "task": "3560f044e96e4e43b0ed09abe3b591a7", "state": "success", "credits": 0.11, "fail": null, "url": "https://file.aiquickdraw.com/as/3560f044e96e4e43b0ed09abe3b591a7_1797678185952.wav", "file": "assets/gen/vo_jonah_push.wav"}
