@@ -361,3 +361,13 @@ User's words: "make the animation to be perfect no glitch no scratch. accurate m
 - **claude/x21-storm:** `gold_speakers`, the lip-sync path fix, the `fear`/`yell` acts, and bright Galilee scenes.
 - **Merge order:** x21 → x26 → the others. Expect conflicts in compile.py, engine.js, FAST.md and CLAUDE.md, because several sessions edited the rules sections.
 - (x26) **Never dissolve between two framings of the same character in the same scene;** it ghosts a double image. Use one shot with a camera push instead.
+
+### More of the rule #2 checklist (from x29-psalm51 v3, Dec 19; template `x29/work/make_yaml_v3.py`)
+- **Titles:** guard each title's width, and make sure it ends before the next cut.
+- **Close-ups:** offset them so no prop sits behind a head.
+- **Continuity:** keep props consistent across shots, and no gliding.
+- **Music:** a music mood per story beat, with a voice gap of about 15.5–16 LU.
+- **SFX** on transitions as well as key words.
+- **Motion-graphic set:** icons, map, type, grey, burst, words-verse.
+- **Final check:** a 3 fps contact sheet over the whole video, to catch glitches between keyframes.
+- **Hard cuts:** only on 1–2 punch beats per video.
