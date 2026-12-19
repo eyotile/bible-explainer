@@ -14,6 +14,8 @@ ln -sf "$VS" /usr/local/bin/vs 2>/dev/null || true
 python3 -c "import vtracer, scipy, yaml, PIL, numpy" 2>/dev/null || python3 -m pip install -q vtracer scipy pyyaml pillow numpy
 # warm the HyperFrames CLI and cut every puppet into PNG parts once (renders use these, not the vector art)
 (cd "$REPO/video-studio" && npx --yes hyperframes --version >/dev/null 2>&1 || true)
+# lip sync (word-aligned mouth shapes); without it puppets fall back to loudness flapping
+[ -x "$HOME/.cache/toon/node_modules/.bin/toon" ] || (mkdir -p "$HOME/.cache/toon" && npm install --silent --prefix "$HOME/.cache/toon" @anime-studio/cli@0.6.2 >/dev/null 2>&1 || echo "WARN: lip sync tool not installed")
 python3 - "$REPO" <<'EOF'
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(sys.argv[1]) / "tools/svgkit"))

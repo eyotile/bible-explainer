@@ -37,3 +37,8 @@ thumbnail `svg/build/storm_thumb.jpg`, `work/social.md`, `work/caption.txt`. QA:
 - A cut placed by "line end minus X" can collapse to nothing when lines are close; give anchored shots a minimum length (check with snapshots at the exact times).
 - When Jesus speaks in a mid-shot on a boat story, put the boat gunwale in front of him or it reads as walking on water.
 - ElevenLabs Peter = Liam (reuse for Peter in later ElevenLabs posts).
+
+## Follow-up: user feedback on the test
+- "what is wrong with the svg animation it wierd and we building maxmum of 2 min post like we did before and don't or use this coszy color for allour posts we can use or make a colorful thing that is pleasant to watch don't miss to make the character take part i mean let them talk in synch style like we did previously and a voice over the root narrator thing"
+  -> Found the lip-sync tool path in compile.py pointed at another session's scratchpad, so every build here fell back to loudness mouth-flapping (not synced to words). Fixed: TOON_PREFIX / ~/.cache/toon, setup.sh installs @anime-studio/cli@0.6.2. Told root the standing directions.
+- Standing directions from the user (all posts): up to 2 min, narrator voice-over plus characters who speak with lip sync, bright colourful pleasant palette (not the dim navy/purple "cozy" grade).
