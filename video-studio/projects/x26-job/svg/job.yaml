@@ -2,13 +2,13 @@ title: "Wherefore hidest thou thy face (the story of Job)"
 out: build
 narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 77.22}
 caption_style: story
-caption_words: 14
+caption_words: 8
 emph: ["hidest", "enemy", "perfect", "taken", "worshipped", "blessed", "ashes", "silent", "redeemer", "liveth", "whirlwind", "foundations", "sang", "seeth", "twice"]
 music:
   volume: 0.45
   cap: 0.45
   duck_ratio: 3
-  gain_db: -3.0
+  gain_db: -3
   synth: ["0 dread 1.0", "4.77 warm 0.8", "17.42 tense 0.9", "29.32 tears 0.8", "35.62 sad 0.8", "47.14 rise 0.8", "50.84 epic 0.9", "54.76 glory 0.8", "67.2 tender 0.8", "73.78 triumph 0.8", "78.32 end 0.8"]
 tail: 5.5
 meta: {outcome: "Job loses everything, cries out, and is answered by God from the whirlwind; he sees God and is restored", setting: "Bright land of Uz; the storm of loss; the ash heap at sunset; the whirlwind and the stars; dawn; the restored land", hook: "Wherefore hidest thou thy face, and holdest me for thine enemy?"}
