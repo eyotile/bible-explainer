@@ -124,12 +124,20 @@ def render(spec, S, out, draft=False, engine="hf"):
             print("render: native engine not built (bash tools/setup.sh); using hf")
             engine = "hf"
         else:
-            r = sh(f"node {FAST / 'render.mjs'} {out} {dst} --fps {15 if draft else 30}")
-            if r.returncode != 0 or not dst.exists():
+            # delivery: grain composited per frame and the post encoded once (no second pass over the master)
+            grain = out / "assets/paper_grain.png"
+            post = out / f"{name}_post.mp4"
+            extra = (f" --grain {grain}" if S.get("grain", True) and grain.exists() else "") + " --crf 19 --preset faster"
+            target = dst if draft else post
+            target.unlink(missing_ok=True)
+            r = sh(f"node {FAST / 'render.mjs'} {out} {target} --fps {15 if draft else 30}{'' if draft else extra}")
+            if r.returncode != 0 or not target.exists():
                 print("render: native failed, falling back to hf:", (r.stderr or "")[-300:])
                 engine = "hf"
             else:
                 print("render: native |", (r.stderr.strip().splitlines() or [""])[-1])
+                print("render:", target, "[native] ok", f"({time.time() - t_start:.0f}s)")
+                return True
     if engine == "hf":
         r = sh(f"vs hf render -o {dst} --fps {15 if draft else 30} {'--quality draft' if draft else ''}", cwd=out)
     if not draft:
