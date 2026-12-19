@@ -217,3 +217,12 @@ Each entry gives the mistake or discovery, then the rule. The source is in brack
 - **vtracer:** only in system python3, not the venv.
 - **Scripture detail:** Luke 7 doesn't say she *broke* the box; that is Mark 14:3. Match the action to the gospel you quote.
 - **Painted 2K inserts cost about 10 credits each.** Use them only where a hero close-up needs them.
+
+### From x23-gideon (Dec 19: 31.9 s, QA pass, 8.58 credits)
+- **Mix target:** QA demands ≥ 15 LU voice-over-music. That overrides playbook v2's "about 11 LU" until QA changes; use 15.
+- **Short posts:** one-pass loudnorm after ship undershoots (−15.0 LUFS). Fix with `volume=+1dB,alimiter=limit=0.82`, or run a two-pass loudnorm.
+- **Shot count:** at 32 s, QA's 24 cuts a minute allows at most 12 shots. Get the detail shots as in-shot camera moves (a pan from hand to wheat, a push-in to a hand) instead of extra cuts.
+- **Hand close-up on a puppet:** cam z 3.3, x ≈ puppet x − 120, y 1600 (puppet scale 1.85 at y 2080).
+- **Hiding and standing:** a front-wall prop listed after the puppet hides him. A move with `y=` upward is the "stands" beat.
+- **Glow:** big glow circles in close-up corners read as a sun. Keep them small until the light beat.
+- **Gemini TTS was down again** at 11:03 UTC Dec 19. Use the ElevenLabs v4 fallback: Will for Gideon, River for the angel.
