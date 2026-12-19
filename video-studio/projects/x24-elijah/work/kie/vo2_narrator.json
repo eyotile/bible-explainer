@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sadaltager"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land.; this scene: quiet tension at the start, tender at the angel's care, rising awe through the wind, earthquake and fire, then a hushed whisper for 'a still small voice', warm and personal at the end.",
+   "text": "Yesterday Elijah called fire down from heaven. Today, one threat from Jezebel, and he runs.\n\nA whole day into the desert. He drops under a juniper tree and sleeps.\n\nNo lecture. Just bread, water and sleep. Then forty days, to a cave on the mountain of God.\n\nAnd, behold, the LORD passed by, and a great and strong wind rent the mountains, and brake in pieces the rocks before the LORD; but the LORD was not in the wind:\n\nand after the wind an earthquake; but the LORD was not in the earthquake:\n\nAnd after the earthquake a fire; but the LORD was not in the fire:\n\nand after the fire... a still small voice.\n\nHe thought he was alone. He wasn't. God didn't shout. He fed him, let him rest, and whispered.\n\nRunning on empty? You may not need the storm. Just the whisper."
+  }
+ ]
+}
