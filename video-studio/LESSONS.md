@@ -237,3 +237,15 @@ Each entry gives the mistake or discovery, then the rule. The source is in brack
 - **`social.py` bug:** it labels the hashtag count wrong ("(8)" for 4). Check the label by hand.
 - **Hiding a held prop:** put a code prop after the puppet (e.g. a ledge), and place a separate prop where the object now is.
 - **Voice mix resolved:** QA needs ≥ 15 LU voice over music, and the playbook now says ≥ 15 too.
+
+### From x22-martha (Dec 19: 32.5 s, QA pass, 14.13 credits)
+- **Seated puppets:**
+  - A puppet generated seated works; set rig height from head size.
+  - To seat any puppet, list a front table prop after it in `chars` and move the puppet down behind it.
+- **Caption length:** `caption_words: 8` keeps KJV clauses within 2 lines.
+- **Verse card with no speech:** build it from two fade callouts, one for the reference and one for the wrapped text. The `words` fx is too slow without speech.
+- **Loudness:** ship lands at about −15.9 LUFS. A **two-pass loudnorm on the post file is now standard** (x23, x28, x29 and x22 all needed it).
+- **`tools/social.py --video` needs an absolute path.** A relative path writes the thumbnail under `tools/svgkit/`.
+- **Raster cutouts:** check `--keep` boxes for white gaps between hair strands.
+- **Captions over white robes:** white captions over Jesus's white robe are weak. Add an engine `gold_speakers` option (x21 has it, still unpushed) or a darker shadow. **Merge x21 first** when GitHub is back.
+- **Voices:** Martha = ElevenLabs "Alice". Gemini TTS timed out again on Dec 19.
