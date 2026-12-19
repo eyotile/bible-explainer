@@ -310,3 +310,25 @@ The user, in the x21 session: "maximum of 2 min post like we did before… don't
 - **Whisper misspells KJV words** (hideest, wasst, seeeth) and hears "eye" as "I". Use the plan fix map, and patch homophones in `vo_tx.json`.
 - **Captions:** `caption_words: 8` keeps story captions in the safe zone; 14 failed QA.
 - **Wardrobe:** Job's puppet wears rags, so the prosperity and restoration shots show the land and flocks instead of him.
+
+
+## ⚠️ USER STANDING RULE #2 (Dec 19, x27 session): "perfect animation", for ALL videos
+User's words: "make the animation to be perfect no glitch no scratch. accurate movement no graphic cut all over the video and add a background music that goes with the story and sfx in needed part and add motion graphics to make more visually stunning".
+- **No glitches.** Check the contact sheet AND scrub the actual video at key moments before shipping. Look for:
+  - popping or jumping limbs, puppets sliding or floating, mismatched poses across a cut;
+  - torn or white edges on raster parts (check `--keep` boxes and hair gaps);
+  - scratches, flicker, frozen mouths (expressions during talk), and props hiding characters by mistake.
+- **No hard cuts all over the video.** Prefer smooth camera moves (push-in, pan, drift) and soft transitions (crossfade or dip about 0.4–0.8 s, light-wipe) between beats.
+  - Aim for about 8–14 shot changes a minute.
+  - Use hard cuts only for a deliberate shock beat (the hook, a storm hit).
+  - This replaces playbook v2's "20–25 shots/min".
+- **Accurate movement:** walks land the feet, gestures follow the line, and heads turn toward whoever is speaking. The lip sync must be real (toon) on every speaking line.
+- **Music that follows the story:** a scored bed that changes mood with the beats (tension, turn, warm payoff). Never a flat loop. It dips under voices, never goes silent, and the voice sits ≥15 LU over it.
+- **SFX only where they mean something:** the hook, the turn, the payoff, plus real story sounds (wind, door, rooster, water). No random whooshes.
+- **Motion graphics that look stunning:**
+  - animated verse callouts and reference labels (fade, rise or write-on);
+  - light rays and bloom on holy moments;
+  - particles (dust, embers, rain, sparkles, petals) suited to the scene;
+  - a gentle parallax depth on every shot;
+  - an animated title card on the hook;
+  - an animated verse card at the end.
