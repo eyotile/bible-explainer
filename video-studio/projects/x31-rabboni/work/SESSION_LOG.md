@@ -39,3 +39,9 @@ GPT Image 2 puppet 6.00 + Gemini lines 3.35 = **9.35 credits** (approved: 8 + 4)
 - Gemini TTS: put 2-3 takes in one request; single short lines time out far more often.
 - Look at frames during verse cards and close-ups specifically; the regular 12-frame sheet can miss overlaps.
 - `story.py ship` output can exceed 50 MB at ~105 s; re-encode at ~3.3 Mb/s.
+
+## Root recipe applied (after delivery)
+- Root relayed the user's approved "perfect animation" recipe (from x22): `grain: false`, `twos: false`; no puppet slides (Mary planted in arrive / reach / tell, camera pans instead); no sad/happy during a talk span (removed from hook, answer, plea, name, touch, brethren, father, tell; Mary's joy now starts after "Rabboni").
+- Not done (needs a paid yes): Suno V6 composed score (12 credits). Current score is the free synth score.
+- Root asked to make compile.py's TOON path configurable; I did not edit the shared engine (brief rule; root carries that fix); the CLI is installed at the existing path, so lip sync works here.
+- Re-shipped: QA ALL PASS, 46.5 MB.

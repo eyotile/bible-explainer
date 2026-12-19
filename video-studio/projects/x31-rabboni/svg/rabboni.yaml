@@ -3,6 +3,8 @@ out: build
 narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json}
 caption_style: story
 caption_words: 7
+grain: false
+twos: false
 emph: ["Lord", "Mary", "Rabboni", "Master", "Jesus", "angels", "Father", "God"]
 music:
   volume: 0.45
@@ -53,7 +55,7 @@ shots:
     mood: x31_predawn
     cam: {z: [1.4, 1.5], y: [1270, 1250]}
     chars: {mary: [540, 2080, 1.85]}
-    do: [mary talk @They @him.e, mary sad start end, mary look start end x=-5 y=4]
+    do: [mary talk @They @him.e, mary look start end x=-5 y=4]
     fx: [motes start end x=-220 y=1150 n=9 color=#cfe0ff, motes start end x=1300 y=1150 n=9 color=#cfe0ff]
     sfx: [syn_heartbeat 0.05 -12]
   # 2. wide: the garden in the dark, she comes to the tomb
@@ -61,9 +63,9 @@ shots:
     scene: x31_garden_predawn
     from: "@first-0.8"
     mood: x31_predawn
-    cam: {z: [1.0, 1.08], y: [1120, 1100]}
-    chars: {mary: [980, 1660, 0.8, -1]}
-    do: [mary move start start+3.2 x=780 e=out, mary sad start end, mary look start end x=-7 y=2]
+    cam: {z: [1.0, 1.1], x: [620, 520], y: [1120, 1100]}
+    chars: {mary: [780, 1660, 0.8, -1]}
+    do: [mary sad start end, mary look start end x=-7 y=2]
     fx: [motes start end x=400 y=1250 n=14 color=#cfe0ff]
     sfx: [syn_wind start -20]
   # 3. the stone rolled away: the open tomb glows
@@ -109,7 +111,7 @@ shots:
     mood: x31_predawn
     cam: {z: [1.45, 1.52], y: [1265, 1250]}
     chars: {mary: [540, 2080, 1.85]}
-    do: [mary talk @They end, mary sad start end, mary look start end x=-9 y=3]
+    do: [mary talk @They end, mary look start end x=-9 y=3]
     fx: [motes start end x=-220 y=1150 n=9 color=#cfe0ff, motes start end x=1300 y=1150 n=9 color=#cfe0ff]
   # 8. she turns and sees a man standing in the first light
   - id: turnback
@@ -145,7 +147,7 @@ shots:
     mood: x31_sunrise
     cam: {z: [1.45, 1.52], y: [1265, 1250]}
     chars: {mary: [540, 2080, 1.85]}
-    do: [mary talk @Sir end, mary sad start end, mary look start end x=-9 y=2]
+    do: [mary talk @Sir end, mary look start end x=-9 y=2]
     fx: [motes start end x=-220 y=1150 n=9 color=#fff3b0, motes start end x=1300 y=1150 n=9 color=#fff3b0]
   # 12. wordless: the sun clears the hills
   - id: sunrise
@@ -162,7 +164,7 @@ shots:
     mood: x31_golden
     cam: {z: [1.45, 1.5], y: [1265, 1255]}
     chars: {halo: [540, 2330, 1.85], jesus: [540, 2330, 1.85], glow: [540, 2330, 1.85]}
-    do: [jesus talk @Mary @Mary.e, jesus happy start end, jesus welcome start end, jesus look start end y=3]
+    do: [jesus talk @Mary @Mary.e, jesus welcome start end, jesus look start end y=3]
     fx: [motes start end x=-220 y=1250 n=9 color=#fff3b0, motes start end x=1300 y=1250 n=9 color=#fff3b0]
     sfx: [syn_bell @Mary -12]
   # 14. she turns: "Rabboni!"
@@ -172,7 +174,7 @@ shots:
     mood: x31_golden
     cam: {z: [1.45, 1.56], y: [1265, 1250]}
     chars: {mary: [540, 2330, 1.85]}
-    do: [mary look start @Rabboni-0.4 x=-9 y=2, mary look @Rabboni-0.4 end x=7 y=-2, mary sad start @Rabboni-0.4, mary happy @Rabboni-0.35 end, mary talk @Rabboni @Rabboni.e]
+    do: [mary look start @Rabboni-0.4 x=-9 y=2, mary look @Rabboni-0.4 end x=7 y=-2, mary sad start @Rabboni-0.4, mary happy @Rabboni.e+0.05 end, mary talk @Rabboni @Rabboni.e]
     fx: [motes start end x=-220 y=1250 n=9 color=#fff3b0, motes start end x=1300 y=1250 n=9 color=#fff3b0, sparkle @Rabboni x=300 y=900, sparkle @Rabboni+0.25 x=790 y=1000]
     sfx: [syn_whoosh @Rabboni-0.45 -14, syn_sparkle @Rabboni -12]
   # 15. "which is to say, Master." she reaches for him
@@ -180,9 +182,9 @@ shots:
     scene: x31_garden_card
     from: "@which-0.35"
     mood: x31_golden
-    cam: {z: [1.12, 1.18], y: [1250, 1260]}
-    chars: {halo2: [690, 1760, 1.05], jesus: [690, 1760, 1.05, -1], glow2: [690, 1760, 1.05], mary: [330, 1760, 1.05]}
-    do: [mary move start start+1.4 x=430 e=out, mary lean start+0.2 end, mary happy start end, mary look start end x=7, jesus welcome start end, jesus happy start end, jesus look start end x=-6 y=2]
+    cam: {z: [1.1, 1.2], x: [500, 560], y: [1250, 1260]}
+    chars: {halo2: [690, 1760, 1.05], jesus: [690, 1760, 1.05, -1], glow2: [690, 1760, 1.05], mary: [430, 1760, 1.05]}
+    do: [mary lean start+0.2 end, mary happy start end, mary look start end x=7, jesus welcome start end, jesus happy start end, jesus look start end x=-6 y=2]
     fx: [rays start end x=760 y=820, motes start end x=540 y=1200 n=16 color=#fff3b0]
   # 16. "Touch me not…"
   - id: touch
@@ -191,7 +193,7 @@ shots:
     mood: x31_golden
     cam: {z: [1.4, 1.48], y: [1270, 1255]}
     chars: {halo: [540, 2080, 1.75], jesus: [540, 2080, 1.75], glow: [540, 2080, 1.75]}
-    do: [jesus talk @Touch end, jesus happy start end, jesus look start end x=4 y=3]
+    do: [jesus talk @Touch end, jesus look start end x=4 y=3]
     fx: [motes start end x=-220 y=1000 n=9 color=#fff3b0, motes start end x=1300 y=1000 n=9 color=#fff3b0]
   # 17. "but go to my brethren": the two of them in the golden garden
   - id: brethren
@@ -200,7 +202,7 @@ shots:
     mood: x31_golden
     cam: {z: [1.12, 1.2], y: [1250, 1240]}
     chars: {halo2: [690, 1760, 1.05], jesus: [690, 1760, 1.05, -1], glow2: [690, 1760, 1.05], mary: [400, 1760, 1.05]}
-    do: [jesus talk start end, jesus welcome start end, jesus happy start end, jesus look start end x=-6 y=2, mary happy start end, mary look start end x=7]
+    do: [jesus talk start end, jesus welcome start end, jesus look start end x=-6 y=2, mary happy start end, mary look start end x=7]
     fx: [rays start end x=760 y=820, motes start end x=540 y=1200 n=14 color=#fff3b0]
   # 18. "my Father, and your Father; my God, and your God"
   - id: father
@@ -209,16 +211,16 @@ shots:
     mood: x31_golden
     cam: {z: [1.25, 1.35], y: [1250, 1220]}
     chars: {halo: [540, 1900, 1.25], jesus: [540, 1900, 1.25], glow: [540, 1900, 1.25]}
-    do: [jesus talk start end, jesus welcome start end, jesus happy start end, jesus look start end y=-3]
+    do: [jesus talk start end, jesus welcome start end, jesus look start end y=-3]
     fx: [rays start end x=540 y=1000, motes start end x=540 y=1100 n=18 color=#fff3b0]
   # 19. she runs and tells the disciples
   - id: tell
     scene: x31_garden_golden
     from: "@Mary-0.45"
     mood: x31_golden
-    cam: {z: [1.0, 1.08], y: [1150, 1130]}
-    chars: {peter: [820, 1680, 0.82, -1], mary: [200, 1680, 0.82]}
-    do: [mary move start start+2.6 x=560 e=out, mary happy start end, mary talk @came end, mary look start end x=7, peter look start end x=-6, peter happy @seen end]
+    cam: {z: [1.0, 1.1], x: [480, 600], y: [1150, 1130]}
+    chars: {peter: [820, 1680, 0.82, -1], mary: [520, 1680, 0.82]}
+    do: [mary talk @came end, mary look start end x=7, peter look start end x=-6, peter happy @seen end]
     fx: [motes start end x=540 y=1200 n=18 color=#fff3b0, sparkle @seen x=540 y=760]
     sfx: [syn_swish start -16, syn_sparkle @seen -14]
   # 20. end: the lily in full sun under the comment card
