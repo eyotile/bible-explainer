@@ -136,10 +136,18 @@ def mount_storm(p):
     far = (defs + sky + clouds + f'<ellipse cx="540" cy="700" rx="700" ry="300" fill="url(#{p}-gglow)"/>'
            + _ridge([(-300, 1000), (120, 760), (380, 900), (560, 640), (760, 860), (1000, 720), (1300, 940)], 1300, "#5a80b8", "#2a3a6a"))
     mid = _ridge([(-300, 1260), (160, 1120), (420, 1220), (700, 1100), (1000, 1200), (1300, 1150)], 1480, "#6a92c0", "#2a3a6a")
-    near = ('<path d="M-600,1440 L-100,1380 L240,1430 L560,1370 L900,1420 L1700,1380 L1700,2600 L-600,2600 Z" fill="#8aa0c8" stroke="#2a3a6a" stroke-width="6"/>'
-            + "".join(f'<path d="M{x - w},{y} L{x - w * .4:.0f},{y - h} L{x + w * .5:.0f},{y - h * .8:.0f} L{x + w},{y} Z" fill="#7a90bc" {_s(6, "#2a3a6a")}/>'
-                      f'<path d="M{x - w * .4:.0f},{y - h} L{x + w * .5:.0f},{y - h * .8:.0f}" stroke="#a8d8e8" stroke-width="6" opacity=".6"/>'
-                      for x, y, w, h in ((80, 1600, 200, 220), (980, 1560, 180, 260), (520, 1900, 260, 160))))
+    def boulder(x, y, w, h):
+        return (f'<path d="M{x - w},{y} C{x - w},{y - h * .7:.0f} {x - w * .5:.0f},{y - h} {x},{y - h} C{x + w * .6:.0f},{y - h} {x + w},{y - h * .6:.0f} {x + w},{y} Z" '
+                f'fill="#7d93c0" {_s(6, "#2a3a6a")}/>'
+                f'<path d="M{x - w * .7:.0f},{y - h * .55:.0f} C{x - w * .5:.0f},{y - h * .9:.0f} {x},{y - h * .95:.0f} {x + w * .35:.0f},{y - h * .85:.0f}" '
+                f'fill="none" stroke="#c8e4f0" stroke-width="10" stroke-linecap="round" opacity=".55"/>'
+                f'<ellipse cx="{x}" cy="{y + 6}" rx="{w * 1.1:.0f}" ry="{h * .12:.0f}" fill="#2a3a6a" opacity=".18"/>')
+    near = (f'<defs>{_grad(p + "-gground", [(0, "#9ab0d4"), (.5, "#a8b8d8"), (1, "#c8b8c8")])}</defs>'
+            f'<path d="M-600,1440 Q-100,1380 300,1420 Q700,1460 1100,1400 Q1400,1370 1700,1410 L1700,2600 L-600,2600 Z" fill="url(#{p}-gground)" stroke="#2a3a6a" stroke-width="6"/>'
+            '<path d="M-600,1520 Q300,1480 1700,1530" fill="none" stroke="#d8e6f4" stroke-width="8" opacity=".35"/>'
+            + "".join(boulder(*b) for b in ((60, 1640, 190, 170), (1010, 1600, 170, 190), (560, 1980, 230, 130)))
+            + "".join(f'<path d="M{x},{y} q-10,-40 -22,-56 M{x},{y} q4,-46 2,-64 M{x},{y} q14,-38 30,-50" fill="none" stroke="#5a8a7a" stroke-width="6" stroke-linecap="round"/>'
+                      for x, y in ((300, 1560), (760, 1600), (200, 1820), (880, 1840))))
     return [("far", .35, far), ("mid", .65, mid), ("near", 1.0, near)]
 
 
@@ -236,12 +244,14 @@ def gusts(p, o):
 
 
 def rocks(p, o):
-    """Broken rock chunks (the wind 'brake in pieces the rocks')."""
-    ch = "".join(f'<path d="M{x - s},{y} L{x - s * .4:.0f},{y - s} L{x + s * .7:.0f},{y - s * .7:.0f} L{x + s},{y + s * .2:.0f} L{x + s * .2:.0f},{y + s * .6:.0f} Z" '
-                 f'fill="#9aa8c8" {_s(6, "#2a3a6a")} transform="rotate({a} {x} {y})"/>'
-                 f'<path d="M{x - s * .4:.0f},{y - s} L{x + s * .7:.0f},{y - s * .7:.0f}" stroke="#b8e0f0" stroke-width="5" opacity=".6" transform="rotate({a} {x} {y})"/>'
-                 for x, y, s, a in ((0, -60, 70, 10), (-160, -140, 46, -30), (150, -180, 54, 40), (-60, -300, 36, 15), (220, -40, 40, -20), (-240, -20, 30, 60)))
-    return f'<g id="{p}"><g id="{p}-up">{ch}</g></g>'
+    """Broken rock pieces torn loose by the wind ('brake in pieces the rocks'): rounded stones with a dust trail."""
+    out = ""
+    for x, y, r, a in ((0, -60, 62, 10), (-170, -150, 40, -30), (150, -190, 48, 40), (-60, -310, 30, 15), (230, -50, 36, -20), (-250, -30, 26, 60)):
+        out += (f'<ellipse cx="{x + 70}" cy="{y + 10}" rx="{r * 2.4:.0f}" ry="{r * .7:.0f}" fill="#e8f0f8" opacity=".35"/>'
+                f'<path d="M{x - r},{y} C{x - r},{y - r * .8:.0f} {x - r * .3:.0f},{y - r} {x + r * .2:.0f},{y - r} C{x + r * .9:.0f},{y - r * .9:.0f} {x + r},{y - r * .2:.0f} {x + r * .8:.0f},{y + r * .4:.0f} '
+                f'C{x + r * .4:.0f},{y + r * .8:.0f} {x - r * .6:.0f},{y + r * .7:.0f} {x - r},{y} Z" fill="#8d9fc6" {_s(5, "#2a3a6a")} transform="rotate({a} {x} {y})"/>'
+                f'<path d="M{x - r * .5:.0f},{y - r * .6:.0f} Q{x},{y - r * .9:.0f} {x + r * .4:.0f},{y - r * .6:.0f}" fill="none" stroke="#d8ecf6" stroke-width="5" stroke-linecap="round" opacity=".7" transform="rotate({a} {x} {y})"/>')
+    return f'<g id="{p}"><g id="{p}-up">{out}</g></g>'
 
 
 def crack(p, o):

@@ -2,6 +2,28 @@
 
 > **Before writing any script:** read playbook v2 at the top of `video-studio/research/instagram_inspiration.md`. Pick a format (defiant dialogue about 32 s, KJV confession, or wordless moment), put a voice hook at 0.0 s, and use a dipping music bed at −14 LUFS.
 
+> **User standard for EVERY post (Dec 19, set by the user, not optional):** the format is a narrator voice-over plus characters who speak with real lip sync, 60–120 s (2 min max). Bright, colourful and pleasant, never dim or "cozy" navy. On top of that:
+> 1. **No glitches, no scratches:**
+>    - Set `grain: false` (the paper grain reads as scratches) and `twos: false` (12 fps stepping reads as choppy).
+>    - Never rotate a puppet into a sideways close-up; frame a lying puppet only in medium or wide shots.
+>    - No props popping in from nowhere; no static flames: put `fx: fire` on campfires and `float` on large fire.
+> 2. **Accurate movement:**
+>    - Whenever a character changes place, pair the `move` with `walk` (use `style=tired` or `sneak` to suit the mood).
+>    - Line positions up across a cut.
+> 3. **No ugly cuts:**
+>    - **Never dissolve between two shots of the same set, or between two shots that both show the same character at different sizes.** The 0.25 s dissolve ghosts two trees or two people. Use a clean cut, or merge the two shots into one continuous camera move.
+>    - Dissolve only into or out of a shot without characters, or as a match dissolve with the character at the same place and size.
+> 4. **Music that follows the story:** a continuous score whose mood changes on each story beat (`music.synth` cues), audible but ducked. Aim for a 15–16 LU voice gap, never silent.
+> 5. **SFX where the story needs them:**
+>    - Ambience under every place (desert wind, campfire crackle, dawn birds).
+>    - Foley for actions (footsteps, thuds).
+>    - A sting for each supernatural moment (shimmer, bell).
+>    - Big hits for the key events.
+> 6. **Motion graphics:**
+>    - At least one per 15 s: a map route (`fx: map`), kinetic word stamps or slams, a growing key phrase, scripture labels, plus rays and motes for light.
+>    - The camera always drifts (z or x change) on every shot.
+> 7. **Before delivering, check movement at 10 fps** around every transition and move (ffmpeg strips), not only the 1-fps sheet.
+
 Read this, `CLAUDE.md` and `LESSONS.md`. That is enough. Do **not** read old SESSION_LOGs: their lessons are already in LESSONS.md. Open one only when you copy that project's YAML as a template.
 
 ## 1. Setup (preinstalled by the environment; if `vs doctor` shows a gap, run this, ~35 s, safe to repeat)

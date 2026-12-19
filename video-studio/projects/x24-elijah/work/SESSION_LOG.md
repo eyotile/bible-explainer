@@ -47,6 +47,22 @@
    - Installed `@anime-studio/cli@0.6.2` into `~/.cache/toon`.
    - Re-shipped: QA ALL PASS, no "toon not available" warning. Frames during Elijah's lines show changing mouth shapes.
 
+8. **User: "i want you to make the animation to be perfect no glithch no scrathc . accurate movemnt no graphic cut all over the video and ad a background music that goes with the story and sfx in needed part and ad motion graphics to make more visualy stunning this has to be as a rule for all the ads"**
+   - Checked the whole video at 1 fps, and the transitions and moves at 10 fps. Fixes:
+     - **Scratches and choppiness:** `grain: false` (paper grain) and `twos: false` (12 fps stepping).
+     - **Sideways face:** the hook now shows Elijah sitting slumped under the juniper ("sat down", 19:4) in an upright close-up; no lying close-ups.
+     - **Ghosting dissolves:** the same set, or the same character at different sizes, appeared double during the 0.25 s dissolve.
+       - New automatic rule in `make_yaml.py`: clean cut for the same scene or the same character, dissolve only into or out of a shot without characters, plus one match dissolve (walk to cave) with Elijah lined up.
+       - Merged run+collapse and angel+wake into single continuous camera moves.
+     - **Sliding:** every move is paired with `walk style=tired`.
+     - **Popping rocks and flat triangle crags:** rounded boulders with highlights and grass, rounded rock pieces with dust, and no rocks dropping from the sky in the quake (dust motes instead).
+     - **Static fire:** `fx: fire` flicker on every campfire, `float` sway on the fire wall, and the Carmel fire moved beside Elijah.
+     - **Motion graphics:** a Beersheba → Horeb travel map during the 40-day walk, light rays on the noon shots, and camera drift on every shot.
+     - **Music:** the story-beat score is 2 dB more present (gap 15.9 LU).
+     - **SFX:** new synthesized x24_steps, x24_crackle, x24_desert, x24_birds and x24_shimmer, placed on every place and action.
+   - Wrote the user's standard into FAST.md (top) and CLAUDE.md (Quality) as a rule for all posts.
+   - Re-shipped: QA ALL PASS. Thumbnail remade.
+
 ## Decisions and why
 
 - **Format:** the user's direction overrides the batch-4 short format, and the root session confirmed it. Narrator Eric, Elijah Bill, angel River, God Daniel: ElevenLabs stock voices, because Gemini was down. God's voice is not George, which is kept for Jesus.
@@ -71,6 +87,12 @@
 - **The lying-puppet face close-up was off frame**; I moved the puppet from x −320 to x −100 at scale 1.5.
 
 ## Lessons for the next sessions
+
+- **The engine's 0.25 s dissolve ghosts:** two copies of a set or a person appear when both shots share them. Choose cut types by content: same set or same character means a clean cut, or merge into one camera move.
+- **Defaults that look like glitches:** `grain` (scratches) and `twos` (choppy) are on by default. Turn both off for smooth posts.
+- **The props `flames` and `firepit` are static:** add `fx: fire` for flicker and `float` for sway. A row of `fx: fire` along a big wall looks cheap.
+- **`move` alone slides the puppet:** always add `walk` with the same times.
+- **Check motion at 10 fps:** a 1-fps sheet hides ghosting and sliding.
 
 - **Scene gradient ids must never equal `{shot}-{prop}`.** Prop groups use the id `{shot}-{name}`, so a scene `<defs>` id like `cave-fire` hides the firepit. Prefix scene ids, for example `p + "-gfire"`.
 - **For a lying puppet** (`fall dir=1`), the head is about 500·s px to the right of the feet. For a face close-up at scale 1.5, put the feet at x ≈ −100 with the camera at z 1.9, x 560, y 1540.
