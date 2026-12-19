@@ -1,0 +1,27 @@
+{
+ "id": "job",
+ "title": "Wherefore hidest thou thy face (the story of Job)",
+ "series": null,
+ "scenes": [
+  "ash_dawn",
+  "ash_sunset",
+  "job_cosmos",
+  "uz_pasture",
+  "uz_restored",
+  "uz_storm"
+ ],
+ "moods": [
+  "cosmos",
+  "dusk",
+  "jobdawn",
+  "midday",
+  "storm"
+ ],
+ "verse": null,
+ "outcome": "Job loses everything, cries out, and is answered by God from the whirlwind; he sees God and is restored",
+ "setting": "Bright land of Uz; the storm of loss; the ash heap at sunset; the whirlwind and the stars; dawn; the restored land",
+ "hook": "Wherefore hidest thou thy face, and holdest me for thine enemy?",
+ "asks": 0,
+ "dur": 84.85,
+ "shots": 21
+}
