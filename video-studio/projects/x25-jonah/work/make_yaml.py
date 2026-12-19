@@ -1,35 +1,43 @@
 #!/usr/bin/env python3
-"""Write svg/jonah.yaml for x25 from work/lines.json (real timings), or from estimates when there is no audio yet.
+"""Write svg/jonah.yaml for x25 v2 (narrated, ~1:40) from work/lines.json (real timings), or estimates with no audio yet.
 
 usage: python3 make_yaml.py [--estimate]
-Lines (plan.json): 0 Jonah hook (4:3), 1 God "Doest thou well to be angry?" (4:4), [wordless 7 s],
-2 Jonah "I do well to be angry, even unto death." (4:9), 3 God "And should not I spare Nineveh, that great city?" (4:11).
-Every shot, callout and music cue is anchored to a line's start (s) or end (e).
+Every shot, callout and music cue is anchored to a line's start (s) or end (e). Line numbers follow work/plan.json (16 lines):
+ 0 J 4:3 hook | 1-2 N Nineveh repents, God spares, Jonah angry | 3 J 4:2 | 4 G 4:4 | 5-6 N booth, gourd
+ [5.6 s wordless night] | 7-8 N worm, east wind | 9 J 4:8 | 10 G 4:9a | 11 J 4:9b | 12-13 G 4:10-11
+ [4.8 s silent verse card 4:11] | 14-15 N ending + "what's your gourd?" | comment card
+v1 (30 s, no narrator) is kept in work/v1/.
 """
 import json, pathlib, sys
 
 W = pathlib.Path(__file__).resolve().parent
 P = W.parent
 est = "--estimate" in sys.argv or not (W / "lines.json").exists()
-if est:
-    plan = json.load(open(W / "plan.json"))
-    texts = {"jonah": open(W / "script_jonah.txt").read().split(), "god": open(W / "script_god.txt").read().split()}
+plan = json.load(open(W / "plan.json"))
+if est:   # ~14 chars/s, plan pauses
+    texts = {r: open(W / f"script_{r}.txt").read().split() for r in ("narrator", "jonah", "god")}
     t, L = plan["lead"], []
     for ln in plan["lines"]:
         t += ln["pause"]
         txt = " ".join(texts[ln["who"]][ln["w"][0]:ln["w"][1] + 1])
-        d = max(.8, len(txt) / 15)
+        d = max(.8, len(txt) / 14)
         L.append({"who": ln["who"], "s": round(t, 2), "e": round(t + d, 2), "text": txt}); t += d + .1
     dur = t + plan["tail"]
 else:
     L = json.load(open(W / "lines.json"))
     dur = json.load(open(W / "vo_tx.json"))["duration"]
-assert len(L) == 4, len(L)
+assert len(L) == 16, len(L)
 s = lambda k, d=0.0: round(L[k]["s"] + d, 2)
 e = lambda k, d=0.0: round(L[k]["e"] + d, 2)
+mid = lambda k: round((L[k]["s"] + L[k]["e"]) / 2, 2)
+at = lambda k, f: round(L[k]["s"] + (L[k]["e"] - L[k]["s"]) * f, 2)
 
 CU = "cam: {z: [2.0, 2.08], y: [1160, 1150]}"
-WIDE = "cam: {z: [1.0, 1.07], y: [1250, 1235]}"
+TWO = "cam: {z: [1.3, 1.36], y: [1330, 1320]}"
+WIDE = "cam: {z: [1.0, 1.06], y: [1250, 1230]}"
+J_CU = "jonah: [540, 2080, 1.85]"
+J_BOOTH = "jonah: [560, 1880, 0.95]"
+
 shots = []
 
 
@@ -46,75 +54,125 @@ def shot(id, t, scene, mood, cam, chars="", do=(), fx=(), sfx=(), cut=True):
     shots.append("\n".join(y))
 
 
-J_CU = "jonah: [540, 2080, 1.85]"
-# 1. hook, wide: Jonah under the gourd booth, Nineveh small on the plain, white-hot sun (conflict in one picture)
-shot("wide", 0, "jonah_hill", "midday", WIDE, "jonah: [560, 1880, 0.95]",
-     [f"jonah talk {s(0)} 1.8", "jonah look 0 1.8 y=-4"], ["motes 0 1.8 x=820 y=420 n=8 color=#fff3c4"], ["syn_toll 0 -12"], cut=False)
-# 2. hook, close-up: crying out at the sky
-shot("hook_cu", 1.8, "jonah_hill", "midday", CU, J_CU,
-     [f"jonah talk 1.8 {e(0)}", f"jonah look 1.8 {e(0, .5)} y=-7", f"jonah shake_head {s(0, 3.2)} {s(0, 4.4)}"])
-# 3. God: light only, no figure
-shot("god_q", e(0, .5), "heaven_light", "glory", "cam: {z: [1.0, 1.08], y: [960, 940]}", "jonah: [540, 1840, 0.5]",
-     [f"jonah look {e(0, .5)} {e(1, .35)} y=-8"], [f"rays {e(0, .5)} {e(1, .35)} x=540 y=120", f"motes {e(0, .5)} {e(1, .35)} x=540 y=700 n=14 color=#fff6d8"], [f"syn_sparkle {s(1, -.1)} -14"])
-# 4-8. WORDLESS: Jonah looks up, the worm, the withering, the sun beats down, Jonah fumes
-shot("look_up", e(1, .35), "jonah_hill", "midday", CU, J_CU, [f"jonah look {e(1, .35)} {e(1, 1.4)} y=-8 x=3", f"jonah nod {e(1, .7)} {e(1, 1.2)}"])
-shot("worm", e(1, 1.4), "gourd_green", "midday", "cam: {z: [1.2, 1.38], y: [1300, 1290]}", "worm: [150, 1450, 3.0]",
-     [f"worm move {e(1, 1.4)} {e(1, 3.3)} x=480 y=1268 e=lin", f"worm walk {e(1, 1.4)} {e(1, 3.3)}"], [], [f"syn_hit {e(1, 3.2)} -10"])
-shot("wither", e(1, 3.4), "gourd_dry", "midday", "cam: {z: [1.25, 1.12], y: [1250, 1260]}", "",
-     [], [f"motes {e(1, 3.4)} {e(1, 4.8)} x=600 y=900 n=10 color=#ffd08a"], [f"syn_swish {e(1, 3.45)} -14"])
-shot("scorch", e(1, 4.8), "jonah_hill_bare", "golden", "cam: {z: [1.0, 1.1], y: [1250, 1230]}", "jonah: [560, 1880, 0.95]",
-     [f"jonah sad {e(1, 4.8)} {e(1, 6.4)}", f"jonah look {e(1, 4.8)} {e(1, 6.4)} y=-6"],
-     [f"motes {e(1, 4.8)} {e(1, 6.4)} x=820 y=400 n=12 color=#fff0b0"], [f"syn_wind {e(1, 4.8)} -16"])
-shot("fume", e(1, 6.4), "jonah_hill_bare", "golden", CU, J_CU,
-     [f"jonah shake_head {e(1, 6.5)} {s(2, -.2)}", f"jonah talk {s(2)} {e(2)}", f"jonah look {s(2)} {e(2)} y=-8"])
-# 9. PAYOFF: wide reveal of Nineveh at dusk, warm windows and families; God's tender question
-shot("city", e(2, .55), "nineveh_dusk", "dusk", "cam: {z: [1.0, 1.1], y: [1200, 1180]}", "jonah: [880, 1880, 0.7]",
-     [f"jonah look {e(2, .55)} {e(3)} x=-8"], [f"motes {e(2, .55)} {e(3, .6)} x=540 y=1100 n=16 color=#ffd890"], [f"syn_bell {s(3, -.15)} -12"])
-# 10. Jonah's face softens
-shot("soften", e(3, .6), "nineveh_dusk", "dusk", CU, J_CU, [f"jonah sad {e(3, .6)} {e(3, 1.3)}", f"jonah happy {e(3, 1.2)} {e(3, 2.3)}", f"jonah look {e(3, .6)} {e(3, 2.2)} x=-6 y=2"])
-# 11. verse card over the held city
-shot("card", e(3, 2.2), "nineveh_close", "dusk", "cam: {z: [1.0, 1.04], y: [1100, 1090]}", "", [],
-     [f"motes {e(3, 2.2)} {e(3, 6.4)} x=540 y=1150 n=12 color=#ffd890"])
+def talk(k, a=None, b=None, who="jonah"):
+    return f"{who} talk {a if a is not None else s(k)} {b if b is not None else e(k)}"
 
-callouts = [
-    f'  - {{fx: fade, text: "JONAH 4:3", from: {s(0)}, to: {e(0)}, y: 120, size: 40, color: gold}}',
-    f'  - {{fx: fade, text: "JONAH 4:4", from: {s(1)}, to: {e(1)}, y: 120, size: 40, color: gold}}',
-    f'  - {{fx: fade, text: "JONAH 4:9", from: {s(2)}, to: {e(2)}, y: 120, size: 40, color: gold}}',
-    f'  - {{fx: fade, text: "JONAH 4:11", from: {s(3)}, to: {e(3)}, y: 120, size: 40, color: gold}}',
-    f'  - {{fx: fade, text: "JONAH 4:11", from: {e(3, 2.3)}, to: {e(3, 6.3)}, y: 230, size: 64, color: gold}}',
-    f'  - {{fx: words, text: "And should not I spare Nineveh, that great city, wherein are more than sixscore thousand persons that cannot discern between their right hand and their left hand…", from: {e(3, 2.35)}, to: {e(3, 6.3)}, y: 640, color: "#ffffff"}}',
+
+# 0 hook: Jonah outside the colourful city, already furious (JONAH 4:3)
+shot("hook", 0, "nineveh_day", "midday", "cam: {z: [2.0, 2.1], y: [1160, 1145]}", J_CU,
+     [talk(0, .05), "jonah shout 0 {}".format(at(0, .3)), "jonah sad {} {}".format(at(0, .5), e(0, .2)), f"jonah look 0 {e(0, .2)} y=-6"],
+     sfx=["syn_toll 0 -12"], cut=False)
+# 1 a day earlier: Jonah preached, the city bowed in sackcloth (JONAH 3:5)
+shot("preached", s(1, -.3), "nineveh_day", "midday", "cam: {z: [1.0, 1.1], y: [1300, 1260]}", "jonah: [170, 1890, 0.8]",
+     ["jonah point {} {}".format(s(1, -.3), mid(1)), "jonah talk {} {}".format(s(1, -.1), at(1, .45))],
+     [f"motes {s(1, -.3)} {e(1, .2)} x=540 y=900 n=10 color=#fff3b0"], [f"syn_whoosh {s(1, -.3)} -13"])
+# 2 God spared them; Jonah was very angry (JONAH 3:10, 4:1)
+shot("spared", s(2, -.3), "nineveh_day", "glory", "cam: {z: [1.25, 1.12], y: [1250, 1250]}",
+     fx=[f"motes {s(2, -.3)} {at(2, .6)} x=540 y=800 n=18 color=#fff3b0"], sfx=[f"syn_sparkle {s(2)} -11"])
+shot("angry", at(2, .62), "nineveh_day", "midday", CU, J_CU, ["jonah shake_head {} {}".format(at(2, .62), e(2, .3)), f"jonah look {at(2, .62)} {e(2, .3)} x=-5"],
+     sfx=[f"syn_impact {at(2, .7)} -10"])
+# 3 Jonah: I knew that thou art a gracious God (JONAH 4:2)
+shot("knew", s(3, -.25), "nineveh_day", "midday", "cam: {z: [1.9, 1.98], y: [1170, 1160]}", "jonah: [560, 2080, 1.85]",
+     [talk(3), "jonah shout {} {}".format(s(3), at(3, .35)), f"jonah look {s(3, -.25)} {e(3, .2)} y=-5"])
+# 4 God: Doest thou well to be angry? (JONAH 4:4)
+shot("god_q", s(4, -.4), "heaven_light", "glory", "cam: {z: [1.0, 1.08], y: [1250, 1230]}", "jonah: [540, 1840, 0.5]",
+     [f"jonah look {s(4, -.4)} {e(4, .6)} y=-8"],
+     [f"rays {s(4, -.4)} {e(4, .6)} x=540 y=700", f"motes {s(4, -.4)} {e(4, .6)} x=540 y=900 n=14 color=#fff3b0"], [f"syn_bell {s(4, -.2)} -11"])
+# 5 Jonah didn't answer: the booth east of the city (JONAH 4:5)
+shot("booth", s(5, -.3), "jonah_hill", "midday", "cam: {z: [1.0, 1.06], y: [1250, 1235]}", "jonah: [180, 1880, 0.95]",
+     ["jonah walk {} {}".format(s(5, -.3), at(5, .7)), "jonah move {} {} x=560 e=lin".format(s(5, -.3), at(5, .7)),
+      f"jonah look {at(5, .7)} {e(5, .3)} x=-6 y=2"], sfx=[f"syn_whoosh {s(5, -.3)} -14"])
+# 6 the LORD God prepared a gourd; Jonah exceeding glad (JONAH 4:6)
+shot("gourd", s(6, -.3), "gourd_green", "midday", "cam: {z: [1.0, 1.08], y: [1250, 1220]}",
+     fx=[f"motes {s(6, -.3)} {mid(6)} x=560 y=1300 n=12 color=#e8ffb0"], sfx=[f"syn_sparkle {s(6)} -12"])
+shot("glad", mid(6), "jonah_hill", "midday", TWO, J_BOOTH, [f"jonah happy {mid(6)} {e(6, .6)}", f"jonah look {mid(6)} {e(6, .6)} y=-6"])
+# wordless: night under the gourd, then sunrise
+shot("night", e(6, .7), "jonah_hill_night", "midday", "cam: {z: [1.0, 1.1], y: [1250, 1240]}", J_BOOTH,
+     [f"jonah look {e(6, .7)} {s(7, -2.6)} y=8"], [f"motes {e(6, .7)} {s(7, -2.6)} x=820 y=420 n=10 color=#eafcff"],
+     [f"syn_wind {e(6, .7)} -18"])
+shot("sunrise", s(7, -2.5), "jonah_hill_dawn", "midday", "cam: {z: [1.08, 1.0], y: [1250, 1260]}", J_BOOTH,
+     [f"jonah look {s(7, -2.5)} {s(7)} y=4"], [f"motes {s(7, -2.5)} {s(7)} x=240 y=1150 n=8 color=#fff0c0"])
+# 7 God prepared a worm; the gourd withered (JONAH 4:7)
+shot("worm", s(7, -.1), "gourd_dawn", "midday", "cam: {z: [1.25, 1.4], y: [1250, 1290]}", "worm: [150, 1450, 3.0]",
+     [f"worm move {s(7, -.1)} {at(7, .6)} x=480 y=1268 e=lin"], sfx=[f"syn_impact {at(7, .2)} -12"])
+shot("wither", at(7, .62), "gourd_dry", "midday", "cam: {z: [1.3, 1.15], y: [1270, 1250]}", sfx=[f"syn_toll {at(7, .65)} -14"])
+# 8 a vehement east wind, the sun on Jonah's head (JONAH 4:8)
+shot("wind", s(8, -.25), "jonah_hill_bare", "midday", "cam: {z: [1.05, 1.15], y: [1250, 1240]}", J_BOOTH,
+     [f"jonah sad {s(8, -.25)} {e(8, .3)}", f"jonah look {s(8, -.25)} {e(8, .3)} x=-4 y=6"],
+     [f"shake {s(8)} {at(8, .5)}", f"motes {s(8)} {e(8, .3)} x=900 y=1500 n=16 color=#ffd890"], [f"syn_wind {s(8, -.25)} -10"])
+# 9 Jonah: It is better for me to die than to live (JONAH 4:8)
+shot("die", s(9, -.25), "jonah_hill_bare", "midday", CU, J_CU, [talk(9), f"jonah sad {s(9, -.25)} {e(9, .3)}", f"jonah look {s(9, -.25)} {e(9, .3)} y=6"])
+# 10 God: Doest thou well to be angry for the gourd? (JONAH 4:9)
+shot("god_q2", s(10, -.35), "heaven_light", "glory", "cam: {z: [1.08, 1.0], y: [1240, 1250]}", "jonah: [540, 1840, 0.5]",
+     [f"jonah look {s(10, -.35)} {e(10, .4)} y=-8"],
+     [f"rays {s(10, -.35)} {e(10, .4)} x=540 y=700", f"motes {s(10, -.35)} {e(10, .4)} x=540 y=900 n=14 color=#fff3b0"], [f"syn_bell {s(10, -.2)} -12"])
+# 11 Jonah: I do well to be angry, even unto death (JONAH 4:9)
+shot("push", s(11, -.2), "jonah_hill_bare", "midday", "cam: {z: [2.0, 2.12], y: [1160, 1140]}", J_CU,
+     [talk(11), f"jonah shout {s(11)} {e(11)}", f"jonah shake_head {e(11)} {e(11, .4)}"], sfx=[f"syn_impact {s(11, .1)} -10"])
+# 12 God: Thou hast had pity on the gourd (JONAH 4:10)
+shot("pity", s(12, -.35), "heaven_light", "glory", "cam: {z: [1.0, 1.08], y: [1250, 1230]}", "jonah: [540, 1840, 0.5]",
+     [f"jonah look {s(12, -.35)} {e(12, .3)} y=-8"],
+     [f"rays {s(12, -.35)} {e(12, .3)} x=540 y=700", f"motes {s(12, -.35)} {e(12, .3)} x=540 y=900 n=12 color=#fff3b0"])
+# 13 payoff: And should not I spare Nineveh, that great city? (JONAH 4:11)
+shot("reveal", s(13, -.3), "nineveh_dusk", "midday", "cam: {z: [1.25, 1.0], y: [1250, 1260]}", "jonah: [880, 1880, 0.7, -1]",
+     [f"jonah look {s(13, -.3)} {e(13, 1)} x=-6 y=-2"], [f"motes {s(13, -.3)} {s(14, -.2)} x=540 y=1000 n=18 color=#ffe7a0"], [f"syn_bell {s(13, .1)} -10"])
+# silent verse card on the close city, then the ending
+shot("card", e(13, .9), "nineveh_close", "midday", "cam: {z: [1.0, 1.04], y: [1250, 1240]}")
+shot("ends", s(14, -.3), "nineveh_dusk", "midday", "cam: {z: [1.0, 1.12], y: [1250, 1300]}", "jonah: [880, 1880, 0.7, -1]",
+     [f"jonah look {s(14, -.3)} {e(14, .3)} x=-6 y=-2"], sfx=[f"syn_whoosh {s(14, -.3)} -14"])
+shot("yours", s(15, -.25), "gourd_dry", "midday", "cam: {z: [1.15, 1.3], y: [1250, 1270]}",
+     fx=[f"motes {s(15, -.25)} {dur} x=540 y=1100 n=10 color=#fff3b0"], sfx=[f"syn_sparkle {s(15)} -12"])
+
+V411 = ("And should not I spare Nineveh, that great city, wherein are more than sixscore thousand persons "
+        "that cannot discern between their right hand and their left hand; and also much cattle?")
+C = [  # faces sit low in close-ups: keep text at y <= 520
+    f'{{fx: fade, text: "JONAH 4:3", from: 0.05, to: {e(0, .2)}, y: 120, size: 40, color: gold}}',
+    f'{{fx: fade, text: "A DAY EARLIER", label: "Jonah 3:5", from: {s(1, -.1)}, to: {at(1, .5)}, y: 330, size: 64, color: cream}}',
+    f'{{fx: fade, text: "JONAH 3:10", from: {s(2)}, to: {at(2, .6)}, y: 120, size: 40, color: gold}}',
+    f'{{fx: stamp, text: "VERY ANGRY", from: {at(2, .72)}, to: {e(2, .3)}, y: 420, size: 96, color: red}}',
+    f'{{fx: fade, text: "JONAH 4:2", from: {s(3)}, to: {e(3, .2)}, y: 120, size: 40, color: gold}}',
+    f'{{fx: fade, text: "JONAH 4:4", from: {s(4, -.2)}, to: {e(4, .4)}, y: 230, size: 40, color: gold}}',
+    f'{{fx: words, text: "{L[4]["text"]}", from: {s(4)}, to: {e(4, .5)}, y: 400, color: "#ffffff"}}',
+    f'{{fx: fade, text: "JONAH 4:5", from: {s(5)}, to: {e(5, .2)}, y: 120, size: 40, color: gold}}',
+    f'{{fx: fade, text: "JONAH 4:6", from: {s(6)}, to: {e(6, .3)}, y: 120, size: 40, color: gold}}',
+    f'{{fx: fade, text: "JONAH 4:7", from: {s(7)}, to: {e(7, .2)}, y: 120, size: 40, color: gold}}',
+    f'{{fx: fade, text: "JONAH 4:8", from: {s(8)}, to: {e(9, .2)}, y: 120, size: 40, color: gold}}',
+    f'{{fx: fade, text: "JONAH 4:9", from: {s(10, -.2)}, to: {e(11, .3)}, y: 120, size: 40, color: gold}}',
+    f'{{fx: words, text: "{L[10]["text"]}", from: {s(10)}, to: {e(10, .3)}, y: 400, color: "#ffffff"}}',
+    f'{{fx: fade, text: "JONAH 4:10", from: {s(12, -.2)}, to: {e(12, .2)}, y: 230, size: 40, color: gold}}',
+    f'{{fx: fade, text: "JONAH 4:11", from: {s(13, -.2)}, to: {e(13, .3)}, y: 120, size: 40, color: gold}}',
+    f'{{fx: fade, text: "JONAH 4:11", from: {e(13, 1.0)}, to: {s(14, -.35)}, y: 230, size: 64, color: gold}}',
+    f'{{fx: words, text: "{V411}", from: {e(13, 1.05)}, to: {s(14, -.35)}, y: 640, color: "#ffffff"}}',
+    f'{{fx: slam, text: "WHAT\'S YOUR GOURD?", from: {s(15, .1)}, to: {e(15, .3)}, y: 420, size: 84, color: gold}}',
 ]
-music = [f"0 hook_minor 0.8", f"{e(0, .5)} prophecy 0.8", f"{e(1, .35)} dread 0.8", f"{e(1, 4.8)} tense 0.85",
-         f"{e(2, .55)} tender 0.9", f"{e(3, .6)} promise 0.85"]
-tail = round(e(3, 6.4) - dur, 2)
+music = [f"0 hook_minor 0.8", f"{s(1, -.3)} prophecy 0.8", f"{s(2, -.3)} glory 0.85", f"{at(2, .62)} tense 0.85",
+         f"{s(4, -.4)} prophecy 0.85", f"{s(5, -.3)} tense 0.8", f"{s(6, -.3)} warm 0.85", f"{e(6, .7)} dream 0.8",
+         f"{s(7, -2.5)} rise 0.7", f"{s(7, -.1)} dread 0.85", f"{s(8, -.25)} war 0.8", f"{s(9, -.25)} tears 0.85",
+         f"{s(10, -.35)} prophecy 0.85", f"{s(11, -.2)} tense 0.9", f"{s(12, -.35)} tender 0.85", f"{s(13, -.3)} glory 0.95",
+         f"{e(13, .9)} promise 0.8", f"{s(15, -.25)} tender 0.9"]
 yaml = f'''title: "Doest Thou Well To Be Angry (Jonah 4)"
 out: build
-narration: {{file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: {dur}}}
+narration: {{file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: {round(dur, 2)}}}
 caption_style: story
-emph: [die, angry, death, spare, Nineveh]
+emph: [die, angry, believed, spared, gourd, glad, worm, withered, death, pity, spare, Nineveh, question, answer, people]
 music:
   volume: 0.45
   cap: 0.45
   duck_ratio: 4
   gain_db: 1
-  synth: {json.dumps(music)}
-tail: {tail}
-meta: {{outcome: "Jonah grieves a gourd that grew in a night; God asks about a city full of families", setting: "a hot hill east of Nineveh under a gourd booth; Nineveh at dusk", hook: "O LORD, take, I beseech thee, my life from me"}}
+  synth: [{", ".join(json.dumps(m) for m in music)}]
+tail: 3.4
+outro: {{comment: "What's your gourd? Tell us below 💬"}}
+meta: {{outcome: "Jonah grieves a gourd that grew in a night; God asks about a city full of people", setting: "colourful Nineveh by day, a sunny hill east of the city under a gourd booth, a moonlit night, a hot east wind, Nineveh at dusk", hook: "O LORD, take, I beseech thee, my life from me"}}
 log:
-  scripture: "Jonah 4:3 (trimmed: 'Therefore now,' dropped), 4:4, 4:9 (Jonah's answer only), 4:11 (spoken to 'that great city'; card to 'their left hand'), KJV word for word"
+  scripture: "Jonah 4:3 (opening 'Therefore now' dropped), 4:2 (Jonah's quote from 'I knew'), 4:4, 4:8 (Jonah's words), 4:9, 4:10-11 (God's words to 'that great city'; card to 'much cattle'), KJV word for word; narrator paraphrases 3:5, 3:10, 4:1, 4:5-8 using KJV phrases"
   angle: "the gourd against the city: we grieve small comforts while God grieves for people"
-  edits: "batch-4 playbook v2: defiant dialogue, hook at 0.0 s, no narrator, 7 s wordless worm-and-wither stretch, God as light only, 4 s verse card, no comment card"
-  cta: "none on video; caption carries a specific share line"
+  edits: "v2 at the user's request: narrator + lip-synced Jonah and God (voice and light), bright palette, 5.6 s wordless night, silent 4:11 verse card, comment card"
+  cta: "comment-only: what's your gourd? (no links, no brand)"
 cast:
   jonah: {{puppet: jonah}}
   worm: {{prop: worm}}
 callouts:
-{chr(10).join(callouts)}
-shots:
-{chr(10).join(shots)}
-'''
-(P / "svg").mkdir(exist_ok=True)
+''' + "".join(f"  - {c}\n" for c in C) + "shots:\n" + "\n".join(shots) + "\n"
 open(P / "svg/jonah.yaml", "w").write(yaml)
-print(("ESTIMATE " if est else "") + f"dur {dur}  end {e(3, 6.4)}  tail {tail}")
-for k, l in enumerate(L):
-    print(k, l["who"], l["s"], l["e"], l["text"])
+print(("ESTIMATED" if est else "real"), "timings; duration", round(dur, 1), "s;", len(shots), "shots")

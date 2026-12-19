@@ -1,7 +1,135 @@
-{"lead": 0.05, "tail": 0.3, "fix": {},
+{
+ "lead": 0.05,
+ "tail": 0.3,
+ "fix": {},
  "lines": [
-  {"who": "jonah", "w": [0, 20], "pause": 0.0},
-  {"who": "god", "w": [0, 5], "pause": 0.9},
-  {"who": "jonah", "w": [21, 29], "pause": 7.2},
-  {"who": "god", "w": [6, 14], "pause": 1.1}
- ]}
+  {
+   "who": "jonah",
+   "w": [
+    0,
+    20
+   ],
+   "pause": 0
+  },
+  {
+   "who": "narrator",
+   "w": [
+    0,
+    28
+   ],
+   "pause": 0.6
+  },
+  {
+   "who": "narrator",
+   "w": [
+    29,
+    47
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "jonah",
+   "w": [
+    21,
+    37
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "god",
+   "w": [
+    0,
+    5
+   ],
+   "pause": 0.7
+  },
+  {
+   "who": "narrator",
+   "w": [
+    48,
+    74
+   ],
+   "pause": 0.6
+  },
+  {
+   "who": "narrator",
+   "w": [
+    75,
+    93
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "narrator",
+   "w": [
+    94,
+    106
+   ],
+   "pause": 5.6
+  },
+  {
+   "who": "narrator",
+   "w": [
+    107,
+    121
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "jonah",
+   "w": [
+    38,
+    47
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "god",
+   "w": [
+    6,
+    14
+   ],
+   "pause": 0.7
+  },
+  {
+   "who": "jonah",
+   "w": [
+    48,
+    56
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "god",
+   "w": [
+    15,
+    28
+   ],
+   "pause": 0.7
+  },
+  {
+   "who": "god",
+   "w": [
+    29,
+    37
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "narrator",
+   "w": [
+    122,
+    138
+   ],
+   "pause": 4.8
+  },
+  {
+   "who": "narrator",
+   "w": [
+    139,
+    154
+   ],
+   "pause": 0.5
+  }
+ ]
+}

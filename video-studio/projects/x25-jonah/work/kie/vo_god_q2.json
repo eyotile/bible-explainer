@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Algieba"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "The LORD God speaking from heaven: an ageless male voice, very deep, calm and warm, unhurried, gentle and full of mercy. Low and close to the microphone, never thunderous or theatrical.; this line: gentle, patient, searching",
+   "text": "Doest thou well to be angry for the gourd?"
+  }
+ ]
+}

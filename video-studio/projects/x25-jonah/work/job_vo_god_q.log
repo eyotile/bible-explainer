@@ -1,2 +1,2 @@
-vo_god_q: task f347b25d77cc62e9a746c7cf80f27c25
-{"at": "2026-12-19T11:22:16", "name": "vo_god_q", "model": "google/gemini-3-8-flash-tts", "task": "f347b25d77cc62e9a746c7cf80f27c25", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_god_q: task 17b274f0deb4f7fee290f489e2478dc5
+{"at": "2026-12-19T11:32:37", "name": "vo_god_q", "model": "google/gemini-3-8-flash-tts", "task": "17b274f0deb4f7fee290f489e2478dc5", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
