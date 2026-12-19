@@ -2,6 +2,8 @@ title: "Where Be All His Miracles (Gideon in the Winepress)"
 out: build
 narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 106.9}
 caption_style: story
+grain: false
+twos: false
 emph: [miracles, valour, might, sent, least, sign, fire, peace, Jehovahshalom, brave]
 music:
   volume: 0.45
@@ -146,9 +148,9 @@ shots:
     scene: ophrah
     mood: midday
     from: 43.5
-    cam: {z: [1.15, 1.25], y: [1420, 1420]}
-    chars: {angel: [330, 1880, 1.0], gideon: [880, 1880, 1.0, -1]}
-    do: [gideon walk 43.5 44.5, gideon move 43.5 44.5 x=660 e=out, gideon talk 44.09 45.6, angel float 43.5 45.6, angel look 43.5 45.6 x=6 y=2]
+    cam: {z: [1.15, 1.28], x: [620, 540], y: [1420, 1430]}
+    chars: {angel: [330, 1880, 1.0], gideon: [680, 1880, 1.0, -1]}
+    do: [gideon nod 43.5 44.1, gideon talk 44.09 45.6, angel float 43.5 45.6, angel look 43.5 45.6 x=6 y=2]
     sfx: [syn_swish 43.5 -18]
   - id: gid_cu3
     scene: field
@@ -257,7 +259,7 @@ shots:
     from: 98.8
     cam: {z: [1.0, 1.25], y: [1400, 1440]}
     chars: {gideon: [600, 1880, 1.15, -1]}
-    do: [gideon walk 98.8 100.4 style=march, gideon move 98.8 100.4 x=520, gideon happy 100.4 101.4]
+    do: [gideon look 98.8 100.4 x=-6 y=-4, gideon nod 99.6 100.4, gideon happy 100.4 101.4]
     fx: [motes 98.8 101.4 x=540 y=1300 n=16]
     sfx: [syn_swish 98.8 -18]
   - id: brave
