@@ -77,7 +77,7 @@ def build(S, cue):
         col = COL.get(c.get("color", "white"), c.get("color", "#fff"))
         x, y, size = c.get("x", 540), c.get("y", 620), c.get("size", 80)
         d = {"id": cid, "fx": fx, "t0": t0, "t1": t1}
-        if fx in ("slam", "type", "grow", "fade", "stamp"):
+        if fx in ("slam", "type", "grow", "fade", "stamp", "rise"):
             txt = html.escape(c["text"])
             lbl = f'<span class="lbl" style="color:{COL.get(c.get("label_color", "cream"))}">{html.escape(c["label"])}</span>' if c.get("label") else ""
             body = (f'<span id="{cid}t">{txt}</span>' if fx == "type" else txt) + lbl
@@ -170,6 +170,10 @@ function renderX(t) {
     else if (c.fx === 'stamp') { sc = l < .12 ? 1.8 - .9 * (l / .12) : l < .22 ? .9 + .1 * ((l - .12) / .1) : 1; rot = -6; op *= Math.min(1, l / .05); }
     else if (c.fx === 'grow') { sc = .6 + .6 * ease(l / Math.max(.4, c.t1 - c.t0)); op *= Math.min(1, l / .2) * .92; }
     else if (c.fx === 'fade') { op *= Math.min(1, l / .35); dy = 24 * (1 - ease(l / .35)); }
+    else if (c.fx === 'rise') {   // cinetic-style text arrival: cuts on in 3 frames, front-loaded critically damped rise (no
+      // overshoot, half-way in 0.09 s, long soft tail); leaves on motion (accelerating lift) instead of a bare fade
+      const x = Math.max(0, l) * 1.6783 / .09, p = 1 - (1 + x) * Math.exp(-x), q = 1 - out;
+      op *= Math.min(1, l / .1); dy = 64 * (1 - p) - 46 * q * q * q; sc = .94 + .06 * p; }
     else if (c.fx === 'type') { op *= Math.min(1, l / .1); const n = Math.min(c.n, Math.floor(l / .045));
       const s = document.getElementById(c.id + 't'); if (s) s.textContent = c.text.slice(0, n) + (n < c.n && Math.floor(t * 4) % 2 ? '|' : ''); }
     else if (c.fx === 'words') { op *= Math.min(1, l / .3); c.times.forEach((tw, i) => { const s = document.getElementById(c.id + 'w' + i); if (!s) return;
