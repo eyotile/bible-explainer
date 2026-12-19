@@ -30,6 +30,16 @@ Credits spent (kie.ai): 22.18 in total (Jonah puppet 6.0, Gemini takes 2.18, Ele
    - I ran ElevenLabs v4 for 14.0 credits: narrator Eric, Jonah Callum, God Bill.
    - Then: aligned, assembled with `dialogue.py`, normalised loudness to -16, built, shipped. QA ALL PASS.
    - Made the thumbnail and social text, and fixed the social text, which had dropped the 4:11 quote.
+8. "Use ElevenLabs" (see 7). Then the root session asked for two fixes: the TOON lip-sync line in compile.py, and ending on the verse card with no comment outro. I asked the user.
+9. "i want you to make the animation to be perfect no glithch no scrathc . accurate movemnt no graphic cut all over the video and ad a background music that goes with the story and sfx in needed part and ad motion graphics to make more visualy stunning this has to be as a rule for all the ads"
+   → I took this as a yes to the lip-sync fix; the compile.py edit and the npm install need the permission prompt.
+   - Every hard cut is now a 0.25 s dissolve.
+   - I removed every expression (shout, sad, happy) that overlapped a talk span; they freeze lip sync.
+   - The ending is now the JONAH 4:11 verse card last (5.6 s), with no comment card. The 4.8 s silent gap shrank to 1.6 s.
+   - Big text was shrunk so it no longer touches the frame edges ("WHAT'S YOUR GOURD?" 84→66, "VERY ANGRY" 96→80).
+   - More motion graphics: sparkles on the gourd, dust in the east wind, motes on the hook and the card.
+   - More SFX: taiko on the hook, swish, heartbeat on "die", a riser into the reveal, a low bell on the card.
+   - Music bed: gain_db 1→2 (gap 17.1 LU), with a glory cue under the verse card.
 
 ## 2. Decisions and why
 - **The user's direction overrides the brief.** The brief asked for a ~32 s no-narrator piece; the user asked for "maximum 2 min", a narrator, characters speaking with lip sync, and bright colours. Final: 100.8 s, a narrator plus Jonah and God, a bright palette.
@@ -85,3 +95,11 @@ Credits spent (kie.ai): 22.18 in total (Jonah puppet 6.0, Gemini takes 2.18, Ele
 - The scenes and props in `tools/svgkit/scenes_x25.py` are reusable for other Jonah or Assyrian stories:
   - Scenes: `nineveh_day`, `nineveh_dusk`, `jonah_hill` with its night, dawn and bare variants, `gourd_*`, `heaven_light`
   - Props: `worm`, `withered_leaf`
+
+## 5. Standing rule from the user for ALL posts (msg 9)
+Every post must have:
+- smooth, glitch-free animation with accurate movement, and soft dissolves instead of hard cuts all over;
+- nothing cropped or cut off at the frame edges;
+- background music that fits the story, and SFX on the beats that need them;
+- motion graphics that make it visually rich;
+- real lip sync (TOON), with no expressions during a character's talk span.
