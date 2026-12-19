@@ -29,3 +29,8 @@
 {"at": "2026-12-19T11:27:56", "name": "vo_job425", "model": "google/gemini-3-8-flash-tts", "task": "17687bbb43a393a22ccf46e428fcaaca", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
 {"at": "2026-12-19T11:27:56", "name": "vo_lord", "model": "google/gemini-3-8-flash-tts", "task": "9ed04f982177bac41638656bd5972ac5", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
 {"at": "2026-12-19T11:27:56", "name": "vo_job1925", "model": "google/gemini-3-8-flash-tts", "task": "b4ca6bb5af6d11eff25b92d15fec0da2", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+{"at": "2026-12-19T11:30:39", "name": "vo_job425", "model": "google/gemini-3-8-flash-tts", "task": "0c628f87156e04d1a160c053b0bcd44d", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+{"at": "2026-12-19T11:30:39", "name": "vo_job121", "model": "google/gemini-3-8-flash-tts", "task": "2de54a4994d53388292a9b86e4e3e775", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+{"at": "2026-12-19T11:30:39", "name": "vo_lord", "model": "google/gemini-3-8-flash-tts", "task": "fda6b6e644ae9fafeae7413e35b25135", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+{"at": "2026-12-19T11:30:39", "name": "vo_job1925", "model": "google/gemini-3-8-flash-tts", "task": "1900ec43f60973ce342bb8c2edd5718d", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+{"at": "2026-12-19T11:30:39", "name": "vo_narr", "model": "google/gemini-3-8-flash-tts", "task": "12507820f85e7e66b2e2f6aaa577e6a8", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
