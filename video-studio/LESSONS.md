@@ -332,3 +332,4 @@ User's words: "make the animation to be perfect no glitch no scratch. accurate m
   - a gentle parallax depth on every shot;
   - an animated title card on the hook;
   - an animated verse card at the end.
+- (x25) **Dissolve length:** engine.js fixes dissolves at 0.25 s. Make the duration configurable (0.4–0.8 s for the user's soft-transition rule) in a root engine change after the merges, not in project sessions.
