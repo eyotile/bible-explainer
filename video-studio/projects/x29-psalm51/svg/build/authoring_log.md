@@ -1,15 +1,15 @@
-# Authoring log: Have Mercy Upon Me (Psalm 51)
+# Authoring log: Thou Art the Man (Psalm 51)
 
 - Series: -
 - Scripture: None
-- Outcome: A broken king confesses; God's answer is the light, not a voice
-- Setting: King David's palace roof in Jerusalem: night, rain, then dawn
-- Hook: Have mercy upon me, O God.
+- Outcome: David stops hiding, confesses, and God forgives: Psalm 51 is the prayer that came out of it
+- Setting: Jerusalem: David's palace and roof, the battle front, Nathan's parable meadow, the glory light
+- Hook: King David had everything.
 - Ask & answer beats: 0
-- Scenes / moods: crown_cu, harp_cu, roof_dawn, roof_night, roof_predawn, roof_rain / predawn, rain_night, royal_dawn, violet_night
+- Scenes / moods: glory, jerusalem, meadow, palace, valley / glory, lamp, midday
 
 ## Human decisions
 
-- **scripture**: Psalm 51:1 (first clause), 51:3, 51:10, KJV word for word; verse card Psalm 51:10
-- **angle**: format 2 confession: no narrator, God gives no spoken answer; the crown laid down and the rain washing the roof carry the turn; dawn is the answer
-- **cta**: none on video; verse card ending (batch-4 rule)
+- **scripture**: 2 Samuel 11:2-17 retold by the narrator; 2 Sam 12:1, 12:5, 12:7a, 12:13 spoken word for word (KJV) by Nathan and David; Psalm 51:1a and 51:10 prayed by David word for word, both labelled
+- **angle**: v2 after user feedback: narrator + lip-synced characters, ~1:45, bright colourful palette (no dim cozy look)
+- **cta**: comment-only: which line of Psalm 51 (no links, no brand)

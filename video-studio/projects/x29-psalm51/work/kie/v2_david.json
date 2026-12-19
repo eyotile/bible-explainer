@@ -1,0 +1,31 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Iapetus"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "King David, a man in his forties. A warm, gentle man in his early thirties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. This line: hot, righteous anger, loud and sure of himself",
+   "text": "As the LORD liveth, the man that hath done this thing shall surely die!"
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "King David, a man in his forties. A warm, gentle man in his early thirties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. This line: broken, quiet, ashamed, almost a whisper",
+   "text": "I have sinned against the LORD."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "King David, a man in his forties. A warm, gentle man in his early thirties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. This line: a pleading prayer, tearful but trusting",
+   "text": "Have mercy upon me, O God, according to thy lovingkindness."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "King David, a man in his forties. A warm, gentle man in his early thirties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. This line: a soft, hopeful prayer, surrendered and steady",
+   "text": "Create in me a clean heart, O God; and renew a right spirit within me."
+  }
+ ]
+}

@@ -1,14 +1,14 @@
 # Social: x29-psalm51
 
-**YouTube title:** Have mercy upon me, O God #Shorts
+**YouTube title:** The 4 Words That Broke King David #Shorts
 
 **Description (Instagram caption and YouTube description):**
 
-Have you ever prayed "Have mercy upon me, O God" and meant every word?
+What would you do if someone told your secret back to you as a story?
 "Create in me a clean heart, O God; and renew a right spirit within me." (Psalm 51:10, KJV)
 Send this to someone who thinks they've gone too far to come back.
 
-**Instagram hashtags (4):** #Psalm51 #KingDavid #BibleStory #Forgiveness
+**Instagram hashtags (8):** #Psalm51 #KingDavid #BibleStory #Forgiveness
 
 **YouTube hashtags (3, add under the description):** #Psalm51 #KingDavid #BibleStory
 

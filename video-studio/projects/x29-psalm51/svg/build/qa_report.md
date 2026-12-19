@@ -1,15 +1,15 @@
-# QA: Have Mercy Upon Me (Psalm 51)
+# QA: Thou Art the Man (Psalm 51)
 
-- PASS duration 27.20s (story 27.1s)
-- PASS loudness -14.2 LUFS, true peak -1.0 dBFS (target -14, peak <= -0.5)
+- PASS duration 105.75s (story 105.73s)
+- PASS loudness -14.5 LUFS, true peak -0.9 dBFS (target -14, peak <= -0.5)
 - PASS black segments: 0
 - PASS frozen picture > 2 s before the end card: none
-- PASS flashes: 0 big brightness jumps, worst 0 in one second (max 3)
-- PASS shot changes: 17.7 per minute (6-24: calm for kids, up to the reference median of 24)
-- PASS visual change (story format): 6 scene(s), 4 moods
+- PASS flashes: 7 big brightness jumps, worst 1 in one second (max 3)
+- PASS shot changes: 14.8 per minute (6-24: calm for kids, up to the reference median of 24)
+- PASS visual change (story format): 5 scene(s), 3 moods
 - PASS safe zones (stickers inside 60..940 x 230..1480, clear of Reels/TikTok/Shorts buttons): all inside
-- PASS voice over music: 17.0 LU gap (voice -16.9 / music+fx -33.9 LUFS; need >= 15)
-- PASS complete ending: last word at 21.88s, 5.32s held after it (>= 1.8), every word captioned
+- PASS voice over music: 17.4 LU gap (voice -17.0 / music+fx -34.4 LUFS; need >= 15)
+- PASS complete ending: last word at 101.71s, 4.04s held after it (>= 1.8), every word captioned
 - PASS captions (story): longest phrase 36 chars = 2 line(s), bottom at y 1476 (<= 1480)
 - PASS header clear of the platform top bar: no header
 - PASS on-screen stickers: 0 (at most 1 per 12 s, nothing random)

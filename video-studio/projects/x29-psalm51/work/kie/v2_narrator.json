@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Orus"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. Telling a serious Bible story with suspense and tenderness.",
+   "text": "King David had a palace, an army, and God's favour.\n\nOne evening, he walked upon the roof of the king's house.\n\nHe saw a woman named Bathsheba, the wife of one of his own soldiers. David took her anyway.\n\nThen, to hide it, he sent her husband Uriah to the front line, where he died.\n\nDavid thought nobody knew. But God knew.\n\nSo the LORD sent Nathan the prophet, and Nathan told the king a story.\n\nThe rich man had huge flocks. The poor man had one little lamb, like a daughter to him. When a guest came, the rich man took the poor man's lamb.\n\nNathan looked straight at him.\n\nNo crown could cover it now. David did not argue. He did not run.\n\nThen David wrote a song you can still pray today. Psalm 51.\n\nGod doesn't want you to hide it. He wants you to bring it to Him."
+  }
+ ]
+}

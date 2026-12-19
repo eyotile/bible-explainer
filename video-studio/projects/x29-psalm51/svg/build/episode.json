@@ -1,26 +1,24 @@
 {
  "id": "psalm51",
- "title": "Have Mercy Upon Me (Psalm 51)",
+ "title": "Thou Art the Man (Psalm 51)",
  "series": null,
  "scenes": [
-  "crown_cu",
-  "harp_cu",
-  "roof_dawn",
-  "roof_night",
-  "roof_predawn",
-  "roof_rain"
+  "glory",
+  "jerusalem",
+  "meadow",
+  "palace",
+  "valley"
  ],
  "moods": [
-  "predawn",
-  "rain_night",
-  "royal_dawn",
-  "violet_night"
+  "glory",
+  "lamp",
+  "midday"
  ],
  "verse": null,
- "outcome": "A broken king confesses; God's answer is the light, not a voice",
- "setting": "King David's palace roof in Jerusalem: night, rain, then dawn",
- "hook": "Have mercy upon me, O God.",
+ "outcome": "David stops hiding, confesses, and God forgives: Psalm 51 is the prayer that came out of it",
+ "setting": "Jerusalem: David's palace and roof, the battle front, Nathan's parable meadow, the glory light",
+ "hook": "King David had everything.",
  "asks": 0,
- "dur": 27.1,
- "shots": 8
+ "dur": 105.73,
+ "shots": 26
 }

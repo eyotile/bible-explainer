@@ -1,0 +1,151 @@
+{
+ "lead": 0.35,
+ "tail": 0.3,
+ "fix": {},
+ "lines": [
+  {
+   "who": "narrator",
+   "w": [
+    0,
+    9
+   ],
+   "pause": 0
+  },
+  {
+   "who": "narrator",
+   "w": [
+    10,
+    20
+   ],
+   "pause": 0.45
+  },
+  {
+   "who": "narrator",
+   "w": [
+    21,
+    38
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "narrator",
+   "w": [
+    39,
+    54
+   ],
+   "pause": 0.4
+  },
+  {
+   "who": "narrator",
+   "w": [
+    55,
+    61
+   ],
+   "pause": 0.45
+  },
+  {
+   "who": "narrator",
+   "w": [
+    62,
+    75
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "nathan",
+   "w": [
+    0,
+    12
+   ],
+   "pause": 0.45
+  },
+  {
+   "who": "narrator",
+   "w": [
+    76,
+    105
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "david",
+   "w": [
+    0,
+    13
+   ],
+   "pause": 0.35
+  },
+  {
+   "who": "narrator",
+   "w": [
+    106,
+    110
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "nathan",
+   "w": [
+    13,
+    16
+   ],
+   "pause": 0.6
+  },
+  {
+   "who": "narrator",
+   "w": [
+    111,
+    124
+   ],
+   "pause": 0.9
+  },
+  {
+   "who": "david",
+   "w": [
+    14,
+    19
+   ],
+   "pause": 0.6
+  },
+  {
+   "who": "nathan",
+   "w": [
+    17,
+    28
+   ],
+   "pause": 0.6
+  },
+  {
+   "who": "narrator",
+   "w": [
+    125,
+    136
+   ],
+   "pause": 0.8
+  },
+  {
+   "who": "david",
+   "w": [
+    20,
+    29
+   ],
+   "pause": 0.6
+  },
+  {
+   "who": "david",
+   "w": [
+    30,
+    44
+   ],
+   "pause": 1.2
+  },
+  {
+   "who": "narrator",
+   "w": [
+    137,
+    151
+   ],
+   "pause": 0.9
+  }
+ ]
+}

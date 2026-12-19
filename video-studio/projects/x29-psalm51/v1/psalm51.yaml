@@ -1,0 +1,98 @@
+title: "Have Mercy Upon Me (Psalm 51)"
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 22.3}
+caption_style: story
+emph: [mercy, sin, clean]
+music:
+  file: ../assets/music_bed.wav   # synth score (tears, sad, promise, glory, tender) pre-ducked against the padded voice so it runs under the verse card
+  volume: 1
+  cap: 1
+  duck: false
+  gain_db: 0
+tail: 4.8
+meta: {outcome: "A broken king confesses; God's answer is the light, not a voice", setting: "King David's palace roof in Jerusalem: night, rain, then dawn", hook: "Have mercy upon me, O God."}
+log:
+  scripture: "Psalm 51:1 (first clause), 51:3, 51:10, KJV word for word; verse card Psalm 51:10"
+  angle: "format 2 confession: no narrator, God gives no spoken answer; the crown laid down and the rain washing the roof carry the turn; dawn is the answer"
+  cta: "none on video; verse card ending (batch-4 rule)"
+cast:
+  david: {puppet: david_king}
+  kneel: {puppet: david_kneel}
+  crown: {prop: crown, k: 0.42}
+  crown_wet: {prop: crown, k: 0.5, wet: true}
+  ledge_rain: {prop: ledge, light: rain}
+  ledge_pre: {prop: ledge, light: predawn}
+  ledge_dawn: {prop: ledge, light: dawn}
+callouts:
+  - {fx: fade, text: "PSALM 51", from: 0.1, to: 22.4, y: 250, size: 44, color: gold}
+  - {fx: fade, text: "PSALM 51:10 · KJV", from: 22.7, to: 27.1, y: 440, size: 40, color: gold}
+  - {fx: fade, text: "Create in me a clean heart, O God; and renew a right spirit within me.", wrap: true, from: 22.8, to: 27.1, y: 650, size: 64, color: white}
+shots:
+  - id: roof_wide
+    scene: roof_night
+    mood: violet_night
+    from: 0
+    cam: {z: [1.05, 1.18], y: [1300, 1330]}
+    chars: {david: [560, 1960, 1.3], crown: [800, 1790, 1]}
+    do: [david talk 0.06 2.12, david look 0 4.6 y=6]
+    fx: [motes 0 4.6 x=900 y=1250 n=10 color=#ffd890]
+    sfx: [syn_heartbeat 0.05 -14]
+  - id: face_cu
+    scene: roof_night
+    mood: violet_night
+    from: 4.6
+    cut: hard
+    cam: {z: [2.0, 2.08], y: [1160, 1150]}
+    chars: {david: [540, 2080, 1.85]}
+    do: [david talk 4.6 5.64, david look 4.6 6.9 x=-4 y=6]
+  - id: harp_cu
+    scene: harp_cu
+    mood: violet_night
+    from: 6.9
+    cut: hard
+    cam: {z: [1.0, 1.08], y: [1250, 1300]}
+    fx: [motes 6.9 9.4 x=820 y=1200 n=8 color=#ffd890]
+  - id: kneel
+    scene: roof_night
+    mood: violet_night
+    from: 9.4
+    cut: hard
+    cam: {z: [1.35, 1.45], y: [1380, 1420]}
+    chars: {kneel: [540, 1840, 1.15]}
+    do: [kneel move 9.4 11.2 y=1880, kneel look 9.4 11.2 y=8]
+  - id: crown_cu
+    scene: crown_cu
+    mood: rain_night
+    from: 11.2
+    cut: hard
+    cam: {z: [1.12, 1.24], y: [1300, 1340]}
+    fx: [rain 11.2 13.7]
+    sfx: [syn_bell_low 11.25 -12, syn_rain 11.2 -14]
+  - id: rain_wide
+    scene: roof_rain
+    mood: rain_night
+    from: 13.7
+    cut: hard
+    cam: {z: [1.08, 1.16], y: [1300, 1300]}
+    chars: {kneel: [540, 1900, 1.2], ledge_rain: [540, 2000, 1], crown_wet: [720, 1573, 0.85]}
+    do: [kneel look 13.7 16.5 y=6]
+    fx: [rain 13.7 16.5]
+  - id: pray_cu
+    scene: roof_predawn
+    mood: predawn
+    from: 16.5
+    cut: hard
+    cam: {z: [1.9, 1.98], y: [1400, 1390]}
+    chars: {kneel: [540, 1900, 1.2], ledge_pre: [540, 2000, 1], crown_wet: [720, 1573, 0.85]}
+    do: [kneel talk 16.64 19.02, kneel look 16.5 19.4 y=-2]
+    fx: [rain 16.5 18.2]
+  - id: dawn
+    scene: roof_dawn
+    mood: royal_dawn
+    from: 19.4
+    cut: hard
+    cam: {z: [1.25, 1.1], y: [1420, 1280]}
+    chars: {kneel: [540, 1900, 1.2], ledge_dawn: [540, 2000, 1], crown: [720, 1573, 1.1]}
+    do: [kneel talk 19.7 21.88, kneel look 19.4 27.1 y=-6]
+    fx: [rays 19.4 27.1 x=230 y=1090, motes 19.4 27.1 x=300 y=1000 n=14 color=#fff3b0]
+    sfx: [syn_sparkle 19.8 -10]
