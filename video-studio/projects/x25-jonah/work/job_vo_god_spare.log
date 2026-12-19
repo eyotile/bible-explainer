@@ -1,2 +1,2 @@
-vo_god_spare: task 8f72eaf0e3643bb4a321e06c951191be
-{"at": "2026-12-19T11:32:32", "name": "vo_god_spare", "model": "google/gemini-3-8-flash-tts", "task": "8f72eaf0e3643bb4a321e06c951191be", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_god_spare: task 441d838a3de80efcc95d0de6d02c6a28
+{"at": "2026-12-19T11:36:05", "name": "vo_god_spare", "model": "google/gemini-3-8-flash-tts", "task": "441d838a3de80efcc95d0de6d02c6a28", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}

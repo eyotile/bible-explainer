@@ -1,0 +1,29 @@
+{
+ "id": "jonah",
+ "title": "Doest Thou Well To Be Angry (Jonah 4)",
+ "series": null,
+ "scenes": [
+  "gourd_dawn",
+  "gourd_dry",
+  "gourd_green",
+  "heaven_light",
+  "jonah_hill",
+  "jonah_hill_bare",
+  "jonah_hill_dawn",
+  "jonah_hill_night",
+  "nineveh_close",
+  "nineveh_day",
+  "nineveh_dusk"
+ ],
+ "moods": [
+  "glory",
+  "midday"
+ ],
+ "verse": null,
+ "outcome": "Jonah grieves a gourd that grew in a night; God asks about a city full of people",
+ "setting": "colourful Nineveh by day, a sunny hill east of the city under a gourd booth, a moonlit night, a hot east wind, Nineveh at dusk",
+ "hook": "O LORD, take, I beseech thee, my life from me",
+ "asks": 0,
+ "dur": 100.74,
+ "shots": 22
+}
