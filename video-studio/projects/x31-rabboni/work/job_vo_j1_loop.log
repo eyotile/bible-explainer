@@ -1,0 +1,4 @@
+vo_j1: task d19c8a7f33b0ed32286ff05604368660
+{"at": "2026-12-19T11:05:58", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "d19c8a7f33b0ed32286ff05604368660", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task dbeb1c3c904cd36e91911f6d168194e6
+{"at": "2026-12-19T11:08:40", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "dbeb1c3c904cd36e91911f6d168194e6", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}

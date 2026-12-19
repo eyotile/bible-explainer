@@ -1,0 +1,37 @@
+[
+ {
+  "k": 0,
+  "who": "m1",
+  "s": 0.05,
+  "e": 4.37,
+  "text": "They have taken away my LORD, and I know not where they have laid him."
+ },
+ {
+  "k": 1,
+  "who": "j1",
+  "s": 5.39,
+  "e": 8.69,
+  "text": "Woman, why weepest thou? whom seekest thou?"
+ },
+ {
+  "k": 2,
+  "who": "m2",
+  "s": 9.61,
+  "e": 14.21,
+  "text": "Sir, if thou have borne him hence, tell me where thou hast laid him."
+ },
+ {
+  "k": 3,
+  "who": "j2",
+  "s": 18.93,
+  "e": 19.63,
+  "text": "Mary."
+ },
+ {
+  "k": 4,
+  "who": "m3",
+  "s": 20.65,
+  "e": 21.55,
+  "text": "Rabboni!"
+ }
+]

@@ -1,0 +1,2 @@
+vo_m2: task 2d70fa206edd80a0a2c7d911775cfd56
+{"at": "2026-12-19T11:02:53", "name": "vo_m2", "model": "google/gemini-3-8-flash-tts", "task": "2d70fa206edd80a0a2c7d911775cfd56", "state": "success", "credits": 0.15, "fail": null, "url": "https://file.aiquickdraw.com/as/2d70fa206edd80a0a2c7d911775cfd56_1797678170867.wav", "file": "assets/gen/vo_m2.wav"}

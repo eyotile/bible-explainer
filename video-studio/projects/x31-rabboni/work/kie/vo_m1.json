@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sulafat"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A young woman around thirty. Natural, conversational and emotionally honest. Soft and close to the microphone.; this line: weeping and defiant, close to tears, voice breaking with grief and anger, insistent.",
+   "text": "They have taken away my LORD, and I know not where they have laid him."
+  }
+ ]
+}
