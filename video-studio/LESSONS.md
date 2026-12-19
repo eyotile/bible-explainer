@@ -333,3 +333,18 @@ User's words: "make the animation to be perfect no glitch no scratch. accurate m
   - an animated title card on the hook;
   - an animated verse card at the end.
 - (x25) **Dissolve length:** engine.js fixes dissolves at 0.25 s. Make the duration configurable (0.4–0.8 s for the user's soft-transition rule) in a root engine change after the merges, not in project sessions.
+
+### How to meet USER RULE #2 (from x22-martha v3, the user's approved recipe, Dec 19)
+- **`grain: false` and `twos: false`.** The paper-grain overlay reads as "scratches", and 15 fps characters (animating on twos) read as glitchy.
+- **No `cut: hard`.** Use the default dissolves.
+- **Never walk or slide a raster puppet across the ground; it skates.** Keep characters planted and move the camera instead (`cam.x`, `cam.z` pans and push-ins).
+- **Motion graphics on every key beat:**
+  - explainer callouts: type, slam, stamp, grow, icons;
+  - sparkle and rays fx.
+  - New icons register from `scenes_<project>.register()` into `explainer.ICONS`.
+- **Composed music for each story:** Suno V6 on kie.ai (`ai-music-api/generate`) costs **12 credits for 2 instrumental takes**.
+  - Set `duration` to the video length and use the take as `music.file`.
+  - Tune `gain_db` for a 16–18 LU voice gap.
+  - **kie.py doesn't parse Suno results yet.** They sit at `resultJson.data[].audio_url`, so it needs a music branch; that's a root TODO.
+- **SFX on every key word and graphic hit.**
+- **Never** use sad, happy or shout during a `talk` span.

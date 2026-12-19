@@ -2,7 +2,7 @@
 
 > **USER RULE (Dec 19):** posts run 60–120 s with a narrator VO plus characters who speak with real lip sync, in a bright, colourful, pleasant palette (no dim cozy grade). See LESSONS.md, "USER STANDING DIRECTION".
 
-> **USER RULE #2 (Dec 19):** perfect animation. No glitches or scratches, accurate movement, smooth camera moves and soft transitions instead of hard cuts (about 8–14 a minute), music that follows the story, SFX only at story moments, and stunning motion graphics (animated verse cards, light rays, particles, parallax). Details are in LESSONS.md, "USER STANDING RULE #2".
+> **USER RULE #2 (Dec 19):** perfect animation. No glitches or scratches, accurate movement, smooth camera moves and soft transitions instead of hard cuts (about 8–14 a minute), music that follows the story, SFX only at story moments, and stunning motion graphics (animated verse cards, light rays, particles, parallax). Details are in LESSONS.md, "USER STANDING RULE #2". Recipe: `grain: false`, `twos: false`, no `cut: hard`, planted puppets with camera moves, callouts and fx on every beat, Suno-composed music (12 credits), SFX on every hit.
 
 > **Before writing any script:** read playbook v2 at the top of `video-studio/research/instagram_inspiration.md`. Pick a format (defiant dialogue about 32 s, KJV confession, or wordless moment), put a voice hook at 0.0 s, and use a dipping music bed at −14 LUFS.
 
