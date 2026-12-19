@@ -268,3 +268,14 @@ The user, in the x21 session: "maximum of 2 min post like we did before… don't
   - the verse card at the end;
   - the mix: −14 LUFS, voice ≥ 15 LU over the music.
 - **Lip-sync bug, fixed Dec 19:** `compile.py` had the lip-sync tool path hard-coded to the root's scratchpad, so every other session fell back to loudness flapping. It now uses `TOON_PREFIX`, defaulting to `~/.cache/toon`, and `tools/setup.sh` installs `@anime-studio/cli@0.6.2`. A build that prints "lipsync: toon not available" is a FAIL: fix it, don't ship.
+
+### From x24-elijah v2 (Dec 19: narrated 1:48, QA pass, 24.76 credits)
+- **Id clash:** a scene's `<defs>` gradient id must never equal a prop group id `{shot}-{prop}`. A scene id "cave-fire" hid the firepit prop. Prefix scene ids, e.g. `p+"-gfire"`.
+- **Comment outro vs verse card:** `outro: {comment}` runs from the last spoken word to the end, so it overlaps a tail verse card. Use one or the other.
+- **ElevenLabs v4 cost and limits:** one job per line, 1,149 characters cost 12.76 credits. Starting 17 jobs at once gives a 429 on about one of them; retry after 5 s.
+- **Lying-puppet face close-up** (fall dir=1, scale 1.5): put the feet at x −100, with cam z 1.9, x 560, y 1540.
+- **A bright night palette that works:**
+  - Cave: sky #2a6ab0 → #3fa0c8 → #8ad0cc → #ffc8a8, walls #5a7aa8, grade g 0.
+  - Storm: #3a6ab8 → #5a9ad0 → #8ac8d8 → #f2c8a8.
+- **Voices:** narrator Eric, Elijah Bill, angel River, God Daniel (ElevenLabs).
+- **Sessions won't edit shared engine files on another session's say-so.** x24 couldn't apply the lip-sync fix and shipped with loudness mouth-flap. The root re-renders such projects with lip sync after merging; that costs no extra credits, because the voices already exist.
