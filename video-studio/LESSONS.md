@@ -414,3 +414,9 @@ User's words: "make the animation to be perfect no glitch no scratch. accurate m
 - **Fire:** the `flames` and `firepit` props are static. Add `fx: fire` to make them flicker and `float` to make them sway. A row of fx fires along a wall looks cheap.
 - **Lying puppets:** no sideways close-ups of them.
 - **New synthesized SFX:** `x24_steps`, `x24_crackle`, `x24_desert`, `x24_birds`, `x24_shimmer`.
+
+### From x31-rabboni (Dec 19: narrated 1:45, QA pass, 9.35 credits)
+- **Motes in close-ups:** they spread ±500 px and cross faces. Anchor them at x=−220 and x=1300.
+- **Gemini TTS:** single short lines time out far more often. Put 2–3 takes in one request.
+- **Shot `from:` cues:** cue #n counts from the previous shot's start, so use unique words.
+- **File size:** renders of about 105 s can exceed 50 MB. Re-encode at 3.3 Mb/s (or CRF 22–23).
