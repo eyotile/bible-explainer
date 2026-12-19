@@ -10,3 +10,12 @@
 {"at": "2026-12-19T11:24:07", "name": "vo2_simon", "model": "google/gemini-3-8-flash-tts", "task": "27fd2fd4b1f26d99ab75918ebcf3243e", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
 {"at": "2026-12-19T11:24:22", "name": "vo2_guest", "model": "google/gemini-3-8-flash-tts", "task": "d1314b3353db1675fcb86d6564f28c72", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
 {"at": "2026-12-19T11:24:43", "name": "vo2_guest", "model": "google/gemini-3-8-flash-tts", "task": "5d083dcfd5f4622a4544b9387002cffe", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+{"at": "2026-12-19T11:27:52", "name": "vo2_guest", "model": "google/gemini-3-8-flash-tts", "task": "65384413488391332de92af2fd305cfb", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+{"at": "2026-12-19T11:31:00", "name": "vo2_guest", "model": "google/gemini-3-8-flash-tts", "task": "5f86a5f886b58ea81550e91f537d79f2", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+{"at": "2026-12-19T11:34:09", "name": "vo2_guest", "model": "google/gemini-3-8-flash-tts", "task": "047888bf9ab06ad6438160da9f60a3e3", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+{"at": "2026-12-19T11:37:18", "name": "vo2_guest", "model": "google/gemini-3-8-flash-tts", "task": "193dae5904383967e913976215185fda", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+{"at": "2026-12-19T11:40:26", "name": "vo2_guest", "model": "google/gemini-3-8-flash-tts", "task": "992e1ecb25f83997a9c954a54dc83aa3", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+{"at": "2026-12-19T11:43:35", "name": "vo2_guest", "model": "google/gemini-3-8-flash-tts", "task": "9da1ebc10dbab8d754cb5cd65eb7cc31", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+{"at": "2026-12-19T11:46:48", "name": "vo2_guest", "model": "google/gemini-3-8-flash-tts", "task": "19fbc12b2030b1f5987b679a808c6f00", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+{"at": "2026-12-19T11:49:56", "name": "vo2_guest", "model": "google/gemini-3-8-flash-tts", "task": "b4e846f2f85320107aa7682a5d5758c5", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+{"at": "2026-12-19T11:53:05", "name": "vo2_guest", "model": "google/gemini-3-8-flash-tts", "task": "e81a517f6840e0a007c29b3c4bcfabc7", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
