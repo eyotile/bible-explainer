@@ -24,17 +24,35 @@ if (args[0] === '--chunk') {   // worker mode
   const ras = spawn(RASTER, ['1080', '1920', build], { stdio: ['pipe', 'pipe', 'inherit'] });
   // f0 may be "list:300,451,..." (single frames, e.g. for the parity check); a seg ending in .png writes PNG frames
   const list = f0.startsWith('list:') ? f0.slice(5).split(',').map(Number) : null;
+  // opt-in motion blur (FR_SAMPLES > 1, cinetic study): each output frame is the average of n sub-frame exposures spread over
+  // FR_SHUTTER of the frame interval (0.5 = 180-degree shutter), averaged in linear light. Held pixels are unchanged; only
+  // what moves smears, by exactly its own travel. Discrete swaps (mouths) are latched by the engine's own frame quantising.
+  const NS = seg.endsWith('.png') ? 1 : Math.max(1, Math.round(+(process.env.FR_SAMPLES || 1)));
+  const SHUT = Math.min(1, Math.max(0, +(process.env.FR_SHUTTER || 0.5)));
+  const hardCuts = NS > 1 ? scene.story.shots.filter((s) => s.hard).map((s) => s.t0) : [];
+  const subTimes = (f) => {
+    const tc = f / +fps;
+    if (NS === 1) return [tc];
+    let ts = Array.from({ length: NS }, (_, j) => (f + SHUT * ((j + 0.5) / NS - 0.5)) / +fps);
+    // never expose across a hard cut (a double image): slide the whole shutter to the side the frame centre is on
+    for (const c of hardCuts) if (ts[0] < c && ts[NS - 1] >= c) { const d = tc >= c ? c - ts[0] : c - 0.001 - ts[NS - 1]; ts = ts.map((x) => x + d); }
+    return ts.map((x) => Math.max(0, x));
+  };
+  const blur = NS > 1 ? ['-vf', `format=gbrp16le,lutrgb=r='pow(val/65535,2.2)*65535':g='pow(val/65535,2.2)*65535':b='pow(val/65535,2.2)*65535',`
+    + `tmix=frames=${NS},select='eq(mod(n\\,${NS})\\,${NS - 1})',setpts=N/(${fps}*TB),`
+    + `lutrgb=r='pow(val/65535,1/2.2)*65535':g='pow(val/65535,1/2.2)*65535':b='pow(val/65535,1/2.2)*65535',format=yuv420p`, '-r', String(fps)] : [];
   const enc = seg.endsWith('.png') ? ['-f', 'image2', '-start_number', '0']
-    : ['-c:v', 'libx264', '-preset', process.env.FR_PRESET || 'veryfast', '-crf', process.env.FR_CRF || '16', '-pix_fmt', 'yuv420p', '-threads', '1'];
+    : [...blur, '-c:v', 'libx264', '-preset', process.env.FR_PRESET || 'veryfast', '-crf', process.env.FR_CRF || '16', '-pix_fmt', 'yuv420p', '-threads', '1'];
   const grain = process.env.FR_GRAIN && !seg.endsWith('.png') ? process.env.FR_GRAIN : null;
-  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', '1080x1920', '-r', fps, '-i', '-', ...enc, seg],
+  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', '1080x1920', '-r', String(+fps * NS), '-i', '-', ...enc, seg],
     { stdio: ['pipe', 'inherit', 'inherit'] });
   ras.stdout.pipe(ff.stdin);
   let tPlan = 0;
   const todo = list || Array.from({ length: +f1 - +f0 }, (_, i) => +f0 + i);
-  for (const f of todo) {
+  for (const f of todo) for (const st of subTimes(f)) {
     const a = performance.now();
-    const fr = frame(Math.round(f / +fps * 1000) / 1000);   // HyperFrames seeks in whole milliseconds (matters for floor(t*15) "twos")
+    const fr = frame(Math.round(st * 1000) / 1000);   // HyperFrames seeks in whole milliseconds (matters for floor(t*15) "twos")
+    // overlays (captions, callouts) are drawn at the frame centre on every sub-frame: text stays sharp
     if (ovl) fr.shots.push({ op: 1, overlay: true, passes: JSON.parse(ovl[f] || '[]').map(([img, a, b, c, d, e, g, x, y, w, h, op]) => ({ img, m: [a, b, c, d, e, g], x, y, w, h, op })) });
     // paper grain composited here, so the delivery file is encoded once (story.py used to re-encode the master for it)
     if (grain) fr.shots.push({ op: 1, overlay: true, passes: [{ img: grain, m: [1, 0, 0, 1, 0, 0], x: 0, y: 0, w: 1080, h: 1920, op: 1 }] });
@@ -51,7 +69,10 @@ if (args[0] === '--chunk') {   // worker mode
 const [build, out] = args;
 const fps = +opt('fps', 30), workers = +opt('workers', os.availableParallelism());
 // --grain <png> (composite over every frame), --crf, --preset: delivery settings, passed to the chunk workers
+// --samples n --shutter s: opt-in motion blur (n sub-frame exposures over s of the frame interval; n x the raster cost)
 if (opt('grain')) process.env.FR_GRAIN = path.resolve(opt('grain'));
+if (opt('samples')) process.env.FR_SAMPLES = opt('samples');
+if (opt('shutter')) process.env.FR_SHUTTER = opt('shutter');
 if (opt('crf')) process.env.FR_CRF = opt('crf');
 if (opt('preset')) process.env.FR_PRESET = opt('preset');
 const dur = JSON.parse(fs.readFileSync(path.join(build, 'compositions/story.html'), 'utf8').match(/const STORY = (\{.*?\});\n/s)[1]).dur;

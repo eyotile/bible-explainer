@@ -128,6 +128,9 @@ def render(spec, S, out, draft=False, engine="hf"):
             grain = out / "assets/paper_grain.png"
             post = out / f"{name}_post.mp4"
             extra = (f" --grain {grain}" if S.get("grain", True) and grain.exists() else "") + " --crf 19 --preset faster"
+            mb = S.get("motion_blur")       # opt-in (cinetic study): {samples: 4, shutter: 0.5}; native engine only
+            if mb and not draft:
+                extra += f" --samples {int(mb.get('samples', 4))} --shutter {float(mb.get('shutter', .5))}"
             target = dst if draft else post
             target.unlink(missing_ok=True)
             r = sh(f"node {FAST / 'render.mjs'} {out} {target} --fps {15 if draft else 30}{'' if draft else extra}")
