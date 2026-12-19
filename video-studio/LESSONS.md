@@ -348,3 +348,4 @@ User's words: "make the animation to be perfect no glitch no scratch. accurate m
   - **kie.py doesn't parse Suno results yet.** They sit at `resultJson.data[].audio_url`, so it needs a music branch; that's a root TODO.
 - **SFX on every key word and graphic hit.**
 - **Never** use sad, happy or shout during a `talk` span.
+- (x23) **Fire fx ignores `t0`:** give the flames their own shot. That needs a root engine fix.
