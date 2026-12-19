@@ -288,3 +288,10 @@ The user, in the x21 session: "maximum of 2 min post like we did before… don't
 - **Gemini TTS timeouts:** split the text into jobs of about 200 characters and retry. That worked when long jobs kept timing out.
 - **Never use the shot id `story`:** it renders black.
 - **New rigged puppet:** `brand/puppets/nathan`.
+
+### From x21-storm v2 (Dec 19: narrated test, 1:41, QA pass)
+- **Shouting without breaking lip sync:** new engine acts `fear` and `yell` keep lip sync working; `shout` freezes the mouth open. These are on the unpushed x21 branch, so merge x21 first.
+- **Bright scenes:** `scenes_x21.py` adds `galilee_shore`, `galilee_sunset`, `storm_vivid`, `galilee_bright`, plus moods `sunny` and `stormvivid`.
+- **Moods only grade the picture:** a bright result needs bright scene art.
+- **ElevenLabs on kie:** space jobs about 4 s apart, or you get 429s.
+- **Voices:** narrator Eric, Jesus George, Peter Liam (ElevenLabs).
