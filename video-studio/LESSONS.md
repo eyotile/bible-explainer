@@ -192,3 +192,16 @@ Each entry gives the mistake or discovery, then the rule. The source is in brack
 - The root session schedules every post with one-shot scheduled tasks that fire into the root session.
 - Project sessions never post.
 - Batch 4 (x22–x31) fills the slots from Dec 21 00:00 UTC, as each video is finished and pushed.
+
+### From x28-peters-look (Dec 19: wordless, 18 s, QA pass, 0 credits)
+- **Wordless recipe, no engine edits:**
+  - the soundtrack acts as the narration (`to = dur-2`), with a dummy word `{"w":"~","s":0,"e":0.01}`;
+  - `captions:false`, `lipsync:none`;
+  - the last 2 s go in as `music.file` at the same scale, decaying into the end so the voice/music gap stays ≥ 15;
+  - run a **two-pass** loudnorm on the post file (a single pass gave −15.2 LUFS).
+- **Close-ups:** a close-up scene needs a depth-1.0 layer, or the characters only zoom with the background's parallax. An eye close-up needs z ≈ 4.
+- **Glow props:** light raster puppets with glow props (screen or multiply blend) listed *after* them in `chars`. Add moods at runtime with `palette.MOODS.setdefault` in `scenes_<project>.py`.
+- **Hiding a pose:** put silhouettes in front of a puppet to hide its pose. A prop with a `{p}-shB` group can use the `point` act.
+- **Expressions:** puppets grin by default. Set `sad` on every face in a sorrowful piece.
+- **Cheap SFX:** a rooster crow synthesizes fine, as four harmonic syllables with pitch glides.
+- **Free extras:** a code-drawn silhouette for a minor character costs 0 credits.
