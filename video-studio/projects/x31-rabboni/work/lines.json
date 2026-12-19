@@ -4,34 +4,104 @@
   "who": "m1",
   "s": 0.05,
   "e": 4.37,
-  "text": "They have taken away my LORD, and I know not where they have laid him."
+  "text": "They have taken away my Lord, and I know not where they have laid him."
  },
  {
   "k": 1,
-  "who": "j1",
-  "s": 5.39,
-  "e": 8.69,
-  "text": "Woman, why weepest thou? whom seekest thou?"
+  "who": "n",
+  "s": 5.49,
+  "e": 15.23,
+  "text": "The first day of the week cometh Mary Magdalene early, when it was yet dark, unto the sepulchre. And seeth the stone taken away from the sepulchre."
  },
  {
   "k": 2,
-  "who": "m2",
-  "s": 9.61,
-  "e": 14.21,
-  "text": "Sir, if thou have borne him hence, tell me where thou hast laid him."
+  "who": "n",
+  "s": 16.21,
+  "e": 32.99,
+  "text": "But Mary stood without at the sepulchre weeping. And as she wept, she stooped down and looked into the sepulchre. And seeth two angels in white sitting, the one at the head and the other at the feet, where the body of Jesus had lain."
  },
  {
   "k": 3,
-  "who": "j2",
-  "s": 18.93,
-  "e": 19.63,
-  "text": "Mary."
+  "who": "a1",
+  "s": 33.87,
+  "e": 36.39,
+  "text": "Woman, why weepest thou?"
  },
  {
   "k": 4,
+  "who": "m1",
+  "s": 37.11,
+  "e": 41.43,
+  "text": "They have taken away my Lord, and I know not where they have laid him."
+ },
+ {
+  "k": 5,
+  "who": "n",
+  "s": 42.51,
+  "e": 50.43,
+  "text": "And when she had thus said, she turned herself back and saw Jesus standing, and knew not that it was Jesus."
+ },
+ {
+  "k": 6,
+  "who": "j1",
+  "s": 51.35,
+  "e": 55.91,
+  "text": "Woman, why weepest thou? whom seekest thou?"
+ },
+ {
+  "k": 7,
+  "who": "n",
+  "s": 56.79,
+  "e": 60.15,
+  "text": "She, supposing him to be the gardener, saith unto him,"
+ },
+ {
+  "k": 8,
+  "who": "m2",
+  "s": 60.77,
+  "e": 65.37,
+  "text": "Sir, if thou have borne him hence, tell me where thou hast laid him."
+ },
+ {
+  "k": 9,
+  "who": "j2",
+  "s": 69.15,
+  "e": 70.19,
+  "text": "Mary."
+ },
+ {
+  "k": 10,
+  "who": "n",
+  "s": 71.07,
+  "e": 73.49,
+  "text": "she turned herself and saith unto him,"
+ },
+ {
+  "k": 11,
   "who": "m3",
-  "s": 20.65,
-  "e": 21.55,
+  "s": 74.07,
+  "e": 75.19,
   "text": "Rabboni!"
+ },
+ {
+  "k": 12,
+  "who": "n",
+  "s": 75.72,
+  "e": 77.74,
+  "text": "which is to say, Master."
+ },
+ {
+  "k": 13,
+  "who": "j3",
+  "s": 78.96,
+  "e": 92.24,
+  "text": "Touch me not, for I am not yet ascended to my Father, but go to my brethren, and say unto them, I ascend unto my Father, and your Father, and to my God, and your God."
+ },
+ {
+  "k": 14,
+  "who": "n",
+  "s": 93.42,
+  "e": 100.88,
+  "text": "Mary Magdalene came and told the disciples that she had seen the Lord, and that he had spoken these things unto her."
  }
 ]

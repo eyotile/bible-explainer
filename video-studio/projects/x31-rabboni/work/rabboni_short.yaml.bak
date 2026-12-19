@@ -1,0 +1,141 @@
+title: "Whom Seekest Thou (John 20)"
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json}
+caption_style: story
+caption_words: 12
+emph: []
+music:
+  volume: 0.45
+  cap: 0.45
+  duck_ratio: 4
+  gain_db: -6
+  synth: ["0 tears 0.8", "@laid#2.e+0.2 rise 0.9", "@Mary-0.3 tender 0.9", "@Rabboni.e+0.1 glory 0.9"]
+tail: 6.6
+meta: {outcome: "The risen Jesus calls Mary Magdalene by name and her grief turns to recognition", setting: "The garden tomb, before dawn to sunrise", hook: "They have taken away my LORD, and I know not where they have laid him"}
+log:
+  scripture: "KJV word for word, checked with tools/verse.py. Mary: John 20:13 (from 'they have taken', the leading 'Because' trimmed), John 20:15 (trimmed before 'and I will take him away'), John 20:16 'Rabboni'. Jesus: John 20:15 'Woman, why weepest thou? whom seekest thou?', John 20:16 'Mary.' Verse card: John 20:16 in full."
+  angle: "format 1 defiant/grief dialogue: darkness to sunrise; the empty tomb is the metaphor; he says one word, her name"
+  edits: "playbook v2: voice at 0.0 s, no narrator, 0.8-0.9 s gaps, 4.7 s wordless sunrise stretch, shortest-line payoff then she reaches for him, 4 s verse card, no comment card. Lit painted garden in three light states (scenes_x31.py) with project moods x31_predawn / x31_sunrise / x31_golden; Jesus has a warm-white back-light and bloom (props x31_halo / x31_glow). Voice-over-music gap held at the QA minimum (15+ LU), as close to the brief's ~11 LU as QA allows."
+  cta: "none in the video; the caption carries a specific share line"
+cast:
+  jesus: {puppet: jesus}
+  mary: {puppet: mary_magdalene}
+  halo: {prop: x31_halo}
+  glow: {prop: x31_glow}
+  halo2: {prop: x31_halo, op: .7}
+  glow2: {prop: x31_glow, op: .35}
+callouts:
+  - {fx: fade, text: "JOHN 20:13", from: "@They", to: "@him#1.e+0.3", y: 240, size: 40, color: "#ffffff"}
+  - {fx: fade, text: "JOHN 20:15", from: "@Woman-0.1", to: "@laid#2.e+0.3", y: 240, size: 40, color: "#ffffff"}
+  - {fx: fade, text: "JOHN 20:16", from: "@Mary-0.1", to: "@Rabboni.e+0.5", y: 240, size: 40, color: "#ffffff"}
+  - {fx: fade, text: "JOHN 20:16", from: "@Rabboni.e+2.4", to: "@Rabboni.e+6.6", y: 250, size: 52, color: gold}
+  - {fx: words, text: "Jesus saith unto her, Mary. She turned herself, and saith unto him, Rabboni; which is to say, Master.", from: "@Rabboni.e+2.4", to: "@Rabboni.e+6.6", y: 480, color: "#ffffff"}
+shots:
+  # 1. wide: the tomb before dawn, Mary weeping at the door (hook at 0.0 s)
+  - id: wide
+    scene: x31_garden_predawn
+    mood: x31_predawn
+    cam: {z: [1.0, 1.06], y: [1120, 1100]}
+    chars: {mary: [790, 1660, 0.82]}
+    do: [mary talk @They @LORD.e, mary sad start end, mary look start end x=-7 y=3]
+    fx: [motes start end x=300 y=1250 n=12 color=#fff0c8]
+    sfx: [syn_heartbeat 0.05 -12]
+  # 2. close: her grief
+  - id: hookcu
+    scene: x31_open_predawn
+    from: "@and-0.15"
+    mood: x31_predawn
+    cut: hard
+    cam: {z: [1.45, 1.52], y: [1265, 1250]}
+    chars: {mary: [540, 2080, 1.85]}
+    do: [mary talk start @him#1.e, mary sad start end, mary look start end x=-5 y=4]
+  # 3. detail: the empty tomb, the linen clothes lying
+  - id: linen
+    scene: x31_tomb_inside_predawn
+    from: "@him#1.e+0.15"
+    mood: x31_predawn
+    cut: hard
+    cam: {z: [1.25, 1.4], y: [1330, 1350]}
+  # 4. Jesus, unrecognised, back-lit like the gardener
+  - id: gardener
+    scene: x31_open_predawn
+    from: "@Woman-0.25"
+    mood: x31_predawn
+    cut: hard
+    cam: {z: [1.32, 1.4], y: [1290, 1275]}
+    chars: {halo: [540, 2080, 1.6], jesus: [540, 2080, 1.6], glow: [540, 2080, 1.6]}
+    do: [jesus talk @Woman @thou#2.e, jesus look start end y=4 x=-3]
+    fx: [motes start end x=540 y=1100 n=10 color=#fff6d8]
+  # 5. her pushback, not looking at him
+  - id: pushcu
+    scene: x31_open_predawn
+    from: "@Sir-0.3"
+    mood: x31_predawn
+    cut: hard
+    cam: {z: [1.45, 1.52], y: [1265, 1250]}
+    chars: {mary: [540, 2080, 1.85]}
+    do: [mary talk @Sir @hence.e, mary sad start end, mary look start end x=-9 y=2]
+  - id: pushwide
+    scene: x31_garden_predawn
+    from: "@tell-0.25"
+    mood: x31_predawn
+    cut: hard
+    cam: {z: [1.12, 1.18], y: [1380, 1370]}
+    chars: {halo2: [300, 1720, 0.95], jesus: [300, 1720, 0.95], glow2: [300, 1720, 0.95], mary: [760, 1720, 0.95, -1]}
+    do: [mary talk @tell @laid.e, mary sad start end, mary look start end x=6, jesus look start end x=5 y=3]
+  # 6. wordless: the sun clears the hills, a lily takes the first light, the garden turns rose-gold
+  - id: sunrise
+    scene: x31_sunrise_hills
+    from: "@laid.e+0.45"
+    mood: x31_sunrise
+    cut: hard
+    cam: {z: [1.0, 1.12], y: [1180, 1120]}
+    fx: [rays start end x=540 y=1150, motes start end x=540 y=1150 n=14 color=#fff3b0]
+  - id: lily
+    scene: x31_lily_sunrise
+    from: "@Mary-2.6"
+    mood: x31_sunrise
+    cut: hard
+    cam: {z: [1.05, 1.22], y: [1340, 1320]}
+    fx: [motes start end x=540 y=1250 n=12 color=#fff3b0]
+  - id: dawnwide
+    scene: x31_garden_sunrise
+    from: "@Mary-1.3"
+    mood: x31_sunrise
+    cut: hard
+    cam: {z: [1.0, 1.05], y: [1120, 1110]}
+    chars: {mary: [820, 1660, 0.8, -1], halo2: [560, 1640, 0.8], jesus: [560, 1640, 0.8], glow2: [560, 1640, 0.8]}
+    do: [mary sad start end, mary look start end x=6 y=4]
+    fx: [rays start end x=780 y=1080]
+  # 7. payoff: "Mary."
+  - id: name
+    scene: x31_open_golden
+    from: "@Mary-0.35"
+    mood: x31_golden
+    cut: hard
+    cam: {z: [1.45, 1.5], y: [1265, 1255]}
+    chars: {halo: [540, 2080, 1.85], jesus: [540, 2080, 1.85], glow: [540, 2080, 1.85]}
+    do: [jesus talk @Mary @Mary.e, jesus happy start end, jesus welcome start end, jesus look start end y=3]
+    fx: [motes start end x=540 y=1000 n=16 color=#fff3b0]
+    sfx: [syn_bell @Mary -12]
+  # 8. she turns: "Rabboni"
+  - id: turn
+    scene: x31_open_golden
+    from: "@Mary.e+0.3"
+    mood: x31_golden
+    cut: hard
+    cam: {z: [1.45, 1.55], y: [1265, 1250]}
+    chars: {mary: [540, 2080, 1.85]}
+    do: [mary look start @Rabboni-0.35 x=-9 y=2, mary look @Rabboni-0.35 end x=7 y=-2, mary happy @Rabboni-0.3 end, mary talk @Rabboni @Rabboni.e]
+    fx: [motes start end x=540 y=1000 n=14 color=#fff3b0]
+    sfx: [syn_whoosh @Rabboni-0.4 -14]
+  # 9. she reaches for him; the verse card over the held two-shot
+  - id: reach
+    scene: x31_garden_card
+    from: "@Rabboni.e+0.25"
+    mood: x31_golden
+    cut: hard
+    cam: {z: [1.12, 1.2], y: [1250, 1260]}
+    chars: {halo2: [690, 1760, 1.05], jesus: [690, 1760, 1.05, -1], glow2: [690, 1760, 1.05], mary: [330, 1760, 1.05]}
+    do: [mary move start start+1.4 x=440 e=out, mary lean start+0.2 end, mary happy start end, mary look start end x=7, jesus welcome start end, jesus happy start end, jesus look start end x=-6 y=2]
+    fx: [rays start end x=760 y=820, motes start end x=540 y=1200 n=16 color=#fff3b0]

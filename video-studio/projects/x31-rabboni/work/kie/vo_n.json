@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sadaltager"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land.; hushed and tender at the start, in the dark before dawn, rising with wonder at the end.",
+   "text": "The first day of the week cometh Mary Magdalene early, when it was yet dark, unto the sepulchre, and seeth the stone taken away from the sepulchre.\n\nBut Mary stood without at the sepulchre weeping: and as she wept, she stooped down, and looked into the sepulchre,\n\nAnd seeth two angels in white sitting, the one at the head, and the other at the feet, where the body of Jesus had lain.\n\nAnd when she had thus said, she turned herself back, and saw Jesus standing, and knew not that it was Jesus.\n\nShe, supposing him to be the gardener, saith unto him,\n\nShe turned herself, and saith unto him,\n\nwhich is to say, Master.\n\nMary Magdalene came and told the disciples that she had seen the LORD, and that he had spoken these things unto her."
+  }
+ ]
+}

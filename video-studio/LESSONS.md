@@ -2,6 +2,15 @@
 
 Each entry gives the mistake or discovery, then the rule. The source is in brackets.
 
+## User's standing rules for every post (Dec 2026, x31: "this has to be as a rule for all the ads")
+- Length up to 2 minutes (~1:30–1:55 is the target), not 30 s shorts.
+- Colourful, bright and pleasant to watch. No muted "cozy" grades: keep mood grades light (g ≤ .06) and use vivid sky gradients.
+- Characters take part and TALK with word-shaped lip sync, and a narrator voice-over links the scenes. Lip sync needs the toon CLI at the path `compile.py` expects; if the build prints "toon not available", fix that first (it silently falls back to a loudness mouth flap that looks weird).
+- Animation must look polished: no glitches or scratchy artefacts, accurate movement, nothing popping or cut off. Use soft dissolves between shots (the default; `cut: hard` only on one deliberate punch beat at most), slow camera moves on every shot, and characters that stay fully in frame (heads never cropped).
+- Background music scored to the story beat by beat (synth moods), ducked under the voice and never silent.
+- SFX on the key moments (reveals, turns, the name, the verse card).
+- Motion graphics on top for visual polish: light motes, sunrays, sparkles, twinkles, glows, animated verse words.
+
 ## Content and accuracy
 - Never state something Scripture doesn't say.
   - Simeon's "40 years" is not in Luke 2, so the title must not say it. [x09]

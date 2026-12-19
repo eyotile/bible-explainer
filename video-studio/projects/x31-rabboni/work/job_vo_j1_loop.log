@@ -2,3 +2,65 @@ vo_j1: task d19c8a7f33b0ed32286ff05604368660
 {"at": "2026-12-19T11:05:58", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "d19c8a7f33b0ed32286ff05604368660", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
 vo_j1: task dbeb1c3c904cd36e91911f6d168194e6
 {"at": "2026-12-19T11:08:40", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "dbeb1c3c904cd36e91911f6d168194e6", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task 6dc4abac7595548533a9e2f8cb855016
+{"at": "2026-12-19T11:11:19", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "6dc4abac7595548533a9e2f8cb855016", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task 3e46bd3ba37e238dd2b8c590d663965f
+{"at": "2026-12-19T11:13:58", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "3e46bd3ba37e238dd2b8c590d663965f", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task 3c0c213007882f6232e8ee5dda55506e
+{"at": "2026-12-19T11:16:41", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "3c0c213007882f6232e8ee5dda55506e", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task ce89d2f388cab86357e603fa09ce508a
+{"at": "2026-12-19T11:19:19", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "ce89d2f388cab86357e603fa09ce508a", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task 05b9aaeed569dcd67fb0d6a2d229b13c
+{"at": "2026-12-19T11:22:02", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "05b9aaeed569dcd67fb0d6a2d229b13c", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task abe997f48c2f68aeb761f76d778a4017
+{"at": "2026-12-19T11:24:41", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "abe997f48c2f68aeb761f76d778a4017", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task 467c8a7bba3bb94acff0a30fff414670
+{"at": "2026-12-19T11:25:02", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "467c8a7bba3bb94acff0a30fff414670", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task dc0c265ab6772f56f38f474bbae580ea
+{"at": "2026-12-19T11:26:45", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "dc0c265ab6772f56f38f474bbae580ea", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task 229b7e3bd462ce3824f3f6574ef68ca6
+{"at": "2026-12-19T11:28:28", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "229b7e3bd462ce3824f3f6574ef68ca6", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task 91431053800338b72ae319f9370e68c3
+{"at": "2026-12-19T11:30:07", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "91431053800338b72ae319f9370e68c3", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task f3a1d01e0636e424760deb80af660918
+{"at": "2026-12-19T11:31:49", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "f3a1d01e0636e424760deb80af660918", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task c24f832d750d9a7437ebea0a028b2bec
+{"at": "2026-12-19T11:33:41", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "c24f832d750d9a7437ebea0a028b2bec", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task d7107c1a560f830d2cc5bde9c401298a
+{"at": "2026-12-19T11:35:23", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "d7107c1a560f830d2cc5bde9c401298a", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task 098f54a7f7ca95efa38c058f1040e961
+{"at": "2026-12-19T11:37:06", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "098f54a7f7ca95efa38c058f1040e961", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task ad7b9303a5de1a46bd8f4dfffa0dcb1c
+{"at": "2026-12-19T11:38:49", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "ad7b9303a5de1a46bd8f4dfffa0dcb1c", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task 3686ea9936606301cdc559fd10fca921
+{"at": "2026-12-19T11:40:28", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "3686ea9936606301cdc559fd10fca921", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task ad650daaaa09d1df9c7683bb4ae618e6
+{"at": "2026-12-19T11:42:06", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "ad650daaaa09d1df9c7683bb4ae618e6", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task 24dc7d34d1ff07a8dd3349846ab7602d
+{"at": "2026-12-19T11:43:49", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "24dc7d34d1ff07a8dd3349846ab7602d", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task 1e403fe1978e4561a25a3d25e860ab4d
+{"at": "2026-12-19T11:45:36", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "1e403fe1978e4561a25a3d25e860ab4d", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task b56323c9266fa38d3597ae24ec1e889c
+{"at": "2026-12-19T11:47:15", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "b56323c9266fa38d3597ae24ec1e889c", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task 01b84f8331aa7bef82644cf9e981a362
+{"at": "2026-12-19T11:48:53", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "01b84f8331aa7bef82644cf9e981a362", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task eb1f7b44d74e771ca8695791b1b2ef34
+{"at": "2026-12-19T11:50:32", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "eb1f7b44d74e771ca8695791b1b2ef34", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task bde4046a43f7aa7e12e6cddc48fa1bd6
+{"at": "2026-12-19T11:52:11", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "bde4046a43f7aa7e12e6cddc48fa1bd6", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task 1f6bdf348dd532c1dfd328d3a53ca4f3
+{"at": "2026-12-19T11:53:50", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "1f6bdf348dd532c1dfd328d3a53ca4f3", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task dd4565f7b0a679061e1241df68873fe4
+{"at": "2026-12-19T11:55:08", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "dd4565f7b0a679061e1241df68873fe4", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task f90a5d88f143744c0c1465a3b78ad3d3
+{"at": "2026-12-19T11:56:47", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "f90a5d88f143744c0c1465a3b78ad3d3", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task b288f59dade946c92a8180c19a898550
+{"at": "2026-12-19T11:58:29", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "b288f59dade946c92a8180c19a898550", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task 6f0b52687561547cfd513ada92675eae
+{"at": "2026-12-19T12:00:08", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "6f0b52687561547cfd513ada92675eae", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task 78bc3ce833a5d31062b743fbb7bec24b
+{"at": "2026-12-19T12:01:46", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "78bc3ce833a5d31062b743fbb7bec24b", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task 825f59ba625c880bc6eb068958d13f86
+{"at": "2026-12-19T12:03:25", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "825f59ba625c880bc6eb068958d13f86", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j1: task 3edaee78ddc4b16ac427406092d47ecc
+{"at": "2026-12-19T12:05:08", "name": "vo_j1", "model": "google/gemini-3-8-flash-tts", "task": "3edaee78ddc4b16ac427406092d47ecc", "state": "success", "credits": 0.33, "fail": null, "url": "https://file.aiquickdraw.com/as/3edaee78ddc4b16ac427406092d47ecc_1797681905720.wav", "file": "assets/gen/vo_j1.wav"}

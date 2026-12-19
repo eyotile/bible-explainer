@@ -1,12 +1,34 @@
 {
- "source": "placeholder",
- "duration": 1.2,
+ "source": "assets/vo_m3.wav",
+ "duration": 6.14,
+ "language": "en",
+ "backend": "faster-whisper",
+ "model": "small",
+ "fast": false,
  "words": [
   {
    "w": "Rabboni!",
-   "s": 0.0,
-   "e": 0.9,
-   "p": 1
+   "s": 1.0,
+   "e": 1.8,
+   "p": 0.096
+  },
+  {
+   "w": "Rabboni!",
+   "s": 3.1,
+   "e": 4.22,
+   "p": 0.939
+  }
+ ],
+ "segments": [
+  {
+   "s": 1.0,
+   "e": 1.8,
+   "text": "Rabboni!"
+  },
+  {
+   "s": 3.1,
+   "e": 4.22,
+   "text": "Rabboni!"
   }
  ]
 }

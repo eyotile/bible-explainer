@@ -11,16 +11,17 @@ INK = "#2e2236"
 
 # phase -> palette. Skies are 4-stop gradients (3+ stops asked for), never flat.
 PH = {
-    "predawn": dict(sky=("#2b2f6e", "#4b4f9a", "#7a7cc0", "#9fc0d4"), sun=None, hill=("#5a5c9e", "#6e6aa8"), mist="#c9d4f2",
-                    rock="#8a86b0", rock2="#6f6a98", door="#ffe2a8", doorop=.55, grass="#4f7a86", leaf="#3e6a78", leaf2="#557f8a",
-                    trunk="#4a3e5e", flower="#d8d4f0", ground="#5e6a98", path="#8a8ab8", rim="#bfe6ec"),
-    "sunrise": dict(sky=("#6a68c0", "#e59ab4", "#ffb48a", "#ffe0a0"), sun=(780, 1080, "#fff4d0", "#ffb36a"), hill=("#a07ab0", "#b88aa8"),
-                    mist="#ffd8c8", rock="#c8a89a", rock2="#a88a8a", door="#fff0c8", doorop=.75, grass="#7aa86a", leaf="#5a8a5a",
-                    leaf2="#7aa870", trunk="#5e4a4a", flower="#fff4f0", ground="#a88a8a", path="#e0b8a0", rim="#ffd8a8"),
-    "golden": dict(sky=("#f2a27a", "#ffc08a", "#ffe0a8", "#fff6dc"), sun=(760, 820, "#fffbe8", "#ffd27a"), hill=("#e0a878", "#d6b07a"),
-                   mist="#fff0d8", rock="#e0c09a", rock2="#c8a07a", door="#fffbe8", doorop=.9, grass="#9cc46a", leaf="#6e9e4e",
-                   leaf2="#9cc470", trunk="#6e4e36", flower="#ffffff", ground="#c8a47a", path="#f2d2a8", rim="#fff0c0"),
+    "predawn": dict(sky=("#141f78", "#2b3fc4", "#5a6cf0", "#62e0f0"), sun=None, hill=("#3a3fb0", "#2f5fb8"), mist="#9fd8ff",
+                    rock="#8a90e0", rock2="#6670cc", door="#ffd86a", doorop=.8, grass="#2fb08a", leaf="#1f8a8a", leaf2="#33c0a8",
+                    trunk="#5a3a8a", flower="#ff6fb5", ground="#3550b8", path="#7fa0ff", rim="#8ff4ff"),
+    "sunrise": dict(sky=("#3f5ae8", "#ff6fa8", "#ff9a3c", "#ffe14a"), sun=(780, 1080, "#fffbe0", "#ffb030"), hill=("#c05ac0", "#e07aa0"),
+                    mist="#ffc8e0", rock="#f0a878", rock2="#d47a6a", door="#fff3a0", doorop=.9, grass="#4cc84a", leaf="#2a9a4a",
+                    leaf2="#6ad84a", trunk="#7a4a3a", flower="#ff3f6a", ground="#e08a6a", path="#ffd0a0", rim="#ffe46a"),
+    "golden": dict(sky=("#1e9cff", "#5cc8ff", "#bfeeff", "#fff2a8"), sun=(780, 700, "#ffffff", "#ffe25a"), hill=("#6ad06a", "#9ae06a"),
+                   mist="#ffffff", rock="#f6d08a", rock2="#e0a860", door="#ffffff", doorop=.95, grass="#3cc850", leaf="#22a848",
+                   leaf2="#7ae05a", trunk="#8a5a32", flower="#ff3f6a", ground="#8cd860", path="#ffe8a8", rim="#fff6a0"),
 }
+FLOWERS = ("#ff3f6a", "#ffd23f", "#b86bff", "#ffffff", "#ff8a3f")
 
 
 def _sky(p, c, sun):
@@ -89,7 +90,8 @@ def _cypress(x, y, s, c, rim=None):
 def _lilies(pts, c, stem):
     """Small wild flowers: a stem, two leaves and a round five-petal head with a gold centre."""
     out = []
-    for x, y, s in pts:
+    for i, (x, y, s) in enumerate(pts):
+        c = FLOWERS[i % len(FLOWERS)] if c == "multi" else c
         hx, hy = x + 4 * s, y - 86 * s
         pet = "".join(f'<circle cx="{hx + 15 * s * math.cos(math.radians(a)):.0f}" cy="{hy + 15 * s * math.sin(math.radians(a)):.0f}" r="{11 * s:.0f}" fill="{c}" stroke="{INK}" stroke-width="3"/>'
                       for a in range(-90, 270, 72))
@@ -119,10 +121,10 @@ def _tomb(p, P, x=150, w=560):
 
 def garden(p, phase="predawn", tomb=True, card=False):
     """The garden: sky, soft hills, olive trees and cypresses, the tomb, lilies, mist.
-    card=True: a deeper rose-plum upper sky so white verse text reads (still a sunrise gradient)."""
+    card=True: a deep blue upper sky so white verse text reads (still a sunrise gradient)."""
     P = dict(PH[phase])
     if card:
-        P["sky"] = ("#6e3a6e", "#b4607a", "#f0a07a", "#ffe8b8")
+        P["sky"] = ("#0f3fc0", "#2a86ff", "#8fd8ff", "#fff2a8")
         P["sun"] = (800, 1120, "#fffbe8", "#ffc07a", 560)
     far = '<defs></defs>' + _sky(p, P["sky"], P["sun"])
     if phase == "predawn":
@@ -147,7 +149,7 @@ def garden(p, phase="predawn", tomb=True, card=False):
         near += _tomb(p, P, 60, 420)
     near += ("".join(f'<path d="M{x},{y} q-6,-24 -14,-30 M{x},{y} q0,-28 2,-38 M{x},{y} q8,-22 16,-26" fill="none" stroke="{P["grass"]}" stroke-width="6" stroke-linecap="round"/>'
                      for x, y in ((40, 1640), (260, 1720), (820, 1600), (1000, 1740), (160, 1900), (900, 1920)))
-             + _lilies([(110, 1700, 1.0), (180, 1760, .8), (930, 1680, 1.0), (1010, 1780, .85), (860, 1820, .9)], P["flower"], P["grass"])
+             + _lilies([(110, 1700, 1.0), (180, 1760, .8), (930, 1680, 1.0), (1010, 1780, .85), (860, 1820, .9), (40, 1860, .9), (300, 1820, .8)], "multi", P["grass"])
              + _mist(p, P["mist"], 1500, .35, 3))
     return [("far", .3, far), ("mid", .6, mid), ("near", 1.0, near)]
 
@@ -199,12 +201,12 @@ def lily_dawn(p, phase="predawn"):
 def sunrise_hills(p):
     """Wordless: the sun clearing the hills over the garden, a 4-stop rose-gold sky, light rays, mist in the valley."""
     P = PH["sunrise"]
-    far = '<defs></defs>' + _sky(p, ("#5a5cb8", "#d88cb0", "#ffac80", "#ffe6a8"), (540, 1150, "#fffbe8", "#ffb86a")) + _rays(p, 540, 1150, "#fff3d0", ".2")
-    far += _hills("#b07aa8", 1220, 140, 1) + _mist(p, "#ffd8c8", 1210, .6, 4)
-    mid = (_hills("#9a6a98", 1340, 90, 2) + _cypress(150, 1370, 1.0, "#5a5a7a", "#ffc890") + _cypress(240, 1380, .75, "#5a5a7a", "#ffc890")
-           + _olive(880, 1420, 1.0, "#5a6a6a", "#6e7e72", "#4a3a44", "#ffc890") + _mist(p, "#ffd8c8", 1380, .5, 5))
-    near = (f'<path d="M-600,1520 Q300,1480 700,1530 Q1100,1570 1700,1500 L1700,2600 L-600,2600 Z" fill="#8a6a86"/>'
-            + _lilies([(120, 1760, 1.0), (920, 1720, 1.1), (1000, 1800, .8)], "#fff0ea", "#6a8a6a"))
+    far = '<defs></defs>' + _sky(p, ("#3f5ae8", "#ff6fa8", "#ff9a3c", "#ffe14a"), (540, 1150, "#fffbe8", "#ffb030")) + _rays(p, 540, 1150, "#fff3d0", ".2")
+    far += _hills("#c05ac0", 1220, 140, 1) + _mist(p, "#ffc8e0", 1210, .6, 4)
+    mid = (_hills("#e07aa0", 1340, 90, 2) + _cypress(150, 1370, 1.0, "#2a9a4a", "#ffe46a") + _cypress(240, 1380, .75, "#2a9a4a", "#ffe46a")
+           + _olive(880, 1420, 1.0, "#2a9a4a", "#6ad84a", "#7a4a3a", "#ffe46a") + _mist(p, "#ffc8e0", 1380, .5, 5))
+    near = (f'<path d="M-600,1520 Q300,1480 700,1530 Q1100,1570 1700,1500 L1700,2600 L-600,2600 Z" fill="#4cc84a"/>'
+            + _lilies([(120, 1760, 1.0), (920, 1720, 1.1), (1000, 1800, .8), (300, 1840, .9), (760, 1860, .9)], "multi", "#2a9a4a"))
     return [("far", .3, far), ("mid", .6, mid), ("near", 1.0, near)]
 
 
@@ -231,9 +233,9 @@ def register():
     import props
     import scenes
     M = palette.MOODS
-    M.setdefault("x31_predawn", dict(top="#2b2f6e", bot="#9fc0d4", haze="#a9b8e6", rim="#bfe6ec", tint="#3e3a7e", ink="#2a2440", grade="#b8b4f0", g=0.14))
-    M.setdefault("x31_sunrise", dict(top="#6a68c0", bot="#ffe0a0", haze="#ffd2c0", rim="#ffd8a8", tint="#8a4a7a", ink="#3e2430", grade="#ffd0b0", g=0.08))
-    M.setdefault("x31_golden", dict(top="#f2a27a", bot="#fff6dc", haze="#ffe8c8", rim="#fff0c0", tint="#9a5a5a", ink="#4a2a1a", grade="#ffe2b0", g=0.06))
+    M.setdefault("x31_predawn", dict(top="#141f78", bot="#62e0f0", haze="#7fb8ff", rim="#8ff4ff", tint="#3e3a7e", ink="#2a2440", grade="#c8d0ff", g=0.06))
+    M.setdefault("x31_sunrise", dict(top="#3f5ae8", bot="#ffe14a", haze="#ffc8e0", rim="#ffd8a8", tint="#8a4a7a", ink="#3e2430", grade="#ffe0c8", g=0.03))
+    M.setdefault("x31_golden", dict(top="#1e9cff", bot="#fff2a8", haze="#d8f4ff", rim="#fff0c0", tint="#9a5a5a", ink="#4a2a1a", grade="#ffffff", g=0.0))
     for ph in ("predawn", "sunrise", "golden"):
         scenes.SCENES.setdefault(f"x31_garden_{ph}", lambda p, ph=ph: garden(p, ph))
         scenes.SCENES.setdefault(f"x31_open_{ph}", lambda p, ph=ph: garden_open(p, ph))
@@ -241,5 +243,6 @@ def register():
         scenes.SCENES.setdefault(f"x31_lily_{ph}", lambda p, ph=ph: lily_dawn(p, ph))
     scenes.SCENES.setdefault("x31_sunrise_hills", sunrise_hills)
     scenes.SCENES.setdefault("x31_garden_card", lambda p: garden(p, "golden", card=True))
+    scenes.SCENES.setdefault("x31_open_card", lambda p: garden(p, "golden", tomb=False, card=True))   # close-ups under a verse card
     props.PROPS.setdefault("x31_glow", glow_prop)
     props.PROPS.setdefault("x31_halo", halo_back)
