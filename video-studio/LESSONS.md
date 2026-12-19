@@ -388,3 +388,13 @@ User's words: "make the animation to be perfect no glitch no scratch. accurate m
   - New fx: `wind`, `spray`, `ripples`, `sweep` (light leak), `bloom`.
   - `nature_sfx.py` writes `amb_storm`, `amb_calm`, `syn_thunder`, `syn_wave` and `syn_lap`.
   - **Free composed score:** `projects/x21-storm/work/score.py` writes one key per story, cued to `lines.json`. Use it with `music: {file: ../assets/score.wav}`. It's a 0-credit alternative to the 12-credit Suno score; prefer it when it sounds good.
+
+### From x28 "The Look" v2 (Dec 19: narrated remake, 1:41, QA pass, 3.08 credits, all Gemini)
+- **Gemini cast:** narrator Orus, Peter Iapetus, Jesus Charon, servant girl Leda, bystander Algieba.
+- **Gemini outages:** one line per job got through during the ~30-minute outage. Rasalgethi never worked.
+- **Puppet reuse:** the orpah puppet works as the servant girl and daniel as a bystander. That saves 6 credits per extra.
+- **New shared assets:**
+  - SFX: `syn_rooster`, `syn_crackle`, `syn_steps`
+  - scenes: `courtyard_cu`, `seashore`
+  - moods: `courtdusk`, `firstlight`
+- **Scripture span:** Luke 22:33–62 plus John 21:17 (the restoration).
