@@ -398,3 +398,19 @@ User's words: "make the animation to be perfect no glitch no scratch. accurate m
   - scenes: `courtyard_cu`, `seashore`
   - moods: `courtdusk`, `firstlight`
 - **Scripture span:** Luke 22:33–62 plus John 21:17 (the restoration).
+
+### Rule #2 reconciled (root, Dec 19, after x22, x23, x24, x26, x27, x29 and x21 reports)
+- **Movement:**
+  - **Default:** keep characters planted and move the camera (x22).
+  - **If a character must travel:** give every `move` a matching `walk` with the same times (x24), and check it at 10 fps for skating.
+  - **Never** slide a puppet without walk legs.
+- **Dissolves vs ghosting (x24, x26):**
+  - Dissolve when **neither shot shares a set or character**, or as a match dissolve (same place and size).
+  - When the same set or person is on both sides, use a clean cut or merge the shots into one camera move.
+  - "No hard cuts all over" means **few** cuts plus camera moves, not dissolving everything.
+- **Motion graphics at least every 15 s, and the camera drifts on every shot (x24).**
+- **SFX layers:** ambience for each place, Foley for actions, a sting for each supernatural moment.
+- **Glitch check before delivery:** 10 fps ffmpeg strips around every cut and move (x24), plus a 3 fps contact sheet over the whole video (x29).
+- **Fire:** the `flames` and `firepit` props are static. Add `fx: fire` to make them flicker and `float` to make them sway. A row of fx fires along a wall looks cheap.
+- **Lying puppets:** no sideways close-ups of them.
+- **New synthesized SFX:** `x24_steps`, `x24_crackle`, `x24_desert`, `x24_birds`, `x24_shimmer`.
