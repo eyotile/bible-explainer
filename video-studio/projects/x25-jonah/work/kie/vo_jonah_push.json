@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Rasalgethi"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A man in his forties, a weary and bitter prophet sitting in the scorching sun. Rich, mid-range male voice, raw and emotionally honest, close to the microphone, natural pace, never theatrical.; this line: hot, stubborn anger, through clenched teeth",
+   "text": "I do well to be angry, even unto death."
+  }
+ ]
+}
