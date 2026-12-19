@@ -1,0 +1,26 @@
+{
+ "id": "gideon",
+ "title": "Where Be All His Miracles (Gideon in the Winepress)",
+ "series": null,
+ "scenes": [
+  "oak_glow",
+  "ophrah_dim",
+  "ophrah_gold",
+  "press_gold",
+  "press_inside",
+  "press_lit",
+  "verse_bg"
+ ],
+ "moods": [
+  "dawn",
+  "glory",
+  "golden"
+ ],
+ "verse": null,
+ "outcome": "God calls the man who is hiding; he names us by what he will make of us",
+ "setting": "Ophrah: the winepress where Gideon hides his wheat, the angel under the oak",
+ "hook": "Oh my Lord, if the LORD be with us, why then is all this befallen us?",
+ "asks": 0,
+ "dur": 31.86,
+ "shots": 12
+}

@@ -1,0 +1,30 @@
+[
+ {
+  "k": 0,
+  "who": "gideon",
+  "s": 0.0,
+  "e": 8.826,
+  "text": "Oh my Lord, if the LORD be with us, why then is all this befallen us? And where be all his miracles which our fathers told us of?"
+ },
+ {
+  "k": 1,
+  "who": "angel",
+  "s": 9.796,
+  "e": 13.056,
+  "text": "The LORD is with thee, thou mighty man of valour."
+ },
+ {
+  "k": 2,
+  "who": "angel",
+  "s": 20.636,
+  "e": 22.254,
+  "text": "Go in this thy might..."
+ },
+ {
+  "k": 3,
+  "who": "angel",
+  "s": 23.384,
+  "e": 24.541,
+  "text": "have not I sent thee?"
+ }
+]

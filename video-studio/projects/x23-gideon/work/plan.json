@@ -1,0 +1,6 @@
+{"lead": 0.0, "tail": 0.6, "lines": [
+ {"who": "gideon", "w": [0, 27], "pause": 0.0},
+ {"who": "angel", "w": [0, 9], "pause": 0.85},
+ {"who": "angel", "w": [10, 14], "pause": 7.4},
+ {"who": "angel", "w": [15, 19], "pause": 0.95}
+]}

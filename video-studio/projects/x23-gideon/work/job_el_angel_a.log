@@ -1,0 +1,2 @@
+el_angel_a: task db18e439ec6df926121f9f8047c27bf8
+{"at": "2026-12-19T11:06:05", "name": "el_angel_a", "model": "elevenlabs/text-to-speech-v4", "task": "db18e439ec6df926121f9f8047c27bf8", "state": "success", "credits": 0.56, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/db18e439ec6df926121f9f8047c27bf8.mp3", "file": "assets/gen/el_angel_a.mp3"}

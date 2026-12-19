@@ -1,0 +1,2 @@
+el_gideon: task ee7fcaddd8e7e023885214718d50b312
+{"at": "2026-12-19T11:06:05", "name": "el_gideon", "model": "elevenlabs/text-to-speech-v4", "task": "ee7fcaddd8e7e023885214718d50b312", "state": "success", "credits": 1.46, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/ee7fcaddd8e7e023885214718d50b312.mp3", "file": "assets/gen/el_gideon.mp3"}

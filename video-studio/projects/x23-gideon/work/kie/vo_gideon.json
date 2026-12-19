@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Iapetus"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A young man in his twenties, an Israelite farmer hiding from raiders. Lighter male voice, natural and emotionally honest, close to the microphone, never theatrical; this line: bitter, worn out and defiant, a hushed accusing whisper that rises to an angry question, as if he has waited years to say it",
+   "text": "Oh my Lord, if the LORD be with us, why then is all this befallen us? and where be all his miracles which our fathers told us of?"
+  }
+ ]
+}

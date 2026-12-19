@@ -1,0 +1,4 @@
+vo_angel: task d4c954ccf0827fbbd975f800364efd5d
+{"at": "2026-12-19T11:04:35", "name": "vo_angel", "model": "google/gemini-3-8-flash-tts", "task": "d4c954ccf0827fbbd975f800364efd5d", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_angel: task 6ac565efe515288a43c9fe3e005fc52e
+{"at": "2026-12-19T11:05:18", "name": "vo_angel", "model": "google/gemini-3-8-flash-tts", "task": "6ac565efe515288a43c9fe3e005fc52e", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}

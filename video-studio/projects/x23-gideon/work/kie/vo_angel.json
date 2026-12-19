@@ -1,0 +1,21 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Alnilam"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A heavenly messenger, ageless. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical.; this line: warm, quietly certain, with a gentle hint of a smile, as if he sees what the man cannot",
+   "text": "The LORD is with thee, thou mighty man of valour."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A heavenly messenger, ageless. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical.; this line: tender and firm, an invitation",
+   "text": "Go in this thy might.\n\nHave not I sent thee?"
+  }
+ ]
+}
