@@ -41,7 +41,7 @@ shots:
     mood: noon
     cut: hard
     cam: {z: [1.08, 1.14], y: [1120, 1130]}
-    chars: {elijah: [60, 1720, 1.15]}
+    chars: {elijah: [150, 1720, 1.15]}
     do: [elijah fall start start dir=1, elijah talk 0.05 1.8, elijah sad start end, elijah look start end y=-6]
     fx: [motes start end x=820 y=420 n=10 color=#fff4d0]
     sfx: [syn_wind 0.0 -14, syn_toll 0.05 -10]

@@ -110,18 +110,18 @@ def _cave_frame(p, wall, wall_hi, rim):
 
 
 def cave_night(p):
-    """Inside the cave at night: deep blue-violet walls, starry sky in the mouth, a warm fire pool on the floor."""
+    """Inside the cave at night: bright teal twilight walls, glowing evening sky in the mouth, a warm fire pool on the floor."""
     defs = f'<defs>{_bloom(p + "-gfire", "#ffb060", .8)}{_bloom(p + "-gmoon", "#dfe6ff", .7)}</defs>'
-    sky = _sky(p, [(0, "#141a48"), (.45, "#2a3274"), (.8, "#4a3f88"), (1, "#7a5a9a")])
-    outside = (sky + _stars(70, -200, 1100) + f'<circle cx="700" cy="560" r="160" fill="url(#{p}-gmoon)"/>'
+    sky = _sky(p, [(0, "#2a6ab0"), (.4, "#3fa0c8"), (.75, "#8ad0cc"), (1, "#ffc8a8")])
+    outside = (sky + _stars(30, -200, 1100) + f'<circle cx="700" cy="560" r="160" fill="url(#{p}-gmoon)"/>'
                '<circle cx="700" cy="560" r="42" fill="#f4f0ff"/>'
-               + _ridge([(-300, 1180), (100, 1060), (360, 1140), (620, 1020), (900, 1120), (1300, 1080)], 1440, "#3a3a78")
-               + _ridge([(-300, 1300), (200, 1240), (500, 1290), (800, 1250), (1300, 1300)], 1460, "#2e2f66"))
+               + _ridge([(-300, 1180), (100, 1060), (360, 1140), (620, 1020), (900, 1120), (1300, 1080)], 1440, "#3f78a0")
+               + _ridge([(-300, 1300), (200, 1240), (500, 1290), (800, 1250), (1300, 1300)], 1460, "#356a92"))
     far = defs + outside
-    walls = _cave_frame(p, "#3b2f6a", "#5a4a92", "#ffb070")
-    floor = ('<path d="M-600,1440 Q300,1400 1700,1450 L1700,2600 L-600,2600 Z" fill="#4a3a6e"/>'
+    walls = _cave_frame(p, "#5a7aa8", "#9ac0d8", "#ffc080")
+    floor = ('<path d="M-600,1440 Q300,1400 1700,1450 L1700,2600 L-600,2600 Z" fill="#9a8aa8"/>'
              f'<ellipse cx="540" cy="1700" rx="760" ry="260" fill="url(#{p}-gfire)" opacity=".9"/>'
-             '<path d="M-600,1800 Q400,1760 1700,1820" fill="none" stroke="#6a5a8a" stroke-width="10" opacity=".5"/>')
+             '<path d="M-600,1800 Q400,1760 1700,1820" fill="none" stroke="#c0aac0" stroke-width="10" opacity=".5"/>')
     warm = f'<ellipse cx="540" cy="1560" rx="900" ry="620" fill="url(#{p}-gfire)" opacity=".35"/>'
     return [("far", .4, far), ("near", 1.0, walls + floor + warm)]
 
@@ -129,15 +129,15 @@ def cave_night(p):
 def mount_storm(p):
     """The mount before the LORD at night under a churning violet-teal sky; rocky crags in the foreground."""
     defs = f'<defs>{_bloom(p + "-gglow", "#8ad0e0", .5)}</defs>'
-    sky = _sky(p, [(0, "#262c6e"), (.35, "#4a4ea0"), (.7, "#4a86a8"), (1, "#b08ab0")])
+    sky = _sky(p, [(0, "#3a6ab8"), (.35, "#5a9ad0"), (.7, "#8ac8d8"), (1, "#f2c8a8")])
     clouds = "".join(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r * .38:.0f}" fill="{c}" opacity=".85"/>' for x, y, r, c in
-                     [(-80, 260, 380, "#2a2f6a"), (560, 180, 420, "#3a3a7a"), (1160, 300, 360, "#2a2f6a"),
-                      (200, 520, 300, "#4a4a8a"), (900, 560, 320, "#44508a")])
+                     [(-80, 260, 380, "#5a78b8"), (560, 180, 420, "#6a88c0"), (1160, 300, 360, "#5a78b8"),
+                      (200, 520, 300, "#7a98c8"), (900, 560, 320, "#86a4cc")])
     far = (defs + sky + clouds + f'<ellipse cx="540" cy="700" rx="700" ry="300" fill="url(#{p}-gglow)"/>'
-           + _ridge([(-300, 1000), (120, 760), (380, 900), (560, 640), (760, 860), (1000, 720), (1300, 940)], 1300, "#4a4f92", "#1e1e48"))
-    mid = _ridge([(-300, 1260), (160, 1120), (420, 1220), (700, 1100), (1000, 1200), (1300, 1150)], 1480, "#5a5aa0", "#1e1e48")
-    near = ('<path d="M-600,1440 L-100,1380 L240,1430 L560,1370 L900,1420 L1700,1380 L1700,2600 L-600,2600 Z" fill="#6a62a8" stroke="#1e1e48" stroke-width="6"/>'
-            + "".join(f'<path d="M{x - w},{y} L{x - w * .4:.0f},{y - h} L{x + w * .5:.0f},{y - h * .8:.0f} L{x + w},{y} Z" fill="#6a5a9a" {_s(6, "#1e1e48")}/>'
+           + _ridge([(-300, 1000), (120, 760), (380, 900), (560, 640), (760, 860), (1000, 720), (1300, 940)], 1300, "#5a80b8", "#2a3a6a"))
+    mid = _ridge([(-300, 1260), (160, 1120), (420, 1220), (700, 1100), (1000, 1200), (1300, 1150)], 1480, "#6a92c0", "#2a3a6a")
+    near = ('<path d="M-600,1440 L-100,1380 L240,1430 L560,1370 L900,1420 L1700,1380 L1700,2600 L-600,2600 Z" fill="#8aa0c8" stroke="#2a3a6a" stroke-width="6"/>'
+            + "".join(f'<path d="M{x - w},{y} L{x - w * .4:.0f},{y - h} L{x + w * .5:.0f},{y - h * .8:.0f} L{x + w},{y} Z" fill="#7a90bc" {_s(6, "#2a3a6a")}/>'
                       f'<path d="M{x - w * .4:.0f},{y - h} L{x + w * .5:.0f},{y - h * .8:.0f}" stroke="#a8d8e8" stroke-width="6" opacity=".6"/>'
                       for x, y, w, h in ((80, 1600, 200, 220), (980, 1560, 180, 260), (520, 1900, 260, 160))))
     return [("far", .35, far), ("mid", .65, mid), ("near", 1.0, near)]
@@ -238,7 +238,7 @@ def gusts(p, o):
 def rocks(p, o):
     """Broken rock chunks (the wind 'brake in pieces the rocks')."""
     ch = "".join(f'<path d="M{x - s},{y} L{x - s * .4:.0f},{y - s} L{x + s * .7:.0f},{y - s * .7:.0f} L{x + s},{y + s * .2:.0f} L{x + s * .2:.0f},{y + s * .6:.0f} Z" '
-                 f'fill="#7a6aa8" {_s(6, "#1e1e48")} transform="rotate({a} {x} {y})"/>'
+                 f'fill="#9aa8c8" {_s(6, "#2a3a6a")} transform="rotate({a} {x} {y})"/>'
                  f'<path d="M{x - s * .4:.0f},{y - s} L{x + s * .7:.0f},{y - s * .7:.0f}" stroke="#b8e0f0" stroke-width="5" opacity=".6" transform="rotate({a} {x} {y})"/>'
                  for x, y, s, a in ((0, -60, 70, 10), (-160, -140, 46, -30), (150, -180, 54, 40), (-60, -300, 36, 15), (220, -40, 40, -20), (-240, -20, 30, 60)))
     return f'<g id="{p}"><g id="{p}-up">{ch}</g></g>'
@@ -248,24 +248,25 @@ def crack(p, o):
     """A jagged crack splitting the ground with a hot glow inside."""
     d = "M-700,0 L-480,-20 L-380,30 L-200,-10 L-90,40 L60,-20 L200,30 L340,-10 L480,40 L700,0"
     return (f'<g id="{p}"><g id="{p}-up"><path d="{d}" fill="none" stroke="#ffb060" stroke-width="40" stroke-linejoin="round" opacity=".35"/>'
-            f'<path d="{d}" fill="none" stroke="#1a1030" stroke-width="22" stroke-linejoin="round"/>'
+            f'<path d="{d}" fill="none" stroke="#3a2a4a" stroke-width="22" stroke-linejoin="round"/>'
             f'<path d="{d}" fill="none" stroke="#ffcf7a" stroke-width="6" stroke-linejoin="round" opacity=".9"/></g></g>')
 
 
 def flames(p, o):
-    """A wall of fire with bloom ('after the earthquake a fire')."""
+    """A wall of fire with bloom ('after the earthquake a fire'): two staggered rows of soft rounded tongues."""
     defs = f'<defs>{_bloom(p + "-b", "#ffb050", .8)}</defs>'
     tongues = ""
-    for k, x in enumerate(range(-700, 760, 110)):
-        h = 520 + (k * 137) % 280
-        for j, (c, sc) in enumerate((("#ff6a2a", 1.0), ("#ffa838", .72), ("#fff0a8", .42))):
-            w = 110 * sc
-            tongues += (f'<path d="M{x - w:.0f},0 C{x - w:.0f},{-h * sc * .4:.0f} {x - w * .2:.0f},{-h * sc * .6:.0f} {x + w * .1:.0f},{-h * sc:.0f} '
-                        f'C{x + w * .3:.0f},{-h * sc * .62:.0f} {x + w:.0f},{-h * sc * .45:.0f} {x + w:.0f},0 Z" fill="{c}"'
-                        + (f' {_s(5, "#6a2a1a")}' if j == 0 else '') + '/>')
-    glow = f'<ellipse cx="0" cy="-360" rx="1100" ry="700" fill="url(#{p}-b)"/>'
-    return f'<g id="{p}"><g id="{p}-up">{defs}{glow}{tongues}</g></g>'
-
+    for row, (x0, step, hb, w0) in enumerate(((-720, 180, 420, 120), (-630, 180, 300, 100))):
+        for k, x in enumerate(range(x0, 780, step)):
+            h = hb + (k * 97 + row * 53) % 220
+            lean = ((k * 37) % 60) - 30
+            for j, (c, sc) in enumerate((("#ff5a2a", 1.0), ("#ff9a30", .74), ("#ffd45a", .5), ("#fff6c8", .28))):
+                w, hh = w0 * sc, h * sc
+                tongues += (f'<path d="M{x - w:.0f},{row * 40} C{x - w * 1.1:.0f},{-hh * .45:.0f} {x - w * .3 + lean * .5:.0f},{-hh * .7:.0f} {x + lean:.0f},{-hh:.0f} '
+                            f'C{x + w * .5 + lean * .5:.0f},{-hh * .66:.0f} {x + w * 1.1:.0f},{-hh * .4:.0f} {x + w:.0f},{row * 40} Z" fill="{c}"/>')
+    glow = f'<ellipse cx="0" cy="-300" rx="1150" ry="720" fill="url(#{p}-b)"/>'
+    base = '<rect x="-900" y="0" width="1800" height="120" fill="#ff8a3a" opacity=".55"/>'
+    return f'<g id="{p}"><g id="{p}-up">{defs}{glow}{tongues}{base}</g></g>'
 
 def firepit(p, o):
     """A small campfire ringed with stones, with a warm light pool."""
@@ -287,10 +288,10 @@ def register():
     import props, scenes, palette
     palette.MOODS.setdefault("noon", dict(top="#2a78c8", bot="#ffe6b0", haze="#e8e0c8", rim="#fff4d0", tint="#2f5a7a",
                                           ink="#3a2418", grade="#fff2d8", g=0.0))
-    palette.MOODS.setdefault("cave_night", dict(top="#141a48", bot="#7a5a9a", haze="#4a4a8a", rim="#ffb878", tint="#2a2a6a",
-                                                ink="#1e1a3a", grade="#6a5ab8", g=0.10))
-    palette.MOODS.setdefault("storm_mount", dict(top="#1a1f52", bot="#8a6a9a", haze="#4a5a8a", rim="#a8e0f0", tint="#22285a",
-                                                 ink="#1e1e48", grade="#4a6aa8", g=0.10))
+    palette.MOODS.setdefault("cave_night", dict(top="#2a6ab0", bot="#ffc8a8", haze="#8ad0cc", rim="#ffc080", tint="#3f78a0",
+                                                ink="#22304a", grade="#fff0dc", g=0.0))
+    palette.MOODS.setdefault("storm_mount", dict(top="#3a6ab8", bot="#f2c8a8", haze="#8ac8d8", rim="#c8f0ff", tint="#4a6aa8",
+                                                 ink="#2a3a6a", grade="#f0f6ff", g=0.0))
     palette.MOODS.setdefault("dawn_gold", dict(top="#6a8ad8", bot="#fff0c8", haze="#ffd8c0", rim="#ffe0a0", tint="#8a5a8a",
                                                ink="#4a2a2e", grade="#ffd8a8", g=0.06))
     for k, f in (("juniper_noon", juniper_noon), ("cave_night", cave_night), ("mount_storm", mount_storm), ("cave_dawn", cave_dawn)):
