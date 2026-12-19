@@ -178,11 +178,67 @@ def hand_jesus(p, o=None):
             '</g></g>')
 
 
+def kitchen_day(p):
+    """v2: Martha's kitchen by day, bright and colourful: cream and teal walls, a blue-sky window on green hills, a striped rug."""
+    import scenes as S
+    defs = (S._defs(p) + "<defs>" + _g(p, "wall", [(0, "#fff1d6", None), (.6, "#ffe2b8", None), (1, "#f6cf9c", None)])
+            + _g(p, "win", [(0, "#4aa8f0", None), (.6, "#8fd0ff", None), (1, "#d8f0ff", None)])
+            + _r(p, "sun", [(0, "#fffbe0", .95), (.4, "#fff0a0", .5), (1, "#fff0a0", 0)])
+            + _g(p, "floor", [(0, "#e8945a", None), (.6, "#d87e48", None), (1, "#c06a3c", None)]) + "</defs>")
+    far = (defs + f'<rect x="-600" y="-600" width="2280" height="3120" fill="url(#{p}-wall)"/>'
+           + f'<rect x="-600" y="1000" width="2280" height="460" fill="#3fb0a8" stroke="{INK}" stroke-width="6"/>'
+           + f'<rect x="-600" y="990" width="2280" height="22" fill="#f2c14e" stroke="{INK}" stroke-width="5"/>'
+           + "".join(f'<path d="M{x},1040 l30,30 l-30,30 l-30,-30 Z" fill="#ffe08a" opacity=".55"/>' for x in range(-560, 1700, 140))
+           + "".join(f'<rect x="-600" y="{y}" width="2280" height="46" fill="#a0643a" stroke="{INK}" stroke-width="6"/>' for y in (40,))
+           + f'<rect x="620" y="300" width="340" height="500" rx="170" fill="url(#{p}-win)"/>'
+           + f'<circle cx="880" cy="420" r="150" fill="url(#{p}-sun)"/><circle cx="880" cy="420" r="40" fill="#fff6b0"/>'
+           + '<path d="M620,690 Q700,640 790,670 Q880,630 960,680 L960,800 L620,800 Z" fill="#7cc65a"/>'
+           + '<path d="M620,740 Q760,710 960,745 L960,800 L620,800 Z" fill="#4fa64a"/>'
+           + '<ellipse cx="700" cy="400" rx="44" ry="16" fill="#fff" opacity=".9"/><ellipse cx="730" cy="390" rx="30" ry="16" fill="#fff" opacity=".9"/>'
+           + f'<rect x="620" y="300" width="340" height="500" rx="170" fill="none" stroke="#2f7f9a" stroke-width="16"/>'
+           + '<path d="M790,300 L790,800 M620,560 L960,560" stroke="#2f7f9a" stroke-width="10"/>'
+           + f'<rect x="596" y="796" width="388" height="34" rx="8" fill="#2f7f9a" stroke="{INK}" stroke-width="6"/>'
+           + "".join(f'<circle cx="{x}" cy="770" r="{r}" fill="{c}" stroke="{INK}" stroke-width="4"/>' for x, r, c in ((660, 22, "#ff6f61"), (700, 18, "#ffd166"), (930, 20, "#ff8fb1")))
+           + f'<path d="M640,796 q20,-60 40,0 M900,796 q20,-50 40,0" fill="#5fb85a" stroke="{INK}" stroke-width="4"/>'
+           + f'<rect x="-40" y="420" width="420" height="26" fill="#a0643a" stroke="{INK}" stroke-width="6"/>'
+           + _jar(40, 420, 70, 110, "#e0784a") + _jar(140, 420, 56, 80, "#5aa0d8") + _jar(240, 420, 80, 130, "#f2b84e")
+           + "".join(f'<path d="M{x},86 L{x},{150 + (x % 3) * 20}" stroke="#5a3a22" stroke-width="4"/><ellipse cx="{x}" cy="{170 + (x % 3) * 20}" rx="16" ry="34" fill="#6fbf5a" stroke="{INK}" stroke-width="4"/>'
+                     for x in (420, 470, 520, 1010, 1060)))
+    mid = (f'<rect x="560" y="1180" width="700" height="60" fill="#b8784a" stroke="{INK}" stroke-width="7"/>'
+           f'<rect x="580" y="1240" width="660" height="260" fill="#d0905a" stroke="{INK}" stroke-width="7"/>'
+           + "".join(f'<path d="M{x},1260 L{x},1480" stroke="#b8784a" stroke-width="5"/>' for x in range(640, 1240, 90))
+           + _pile(780, 1180, 0.95))
+    near = (f'<path d="M-600,1460 L1700,1460 L1700,2600 L-600,2600 Z" fill="url(#{p}-floor)"/>'
+            + "".join(f'<path d="M-600,{y} Q540,{y + 10} 1700,{y}" stroke="#a85a34" stroke-width="5" fill="none" opacity=".35"/>' for y in (1560, 1700, 1880, 2100))
+            + '<ellipse cx="380" cy="1900" rx="330" ry="70" fill="#2f9fb0" stroke="#24506a" stroke-width="6"/>'
+            '<ellipse cx="380" cy="1900" rx="270" ry="52" fill="none" stroke="#ffd166" stroke-width="9"/>'
+            '<ellipse cx="380" cy="1900" rx="200" ry="36" fill="none" stroke="#ff6f61" stroke-width="8"/>')
+    return [("far", .4, far), ("mid", .7, mid), ("near", 1.0, near)]
+
+
+def counter_day(p):
+    """v2: worktop close-up by day: a teal tiled wall, sunlight, the window's blue."""
+    import scenes as S
+    far = (S._defs(p) + "<defs>" + _g(p, "bg", [(0, "#8fd0ff", None), (.5, "#bfe6ff", None), (1, "#fff1d6", None)])
+           + _g(p, "top", [(0, "#f0b070", None), (1, "#d8904e", None)]) + _r(p, "sun", [(0, "#fffbe0", .9), (.4, "#fff0a0", .4), (1, "#fff0a0", 0)]) + "</defs>"
+           + f'<rect x="-600" y="-600" width="2280" height="3120" fill="url(#{p}-bg)"/>'
+           + "".join(f'<rect x="{x}" y="{y}" width="150" height="150" fill="{"#3fb0a8" if (x // 150 + y // 150) % 2 else "#5cc4b8"}" stroke="#2a7f7a" stroke-width="4"/>'
+                     for x in range(-600, 1700, 150) for y in range(600, 1100, 150))
+           + f'<circle cx="820" cy="300" r="520" fill="url(#{p}-sun)"/>')
+    near = (f'<path d="M-600,1080 L1700,1080 L1700,2600 L-600,2600 Z" fill="url(#{p}-top)"/>'
+            f'<path d="M-600,1080 L1700,1080" stroke="{INK}" stroke-width="8"/>'
+            + "".join(f'<path d="M-600,{y} Q540,{y + 8} 1700,{y}" stroke="#b8703e" stroke-width="5" fill="none" opacity=".4"/>' for y in (1260, 1500, 1800, 2150))
+            + "".join(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r * .4:.0f}" fill="#fff6e6" opacity=".6"/>' for x, y, r in ((260, 1420, 90), (420, 1520, 50), (780, 1460, 70))))
+    return [("far", .4, far), ("near", 1.0, near)]
+
+
 def register():
     import props, scenes
     scenes.SCENES.setdefault("kitchen", kitchen)
     scenes.SCENES.setdefault("kitchen_warm", lambda p: kitchen(p, True))
     scenes.SCENES.setdefault("counter", counter)
     scenes.SCENES.setdefault("counter_warm", lambda p: counter(p, True))
+    scenes.SCENES.setdefault("kitchen_day", kitchen_day)
+    scenes.SCENES.setdefault("counter_day", counter_day)
     for k, f in (("pot", pot), ("dishes", dishes), ("table", table), ("glow", glow), ("hand_martha", hand_martha), ("hand_jesus", hand_jesus)):
         props.PROPS.setdefault(k, f)

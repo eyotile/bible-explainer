@@ -2,15 +2,15 @@
 
 - Series: -
 - Scripture: None
-- Outcome: Stop serving long enough to sit with Him: one thing is needful
-- Setting: Martha's kitchen in Bethany at dusk, lamplight against a blue window
-- Hook: Lord, dost thou not care that my sister hath left me to serve alone?
+- Outcome: Jesus wants your heart more than your help; busy Martha becomes believing Martha
+- Setting: a bright Bethany kitchen by day, green hills on the way in, Lazarus' tomb at dawn
+- Hook: Have you ever done everything for everyone... and felt like nobody noticed?
 - Ask & answer beats: 0
-- Scenes / moods: counter, counter_warm, kitchen, kitchen_warm / glory, golden, lamp
+- Scenes / moods: counter_day, kitchen_day, meadow, tomb_dawn, valley / dawn, midday
 
 ## Human decisions
 
-- **scripture**: Luke 10:40 (Martha, the whole quoted complaint), 10:41 and 10:42 first clause (Jesus), KJV word for word; verse card Luke 10:41-42 complete
-- **angle**: format 1 defiant dialogue (playbook v2): Martha's complaint at 0.0 s, Jesus's gentle answer, a wordless look at the dishes, Jesus takes the pot, she sits, the light warms, 'But one thing is needful', his hand on hers
-- **edits**: no narrator; 0.95 s gap after the hook; 9.9 s voice-free stretch (look + pot + sitting); metaphor = the pile of dishes and the pot; payoff shots warmer (kitchen_warm / counter_warm, golden and glory moods); Jesus has a warm-white glow layer
-- **cta**: no on-video CTA; 4 s verse card ending (batch-4 rule replaces the comment card)
+- **scripture**: Luke 10:40 (Martha), 10:41-42 (Jesus), John 11:25 first clause (Jesus), John 11:27 first part (Martha), KJV word for word; narrator lines are plain retelling
+- **angle**: the busy one became the believing one: he's not asking for more from you, he's asking for you
+- **edits**: v2 remake: root narrator voice + lip-synced characters (~37% character speech), colourful daylight palette (kitchen_day, counter_day, meadow, tomb_dawn), no glow over Jesus' face, close-up on every speaker
+- **cta**: comment-only: Martha or Mary?

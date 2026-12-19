@@ -1,11 +1,11 @@
 # Social: x22-martha
 
-**YouTube title:** "Lord, dost thou not care?" Martha vs Jesus #Shorts
+**YouTube title:** Lord, Dost Thou Not Care? #Shorts
 
 **Description (Instagram caption and YouTube description):**
 
-"Lord, dost thou not care that my sister hath left me to serve alone?"
-"Martha, Martha, thou art careful and troubled about many things: But one thing is needful" (Luke 10:41-42, KJV)
+Have you ever done everything for everyone... and felt like nobody noticed?
+"Lord, dost thou not care that my sister hath left me to serve alone?" (Luke 10:40)
 ✝️❤️
 
 **Instagram hashtags (8):** #jesus #bible #christian #faith

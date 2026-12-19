@@ -3,21 +3,21 @@
  "title": "Lord, Dost Thou Not Care (Martha and Mary)",
  "series": null,
  "scenes": [
-  "counter",
-  "counter_warm",
-  "kitchen",
-  "kitchen_warm"
+  "counter_day",
+  "kitchen_day",
+  "meadow",
+  "tomb_dawn",
+  "valley"
  ],
  "moods": [
-  "glory",
-  "golden",
-  "lamp"
+  "dawn",
+  "midday"
  ],
  "verse": null,
- "outcome": "Stop serving long enough to sit with Him: one thing is needful",
- "setting": "Martha's kitchen in Bethany at dusk, lamplight against a blue window",
- "hook": "Lord, dost thou not care that my sister hath left me to serve alone?",
+ "outcome": "Jesus wants your heart more than your help; busy Martha becomes believing Martha",
+ "setting": "a bright Bethany kitchen by day, green hills on the way in, Lazarus' tomb at dawn",
+ "hook": "Have you ever done everything for everyone... and felt like nobody noticed?",
  "asks": 0,
- "dur": 32.4,
- "shots": 12
+ "dur": 77.49,
+ "shots": 22
 }

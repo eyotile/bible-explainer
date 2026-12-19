@@ -47,3 +47,58 @@ Thumbnail `svg/build/martha_thumb.jpg`; `work/social.md`; `work/caption.txt`. Cr
 - **Check `--keep` boxes for white gaps between hair strands,** not only eyes/teeth; clear them in `art.png` and re-trace.
 - **White captions over Jesus's white robe** in close-ups are weak; a darker caption shadow or a gold Jesus caption (engine `gold_speakers`) would help (root/engine change).
 - **ElevenLabs voices:** Martha = Alice.
+
+---
+
+## Part 2: v2 remake after user feedback (2026-12-19)
+
+### User messages (verbatim) and what I did
+1. "what is wrong with the svg animation it wierd and we building maxmum of 2 min post like we did before and don't or use this coszy color for allour posts we can use or make a colorful thing that is pleasant to watch don't miss to make the character take part i mean let them talk in synch style like we did previously and a voice over the root narrator thing"
+   - Compared frames of v1 with x18. Causes found:
+     - one orange "lamp" haze on every shot
+     - the glow layer plus the glory grade washed out Jesus' close-ups
+     - `martha sad` while she talked locked her mouth into a frown, so there was no lip movement
+     - stiff poses that only slid around
+     - 32 s with no narrator
+   - Wrote `work/script.md`: about 1:25, the root narrator, Martha and Jesus lines, ending at Lazarus' tomb (John 11:25, 27). Quoted about 9 credits.
+2. "Generate voices"
+   - Ran 4 ElevenLabs v4 jobs in parallel; all succeeded for 9.30 credits:
+     - narrator, voice cjVigY5qzO86Huf0OWal (the x18/x19 narrator): 7.06
+     - Jesus, George, Luke 10:42: 1.12
+     - Jesus, George, John 11:25a: 0.45
+     - Martha, Alice, John 11:27a: 0.67
+   - Built vo.wav (73.9 s) with `tools/dialogue.py` and `work/plan.json`.
+   - Added `kitchen_day` and `counter_day` scenes. Rewrote `svg/martha.yaml`: 22 shots, all midday or dawn.
+   - Shipped; QA ALL PASS.
+   - Made the thumbnail and social text.
+
+### Decisions
+- Narrator voice: the ElevenLabs voice used for x18/x19 ("the root narrator"). Gemini TTS timed out earlier this session.
+- Story arc: busy Martha, then believing Martha (John 11:27). This adds two more character lines, so characters speak about 37% of the time.
+- Colour: daylight scenes with cream and teal walls, blue sky, green hills, a teal and yellow rug; a dawn tomb.
+  - Moods are midday and dawn only. No lamp, no glory, no glow over faces.
+- Ending: a comment card ("Are you more of a Martha or a Mary?") like x18. The verse references are small gold labels, and the KJV words are in the captions.
+- Captions: fixed to KJV punctuation in vo_tx.json ("needful:", "resurrection,", "Lord:", "bid").
+
+### Problems and fixes
+- `syn_tick` does not exist in library/sfx: used `syn_swish` instead.
+- Slam text at size 84 was clipped at the frame edge: size 64.
+- Jesus' arm overlapped Mary's head in the two-shot: Mary moved to x 380, Jesus to x 760.
+- `sad` (and `shout`, `happy`) set a fixed mouth that overrides `talk`, so the lip sync stops:
+  - Use emotions only when the character is silent.
+  - Talk lines use `talk` + `look` only.
+- Whisper produced a phantom duplicate "work." (p 0.15): left it out of the plan.
+- Thumbnail at 23.4 s showed Martha smiling under a complaint title: used 21.2 s (her troubled face).
+- git push returns 403 (as earlier): commits kept locally.
+
+### Lessons
+- Never put `sad`/`happy`/`shout` on a character during their `talk` span. Engine.js sets a fixed mouth, and the lip sync freezes (this was v1's "weird" mouth). Put the emotion just before or after the line.
+- A raster puppet's resting mouth is the drawn mouth from its art. If the art has a big smile, every pause in an angry line flashes a smile. Generate future puppet art with a neutral closed mouth.
+- Do not apply a glow prop plus the glory mood to close-ups: they wash out the face.
+- Users want posts colourful and varied. Use a different, bright scene palette per beat, not one warm grade for the whole video.
+- Default is v2: narrator plus characters, about 1:15–1:30, a comment card ending.
+
+### Result
+- Video `svg/build/martha_post.mp4`: 77.5 s, −14.3 LUFS, 22 shots (17 cuts/min), voice gap 18.4 LU. QA ALL PASS.
+- Thumbnail `svg/build/martha_thumb.jpg`. Caption `work/caption.txt`, `work/social.md`.
+- Credits: 9.30 this part; 23.43 session total.

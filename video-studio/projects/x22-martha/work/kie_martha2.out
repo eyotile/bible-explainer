@@ -1,0 +1,2 @@
+vo_martha2: task 9b55ddaeeb571b2b4cbe9838881e46fa
+{"at": "2026-12-19T11:23:36", "name": "vo_martha2", "model": "elevenlabs/text-to-speech-v4", "task": "9b55ddaeeb571b2b4cbe9838881e46fa", "state": "success", "credits": 0.67, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/9b55ddaeeb571b2b4cbe9838881e46fa.mp3", "file": "assets/gen/vo_martha2.mp3"}
