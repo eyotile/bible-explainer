@@ -1,0 +1,2 @@
+el_gid1: task 061bbbe76aa3ceddc71f20ccda063917
+{"at": "2026-12-19T11:23:45", "name": "el_gid1", "model": "elevenlabs/text-to-speech-v4", "task": "061bbbe76aa3ceddc71f20ccda063917", "state": "success", "credits": 1.34, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/061bbbe76aa3ceddc71f20ccda063917.mp3", "file": "assets/gen/el_gid1.mp3"}

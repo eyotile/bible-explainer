@@ -1,0 +1,2 @@
+el_ang1: task c10cd06fdca592f3f716711716917626
+{"at": "2026-12-19T11:23:45", "name": "el_ang1", "model": "elevenlabs/text-to-speech-v4", "task": "c10cd06fdca592f3f716711716917626", "state": "success", "credits": 0.9, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/c10cd06fdca592f3f716711716917626.mp3", "file": "assets/gen/el_ang1.mp3"}
