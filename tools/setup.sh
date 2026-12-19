@@ -22,5 +22,20 @@ names = [p.name for p in puppets.ROOT.iterdir() if (p / "rig.json").exists()]
 puppets.ensure_rasters(names)
 print(f"puppets ready: {len(names)}")
 EOF
+# native renderer (tools/fastrender): npm deps + the Rust compositor. Skipped when already built; on any failure
+# story.py simply renders with HyperFrames (engine hf), so this never blocks a session.
+FR="$REPO/tools/fastrender"
+export PATH="$HOME/.cargo/bin:$PATH"
+if [ -d "$FR" ]; then
+  if ( cd "$FR" && { [ -d node_modules/playwright-core ] || npm ci --no-audit --no-fund >/dev/null 2>&1 || npm i --no-audit --no-fund >/dev/null 2>&1; } \
+       && [ -d node_modules/playwright-core ] \
+       && { { [ -x rs/target/release/fastraster ] && [ rs/target/release/fastraster -nt rs/src/main.rs ]; } \
+            || { command -v cargo >/dev/null && (cd rs && RUSTFLAGS="-C target-cpu=native" cargo build --release -q 2>/dev/null); }; } \
+       && [ -x rs/target/release/fastraster ] ); then
+    echo "native renderer ready (story.py render/ship use --engine native)"
+  else
+    echo "native renderer NOT built: renders fall back to HyperFrames (--engine hf)"
+  fi
+fi
 vs doctor 2>&1 | tail -2
 echo "setup done in $(( $(date +%s) - t0 ))s"

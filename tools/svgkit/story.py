@@ -3,9 +3,12 @@
 
   story.py build  <story.yaml> [--full]    compile (cached steps) + fast lint + preview sheet (one image); --full: browser check
   story.py check  <story.yaml>             full browser check (layout/runtime, ~50 s) when a layout looks wrong
-  story.py ship   <story.yaml>             build + final render + QA + keyframe sheet in one call (the normal last step)
+  story.py ship   <story.yaml> [--engine native|hf]   build + final render + QA + keyframe sheet in one call (the normal last step);
+                                           native renders are checked against HyperFrames (parity, 6 frames) and redone with hf on a FAIL
   story.py sheet  <story.yaml> [n]         preview sheet only (n frames, default 12)
-  story.py render <story.yaml> [--draft]   draft: fast low-res check; default: delivery mp4 + post copy
+  story.py render <story.yaml> [--draft] [--engine native|hf]   draft: fast low-res check; default: delivery mp4 + post copy
+                                           native (default when built): tools/fastrender, no browser per frame; hf: HyperFrames
+  story.py parity <story.yaml> [n]         render n frames (default 8) with both engines; FAIL if any full-frame SSIM < 0.98
   story.py bench  <story.yaml> [t0 t1]     time a short window with 1 and 3 workers (frames per second)
   story.py qa     <story.yaml>             checks on the rendered post: loudness, black/frozen, flashes, safe zones,
                                            cut rate, authoring log; writes qa_report.md + qa_keyframes.jpg to look at
@@ -41,13 +44,40 @@ if _headless_shell():
     ENV["HYPERFRAMES_BROWSER_PATH"] = _headless_shell()
 
 
+def _hf_bin():
+    """Stage 0: call the installed HyperFrames CLI directly; `npx --yes hyperframes` spends ~5 s per call on a registry lookup."""
+    import glob, os, shutil
+    if os.environ.get("VS_HF_CMD"):
+        return os.environ["VS_HF_CMD"]
+    hits = sorted(glob.glob(os.path.expanduser("~/.npm/_npx/*/node_modules/.bin/hyperframes")), key=os.path.getmtime)
+    return hits[-1] if hits else (shutil.which("hyperframes") or "npx --yes hyperframes")
+
+
+HF = _hf_bin()
+ENV["VS_HF_CMD"] = HF                       # `vs hf render` uses it too
+FAST = KIT.parent / "fastrender"
+
+
+def native_ready():
+    return (FAST / "node_modules/playwright-core").exists() and (FAST / "rs/target/release/fastraster").exists()
+
+
+def engine_of(argv):
+    """--engine native|hf; default native when tools/fastrender is built (tools/setup.sh), else hf. SVGKIT_ENGINE overrides the default."""
+    import os
+    if "--engine" in argv:
+        return argv[argv.index("--engine") + 1]
+    e = os.environ.get("SVGKIT_ENGINE")
+    return e or ("native" if native_ready() else "hf")
+
+
 def sh(cmd, cwd=None):
     return subprocess.run(cmd, cwd=cwd, shell=True, capture_output=True, text=True, env=ENV)
 
 
 def lint(out):
     """Fast gate for every build (~4 s): static lint only. The full browser check is `story.py check` (~2 min)."""
-    r = sh("npx hyperframes lint --json", cwd=out)
+    r = sh(f"{HF} lint --json", cwd=out)
     try:
         j = json.loads(r.stdout[r.stdout.index("{"):])
     except Exception:
@@ -57,7 +87,7 @@ def lint(out):
 
 
 def check(out):
-    r = sh("npx hyperframes check --json --no-craft --no-contrast", cwd=out)
+    r = sh(f"{HF} check --json --no-craft --no-contrast", cwd=out)
     try:
         j = json.loads(r.stdout[r.stdout.index("{"):])
     except Exception:
@@ -73,7 +103,7 @@ def check(out):
 
 def sheet(out, dur, n=12):
     ts = ",".join(f"{dur * (i + .5) / n:.2f}" for i in range(n))
-    sh(f"npx hyperframes snapshot --at {ts} --json", cwd=out)
+    sh(f"{HF} snapshot --at {ts} --json", cwd=out)
     d = sorted((out / ".hyperframes/artifacts/snapshots").iterdir(), key=lambda p: p.stat().st_mtime)[-1]
     frames = sorted(d.glob("frame-*.png"))[:n]
     ins = " ".join(f"-i {f}" for f in frames)
@@ -84,11 +114,24 @@ def sheet(out, dur, n=12):
     print("sheet:", target, "| times:", ts)
 
 
-def render(spec, S, out, draft=False):
+def render(spec, S, out, draft=False, engine="hf"):
     name = pathlib.Path(spec).stem
     dst = out / (f"{name}_draft.mp4" if draft else f"{name}_master.mp4")
     t_start = time.time()
-    r = sh(f"vs hf render -o {dst} --fps {15 if draft else 30} {'--quality draft' if draft else ''}", cwd=out)
+    r = None
+    if engine == "native":
+        if not native_ready():
+            print("render: native engine not built (bash tools/setup.sh); using hf")
+            engine = "hf"
+        else:
+            r = sh(f"node {FAST / 'render.mjs'} {out} {dst} --fps {15 if draft else 30}")
+            if r.returncode != 0 or not dst.exists():
+                print("render: native failed, falling back to hf:", (r.stderr or "")[-300:])
+                engine = "hf"
+            else:
+                print("render: native |", (r.stderr.strip().splitlines() or [""])[-1])
+    if engine == "hf":
+        r = sh(f"vs hf render -o {dst} --fps {15 if draft else 30} {'--quality draft' if draft else ''}", cwd=out)
     if not draft:
         post = out / f"{name}_post.mp4"
         # paper grain goes on here, in the encode: as a live overlay in the page it cost ~80 ms per frame
@@ -97,8 +140,15 @@ def render(spec, S, out, draft=False):
               if S.get("grain", True) and grain.exists() else "-pix_fmt yuv420p")
         sh(f"ffmpeg -v error -y -i {dst} {gr} -c:v libx264 -crf 19 -preset faster -c:a aac -b:a 192k -movflags +faststart -map_metadata -1 {post}")
         dst = post
-    print("render:", dst, "ok" if dst.exists() else r.stderr[-400:], f"({time.time() - t_start:.0f}s)")
+    print("render:", dst, f"[{engine}]", "ok" if dst.exists() else r.stderr[-400:], f"({time.time() - t_start:.0f}s)")
     return dst.exists()
+
+
+def parity(out, n=8):
+    """Native vs HyperFrames on n frames (full-frame SSIM, threshold 0.98). True on PASS."""
+    r = sh(f"node {FAST / 'parity.mjs'} {out} --n {n}")
+    print("\n".join(l for l in (r.stdout or "").splitlines() if l.startswith("parity:")) or (r.stderr or "")[-400:])
+    return r.returncode == 0
 
 
 REG = KIT.parent.parent / "video-studio/episodes.jsonl"
@@ -117,7 +167,7 @@ def rea_decompose(video, dst):
 def bench(out, t0, t1):
     for w in (1, 3):
         s = time.time()
-        sh(f"npx hyperframes render -o /tmp/svgkit_bench.mp4 --start {t0} --end {t1} --workers {w}", cwd=out)
+        sh(f"{HF} render -o /tmp/svgkit_bench.mp4 --start {t0} --end {t1} --workers {w}", cwd=out)
         dt = time.time() - s
         print(f"bench: workers={w} {t1 - t0:.1f}s of video ({(t1 - t0) * 30:.0f} frames) in {dt:.1f}s = {(t1 - t0) * 30 / dt:.1f} fps")
 
@@ -271,13 +321,30 @@ if __name__ == "__main__":
         dur = json.loads((out / "compositions/story.html").read_text().split("const STORY = ")[1].split(";\n")[0])["dur"]
         sheet(out, dur, int(sys.argv[3]) if len(sys.argv) > 3 else 12)
     elif cmd == "render":
-        render(spec, S, out, "--draft" in sys.argv)
+        render(spec, S, out, "--draft" in sys.argv, engine_of(sys.argv))
+    elif cmd == "parity":
+        if not native_ready():
+            raise SystemExit("parity: native engine not built (bash tools/setup.sh)")
+        sys.exit(0 if parity(out, int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3].isdigit() else 8) else 1)
     elif cmd == "ship":
         t0 = time.time()
         out = compile_story(spec); lint(out)
         S, base, out = load(spec)
-        if render(spec, S, out):
-            qa(out, pathlib.Path(spec).stem)
+        eng = engine_of(sys.argv)
+        if render(spec, S, out, engine=eng):
+            if eng == "native" and native_ready():
+                # parity (HF snapshot of 6 frames) runs beside QA; a FAIL re-renders with HyperFrames
+                from concurrent.futures import ThreadPoolExecutor
+                with ThreadPoolExecutor(2) as ex:
+                    p = ex.submit(parity, out, 6)
+                    qa(out, pathlib.Path(spec).stem)
+                    ok = p.result()
+                if not ok:
+                    print("ship: native parity FAILED, re-rendering with hf")
+                    if render(spec, S, out, engine="hf"):
+                        qa(out, pathlib.Path(spec).stem)
+            else:
+                qa(out, pathlib.Path(spec).stem)
         print(f"ship: {time.time() - t0:.0f}s total")
     elif cmd == "bench":
         a = float(sys.argv[3]) if len(sys.argv) > 4 else 10.0
