@@ -82,9 +82,8 @@ shot("god_q", s(4, -.4), "heaven_light", "glory", "cam: {z: [1.0, 1.08], y: [125
      [f"jonah look {s(4, -.4)} {e(4, .6)} y=-8"],
      [f"rays {s(4, -.4)} {e(4, .6)} x=540 y=700", f"motes {s(4, -.4)} {e(4, .6)} x=540 y=900 n=14 color=#fff3b0"], [f"syn_bell {s(4, -.2)} -11"])
 # 5 Jonah didn't answer: the booth east of the city (JONAH 4:5)
-shot("booth", s(5, -.3), "jonah_hill", "midday", "cam: {z: [1.0, 1.06], y: [1250, 1235]}", "jonah: [180, 1880, 0.95]",
-     ["jonah walk {} {}".format(s(5, -.3), at(5, .7)), "jonah move {} {} x=560 e=lin".format(s(5, -.3), at(5, .7)),
-      f"jonah look {at(5, .7)} {e(5, .3)} x=-6 y=2"], sfx=[f"syn_whoosh {s(5, -.3)} -14"])
+shot("booth", s(5, -.3), "jonah_hill", "midday", "cam: {z: [1.35, 1.05], x: [380, 540], y: [1300, 1240]}", J_BOOTH,
+     [f"jonah look {s(5, -.3)} {e(5, .3)} x=-6 y=2"], sfx=[f"syn_whoosh {s(5, -.3)} -14"])   # planted puppet, camera pans (no skating)
 # 6 the LORD God prepared a gourd; Jonah exceeding glad (JONAH 4:6)
 shot("gourd", s(6, -.3), "gourd_green", "midday", "cam: {z: [1.0, 1.08], y: [1250, 1220]}",
      fx=[f"motes {s(6, -.3)} {mid(6)} x=560 y=1300 n=12 color=#e8ffb0", f"sparkle {s(6, .3)} x=560 y=1330", f"sparkle {s(6, .9)} x=760 y=1180"], sfx=[f"syn_sparkle {s(6)} -12"])
@@ -159,6 +158,8 @@ yaml = f'''title: "Doest Thou Well To Be Angry (Jonah 4)"
 out: build
 narration: {{file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: {round(dur, 2)}}}
 caption_style: story
+grain: false
+twos: false
 emph: [die, angry, believed, spared, gourd, glad, worm, withered, death, pity, spare, Nineveh, question, answer, people]
 music:
   volume: 0.45

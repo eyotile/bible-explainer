@@ -2,6 +2,8 @@ title: "Doest Thou Well To Be Angry (Jonah 4)"
 out: build
 narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 94.14}
 caption_style: story
+grain: false
+twos: false
 emph: [die, angry, believed, spared, gourd, glad, worm, withered, death, pity, spare, Nineveh, question, answer, people]
 music:
   volume: 0.45
@@ -94,9 +96,9 @@ shots:
     scene: jonah_hill
     mood: midday
     from: 33.78
-    cam: {z: [1.0, 1.06], y: [1250, 1235]}
-    chars: {jonah: [180, 1880, 0.95]}
-    do: [jonah walk 33.78 39.5, jonah move 33.78 39.5 x=560 e=lin, jonah look 39.5 42.13 x=-6 y=2]
+    cam: {z: [1.35, 1.05], x: [380, 540], y: [1300, 1240]}
+    chars: {jonah: [560, 1880, 0.95]}
+    do: [jonah look 33.78 42.13 x=-6 y=2]
     sfx: [syn_whoosh 33.78 -14]
   - id: gourd
     scene: gourd_green
