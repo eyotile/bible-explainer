@@ -295,3 +295,9 @@ The user, in the x21 session: "maximum of 2 min post like we did before… don't
 - **Moods only grade the picture:** a bright result needs bright scene art.
 - **ElevenLabs on kie:** space jobs about 4 s apart, or you get 429s.
 - **Voices:** narrator Eric, Jesus George, Peter Liam (ElevenLabs).
+
+### From x25-jonah v2 (Dec 19: narrated, 1:41, QA pass, 22.18 credits)
+- **TTS outages:** stop the retry loop before asking about a fallback.
+- **Bright night skies:** avoid the night mood's multiply grade. Draw the bright night sky into the scene art instead.
+- **Ending:** end on the verse card (current rule), not a comment outro.
+- **Voices (ElevenLabs):** narrator Eric, Jonah Callum, God Bill.
