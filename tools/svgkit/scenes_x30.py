@@ -153,6 +153,90 @@ def glow(p, o):
             f'<ellipse cx="0" cy="-420" rx="{r:.0f}" ry="{r * 1.15:.0f}" fill="url(#{p}-g)"/></g></g>')
 
 
+# ---- v2 (user feedback): bright, colourful daytime courtyard ----
+def _flowers(cx, cy, n, spread, seed, cols=("#e8478c", "#f06aa8", "#c93a7a", "#ff8fc0")):
+    import random
+    r = random.Random(seed)
+    out = []
+    for _ in range(n):
+        x, y = cx + r.uniform(-spread, spread), cy + r.uniform(-spread * .6, spread * .6)
+        out.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r.uniform(9, 17):.0f}" fill="{r.choice(cols)}"/>')
+    return "".join(out)
+
+
+def _leaves(cx, cy, n, spread, seed, cols=("#3f9a4a", "#5bb55a", "#2f7d3e", "#79c66a")):
+    import random
+    r = random.Random(seed)
+    return "".join(f'<ellipse cx="{cx + r.uniform(-spread, spread):.0f}" cy="{cy + r.uniform(-spread * .6, spread * .6):.0f}" rx="{r.uniform(14, 26):.0f}" ry="{r.uniform(8, 13):.0f}" '
+                   f'transform="rotate({r.uniform(-60, 60):.0f} {cx:.0f} {cy:.0f})" fill="{r.choice(cols)}"/>' for _ in range(n))
+
+
+def _court(p):
+    """Simon's courtyard at midday: blue sky, sandstone arches, bougainvillea, a striped awning, an olive tree, a blue rug."""
+    import scenes as S
+    defs = (S._defs(p) + _glowdef(p, "sunp", "#fff6c8")
+            + f'<linearGradient id="{p}-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f9fe8"/><stop offset="1" stop-color="#bfe6ff"/></linearGradient>'
+            + f'<linearGradient id="{p}-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7dfb0"/><stop offset="1" stop-color="#edc98e"/></linearGradient>'
+            + f'<linearGradient id="{p}-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b98a"/><stop offset="1" stop-color="#d79a6c"/></linearGradient>')
+    clouds = "".join(f'<g opacity=".95"><ellipse cx="{x}" cy="{y}" rx="{90 * k:.0f}" ry="{34 * k:.0f}" fill="#fff"/><ellipse cx="{x - 60 * k:.0f}" cy="{y + 8}" rx="{60 * k:.0f}" ry="{26 * k:.0f}" fill="#fff"/>'
+                     f'<ellipse cx="{x + 64 * k:.0f}" cy="{y + 10}" rx="{58 * k:.0f}" ry="{24 * k:.0f}" fill="#fff"/></g>' for x, y, k in ((220, 150, 1.0), (820, 240, 1.25), (560, 90, .7)))
+    arches = ""
+    for x in (-160, 220, 600, 980):
+        arches += (f'<path d="M{x},1440 L{x},560 Q{x + 170},360 {x + 340},560 L{x + 340},1440 Z" fill="url(#{p}-sky)"/>'
+                   f'<path d="M{x},1440 L{x},560 Q{x + 170},360 {x + 340},560 L{x + 340},1440" fill="none" stroke="#c98a50" stroke-width="10"/>')
+    far = (defs + f'<rect x="-600" y="-600" width="2280" height="3120" fill="url(#{p}-sky)"/>'
+           + f'<ellipse cx="900" cy="120" rx="320" ry="320" fill="url(#{p}-sunp)"/>' + clouds
+           # distant green hills and town through the arches
+           + '<path d="M-600,1100 Q-100,960 400,1060 Q800,980 1700,1080 L1700,1440 L-600,1440 Z" fill="#8fcf7a"/>'
+           + '<path d="M-600,1180 Q200,1100 900,1180 Q1300,1130 1700,1170 L1700,1440 L-600,1440 Z" fill="#6bb862"/>'
+           + "".join(f'<rect x="{x}" y="{y}" width="{w}" height="{1440 - y}" fill="{c}"/>' for x, y, w, c in ((60, 1120, 120, "#f3e2c2"), (230, 1150, 90, "#e9cfa6"), (700, 1130, 140, "#f6e6c8"), (900, 1160, 100, "#ecd3ab")))
+           # the wall with arched openings (wall drawn as a mask-free frame: full wall then sky arches on top)
+           + f'<rect x="-600" y="380" width="2280" height="1060" fill="url(#{p}-wall)" opacity="0"/>')
+    wall = (f'<path d="M-600,300 L1700,300 L1700,1440 L-600,1440 Z ' + " ".join(f'M{x},1440 L{x},560 Q{x + 170},360 {x + 340},560 L{x + 340},1440 Z' for x in (-160, 220, 600, 980))
+            + f'" fill="url(#{p}-wall)" fill-rule="evenodd"/>'
+            + " ".join(f'<path d="M{x},1440 L{x},560 Q{x + 170},360 {x + 340},560 L{x + 340},1440" fill="none" stroke="#c98a50" stroke-width="10"/>' for x in (-160, 220, 600, 980))
+            + '<rect x="-600" y="270" width="2280" height="44" fill="#c4643a"/><rect x="-600" y="314" width="2280" height="12" fill="#8f4428" opacity=".5"/>'
+            # bougainvillea over the arches
+            + _leaves(200, 420, 60, 150, 1) + _flowers(200, 420, 55, 150, 2)
+            + _leaves(960, 440, 60, 160, 3) + _flowers(960, 440, 60, 160, 4)
+            + _leaves(590, 380, 40, 120, 5) + _flowers(590, 380, 35, 120, 6, ("#ffb02e", "#ff8a3d", "#ffd35a")))
+    awning = ("".join(f'<path d="M{x},230 L{x + 90},230 L{x + 100},420 Q{x + 45},450 {x - 10},420 Z" fill="{c}"/>'
+                      for x, c in zip(range(-200, 1400, 90), ["#e8574a", "#ffd35a", "#2fa7a0", "#fff2d8"] * 5))
+              + '<rect x="-600" y="214" width="2280" height="22" fill="#7a4a2a"/>')
+    mid = wall + awning
+    rug = ('<path d="M120,1560 L960,1560 L1060,1880 L20,1880 Z" fill="#2f6fb8"/>'
+           '<path d="M160,1590 L920,1590 L1006,1850 L74,1850 Z" fill="none" stroke="#ffd35a" stroke-width="10"/>'
+           + "".join(f'<path d="M{x},1620 l30,60 l-30,60 l-30,-60 Z" fill="#e8574a"/>' for x in (300, 540, 780)))
+    pot = lambda x, s: (f'<g transform="translate({x},1640) scale({s})"><path d="M-70,0 L70,0 L52,150 L-52,150 Z" fill="#d0683a"/><rect x="-80" y="-16" width="160" height="22" rx="8" fill="#b9552c"/>'
+                        f'<path d="M0,0 L-6,-210" stroke="#7a5a3a" stroke-width="14"/>' + _leaves(0, -300, 70, 130, int(x)) + '</g>')
+    near = (f'<path d="M-600,1440 L1700,1440 L1700,2600 L-600,2600 Z" fill="url(#{p}-floor)"/>'
+            + "".join(f'<path d="M-600,{y} L1700,{y}" stroke="#b7784e" stroke-width="4" opacity=".45"/>' for y in (1500, 1590, 1720, 1900, 2150))
+            + rug + pot(-20, 1.0) + pot(1110, 1.1) + _rays(p, ".10", "#fffbe0"))
+    return [("far", .45, far), ("mid", .7, mid), ("near", 1.0, near)]
+
+
+def _court_close(p):
+    """Soft, out-of-focus courtyard behind close-ups: sky, wall, pink and orange flower bokeh."""
+    import scenes as S
+    import random
+    r = random.Random(7)
+    defs = (S._defs(p) + _glowdef(p, "sunp", "#fff6c8")
+            + f'<linearGradient id="{p}-bg" gradientUnits="userSpaceOnUse" x1="0" y1="550" x2="0" y2="1750"><stop offset="0" stop-color="#4fb0f2"/><stop offset=".42" stop-color="#bfe4ff"/><stop offset=".62" stop-color="#ffe0ae"/><stop offset="1" stop-color="#f2a46c"/></linearGradient>')
+    bok = "".join(f'<circle cx="{r.uniform(-200, 1280):.0f}" cy="{r.uniform(560, 1500):.0f}" r="{r.uniform(30, 70):.0f}" fill="{r.choice(["#f06aa8", "#ff8fc0", "#ffb02e", "#ff8fc0", "#79c66a"])}" opacity="{r.uniform(.6, .9):.2f}"/>' for _ in range(22))
+    soft = f'<filter id="{p}-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>'
+    far = (defs + soft + f'<rect x="-600" y="-600" width="2280" height="3120" fill="url(#{p}-bg)"/><ellipse cx="860" cy="760" rx="420" ry="420" fill="url(#{p}-sunp)"/>'
+           # soft out-of-focus arch and pillar shapes, then the flower bokeh
+           + f'<g filter="url(#{p}-soft)" opacity=".85"><rect x="-120" y="200" width="150" height="1500" fill="#e6b980"/><rect x="980" y="200" width="160" height="1500" fill="#e6b980"/>'
+           + f'<rect x="-600" y="540" width="2280" height="60" fill="#d0683a"/>{bok}</g>')
+    return [("far", .5, far), ("near", 1.0, _rays(p, ".12", "#fffbe0"))]
+
+
+def _insert_bright(p, name):
+    import scenes as S
+    img = f'<image href="{_uri(name)}" x="-60" y="-107" width="1200" height="2133" preserveAspectRatio="xMidYMid slice"/>'
+    return [("near", 1.0, S._defs(p) + '<rect x="-600" y="-600" width="2280" height="3120" fill="#2a6fb8"/>' + img + _rays(p, ".10", "#fffbe0"))]
+
+
 def register():
     import props
     import scenes
@@ -162,6 +246,10 @@ def register():
     scenes.SCENES.setdefault("x30_ins_hair", lambda p: _insert(p, "ins_hair"))
     scenes.SCENES.setdefault("x30_close_glow", close_glow)
     scenes.SCENES.setdefault("x30_close_payoff", close_payoff)
+    scenes.SCENES.setdefault("x30_court", _court)
+    scenes.SCENES.setdefault("x30_court_close", _court_close)
+    scenes.SCENES.setdefault("x30_ins_hands_b", lambda p: _insert_bright(p, "ins_hands_b"))
+    scenes.SCENES.setdefault("x30_ins_hair_b", lambda p: _insert_bright(p, "ins_hair_b"))
     props.PROPS.setdefault("x30_table", table)
     props.PROPS.setdefault("x30_pharisee", pharisee)
     props.PROPS.setdefault("x30_guests", guests)

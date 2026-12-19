@@ -6,7 +6,7 @@
 - Setting: Simon the Pharisee's house, a feast at night under oil lamps
 - Hook: A woman walks into a Pharisee's feast carrying an alabaster box, and every eye turns
 - Ask & answer beats: 0
-- Scenes / moods: x30_close_glow, x30_close_payoff, x30_hall, x30_ins_hair, x30_ins_hands / glory, lamp
+- Scenes / moods: x30_court, x30_court_close, x30_ins_hair_b / midday
 
 ## Human decisions
 
