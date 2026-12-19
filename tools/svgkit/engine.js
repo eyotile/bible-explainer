@@ -176,16 +176,46 @@ function poseChar(C, t, idx, mates) {
 }
 
 /* ---------------------------------------------------------------- camera, overlays, captions */
+/* opt-in camera curve (STORY.cam, see research/cinetic_study.md). Default: one cubic in-out over the shot, clamped, so the
+   camera parks at both ends and an incoming shot is frozen during its dissolve. 'carry' blends the in-out with a
+   constant-speed floor (k) and extends it past the shot at that speed: the camera never stops, and both shots of a
+   dissolve are moving (cinetic's "enter already moving"). */
+function camU(t, sh) {
+  const raw = (t - sh.t0) / (sh.t1 - sh.t0), C = STORY.cam;
+  if (!C || C.ease !== 'carry') return E.ease(raw, 'io');
+  const k = .35;
+  if (raw < 0) return k * raw;
+  if (raw > 1) return 1 + k * (raw - 1);
+  return (1 - k) * E.ease(raw, 'io') + k * raw;
+}
+/* slow idle drift (sum of slow sines, periods 5-11 s): a held frame is never dead still. px in world units. */
+function camLive(t, sh) {
+  const a = STORY.cam && STORY.cam.live; if (!a) return [0, 0];
+  const ph = E.hash(sh.idx + 1.3) * 6.283, ph2 = E.hash(sh.idx + 8.3) * 6.283, w = (p, q) => Math.sin(6.283 * t / p + q);
+  return [a * (.7 * w(9.3, ph) + .3 * w(5.1, ph2)), a * .6 * (.7 * w(10.7, ph2) + .3 * w(6.3, ph))];
+}
+function xfade(sh) {   // dissolve length in seconds and its 0..1 curve
+  const d = sh.hard ? 0 : (sh.xf ?? (STORY.xf ? STORY.xf.d : .25));
+  const smooth = STORY.xf && STORY.xf.ease === 'smooth';
+  return [d, (a) => (smooth ? a * a * a * (a * (a * 6 - 15) + 10) : a)];
+}
 function render(t) {
   const tb = E.$('boil-turb'); if (tb) tb.setAttribute('seed', String(1 + (Math.floor(t * 8) % 4)));
-  for (const sh of STORY.shots) {
-    const pre = sh.hard ? 0 : .25;                     // hard cut on punchy beats, a quick dissolve otherwise
+  STORY.shots.forEach((sh, k) => {
+    const [pre, fcurve] = xfade(sh);                   // hard cut on punchy beats, a dissolve otherwise (0.25 s unless STORY.xf)
     const on = t >= sh.t0 - pre && t < sh.t1 + .05;
-    const g = E.$(sh.id); if (!g) continue;
-    g.setAttribute('display', on ? 'inline' : 'none'); if (!on) continue;
-    g.setAttribute('opacity', pre ? Math.min(1, (t - sh.t0 + pre) / pre).toFixed(3) : '1');
-    const u = E.ease((t - sh.t0) / (sh.t1 - sh.t0), 'io');
-    const z = sh.cam.z0 + (sh.cam.z1 - sh.cam.z0) * u, cx = sh.cam.x0 + (sh.cam.x1 - sh.cam.x0) * u, cy = sh.cam.y0 + (sh.cam.y1 - sh.cam.y0) * u;
+    const g = E.$(sh.id); if (!g) return;
+    g.setAttribute('display', on ? 'inline' : 'none'); if (!on) return;
+    // opt-in dip (sh.dip): the old shot fades to the stage colour over the first half, the new one rises from it over the
+    // second half. No frame holds two pictures, so two framings of one character never ghost (LESSONS: x24, x26).
+    const nx = STORY.shots[k + 1];
+    let op = pre ? fcurve(Math.min(1, (t - sh.t0 + pre) / pre)) : 1;
+    if (pre && sh.dip) op = fcurve(Math.min(1, Math.max(0, 2 * (t - sh.t0 + pre) / pre - 1)));
+    if (nx && nx.dip) { const [pn, fn] = xfade(nx); if (pn && t > nx.t0 - pn) op *= fn(Math.min(1, Math.max(0, 1 - 2 * (t - nx.t0 + pn) / pn))); }
+    g.setAttribute('opacity', pre || (nx && nx.dip) ? op.toFixed(3) : '1');
+    const u = camU(t, sh), lv = camLive(t, sh);
+    const z = STORY.cam && STORY.cam.log && sh.cam.z0 > 0 && sh.cam.z1 > 0 ? sh.cam.z0 * Math.pow(sh.cam.z1 / sh.cam.z0, u) : sh.cam.z0 + (sh.cam.z1 - sh.cam.z0) * u;
+    const cx = sh.cam.x0 + (sh.cam.x1 - sh.cam.x0) * u + lv[0], cy = sh.cam.y0 + (sh.cam.y1 - sh.cam.y0) * u + lv[1];
     let kx = 0, ky = 0;
     for (const s of sh.shakes) { const l = t - s.t; if (l > 0 && l < s.d) { const a = s.a * (1 - l / s.d); kx += Math.sin(l * 87) * a; ky += Math.cos(l * 71) * a * .6; } }
     for (const L of sh.layers) {   // parallax: deeper layers move and zoom less
@@ -194,7 +224,7 @@ function render(t) {
     }
     sh.chars.forEach((c, i) => poseChar(c, t, i + sh.idx * 3, sh.chars));
     for (const f of sh.fx) FX[f.k] && FX[f.k](f, t);
-  }
+  });
   // overlays (stickers, verse card, labels, end card)
   for (const o of STORY.ovl) {
     const el = E.$(o.id); if (!el) continue;

@@ -418,6 +418,10 @@ def compile_story(spec):
                    f'<rect x="0" y="0" width="1080" height="1920" fill="url(#{sid}-vig)" pointer-events="none"/></g>')
         shots_js.append({"id": sid, "idx": i, "t0": t0, "t1": t1, "hard": sh.get("cut") == "hard", "cam": {"z0": z[0], "z1": z[1], "x0": cx[0], "x1": cx[1], "y0": cy[0], "y1": cy[1]},
                          "layers": lay_js, "chars": js_chars, "fx": fx, "shakes": shakes})
+        if "xf" in sh:                          # opt-in (cinetic study): this shot's dissolve length in seconds
+            shots_js[-1]["xf"] = float(sh["xf"])
+        if sh.get("cut") == "dip" or (sh.get("cut") is None and (S.get("transition") or {}).get("type") == "dip"):
+            shots_js[-1]["dip"] = True          # opt-in: dip through the stage colour instead of a cross-dissolve
         for kind, at, *rest in [x.split() for x in sh.get("sfx", [])]:
             sfx_cues.append((kind, cue(at, t0, t1), float(rest[0]) if rest else 0.0))
         # overlays
@@ -596,6 +600,15 @@ def compile_story(spec):
         for i in pick[:1 if style == "story" else 2]:
             c["w"][i]["c"] = ci % 4; ci += 1
     story = {"dur": dur, "shots": shots_js, "lips": lips, "caps": caps, "ovl": ovl, "guide": guide, "twos": S.get("twos", True)}
+    # opt-in motion upgrades (video-studio/research/cinetic_study.md); absent keys keep the old engine behaviour exactly
+    #   transition: {d: 0.6, ease: smooth}         dissolve length (default 0.25 s) and curve (lin | smooth)
+    #   camera: {ease: carry, live: 4, log_zoom: true}   camera never parks at a shot's ends and keeps moving
+    #                                                    through dissolves; live = px of slow idle drift; zoom in log space
+    if S.get("transition"):
+        story["xf"] = {"d": float(S["transition"].get("d", .25)), "ease": S["transition"].get("ease", "lin")}
+    if S.get("camera"):
+        story["cam"] = {"ease": S["camera"].get("ease", "io"), "live": float(S["camera"].get("live", 0)),
+                        "log": bool(S["camera"].get("log_zoom", S["camera"].get("ease") == "carry"))}
     engine = (KIT / "engine.js").read_text()
     x_html, x_data = _xp.build(S, cue) if S.get("callouts") else ("", [])
     x_js = (f"const XC = {json.dumps(x_data, separators=(',', ':'))};" + _xp.JS) if x_data else "function renderX(t) {}"

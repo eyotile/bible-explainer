@@ -45,7 +45,8 @@ export function makePlanner(scene, cacheDir, W = 1080, H = 1920) {
   function planShot(sh) {
     // sample the whole shot (plus its dissolve-in) and keep, per child, every distinct serialization
     const ts = [];
-    for (let t = Math.max(0, sh.t0 - (sh.hard ? 0 : .25)); t < Math.min(scene.dur, sh.t1 + .05); t += 1 / 15) ts.push(t);
+    const pre = sh.hard ? 0 : (sh.xf ?? (scene.story.xf ? scene.story.xf.d : .25));   // the engine's dissolve length (xfade)
+    for (let t = Math.max(0, sh.t0 - pre); t < Math.min(scene.dur, sh.t1 + .05); t += 1 / 15) ts.push(t);
     const g = scene.byId(sh.id);
     const layerIds = new Set(sh.layers.map((l) => l.id));
     const groups = [g, ...kids(g).filter((c) => layerIds.has(c.getAttribute('id')))];
