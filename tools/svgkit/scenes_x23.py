@@ -181,21 +181,23 @@ def offering(p, o=None):
 
 def altar(p, o=None):
     """Jehovahshalom: a stacked-stone altar (Judges 6:24), keel y=0, ~420 wide, with a little flame on top."""
-    st = ""
+    st, n_ = "", 0
     for r, (y, n) in enumerate(((-90, 4), (-175, 3), (-255, 2))):
         w = 400 / (4 if r == 0 else 3.4 if r == 1 else 2.6)
         x0 = -w * n / 2
         for k in range(n):
-            st += f'<rect x="{x0 + k * w:.0f}" y="{y}" width="{w - 8:.0f}" height="88" rx="28" fill="{"#c8ccd8" if (k + r) % 2 else "#aab4c8"}" stroke="{INK}" stroke-width="6"/>'
+            st += (f'<g id="{p}-pl{n_}"><rect x="{x0 + k * w:.0f}" y="{y}" width="{w - 8:.0f}" height="88" rx="28" fill="{"#c8ccd8" if (k + r) % 2 else "#aab4c8"}" stroke="{INK}" stroke-width="6"/>'
+                   f'<path d="M{x0 + k * w + 16:.0f},{y + 20} q{(w - 40) / 2:.0f},-10 {w - 40:.0f},0" fill="none" stroke="#eef2fa" stroke-width="6" stroke-linecap="round"/></g>')
+            n_ += 1
     flame = ('<path d="M-60,-260 Q-70,-330 -20,-380 Q-10,-330 10,-350 Q40,-400 30,-440 Q100,-370 70,-300 Q60,-270 60,-260 Z" fill="#ff8a2a" stroke="#4a2c1a" stroke-width="5"/>'
              '<path d="M-30,-262 Q-30,-310 0,-330 Q10,-300 30,-320 Q50,-290 36,-262 Z" fill="#ffd34d"/>')
-    return f'<g id="{p}"><g id="{p}-up">{st}{flame}</g></g>'
+    return f'<g id="{p}"><g id="{p}-up">{st}<g id="{p}-pl9">{flame}</g></g></g>'
 
 
 def register():
     import scenes, props
     scenes.SCENES.setdefault("ophrah", lambda p: _ophrah(p, "day"))
-    scenes.SCENES.setdefault("ophrah_raid", lambda p: _ophrah(p, "raid"))
+    scenes.SCENES.setdefault("ophrah_raid", lambda p: _ophrah(p, "raid", False))
     scenes.SCENES.setdefault("ophrah_gold", lambda p: _ophrah(p, "gold"))
     scenes.SCENES.setdefault("field", lambda p: _ophrah(p, "day", False))
     scenes.SCENES.setdefault("field_gold", lambda p: _ophrah(p, "gold", False))

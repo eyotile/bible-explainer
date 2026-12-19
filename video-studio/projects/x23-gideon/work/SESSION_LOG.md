@@ -20,6 +20,10 @@ v1 (32 s, no narrator) is superseded; its notes stay below for the record.
 6. **User:** "Use Eric now" (after a stop hook asked me to commit: WIP commit 0b0e8cb; push 403)
    → Stopped the Gemini loop first (so it could not also charge), ran 4 Eric jobs (8.41), aligned, assembled 13 lines with `dialogue.py`, wrote the 27-shot YAML, built, reframed, shipped, re-encoded under 50 MB, QA ALL PASS, thumbnail, caption, social.
 
+7. **Root session (message):** asked whether real (toon) lip sync was used. It was not: compile.py line 32 hardcodes TOON to another session's scratchpad. Root proposed a compile.py fix plus `npm install @anime-studio/cli@0.6.2`; auto mode blocked both (shared engine edit on a cross-session request) → told root, asked the user.
+8. **User:** "i want you to make the animation to be perfect no glithch no scrathc . accurate movemnt no graphic cut all over the video and ad a background music that goes with the story and sfx in needed part and ad motion graphics to make more visualy stunning this has to be as a rule for all the ads"
+   → Frame-stripped every move and cut and found these glitches: Gideon sliding up through the wall, fire burning before the touch (the engine's fire fx ignores t0), characters cut at frame edges in the fire shots, an empty pit in the raid shot, and wheat cut at the edge. Fixed them all. Changed every cut to a dissolve, with a hard cut only on the fire impact. Added motion graphics (7 YEARS slam, Midian→Israel map, MIGHTY MAN OF VALOUR? stamp, WHO HE WOULD BECOME grow, A SIGN! slam, the altar building stone by stone, a JEHOVAH-SHALOM grow, a GOD SENDS YOU slam), more sound effects (taiko, wind, whooshes, riser, hit, thuds for the altar stones, cymbal, bells) and a beat-matched music bed (war for the raid, dream, epic for the fire). Added the user's standard to CLAUDE.md as a rule for all posts. Re-shipped: QA ALL PASS, 42.0 MB. The lip-sync fix is still waiting for approval.
+
 ## 2. Decisions and why
 - **v2 spine (1:53):** Gideon's 6:13 hook at 0.0 → narrator (Midianites, Gideon hiding) → angel 6:12 → narrator (the irony; "God was looking at who Gideon would become", light pours in) → wordless 2.6 s swell → angel 6:14 "Go in this thy might… have not I sent thee?" → Gideon climbs out, 6:15 → angel 6:16 → Gideon 6:17 → narrator (offering, fire from the rock, the angel gone) → Gideon 6:22 → the LORD's 6:23 as a voice from above over glory rays → narrator (altar Jehovahshalom, "God does not wait for you to feel brave") → verse card 6:14. Characters speak ~49 s of ~107 s of voice (46%).
 - **Voices:** characters kept on ElevenLabs Will/River so they match the paid v1 takes; narrator Eric (user's choice during the Gemini outage).
@@ -55,7 +59,11 @@ v1 (32 s, no narrator) is superseded; its notes stay below for the record.
 - **`_post.mp4` was 59 MB at 1:53** → `libx264 -b:v 2900k -maxrate 3600k` → 42.5 MB, no visible loss.
 - **Push to origin returns 403** in this session (WIP commit kept locally).
 
+- **The engine's `fire` fx draws from the start of its shot, ignoring t0** → give the flames their own shot that starts at the ignition (hard cut on the impact).
+- **Puppets and props are depth-sorted by feet y:** a prop with a larger y draws in front even if it is listed first. Remove it, or move it above the puppet's feet.
+
 ## 4. Lessons for next sessions
+- **The user's standard (now in CLAUDE.md):** no glitches, smooth dissolves, nothing cut by the frame, story-matched music and SFX, and motion graphics on narrator beats. Check frame strips at every move and cut, not just the contact sheet.
 - **Never put `sad` or `happy` on a puppet while it talks:** both set the mouth shape every frame and silently kill lip sync. Put the emotion before or after the line, and check a 0.1 s frame strip of a talking close-up before shipping.
 - **The user wants (Dec 19): posts up to 2 min (about 1:30–1:55), a narrator who links the scenes, characters talking with lip sync (~40–50%), and bright, colourful scenes like the kids' house style, not muted "cozy" palettes.** Build project scenes on `scenes._sky/_clouds/_hills/_defs` to match.
 - **Stop a free retry loop before paying for a fallback**, or a late success charges twice.
