@@ -34,13 +34,18 @@
 5. **Root update (another session, not the user):**
    - 60–120 s, a narrator plus lip-synced characters, bright colours, no comment card, and a fix to `compile.py` for the lip-sync tool.
    - The length, narrator and colour points matched what I was already doing.
-   - The `compile.py` edit plus the npm install was **blocked by auto mode**: it edits a shared engine file and was requested by another session. I asked the user and did not work around it. The video uses the engine's loudness mouth-flap fallback.
+   - The `compile.py` edit plus the npm install was **blocked by auto mode**: it edits a shared engine file and was requested by another session. I asked the user and did not work around it. The first render used loudness mouth flaps; after the user approved the fix (message 7), the final render has real lip sync.
 6. **User: "Yes spend 14 credits"**
    - I ran 17 ElevenLabs v4 jobs, one per line, for 12.76 credits. One hit a 429 rate limit and succeeded on retry.
    - I trimmed silence from each line, normalised it to −16 LUFS and joined the lines into one track per role.
    - I transcribed the tracks, fixed the transcription words and ran `dialogue.py`.
    - I rewrote `make_yaml.py` for 23 shots, built, checked the sheet, fixed the issues and shipped.
    - QA was ALL PASS. I made the thumbnail and social text.
+
+7. **User: "Apply lipsync fix"**
+   - Changed `tools/svgkit/compile.py` line 32 to `TOON = ~/.cache/toon` (or `$TOON_PREFIX`), the same one-line change as root.
+   - Installed `@anime-studio/cli@0.6.2` into `~/.cache/toon`.
+   - Re-shipped: QA ALL PASS, no "toon not available" warning. Frames during Elijah's lines show changing mouth shapes.
 
 ## Decisions and why
 

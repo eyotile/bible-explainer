@@ -29,7 +29,7 @@ def _shade(c):
 ROOT = KIT.parent.parent                        # bible-explainer/
 SFX = ROOT / "library/sfx"
 VERSE = ROOT / "tools/verse.py"
-TOON = pathlib.Path("/tmp/claude-0/s/931813688050/scratchpad/toon")   # npm prefix holding @anime-studio/cli
+import os; TOON = pathlib.Path(os.environ.get("TOON_PREFIX", "~/.cache/toon")).expanduser()   # npm prefix holding @anime-studio/cli
 PY = "/root/.cache/video-studio/venv/bin/python"
 GRAIN = ROOT / "library/texture/paper_grain.png"
 SCENE_MOOD = {"valley": "midday", "valley_gold": "golden", "glory": "glory", "bedroom_night": "night", "tent": "lamp",
