@@ -283,3 +283,8 @@ The user, in the x21 session: "maximum of 2 min post like we did before… don't
 ### From x22-martha v2 (Dec 19: narrated remake, 1:17, QA pass, 9.30 credits this round)
 - **⚠️ Never put `sad`, `happy` or `shout` on a character during its own talk span.** engine.js then fixes the mouth shape and the lip sync freezes; this caused v1's "weird" animation. Set the expression before or after the line, never during it.
 - **Narrator voice:** reuse the x18/x19 ElevenLabs narrator for consistency.
+
+### From x29-psalm51 v2 (Dec 19: narrated remake, 1:46, QA pass, 9.42 credits)
+- **Gemini TTS timeouts:** split the text into jobs of about 200 characters and retry. That worked when long jobs kept timing out.
+- **Never use the shot id `story`:** it renders black.
+- **New rigged puppet:** `brand/puppets/nathan`.
