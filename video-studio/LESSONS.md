@@ -279,3 +279,7 @@ The user, in the x21 session: "maximum of 2 min post like we did before… don't
   - Storm: #3a6ab8 → #5a9ad0 → #8ac8d8 → #f2c8a8.
 - **Voices:** narrator Eric, Elijah Bill, angel River, God Daniel (ElevenLabs).
 - **Sessions won't edit shared engine files on another session's say-so.** x24 couldn't apply the lip-sync fix and shipped with loudness mouth-flap. The root re-renders such projects with lip sync after merging; that costs no extra credits, because the voices already exist.
+
+### From x22-martha v2 (Dec 19: narrated remake, 1:17, QA pass, 9.30 credits this round)
+- **⚠️ Never put `sad`, `happy` or `shout` on a character during its own talk span.** engine.js then fixes the mouth shape and the lip sync freezes; this caused v1's "weird" animation. Set the expression before or after the line, never during it.
+- **Narrator voice:** reuse the x18/x19 ElevenLabs narrator for consistency.
