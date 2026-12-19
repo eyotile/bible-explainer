@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Iapetus"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A rugged fisherman in his thirties, excited and breathless, overflowing with joy. Warm, lighter male voice.",
+   "text": "Thomas! We have seen the LORD!\n\nHe was here! In this room! He showed us his hands!"
+  }
+ ]
+}

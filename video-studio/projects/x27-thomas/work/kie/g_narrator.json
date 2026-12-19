@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sadaltager"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. The story moves from tension, to a long week of doubt, to wonder, and ends tender and personal, speaking to one listener.",
+   "text": "Ten of his friends swore they had seen Jesus alive. Thomas said no.\n\nThomas had watched his Lord die on a cross. Dead men do not come back.\n\nSo Thomas waited. One day. Two days. A whole week of doubt.\n\nAnd after eight days again his disciples were within, and Thomas with them.\n\nThe door was shut. Locked tight.\n\nThen came Jesus, the doors being shut, and stood in the midst.\n\nThen he turned... to Thomas.\n\nNo more arguments. No more conditions. Thomas fell to his knees.\n\nYou have never seen his hands. You have never touched the nail prints. And Jesus calls you... blessed."
+  }
+ ]
+}

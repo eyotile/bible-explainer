@@ -1,0 +1,25 @@
+{
+ "id": "thomas",
+ "title": "I Will Not Believe (John 20)",
+ "series": null,
+ "scenes": [
+  "x27_card",
+  "x27_hands",
+  "x27_room_glow",
+  "x27_room_jesus",
+  "x27_room_night",
+  "x27_room_warm"
+ ],
+ "moods": [
+  "x27_glow",
+  "x27_night",
+  "x27_warm"
+ ],
+ "verse": null,
+ "outcome": "Thomas would not believe without seeing; after eight days Jesus came through the shut doors, showed his hands, Thomas confessed My LORD and my God, and Jesus blessed those who have not seen and yet believe",
+ "setting": "The upper room in Jerusalem, the door barred, evening, eight days after the resurrection",
+ "hook": "Except I shall see in his hands the print of the nails, I will not believe",
+ "asks": 0,
+ "dur": 96.6,
+ "shots": 20
+}

@@ -1,0 +1,2 @@
+vo_thomas_pay: task 31afb43ed2dfe394ae1b4982e3fb3442
+{"at": "2026-12-19T11:06:16", "name": "vo_thomas_pay", "model": "elevenlabs/text-to-speech-v4", "task": "31afb43ed2dfe394ae1b4982e3fb3442", "state": "success", "credits": 0.22, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/31afb43ed2dfe394ae1b4982e3fb3442.mp3", "file": "assets/gen/vo_thomas_pay.mp3"}
