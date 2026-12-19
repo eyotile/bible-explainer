@@ -205,3 +205,15 @@ Each entry gives the mistake or discovery, then the rule. The source is in brack
 - **Expressions:** puppets grin by default. Set `sad` on every face in a sorrowful piece.
 - **Cheap SFX:** a rooster crow synthesizes fine, as four harmonic syllables with pitch glides.
 - **Free extras:** a code-drawn silhouette for a minor character costs 0 credits.
+
+### From x30-alabaster (Dec 19: 25.4 s, QA pass, 32.07 credits = 2 puppets + 2 painted 2K inserts + TTS)
+- **Wordless plus one line:** pre-mix the score, SFX and voice in a project script (`work/make_audio.py`) into a single narration file, with `lipsync: loud`.
+  - QA's stem-gap check then doesn't run, so measure the voice/bed gap under the line yourself (target about 11 LU).
+  - An engine option for "bed at full level outside narration" would remove this workaround.
+- **Downcast eyes:** `look` only moves pupils; it can't open downcast eyes. Pick or make art with open eyes.
+- **Removing a prop:** a small prop can be painted out of a PNG with a mask and re-traced, for free.
+- **Short lines over music:** Whisper word times fail there. Use the RMS envelope instead.
+- **Thumbnails:** `social.py` needs `work/caption.txt` written first.
+- **vtracer:** only in system python3, not the venv.
+- **Scripture detail:** Luke 7 doesn't say she *broke* the box; that is Mark 14:3. Match the action to the gospel you quote.
+- **Painted 2K inserts cost about 10 credits each.** Use them only where a hero close-up needs them.
