@@ -84,3 +84,57 @@
 - **The user wants:** max 2 min, narrator plus characters talking in sync, bright colourful scenes for ALL posts, no dim "cozy" palette.
 - **Gemini timeouts:** split long narrator text into ~200-character jobs and retry; failures are free.
 - **Avoid shot id names** that may clash with engine ids (e.g. `story`).
+
+---
+# Part 3: v3 "perfect animation" pass
+
+## User message (verbatim)
+> "i want you to make the animation to be perfect no glithch no scrathc . accurate movemnt no graphic cut all over the video and ad a background music that goes with the story and sfx in needed part and ad motion graphics to make more visualy stunning this has to be as a rule for all the ads"
+
+**What I did:**
+- Checked v2 densely at 3 fps and fixed every defect I found.
+- Rebuilt the video from the new generator `work/make_yaml_v3.py`.
+- Wrote the rules into `video-studio/FAST.md` ("Post quality rules") so they apply to all posts.
+
+## Defects found in v2 and decisions
+- **"Scratch":** the paper grain overlay → `grain: false`.
+- **Choppy/"glitchy" movement:** `twos` (characters stepped at 15 fps) → `twos: false`.
+- **Hard cuts everywhere:** went back to the default 0.25 s dissolves. Hard cuts remain only on "BUT GOD KNEW" (25.0) and "THOU ART THE MAN" (60.1).
+- **Slam titles clipped at the edges:** added a width guard to the generator (0.85 em × size × peak scale ≤ 980). Long titles were resized or split (THOU ART / THE MAN).
+- **Callouts lingering into the next shot:** a guard checks that `to` + 0.3 s is before the cut.
+- **The throne's yellow back looked like a halo behind heads:** offset close-ups (`cu()` helper, David x 700, Nathan x 380).
+- **The crown vanished between kneel and stand:** a crown prop now lies on the ground in the final shot.
+- **The lamb glided without walking:** it now only uses look actions.
+- **Sheep sat in the caption band:** moved them up to y 1520–1650.
+- **Music was too quiet** (bed −34 LUFS after ducking):
+  - each story beat now has its own mood (17 mood changes, with silence before "Thou art the man");
+  - duck_ratio is 2.5 and gain_db −0.6, for a gap of 15.7 LU.
+- **SFX added** on transitions and key words: whoosh, swish, taiko, toll, impact, heartbeat, riser, bell, sparkle, bell_low.
+- **Motion graphics added:**
+  - opening icons (crown THRONE, sword ARMY, heart GOD'S FAVOUR);
+  - a "ONE EVENING…" type card;
+  - a grey desaturation on the sin beat;
+  - a map PALACE → FRONT LINE;
+  - stamps HIDDEN and TAKEN, and a heart icon "LIKE A DAUGHTER";
+  - bursts on BUT GOD KNEW and FORGIVEN;
+  - word-by-word KJV verses for 51:1 and 51:10;
+  - a closing "BRING IT TO HIM".
+- The new icons (crown, sword, heart, sheep) are in `tools/svgkit/scenes_x29.py`. The shared engine was not edited.
+
+## Problems and fixes
+- **Icons callout KeyError:** it needs a `from` key; I added it.
+- **Width factor 0.7 still let titles touch the edges:** changed it to 0.85 with a 980 limit.
+- **Mix gap fell to 14.0 at gain_db +1:** set gain_db to −0.6, which gives 15.7.
+- **"HE HAD EVERYTHING" crosses a cut on purpose** (it sits over the dissolve). I exempted it in the guard.
+- **Thumbnail focus for an offset close-up:** the camera follows the character, so the face is still at about x 540, y 1000.
+- **Push:** `git push` returns 403 every time, so the commits stay local, per the brief.
+
+## Result
+- `svg/build/psalm51_post.mp4`: 105.75 s, QA ALL PASS. Loudness −14.5 LUFS, TP −1.2, gap 15.7 LU, 14.2 shots/min, 1 flash.
+- Thumbnail `svg/build/psalm51_thumb.jpg` (David close-up at 53.2 s, "Thou Art the Man").
+- Credits: v3 0. Session total 23.32.
+
+## Lessons for next sessions
+- Follow the "Post quality rules" in FAST.md for every post. Start from `work/make_yaml_v3.py`, which has the width guard, the cut guard, the offset close-up and the automatic talk acts.
+- Always check a 3 fps contact sheet; the 12-frame preview misses clipped titles and lingering callouts.
+- Music: set a mood per beat and aim for a gap of ~15.5–16 LU. A gap of 17+ makes the bed inaudible on a phone.

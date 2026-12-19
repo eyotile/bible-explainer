@@ -4,6 +4,19 @@
 
 Read this, `CLAUDE.md` and `LESSONS.md`. That is enough. Do **not** read old SESSION_LOGs: their lessons are already in LESSONS.md. Open one only when you copy that project's YAML as a template.
 
+## Post quality rules (user rule for ALL posts, Dec 2026)
+The user wants: "perfect animation, no glitch, no scratch, accurate movement, no graphic cut, background music that goes with the story, SFX where needed, motion graphics." Every post must meet all of these before delivery. Template: `projects/x29-psalm51/work/make_yaml_v3.py`.
+- **Smooth, clean picture:** set `twos: false` (no 15 fps stepping) and `grain: false` (the paper grain reads as scratches).
+- **Soft cuts:** use the default 0.25 s dissolve everywhere. Use `cut: hard` only on 1–2 punch beats (a reveal, "Thou art the man").
+- **No clipped titles:** for a slam/stamp/grow title, `len(text) × 0.85 × size × peak ≤ 980`, where peak is slam 2.4, stamp 1.8, grow 1.2. Split long lines into two callouts.
+- **No titles over the next shot:** a callout's `to` + 0.3 s must end before its shot's cut. Check this in the generator.
+- **Accurate movement:** never `move` a character without `walk`, and no gliding animals. Keep props continuous between shots (a crown on the ground stays there). Never put a throne back or a bright prop directly behind a head: offset the close-up. Keep animals and props out of the caption band (y > 1480).
+- **Lip sync:** the toon CLI must be installed (`npm install --prefix /tmp/claude-0/s/931813688050/scratchpad/toon @anime-studio/cli@0.6.2`). Otherwise mouths fall back to loudness flapping.
+- **Music that follows the story:** give each beat its own `synth` mood (e.g. warm → tense → dread → sad → tears → promise → glory → end). Use `duck_ratio` ~2.5 and set `gain_db` so the gap is ~15.5–16 LU, so the bed stays audible under the voice. Use `silence` right before the biggest line.
+- **SFX:** whoosh/swish on scene changes; taiko/impact/toll on a punch word; heartbeat for guilt or fear; riser into a reveal; bell/sparkle on grace. Use about one SFX every 4–6 s, never on top of a quoted verse word.
+- **Motion graphics in every post:** icons (list `[icon, label, time]`, needs `from`), a map line for travel, `type` for time cards, `grey` for a sin beat, a `burst`/`sparkle` on a title, and a `words` verse (white) for the KJV quote. Add new icons in the project's `scenes_<project>.py` (`explainer.ICONS.setdefault`).
+- **Check before delivery:** besides QA ALL PASS, look at a dense contact sheet (3 fps over the whole video) for clipped titles, props behind heads, lingering callouts, popping props and black shots.
+
 ## 1. Setup (preinstalled by the environment; if `vs doctor` shows a gap, run this, ~35 s, safe to repeat)
 ```bash
 bash tools/setup.sh

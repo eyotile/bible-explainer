@@ -244,6 +244,25 @@ def ledge(p, o=None):
             f'<path d="M-820,-428 L820,-428" stroke="{hi}" stroke-width="7" opacity=".7"/></g></g>')
 
 
+
+# explainer icons for the v2 remake (registered, not edited into explainer.py)
+_INK = "#1a1020"
+X29_ICONS = {
+    "crown": f'<svg viewBox="-100 -100 200 200"><path d="M-74,40 L-82,-46 L-40,-6 L0,-66 L40,-6 L82,-46 L74,40 Z" fill="#ffcf3a" stroke="{_INK}" stroke-width="9" stroke-linejoin="round"/>'
+             f'<rect x="-76" y="38" width="152" height="30" rx="6" fill="#e8a820" stroke="{_INK}" stroke-width="9"/>'
+             f'<circle cx="0" cy="53" r="9" fill="#d8403a" stroke="{_INK}" stroke-width="5"/><circle cx="-44" cy="53" r="7" fill="#3a8fd8" stroke="{_INK}" stroke-width="4"/>'
+             f'<circle cx="44" cy="53" r="7" fill="#3a8fd8" stroke="{_INK}" stroke-width="4"/><circle cx="0" cy="-66" r="10" fill="#fff4dc" stroke="{_INK}" stroke-width="5"/></svg>',
+    "sword": f'<svg viewBox="-100 -100 200 200"><g transform="rotate(-35)"><path d="M-12,-92 L12,-92 L12,30 L0,46 L-12,30 Z" fill="#e6e8ee" stroke="{_INK}" stroke-width="9" stroke-linejoin="round"/>'
+             f'<path d="M0,-86 L0,30" stroke="#a6aab4" stroke-width="5"/><rect x="-46" y="30" width="92" height="18" rx="6" fill="#e8b830" stroke="{_INK}" stroke-width="8"/>'
+             f'<rect x="-10" y="48" width="20" height="40" rx="5" fill="#8a5a2b" stroke="{_INK}" stroke-width="8"/><circle cx="0" cy="94" r="12" fill="#e8b830" stroke="{_INK}" stroke-width="7"/></g></svg>',
+    "heart": f'<svg viewBox="-100 -100 200 200"><path d="M0,76 C-90,10 -88,-62 -40,-66 C-16,-68 -4,-50 0,-38 C4,-50 16,-68 40,-66 C88,-62 90,10 0,76 Z" fill="#ff5a6e" stroke="{_INK}" stroke-width="10" stroke-linejoin="round"/>'
+             f'<path d="M-44,-40 C-60,-30 -62,-6 -50,10" fill="none" stroke="#ffd0d6" stroke-width="10" stroke-linecap="round"/></svg>',
+    "sheep": f'<svg viewBox="-100 -100 200 200">' + "".join(f'<circle cx="{x}" cy="{y}" r="30" fill="#fffaf0" stroke="{_INK}" stroke-width="8"/>' for x, y in ((-40, -10), (-6, -30), (30, -14), (-20, 22), (22, 22)))
+             + f'<ellipse cx="58" cy="-2" rx="24" ry="30" fill="#4a3a34" stroke="{_INK}" stroke-width="8"/><circle cx="64" cy="-8" r="5" fill="#fff"/>'
+             f'<path d="M-30,46 L-30,74 M10,46 L10,74" stroke="{_INK}" stroke-width="10" stroke-linecap="round"/></svg>',
+}
+
+
 def register():
     import palette, scenes, props
     for k, v in MOODS.items():
@@ -256,3 +275,6 @@ def register():
     scenes.SCENES.setdefault("crown_cu_dawn", lambda p: crown_cu(p, True))
     props.PROPS.setdefault("crown", crown)
     props.PROPS.setdefault("ledge", ledge)
+    import explainer
+    for k, v in X29_ICONS.items():
+        explainer.ICONS.setdefault(k, v)
