@@ -150,7 +150,8 @@ export async function buildOverlays(build, { pages = Math.min(4, os.availablePar
   const html = `<!doctype html><html><head><meta charset="utf-8"><base href="${new URL('file://' + path.resolve(build) + '/').href}">
 <style>${fontCss}</style><style>*{margin:0;padding:0;box-sizing:border-box} html,body{width:${W + 2 * PAD}px;height:${H + 2 * PAD}px;overflow:hidden}</style>
 <script>${PAGE_JS}</script></head><body>${inner}<style>${PAGE_CSS}</style></body></html>`;
-  const page0 = path.join(build, '.fastrender-ovl.html');
+  // outside the build: HyperFrames treats any root-level HTML with a composition id as a second composition
+  const page0 = path.join(os.tmpdir(), `fastrender-ovl-${hash}.html`);
   fs.writeFileSync(page0, html);
   const { chromium } = await import('playwright-core');
   const browser = await chromium.launch({ executablePath: browserPath(), args: ['--font-render-hinting=none', '--disable-gpu'] });
@@ -194,6 +195,7 @@ export async function buildOverlays(build, { pages = Math.min(4, os.availablePar
     await ctx.close();
   }));
   await browser.close();
+  fs.rmSync(page0, { force: true });
   fs.writeFileSync(framesFile + '.tmp', frames.map((r) => JSON.stringify(r || [])).join('\n') + '\n');
   fs.renameSync(framesFile + '.tmp', framesFile);
   log(`overlays: ${N} frames, ${sprites.size} sprites (${captures} new) in ${((performance.now() - t0) / 1000).toFixed(1)} s`);
