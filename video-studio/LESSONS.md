@@ -180,3 +180,15 @@ Each entry gives the mistake or discovery, then the rule. The source is in brack
 - **Gold captions:** YAML `gold_speakers: [jesus]` turns that speaker's captions gold (compile.py and engine.js).
 - **Gemini TTS was down again** from 22:21 to 23:22 UTC on Dec 18 (524 timeouts, no charge). The ElevenLabs v4 fallback works: George for Jesus, Liam for Peter.
 - **No comment card at the end.** Close on the verse card, as CLAUDE.md now says.
+
+### Posting cadence (from Dec 19, user rule): 4 posts a day for US viewers
+| UTC | US Eastern | US Pacific | Ethiopia |
+|---|---|---|---|
+| 13:00 | 8 am | 5 am | 16:00 |
+| 17:00 | noon | 9 am | 20:00 |
+| 00:00 | 7 pm | 4 pm | 03:00 |
+| 02:00 | 9 pm | 6 pm | 05:00 |
+
+- The root session schedules every post with one-shot scheduled tasks that fire into the root session.
+- Project sessions never post.
+- Batch 4 (x22–x31) fills the slots from Dec 21 00:00 UTC, as each video is finished and pushed.
