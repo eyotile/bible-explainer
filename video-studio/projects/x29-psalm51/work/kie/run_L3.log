@@ -1,0 +1,2 @@
+L3: task ddc8d0851bc934f746e975f24f62208e
+{"at": "2026-12-19T11:06:09", "name": "L3", "model": "elevenlabs/text-to-speech-v4", "task": "ddc8d0851bc934f746e975f24f62208e", "state": "success", "credits": 0.78, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/ddc8d0851bc934f746e975f24f62208e.mp3", "file": "assets/gen/L3.mp3"}

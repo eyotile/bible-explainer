@@ -1,0 +1,10 @@
+{
+ "prompt": "Use the FIRST reference image ONLY for the art style: copy its exact flat 2D vector cartoon style, line weight, clean dark-brown outlines, soft flat colours, face style, head-to-body proportions and lighting. Use the SECOND reference image for the character's identity: this is the same David, now grown up, so keep his face shape, warm skin tone, brown eyes, freckles and curly auburn-red hair, but make him a mature man of about 45 with a short, neat, curly auburn beard covering his jaw and chin. He is King David of Israel: a cream linen tunic, a long deep royal-purple robe with a thin gold embroidered border, a gold sash belt, brown sandals. NO crown on his head, bare head with curly hair. Expression: sorrowful and repentant, eyes looking slightly down, mouth gently closed, no smile. Front view, full body, standing, hands relaxed at his sides, whole body visible with space around it. Biblical-era clothing, respectful and family-friendly. Plain white background. No text, no logo, no watermark, no halo, no harp, no sling.",
+ "input_urls": [
+  "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000795c81f6adf9ac380f2e3ad0.png",
+  "https://raw.githubusercontent.com/eyotile/bible-explainer/main/video-studio/brand/puppets/david/art.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}

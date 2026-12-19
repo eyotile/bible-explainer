@@ -1,0 +1,26 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Algieba"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "King David, a mature man in his forties, alone on a palace roof at night, broken by his own sin. Low, soft baritone, whispered and close to the microphone, trembling, raw and intimate, never theatrical or preachy. Slow, with small breaths between phrases. This line: a broken, whispered plea, barely holding back tears",
+   "text": "Have mercy upon me, O God."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "King David, a mature man in his forties, alone on a palace roof at night, broken by his own sin. Low, soft baritone, whispered and close to the microphone, trembling, raw and intimate, never theatrical or preachy. Slow, with small breaths between phrases. This line: a quiet, ashamed confession, voice catching on 'my sin'",
+   "text": "For I acknowledge my transgressions: and my sin is ever before me."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "King David, a mature man in his forties, alone on a palace roof at night, broken by his own sin. Low, soft baritone, whispered and close to the microphone, trembling, raw and intimate, never theatrical or preachy. Slow, with small breaths between phrases. This line: a soft, hopeful prayer as dawn breaks, still a whisper but steadier, surrendered",
+   "text": "Create in me a clean heart, O God; and renew a right spirit within me."
+  }
+ ]
+}

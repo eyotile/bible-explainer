@@ -1,0 +1,26 @@
+{
+ "id": "psalm51",
+ "title": "Have Mercy Upon Me (Psalm 51)",
+ "series": null,
+ "scenes": [
+  "crown_cu",
+  "harp_cu",
+  "roof_dawn",
+  "roof_night",
+  "roof_predawn",
+  "roof_rain"
+ ],
+ "moods": [
+  "predawn",
+  "rain_night",
+  "royal_dawn",
+  "violet_night"
+ ],
+ "verse": null,
+ "outcome": "A broken king confesses; God's answer is the light, not a voice",
+ "setting": "King David's palace roof in Jerusalem: night, rain, then dawn",
+ "hook": "Have mercy upon me, O God.",
+ "asks": 0,
+ "dur": 27.1,
+ "shots": 8
+}
