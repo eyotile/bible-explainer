@@ -1,0 +1,83 @@
+{
+ "source": "assets/vo_angel.wav",
+ "duration": 4.610188,
+ "language": "en",
+ "backend": "faster-whisper",
+ "model": "small",
+ "fast": false,
+ "words": [
+  {
+   "w": "Arise",
+   "s": 0.0,
+   "e": 0.52,
+   "p": 0.835
+  },
+  {
+   "w": "and",
+   "s": 0.52,
+   "e": 0.78,
+   "p": 0.97
+  },
+  {
+   "w": "eat,",
+   "s": 0.78,
+   "e": 1.1,
+   "p": 0.903
+  },
+  {
+   "w": "because",
+   "s": 1.4,
+   "e": 1.84,
+   "p": 0.99
+  },
+  {
+   "w": "the",
+   "s": 1.84,
+   "e": 2.04,
+   "p": 0.993
+  },
+  {
+   "w": "journey",
+   "s": 2.04,
+   "e": 2.4,
+   "p": 0.99
+  },
+  {
+   "w": "is",
+   "s": 2.4,
+   "e": 2.68,
+   "p": 0.997
+  },
+  {
+   "w": "too",
+   "s": 2.68,
+   "e": 2.98,
+   "p": 0.988
+  },
+  {
+   "w": "great",
+   "s": 2.98,
+   "e": 3.32,
+   "p": 0.999
+  },
+  {
+   "w": "for",
+   "s": 3.32,
+   "e": 3.52,
+   "p": 0.999
+  },
+  {
+   "w": "thee.",
+   "s": 3.52,
+   "e": 3.7,
+   "p": 0.894
+  }
+ ],
+ "segments": [
+  {
+   "s": 0.0,
+   "e": 3.7,
+   "text": "Arise and eat, because the journey is too great for thee."
+  }
+ ]
+}

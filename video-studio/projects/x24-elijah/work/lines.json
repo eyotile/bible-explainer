@@ -2,29 +2,120 @@
  {
   "k": 0,
   "who": "elijah",
-  "s": 0.05,
-  "e": 3.6,
-  "text": "It is enough; now, O LORD, take away my life"
+  "s": 0.2,
+  "e": 7.12,
+  "text": "It is enough. Now, O LORD, take away my life, for I am not better than my fathers."
  },
  {
   "k": 1,
-  "who": "god",
-  "s": 4.5,
-  "e": 6.6,
-  "text": "What doest thou here, Elijah?"
+  "who": "narrator",
+  "s": 8.14,
+  "e": 14.3,
+  "text": "Yesterday Elijah called fire down from heaven. Today one threat from Jezebel and he runs."
  },
  {
   "k": 2,
-  "who": "elijah",
-  "s": 7.5,
-  "e": 10.9,
-  "text": "I, even I only, am left; and they seek my life"
+  "who": "narrator",
+  "s": 14.93,
+  "e": 19.63,
+  "text": "A whole day into the desert. He drops under a juniper tree and sleeps."
  },
  {
   "k": 3,
+  "who": "angel",
+  "s": 20.55,
+  "e": 24.25,
+  "text": "Arise and eat, because the journey is too great for thee."
+ },
+ {
+  "k": 4,
+  "who": "elijah",
+  "s": 25.03,
+  "e": 27.99,
+  "text": "Arise? I can barely lift my head."
+ },
+ {
+  "k": 5,
+  "who": "narrator",
+  "s": 28.87,
+  "e": 35.85,
+  "text": "No lecture, just bread, water, and sleep. Then forty days to a cave on the mountain of God."
+ },
+ {
+  "k": 6,
   "who": "god",
-  "s": 19.8,
-  "e": 21.5,
-  "text": "Go, return on thy way"
+  "s": 36.97,
+  "e": 38.67,
+  "text": "What doest thou here, Elijah?"
+ },
+ {
+  "k": 7,
+  "who": "elijah",
+  "s": 39.65,
+  "e": 45.51,
+  "text": "I, even I only, am left, and they seek my life to take it away."
+ },
+ {
+  "k": 8,
+  "who": "god",
+  "s": 46.49,
+  "e": 50.11,
+  "text": "Go forth and stand upon the mount before the LORD."
+ },
+ {
+  "k": 9,
+  "who": "narrator",
+  "s": 51.39,
+  "e": 62.59,
+  "text": "And behold, the LORD passed by and a great and strong wind rent the mountains and brake in pieces the rocks before the LORD, but the LORD was not in the wind."
+ },
+ {
+  "k": 10,
+  "who": "narrator",
+  "s": 64.37,
+  "e": 68.93,
+  "text": "And after the wind an earthquake, but the LORD was not in the earthquake."
+ },
+ {
+  "k": 11,
+  "who": "narrator",
+  "s": 70.71,
+  "e": 75.09,
+  "text": "And after the earthquake a fire; but the LORD was not in the fire."
+ },
+ {
+  "k": 12,
+  "who": "narrator",
+  "s": 78.07,
+  "e": 81.57,
+  "text": "And after the fire a still small voice."
+ },
+ {
+  "k": 13,
+  "who": "god",
+  "s": 82.95,
+  "e": 88.43,
+  "text": "Go, return on thy way. Yet I have left me seven thousand in Israel."
+ },
+ {
+  "k": 14,
+  "who": "elijah",
+  "s": 89.31,
+  "e": 90.33,
+  "text": "Seven thousand?"
+ },
+ {
+  "k": 15,
+  "who": "narrator",
+  "s": 91.61,
+  "e": 98.77,
+  "text": "He thought he was alone. he wasn't. God didn't shout, he fed him, let him rest and whispered."
+ },
+ {
+  "k": 16,
+  "who": "narrator",
+  "s": 99.55,
+  "e": 103.63,
+  "text": "Running on empty? you may not need the storm, just the whisper."
  }
 ]

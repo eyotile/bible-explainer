@@ -284,6 +284,23 @@ def quiet(p, o):
     return f'<g id="{p}"><g id="{p}-up">{defs}<ellipse cx="0" cy="-500" rx="520" ry="640" fill="url(#{p}-b)"/></g></g>'
 
 
+def bread_jar(p, o):
+    """A round cake baken on the coals and a cruse of water (1 Kings 19:6), on warm stones."""
+    defs = f'<defs>{_bloom(p + "-b", "#ffc070", .7)}</defs>'
+    glow = f'<ellipse cx="0" cy="-20" rx="300" ry="140" fill="url(#{p}-b)"/>'
+    coals = "".join(f'<ellipse cx="{x}" cy="{y}" rx="40" ry="22" fill="{c}" {_s(4)}/>' for x, y, c in
+                    ((-150, 20, "#8a7a8a"), (-80, 34, "#9a8a96"), (0, 38, "#8a7a8a"), (80, 34, "#9a8a96"), (150, 20, "#8a7a8a")))
+    embers = "".join(f'<circle cx="{x}" cy="{y}" r="9" fill="#ff8a3a" opacity=".9"/>' for x, y in ((-110, 16), (-30, 26), (50, 24), (120, 14)))
+    cake = (f'<ellipse cx="-40" cy="-10" rx="120" ry="44" fill="#e8b06a" {_s(6)}/>'
+            '<ellipse cx="-50" cy="-22" rx="86" ry="22" fill="#f6cf8e" opacity=".9"/>'
+            + "".join(f'<circle cx="{x}" cy="{y}" r="6" fill="#b07a3a"/>' for x, y in ((-90, -16), (-40, -6), (0, -18), (-60, 4))))
+    jar = (f'<path d="M110,30 C70,30 66,-60 96,-110 L96,-150 L164,-150 L164,-110 C194,-60 190,30 150,30 Z" fill="#c86a3a" {_s(6)}/>'
+           f'<rect x="88" y="-166" width="84" height="22" rx="10" fill="#d87a48" {_s(5)}/>'
+           '<path d="M104,-80 C100,-40 104,-10 118,10" fill="none" stroke="#f0a070" stroke-width="10" stroke-linecap="round" opacity=".8"/>'
+           '<path d="M100,-60 L160,-60" stroke="#8a3a1a" stroke-width="5" opacity=".6"/>')
+    return f'<g id="{p}"><g id="{p}-up">{defs}{glow}{coals}{embers}{cake}{jar}</g></g>'
+
+
 def register():
     import props, scenes, palette
     palette.MOODS.setdefault("noon", dict(top="#2a78c8", bot="#ffe6b0", haze="#e8e0c8", rim="#fff4d0", tint="#2f5a7a",
@@ -297,5 +314,5 @@ def register():
     for k, f in (("juniper_noon", juniper_noon), ("cave_night", cave_night), ("mount_storm", mount_storm), ("cave_dawn", cave_dawn)):
         scenes.SCENES.setdefault(k, f)
     for k, f in (("hand_staff", hand_staff), ("staff", staff), ("mantle_hands", mantle_hands), ("godlight", godlight), ("rocks", rocks), ("gusts", gusts),
-                 ("crack", crack), ("flames", flames), ("firepit", firepit), ("quiet", quiet)):
+                 ("crack", crack), ("flames", flames), ("firepit", firepit), ("quiet", quiet), ("bread_jar", bread_jar)):
         props.PROPS.setdefault(k, f)

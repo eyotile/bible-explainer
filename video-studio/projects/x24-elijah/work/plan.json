@@ -1,0 +1,143 @@
+{
+ "lead": 0.2,
+ "tail": 0.5,
+ "fix": {},
+ "lines": [
+  {
+   "who": "elijah",
+   "w": [
+    0,
+    17
+   ],
+   "pause": 0
+  },
+  {
+   "who": "narrator",
+   "w": [
+    0,
+    14
+   ],
+   "pause": 0.9
+  },
+  {
+   "who": "narrator",
+   "w": [
+    15,
+    28
+   ],
+   "pause": 0.45
+  },
+  {
+   "who": "angel",
+   "w": [
+    0,
+    10
+   ],
+   "pause": 0.8
+  },
+  {
+   "who": "elijah",
+   "w": [
+    18,
+    24
+   ],
+   "pause": 0.6
+  },
+  {
+   "who": "narrator",
+   "w": [
+    29,
+    46
+   ],
+   "pause": 0.7
+  },
+  {
+   "who": "god",
+   "w": [
+    0,
+    4
+   ],
+   "pause": 1.0
+  },
+  {
+   "who": "elijah",
+   "w": [
+    25,
+    39
+   ],
+   "pause": 0.8
+  },
+  {
+   "who": "god",
+   "w": [
+    5,
+    14
+   ],
+   "pause": 0.8
+  },
+  {
+   "who": "narrator",
+   "w": [
+    47,
+    78
+   ],
+   "pause": 1.1
+  },
+  {
+   "who": "narrator",
+   "w": [
+    79,
+    92
+   ],
+   "pause": 1.6
+  },
+  {
+   "who": "narrator",
+   "w": [
+    93,
+    106
+   ],
+   "pause": 1.6
+  },
+  {
+   "who": "narrator",
+   "w": [
+    107,
+    114
+   ],
+   "pause": 2.8
+  },
+  {
+   "who": "god",
+   "w": [
+    15,
+    28
+   ],
+   "pause": 1.2
+  },
+  {
+   "who": "elijah",
+   "w": [
+    40,
+    41
+   ],
+   "pause": 0.7
+  },
+  {
+   "who": "narrator",
+   "w": [
+    115,
+    132
+   ],
+   "pause": 1.1
+  },
+  {
+   "who": "narrator",
+   "w": [
+    133,
+    144
+   ],
+   "pause": 0.6
+  }
+ ]
+}

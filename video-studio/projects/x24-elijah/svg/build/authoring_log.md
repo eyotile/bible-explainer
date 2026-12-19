@@ -2,13 +2,14 @@
 
 - Series: -
 - Scripture: None
-- Outcome: Elijah wanted to die; God was not in the storm but in a still small voice, and sent him back on his way
-- Setting: Noon in the wilderness under a juniper tree; the cave on Horeb at night; wind, earthquake and fire; dawn at the cave mouth
+- Outcome: Elijah wanted to die; God fed him, let him rest, and spoke in a still small voice, not the storm
+- Setting: Noon in the wilderness under a juniper tree; the cave on Horeb; wind, earthquake and fire; dawn at the cave mouth
 - Hook: It is enough; now, O LORD, take away my life
 - Ask & answer beats: 0
 - Scenes / moods: cave_dawn, cave_night, juniper_noon, mount_storm / cave_night, dawn_gold, noon, storm_mount
 
 ## Human decisions
 
-- **scripture**: 1 Kings 19:4-15 (KJV). Spoken word for word: 19:4 (Elijah, trimmed to a clean clause), 19:9b (the LORD), 19:10 (Elijah, trimmed: I, even I only, am left; and they seek my life), 19:15 (the LORD: Go, return on thy way). Shown without words: 19:11-12 wind, earthquake, fire, still small voice; 19:13 he wrapped his face in his mantle and stood in the entering in of the cave. Verse card 19:12. God is voice and light only.
-- **format**: playbook v2, format 1 (defiant dialogue). No narrator. Hook at 0.0 s, first cut 1.8 s, 0.6-1.2 s gaps, ~8 s wordless storm then quiet, shortest-line whispered payoff, 4 s verse card.
+- **scripture**: 1 Kings 19 (KJV). Spoken word for word: 19:4 (Elijah), 19:7 (angel, clean trim), 19:9 and 19:11a (the LORD), 19:10 (Elijah, clean trim), 19:11-12 (narrator, the wind, earthquake, fire and still small voice), 19:15a and 19:18a (the LORD). Dramatised: Elijah 'Arise? I can barely lift my head.' and 'Seven thousand?'. God is voice and light only.
+- **format**: user direction Dec 19: about 1:50, narrator voice-over plus lip-synced characters, bright colourful palette; hook at 0.2 s, storm with a wordless hush, verse card 19:12, no comment card (root update).
+- **voices**: ElevenLabs text-to-speech-v4 on kie.ai (Gemini TTS outage): narrator Eric, Elijah Bill, angel River, God Daniel
