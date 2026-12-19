@@ -66,3 +66,41 @@ thumbnail `svg/build/storm_thumb.jpg`, `work/social.md`, `work/caption.txt`. QA:
 - kie.ai ElevenLabs rejects bursts: start jobs ~4 s apart.
 - Puppet resting mouth is a grin: for fear/awe beats use a non-grin mouth when not talking.
 - Palette moods only grade; a bright look needs bright scene art.
+
+## v3 polish pass: "perfect animation" (a standing rule for all posts)
+- User: "i want you to make the animation to be perfect no glithch no scrathc . accurate movemnt no graphic cut all over the video and ad a background music that goes with the story and sfx in needed part and ad motion graphics to make more visualy stunning this has to be as a rule for all the ads"
+  -> Diagnosed what read as glitches and fixed each in the shared engine and compiler, then rebuilt v2 with them. No new paid calls (0 credits).
+
+### What looked wrong, and the fix
+- **"Scratches":** the default paper-grain overlay -> `grain` is now off by default (`grain: true` turns it back on).
+- **Stutter:** characters animated "on twos" (15 fps) -> `twos` is now off by default.
+- **Eyes pop open on cuts:** held acts (pray, lean) eased in after each cut -> any act that runs `start`→`end` is pre-rolled 0.8 s, so it's already at its full pose on the first frame.
+- **Riders sliding on the deck:** the boat and its riders rocked about different pivots -> `float` takes `px`/`py`, and riders rotate about the boat's pivot. `bob(names, amp, roll, pivot)` in make_yaml.
+- **Hard cuts everywhere (31 shots):**
+  - The default transition is now an eased 0.45 s dissolve.
+  - `cut: flash` gives a white bloom peaking on the cut; used for the lightning and for the storm-to-calm change.
+  - `cut: whip` gives a 0.32 s slide; used between two close-ups of the same person, where a dissolve would show a double image.
+  - `cut: hard` is still available.
+- **Patchwork music:** synth mood sections -> one composed score, `work/score.py` -> `assets/score.wav`:
+  - It stays in D the whole way: minor for the storm, major for the shore, the calm and the promise.
+  - Sections are cued to the line times and overlap.
+  - Taiko and strings build to Peter's cry; strings rise on A under "he arose".
+  - **Dead silence under "Peace, be still."** Then the calm swells in and the shore theme returns for the ending.
+  - In the YAML: `music: {file: ../assets/score.wav}`.
+- **SFX:** `tools/svgkit/nature_sfx.py` makes nature sounds into `library/sfx`:
+  - `amb_storm`, `amb_calm`, plus 12 s versions `amb_storm12` and `amb_calm12`
+  - `syn_thunder` (on each lightning flash), `syn_wave` (wave hits), `syn_lap` (calm water)
+  - The storm bed is timed to end exactly as Jesus says "Peace".
+- **Motion graphics** (new fx; all are pure functions of t):
+  - `wind`: streaks across the storm.
+  - `spray`: droplets on wave hits.
+  - `ripples`: rings on calm water.
+  - `sweep`: a light-leak pass at the sunset crossing, the calm and the ending.
+  - `bloom x y r a`: a soft glow behind Jesus on "Peace, be still". The first try at full strength washed out his face, so `a=` intensity was added and it now sits behind his head at 0.55.
+
+### Lessons
+- **Defaults are now smooth:** no grain, no twos, dissolve transitions. Ask for a hard cut only when you mean it.
+- **Score:** compose one score per story (copy work/score.py), keyed to lines.json, with a silence on the key line. Don't use synth mood patchwork.
+- **Ambience:** a sfx cue can't be trimmed, so pick a bed length that ends where the scene ends.
+- **Riders:** whenever characters ride a prop, pass the prop's pivot to their float.
+- **Screen-blend glows over faces:** keep `a` ≤ 0.6 and put the centre behind the head, not on the face.

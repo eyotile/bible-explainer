@@ -320,6 +320,11 @@ def compile_story(spec):
         for line in sh.get("do", []):
             who, kind, ca, cb, kv = parse_act(line)
             act = {"k": kind, "t0": cue(ca, t0, t1), "t1": cue(cb, t0, t1)}
+            # a held pose ("start"/"end") must already be in place on the cut: pre-roll it so it doesn't ease in
+            # on screen (eyes popping shut a frame after a cut was the visible glitch). Moves keep exact times.
+            if kind not in ("move", "talk"):
+                if ca == "start": act["t0"] -= .8
+                if cb == "end": act["t1"] += .8
             act.update(kv)
             byw[who]["acts"].append(act)
         shakes = []
@@ -346,6 +351,22 @@ def compile_story(spec):
             elif kind == "dust":
                 stage_extra += [f'<ellipse id="{fid}{j}" rx="90" ry="40" fill="#f6dca8" opacity="0"/>' for j in range(6)]
                 f.setdefault("spread", 90)
+            elif kind == "wind":
+                n = int(kv.get("n", 14)); f["n"] = n
+                stage_extra += [f'<rect id="{fid}w{j}" x="0" y="-3" width="{160 + (j * 61) % 220}" height="{4 + j % 3}" rx="3" fill="#ffffff" opacity="0"/>' for j in range(n)]
+            elif kind == "spray":
+                f.setdefault("x", 540); f.setdefault("y", 1600)
+                stage_extra += [f'<circle id="{fid}s{j}" r="{7 + (j * 5) % 9}" fill="#e8fbff" stroke="#1e3a5a" stroke-width="3" opacity="0"/>' for j in range(12)]
+            elif kind == "ripples":
+                f.setdefault("x", 540); f.setdefault("y", 1650)
+                stage_extra += [f'<ellipse id="{fid}r{j}" rx="260" ry="260" fill="none" stroke="#ffffff" stroke-width="9" opacity="0"/>' for j in range(3)]
+            elif kind == "sweep":
+                stage_extra.append(f'<g id="{fid}" opacity="0" style="mix-blend-mode:screen"><rect x="-200" y="-800" width="240" height="3600" fill="#fff6d0"/>'
+                                   f'<rect x="80" y="-800" width="70" height="3600" fill="#ffffff" opacity=".7"/></g>')
+            elif kind == "bloom":
+                f.setdefault("x", 540); f.setdefault("y", 900); r0 = float(kv.get("r", 380))
+                stage_extra.append(f'<g id="{fid}" opacity="0" style="mix-blend-mode:screen">' + "".join(
+                    f'<circle r="{r0 * k:.0f}" fill="{kv.get("color", "#fff1b8")}" opacity="{a}"/>' for k, a in ((1, .12), (.7, .18), (.45, .28), (.22, .5))) + '</g>')
             elif kind == "sparkle":
                 stage_extra.append(f'<g id="{fid}" display="none"><path d="M0,-40 C5,-8 8,-5 40,0 C8,5 5,8 0,40 C-5,8 -8,5 -40,0 C-8,-5 -5,-8 0,-40Z" fill="#fff8c8" stroke="#4a2c1a" stroke-width="4"/></g>')
             elif kind == "rays":
@@ -416,7 +437,7 @@ def compile_story(spec):
                  if M["g"] > 0 else "")
         svg.append(f'<g id="{sid}" display="none"><defs>{haze}</defs>{"".join(lay_svg)}{grade}'
                    f'<rect x="0" y="0" width="1080" height="1920" fill="url(#{sid}-vig)" pointer-events="none"/></g>')
-        shots_js.append({"id": sid, "idx": i, "t0": t0, "t1": t1, "hard": sh.get("cut") == "hard", "cam": {"z0": z[0], "z1": z[1], "x0": cx[0], "x1": cx[1], "y0": cy[0], "y1": cy[1]},
+        shots_js.append({"id": sid, "idx": i, "t0": t0, "t1": t1, "hard": sh.get("cut") == "hard", "tr": {"hard": "hard", "flash": "flash", "whip": "whip"}.get(sh.get("cut"), "dissolve"), "td": sh.get("dissolve", .45), "cam": {"z0": z[0], "z1": z[1], "x0": cx[0], "x1": cx[1], "y0": cy[0], "y1": cy[1]},
                          "layers": lay_js, "chars": js_chars, "fx": fx, "shakes": shakes})
         for kind, at, *rest in [x.split() for x in sh.get("sfx", [])]:
             sfx_cues.append((kind, cue(at, t0, t1), float(rest[0]) if rest else 0.0))
@@ -595,7 +616,7 @@ def compile_story(spec):
             x["c"] = -1
         for i in pick[:1 if style == "story" else 2]:
             c["w"][i]["c"] = ci % 4; ci += 1
-    story = {"dur": dur, "shots": shots_js, "lips": lips, "caps": caps, "ovl": ovl, "guide": guide, "twos": S.get("twos", True)}
+    story = {"dur": dur, "shots": shots_js, "lips": lips, "caps": caps, "ovl": ovl, "guide": guide, "twos": S.get("twos", False), "flashA": S.get("flash_alpha", .85)}
     engine = (KIT / "engine.js").read_text()
     x_html, x_data = _xp.build(S, cue) if S.get("callouts") else ("", [])
     x_js = (f"const XC = {json.dumps(x_data, separators=(',', ':'))};" + _xp.JS) if x_data else "function renderX(t) {}"
@@ -603,7 +624,7 @@ def compile_story(spec):
   <style>{CSS}{_xp.CSS if x_data else ""}</style>
   <div id="root" data-composition-id="story" data-width="1080" data-height="1920">
     <svg viewBox="0 0 1080 1920" width="1080" height="1920"><defs><filter id="smear" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.5"/></filter>
-      <filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="boil-turb" type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed="1"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs>{"<defs>" + "".join(pup_defs.values()) + "</defs>" if pup_defs else ""}{"".join(svg)}</svg>
+      <filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="boil-turb" type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed="1"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs>{"<defs>" + "".join(pup_defs.values()) + "</defs>" if pup_defs else ""}{"".join(svg)}<rect id="tflash" x="0" y="0" width="1080" height="1920" fill="#fffdf2" opacity="0" pointer-events="none"/></svg>
     {"".join(ovl_html)}{x_html}
     <div id="caption" class="{S.get('caption_style', 'kids')}" data-k=""></div>
   </div>
@@ -720,7 +741,7 @@ def compile_story(spec):
     import shutil
     (out / "assets/fonts").mkdir(parents=True, exist_ok=True)
     shutil.copy(ROOT / "library/fonts/LilitaOne.woff2", out / "assets/fonts/LilitaOne.woff2")
-    if S.get("grain", True):
+    if S.get("grain", False):   # off by default: the paper grain read as scratches on phones
         shutil.copy(GRAIN, out / "assets/paper_grain.png")
     # episode record (for the variation guard) + authoring log (the human decisions behind this episode)
     meta = S.get("meta", {})

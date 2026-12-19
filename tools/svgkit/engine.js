@@ -60,7 +60,11 @@ const ACT = {
   welcome(P, w, lt) { P.shA = P.shA * (1 - w) + 116 * w + Math.sin(lt * 2) * 3 * w; P.shB = P.shB * (1 - w) - 116 * w - Math.sin(lt * 2) * 3 * w;
     P.elA *= (1 - w * .8); P.elB *= (1 - w * .8); if (w > .3) { P.handA = 'open'; P.handB = 'open'; P.mouth = Math.max(P.mouth, 2); } },
   phone(P, w, lt) { P.shB = P.shB * (1 - w) - 30 * w; P.elB = P.elB * (1 - w) - 115 * w; P.lookY += 7 * w; P.head += 4 * w; P.handB = 'rest'; },
-  float(P, w, lt, u, a) { P.dy += Math.sin(lt * 1.7) * (a.amp || 12) * w; P.rot += Math.sin(lt * 1.2 + .6) * (a.roll || 2.5) * w; },
+  float(P, w, lt, u, a) { const dy = Math.sin(lt * 1.7) * (a.amp || 12) * w, rd = Math.sin(lt * 1.2 + .6) * (a.roll || 2.5) * w;
+    P.dy += dy; P.rot += rd;
+    if (a.px !== undefined) {   // ride: rotate this element's anchor about the boat's pivot so feet stay on the deck
+      const r = rd * Math.PI / 180, vx = P.x - a.px, vy = P.y - (a.py ?? P.y);
+      P.dx += vx * Math.cos(r) - vy * Math.sin(r) - vx; P.dy += vx * Math.sin(r) + vy * Math.cos(r) - vy; } },
   flap(P, w, lt) { const f = Math.sin(lt * 17); P.shA = P.shA * (1 - w) + (f * 38 - 8) * w; P.shB = P.shB * (1 - w) + (f * 34 - 4) * w; P.dy += Math.sin(lt * 4) * 8 * w; },
   hammer(P, w, lt, u, a) { const k = a.arm || 'A', sg = k === 'A' ? 1 : -1, h = Math.abs(Math.sin(lt * 7));
     P['sh' + k] = P['sh' + k] * (1 - w) + sg * (60 + 70 * h) * w; P['el' + k] = P['el' + k] * (1 - w) + sg * (40 - 30 * h) * w; P.head += 3 * w; },
@@ -182,11 +186,17 @@ function poseChar(C, t, idx, mates) {
 function render(t) {
   const tb = E.$('boil-turb'); if (tb) tb.setAttribute('seed', String(1 + (Math.floor(t * 8) % 4)));
   for (const sh of STORY.shots) {
-    const pre = sh.hard ? 0 : .25;                     // hard cut on punchy beats, a quick dissolve otherwise
-    const on = t >= sh.t0 - pre && t < sh.t1 + .05;
+    const tr = sh.tr || (sh.hard ? 'hard' : 'dissolve');
+    const pre = tr === 'dissolve' ? (sh.td || .45) : tr === 'whip' ? .32 : 0;   // dissolve by default; hard/flash cut on punchy beats
+    const nx = STORY.shots[sh.idx + 1], post = nx && (nx.tr === 'whip') ? .32 : .05;
+    const on = t >= sh.t0 - pre && t < sh.t1 + post;
     const g = E.$(sh.id); if (!g) continue;
     g.setAttribute('display', on ? 'inline' : 'none'); if (!on) continue;
-    g.setAttribute('opacity', pre ? Math.min(1, (t - sh.t0 + pre) / pre).toFixed(3) : '1');
+    let gx = 0;
+    if (tr === 'whip' && t < sh.t0) gx = 1080 * (1 - E.ease((t - sh.t0 + pre) / pre, 'out'));       // push in from the right
+    if (nx && nx.tr === 'whip' && t > nx.t0 - .32) gx = -1080 * E.ease((t - nx.t0 + .32) / .32, 'in');  // pushed out to the left, in step
+    g.setAttribute('transform', gx ? `translate(${gx.toFixed(1)},0)` : '');
+    g.setAttribute('opacity', tr === 'dissolve' ? E.ease(Math.min(1, (t - sh.t0 + pre) / pre), 'io').toFixed(3) : '1');
     const u = E.ease((t - sh.t0) / (sh.t1 - sh.t0), 'io');
     const z = sh.cam.z0 + (sh.cam.z1 - sh.cam.z0) * u, cx = sh.cam.x0 + (sh.cam.x1 - sh.cam.x0) * u, cy = sh.cam.y0 + (sh.cam.y1 - sh.cam.y0) * u;
     let kx = 0, ky = 0;
@@ -198,6 +208,11 @@ function render(t) {
     sh.chars.forEach((c, i) => poseChar(c, t, i + sh.idx * 3, sh.chars));
     for (const f of sh.fx) FX[f.k] && FX[f.k](f, t);
   }
+  // flash transitions: a white bloom peaking on the cut (lightning, "Peace, be still")
+  const fl = E.$('tflash');
+  if (fl) { let a = 0; for (const sh of STORY.shots) if (sh.tr === 'flash') { const l = t - sh.t0;
+      if (l > -.1 && l < .5) a = Math.max(a, l < 0 ? (l + .1) / .1 : Math.pow(1 - l / .5, 2)); }
+    fl.setAttribute('opacity', (a * (STORY.flashA || .85)).toFixed(3)); }
   // overlays (stickers, verse card, labels, end card)
   for (const o of STORY.ovl) {
     const el = E.$(o.id); if (!el) continue;
@@ -262,6 +277,26 @@ const FX = {
     if (l > 0 && l < 1.2) { e.setAttribute('opacity', ((1 - l / 1.2) * .9).toFixed(3)); e.setAttribute('transform', `translate(${f.x + (i - 2.5) * f.spread},${f.y - (i % 2) * 24}) scale(${(.4 + l * 1.5).toFixed(3)})`); }
     else e.setAttribute('opacity', 0); } },
   rays(f, t) { const e = E.$(f.id); if (!e) return; e.setAttribute('opacity', Math.min(1, Math.max(0, (t - f.t0) / .6)).toFixed(3)); e.setAttribute('transform', `translate(${f.x},${f.y}) rotate(${(t * 7).toFixed(2)})`); },
+  /* motion graphics: all pure functions of t */
+  wind(f, t) { for (let i = 0; i < f.n; i++) { const e = E.$(f.id + 'w' + i); if (!e) continue;
+      const sp = 1.1 + (i * 37 % 9) / 10, ph = (t * sp + i * .173) % 1, y = 120 + (i * 211 % 1500), on = t >= f.t0 && t <= (f.t1 ?? 1e9);
+      e.setAttribute('opacity', on ? (Math.sin(ph * Math.PI) * .55).toFixed(3) : 0);
+      e.setAttribute('transform', `translate(${(-500 + ph * 2200).toFixed(1)},${y + Math.sin(t * 2 + i) * 10}) rotate(${f.tilt || 8})`); } },
+  spray(f, t) { const l = t - f.t0; for (let i = 0; i < 12; i++) { const e = E.$(f.id + 's' + i); if (!e) continue;
+      if (l < 0 || l > 1.1) { e.setAttribute('opacity', 0); continue; }
+      const a = (-160 + i * 12) * Math.PI / 180, v = 700 + (i * 53 % 300), x = f.x + Math.cos(a) * v * l * (f.spread || 1), y = f.y + Math.sin(a) * v * l + 1300 * l * l;
+      e.setAttribute('opacity', (1 - l / 1.1).toFixed(3)); e.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)})`); } },
+  ripples(f, t) { for (let i = 0; i < 3; i++) { const e = E.$(f.id + 'r' + i); if (!e) continue; const l = t - f.t0 - i * (f.gap || 1.1);
+      if (l < 0 || (f.t1 && t > f.t1 + 3)) { e.setAttribute('opacity', 0); continue; }
+      const p = (l % 3.3) / 3.3; e.setAttribute('opacity', ((1 - p) * .8).toFixed(3));
+      e.setAttribute('transform', `translate(${f.x},${f.y}) scale(${(.2 + p * 1.8).toFixed(3)},${((.2 + p * 1.8) * .28).toFixed(3)})`); } },
+  sweep(f, t) { const e = E.$(f.id); if (!e) return; const l = (t - f.t0) / (f.d || 1.2);
+    if (l < 0 || l > 1) { e.setAttribute('opacity', 0); return; }
+    e.setAttribute('opacity', (Math.sin(l * Math.PI) * (f.a || .5)).toFixed(3)); e.setAttribute('transform', `translate(${(-900 + l * 2900).toFixed(1)},0) rotate(18 540 960)`); },
+  bloom(f, t) { const e = E.$(f.id); if (!e) return; const l = t - f.t0, d = (f.t1 ?? f.t0 + 2) - f.t0;
+    if (l < 0 || l > d + .8) { e.setAttribute('opacity', 0); return; }
+    const a = Math.min(1, l / .5) * Math.min(1, (d + .8 - l) / .8) * (.75 + .25 * Math.sin(t * 3)) * (f.a ?? 1);   // a= intensity
+    e.setAttribute('opacity', a.toFixed(3)); e.setAttribute('transform', `translate(${f.x},${f.y}) scale(${(1 + .08 * Math.sin(t * 2)).toFixed(3)})`); },
   sparkle(f, t) { const e = E.$(f.id); if (!e) return; const l = t - f.t0; const on = l >= 0 && l < .7;
     e.setAttribute('display', on ? 'inline' : 'none'); if (on) e.setAttribute('transform', `translate(${f.x},${f.y}) scale(${Math.sin(l / .7 * Math.PI).toFixed(3)}) rotate(${l * 200})`); },
 };

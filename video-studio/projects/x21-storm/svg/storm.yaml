@@ -8,8 +8,8 @@ music:
   volume: 0.45
   cap: 0.45
   duck_ratio: 4
-  gain_db: -4.0
-  synth: ["0 dread 1.0", "12.01 warm 0.8", "30.43 tense 0.8", "36.15 dread 1.0", "46.99 silence 1.0", "52.47 tense 1.0", "57.01 rise 0.9", "62.17 silence 1.0", "64.41 glory 0.9", "72.21 tender 0.8", "82.15 slowmo 0.8", "88.33 promise 0.9", "97.45 end 0.8"]
+  gain_db: 1.0
+  file: ../assets/score.wav   # one continuous score in D, composed to the line times by work/score.py
 tail: 3.6
 outro: {comment: "What storm do you need him to calm? One word 🌊"}
 meta: {outcome: "They thought he did not care; he was in the boat the whole time, and the wind and sea obey him", setting: "Sea of Galilee: golden evening on the shore, sunset crossing, a sudden storm, Jesus asleep in the stern, the great calm", hook: "Master, carest thou not that we perish?"}
@@ -40,40 +40,37 @@ shots:
   - id: hook
     scene: storm_vivid
     mood: stormvivid
-    cut: hard
     cam: {z: [2.0, 2.06], y: [1150, 1140]}
     chars: {flash: [540, -3000, 1], peter: [540, 2080, 1.85], boatc: [480, 1990, 1.7]}
-    do: [peter talk 0.15 3.83, peter yell start end, peter fear start end, peter look start end x=-6 y=-4, peter float start end amp=14 roll=4, boatc float start end amp=14 roll=4, flash move 0.05 0.07 y=1900 e=lin, flash move 0.17 0.19 y=-3000 e=lin]
-    fx: [rain start end, waves start end y=1930 color=#1679a6 amp=22, shake 0.08 a=14 d=0.4]
-    sfx: [syn_impact 0.0 -4, syn_wind 0.0 -6]
+    do: [peter talk 0.15 3.83, peter yell start end, peter fear start end, peter look start end x=-6 y=-4, peter float start end amp=14 roll=4 px=480 py=1990, boatc float start end amp=14 roll=4 px=480 py=1990, flash move 0.05 0.07 y=1900 e=lin, flash move 0.17 0.19 y=-3000 e=lin]
+    fx: [rain start end, wind start end n=14, waves start end y=1930 color=#1679a6 amp=22, shake 0.08 a=14 d=0.4]
+    sfx: [syn_thunder 0.0 0, syn_impact 0.0 -6, amb_storm12 0.0 0]
   - id: hookwide
     scene: storm_vivid
     mood: stormvivid
-    cut: hard
+    cut: flash
     from: 1.9
     cam: {z: [1.08, 1.14], y: [1070, 1060]}
     chars: {flash: [540, -3000, 1], bolt: [860, -3000, 0.9], glowsm: [400, 1560, 1], peter: [640, 1590, 0.6], boat: [540, 1680, 0.85]}
-    do: [boat float start end amp=30 roll=8, peter float start end amp=30 roll=8, glowsm float start end amp=30 roll=8, peter fear start end, flash move 2.6 2.62 y=1900 e=lin, flash move 2.72 2.74 y=-3000 e=lin, bolt move 2.6 2.62 y=900 e=lin, bolt move 2.72 2.74 y=-3000 e=lin]
-    fx: [rain start end, waves start end y=1700 color=#1679a6 amp=30, shake 2.62 a=16 d=0.4]
-    sfx: [syn_splash 2.2 -8, syn_impact 2.6 -6]
+    do: [boat float start end amp=30 roll=8 px=540 py=1680, peter float start end amp=30 roll=8 px=540 py=1680, glowsm float start end amp=30 roll=8 px=540 py=1680, peter fear start end, bolt move 1.9 1.92 y=900 e=lin, bolt move 2.02 2.04 y=-3000 e=lin]
+    fx: [rain start end, waves start end y=1700 color=#1679a6 amp=30, wind start end n=14, spray 2.9 x=560 y=1640, shake 1.92 a=16 d=0.4]
+    sfx: [syn_thunder 1.9 0, syn_wave 2.8 -2]
   - id: rope
     scene: storm_vivid
     mood: stormvivid
-    cut: hard
     from: 3.93
     cam: {z: [1.3, 1.36], y: [1020, 1010]}
     chars: {rope: [600, 1460, 1.0]}
     do: [rope shiver start end, rope float start end amp=16 roll=3]
-    fx: [rain start end, waves start end y=1700 color=#1679a6 amp=30]
-    sfx: [syn_splash 4.33 -8]
+    fx: [rain start end, waves start end y=1700 color=#1679a6 amp=30, wind start end n=14]
+    sfx: [syn_wave 4.33 -4]
   - id: asleep1
     scene: storm_vivid
     mood: stormvivid
-    cut: hard
     from: 7.85
     cam: {z: [2.0, 2.06], y: [1150, 1140]}
     chars: {glow: [540, 2080, 1.0], jesus: [540, 2080, 1.85], boatc: [480, 1990, 1.7]}
-    do: [jesus pray start end, jesus lean start end deg=-10, jesus float start end amp=10 roll=3, boatc float start end amp=10 roll=3, glow float start end amp=10 roll=3]
+    do: [jesus pray start end, jesus lean start end deg=-10, jesus float start end amp=10 roll=3 px=480 py=1990, boatc float start end amp=10 roll=3 px=480 py=1990, glow float start end amp=10 roll=3 px=480 py=1990]
     fx: [rain start end, waves start end y=1930 color=#1679a6 amp=20]
   - id: shore
     scene: galilee_shore
@@ -82,11 +79,11 @@ shots:
     cam: {z: [1.05, 1.12], y: [1080, 1070]}
     chars: {jesus: [430, 1700, 0.75], peter: [700, 1720, 0.7, -1], boatc: [1120, 1470, 0.55]}
     do: [jesus welcome start end, jesus look start end x=4, peter look start end x=-6, peter nod start end]
-    sfx: [syn_sparkle 12.41 -14]
+    fx: [motes start end x=540 y=1150 n=10 color=#fff3b0]
+    sfx: [syn_sparkle 12.41 -14, amb_calm12 12.01 0, amb_calm12 22.69 0, syn_lap 13.61 -4]
   - id: shore2
     scene: galilee_shore
     mood: sunny
-    cut: hard
     from: 15.31
     cam: {z: [1.46, 1.38], y: [1250, 1235]}
     chars: {jesus: [540, 2080, 1.85]}
@@ -94,7 +91,6 @@ shots:
   - id: passover
     scene: galilee_shore
     mood: sunny
-    cut: hard
     from: 18.17
     cam: {z: [2.0, 2.06], y: [1150, 1140]}
     chars: {jesus: [540, 2080, 1.85]}
@@ -106,23 +102,22 @@ shots:
     cam: {z: [1.08, 1.14], y: [1070, 1060]}
     chars: {boat: [380, 1660, 0.75], jesus: [300, 1590, 0.5], peter: [450, 1595, 0.5, -1]}
     do: [boat move start end x=640, jesus move start end x=560, peter move start end x=710, boat float start end amp=6 roll=2, jesus float start end amp=6 roll=2, peter float start end amp=6 roll=2]
-    sfx: [syn_whoosh 21.39 -14]
+    fx: [sweep 21.49 d=1.6 a=0.35, ripples start end x=520 y=1720]
+    sfx: [syn_whoosh 21.39 -14, syn_lap 22.49 -4]
   - id: sail2
     scene: galilee_sunset
     mood: dusk
-    cut: hard
     from: 24.29
     cam: {z: [1.42, 1.48], y: [1220, 1210]}
     chars: {jesus: [400, 1840, 1.1], peter: [690, 1850, 1.1, -1], boatc: [520, 1900, 1.2]}
-    do: [jesus look start end x=6, peter look start end x=-6, jesus happy start end, jesus float start end amp=8 roll=2, peter float start end amp=8 roll=2, boatc float start end amp=8 roll=2]
+    do: [jesus look start end x=6, peter look start end x=-6, jesus happy start end, jesus float start end amp=8 roll=2 px=520 py=1900, peter float start end amp=8 roll=2 px=520 py=1900, boatc float start end amp=8 roll=2 px=520 py=1900]
   - id: calmwater
     scene: galilee_sunset
     mood: dusk
-    cut: hard
     from: 26.92
     cam: {z: [2.0, 2.06], y: [1150, 1140]}
     chars: {peter: [540, 2080, 1.85], boatc: [480, 1990, 1.7]}
-    do: [peter talk 27.27 29.95, peter happy start end, peter look start end x=-5, peter float start end amp=6 roll=2, boatc float start end amp=6 roll=2]
+    do: [peter talk 27.27 29.95, peter happy start end, peter look start end x=-5, peter float start end amp=6 roll=2 px=480 py=1990, boatc float start end amp=6 roll=2 px=480 py=1990]
   - id: hills
     scene: galilee_sunset
     mood: dusk
@@ -130,7 +125,7 @@ shots:
     cam: {z: [1.0, 1.08], y: [1000, 1040]}
     chars: {boat2: [540, 1640, 0.5]}
     do: [boat2 float start end amp=6 roll=2]
-    sfx: [syn_wind 32.83 -12]
+    sfx: [syn_wind 32.83 -8, amb_storm 32.12 0]
   - id: turn
     scene: storm_vivid
     mood: stormvivid
@@ -138,131 +133,129 @@ shots:
     cam: {z: [1.0, 1.06], y: [1040, 1050]}
     chars: {boat2: [540, 1640, 0.5]}
     do: [boat2 float start end amp=18 roll=5]
-    fx: [rain 34.43 end, waves start end y=1700 color=#1679a6 amp=22]
+    fx: [rain 34.43 end, wind 33.83 end n=14, waves start end y=1700 color=#1679a6 amp=22]
+    sfx: [syn_thunder 35.03 -6]
   - id: storm
     scene: storm_vivid
     mood: stormvivid
-    cut: hard
+    cut: flash
     from: 36.15
     cam: {z: [1.08, 1.14], y: [1070, 1060]}
     chars: {flash: [540, -3000, 1], bolt: [300, -3000, 0.9], glowsm: [400, 1560, 1], peter: [640, 1590, 0.6], boat: [540, 1680, 0.85]}
-    do: [boat float start end amp=34 roll=9, peter float start end amp=34 roll=9, glowsm float start end amp=34 roll=9, peter fear start end, flash move 36.65 36.67 y=1900 e=lin, flash move 36.77 36.79 y=-3000 e=lin, bolt move 36.65 36.67 y=900 e=lin, bolt move 36.77 36.79 y=-3000 e=lin]
-    fx: [rain start end, waves start end y=1700 color=#1679a6 amp=30, shake 36.67 a=18 d=0.5]
-    sfx: [syn_impact 36.65 -4, syn_splash 37.95 -8]
+    do: [boat float start end amp=34 roll=9 px=540 py=1680, peter float start end amp=34 roll=9 px=540 py=1680, glowsm float start end amp=34 roll=9 px=540 py=1680, peter fear start end, bolt move 36.15 36.17 y=900 e=lin, bolt move 36.27 36.29 y=-3000 e=lin]
+    fx: [rain start end, waves start end y=1700 color=#1679a6 amp=30, wind start end n=14, shake 36.17 a=18 d=0.5, spray 37.85 x=560 y=1640]
+    sfx: [syn_thunder 36.15 0, syn_wave 37.75 -2]
   - id: rope2
     scene: storm_vivid
     mood: stormvivid
-    cut: hard
     from: 38.85
     cam: {z: [1.3, 1.36], y: [1020, 1010]}
     chars: {rope: [600, 1460, 1.0]}
     do: [rope shiver start end, rope float start end amp=18 roll=4]
-    fx: [rain start end, waves start end y=1700 color=#1679a6 amp=30]
-    sfx: [syn_splash 39.45 -8]
+    fx: [rain start end, waves start end y=1700 color=#1679a6 amp=30, wind start end n=14]
+    sfx: [syn_wave 39.45 -4]
   - id: bailing
     scene: storm_vivid
     mood: stormvivid
-    cut: hard
     from: 40.85
     cam: {z: [2.0, 2.06], y: [1150, 1140]}
     chars: {peter: [540, 2080, 1.85], boatc: [480, 1990, 1.7]}
-    do: [peter fear start end, peter look start end x=-4 y=8, peter float start end amp=16 roll=5, boatc float start end amp=16 roll=5]
+    do: [peter fear start end, peter look start end x=-4 y=8, peter float start end amp=16 roll=5 px=480 py=1990, boatc float start end amp=16 roll=5 px=480 py=1990]
     fx: [rain start end, waves start end y=1930 color=#1679a6 amp=24]
   - id: bail
     scene: storm_vivid
     mood: stormvivid
-    cut: hard
+    cut: whip
     from: 43.21
     cam: {z: [2.0, 2.06], y: [1150, 1140]}
     chars: {flash: [540, -3000, 1], peter: [600, 2080, 1.85, -1], boatc: [480, 1990, 1.7]}
-    do: [peter talk 43.51 46.31, peter yell start end, peter fear start end, peter look start end x=-8, peter float start end amp=16 roll=5, boatc float start end amp=16 roll=5, flash move 44.71 44.73 y=1900 e=lin, flash move 44.83 44.85 y=-3000 e=lin]
-    fx: [rain start end, waves start end y=1930 color=#1679a6 amp=24, shake 44.73 a=12 d=0.3]
+    do: [peter talk 43.51 46.31, peter yell start end, peter fear start end, peter look start end x=-8, peter float start end amp=16 roll=5 px=480 py=1990, boatc float start end amp=16 roll=5 px=480 py=1990, flash move 44.71 44.73 y=1900 e=lin, flash move 44.83 44.85 y=-3000 e=lin]
+    fx: [rain start end, wind start end n=14, waves start end y=1930 color=#1679a6 amp=24, shake 44.73 a=12 d=0.3, spray 44.76 x=300 y=1900]
+    sfx: [syn_thunder 44.71 -3, syn_wave 44.76 -4]
   - id: chaos
     scene: storm_vivid
     mood: stormvivid
-    cut: hard
     from: 46.89
     cam: {z: [1.08, 1.14], y: [1070, 1060]}
     chars: {glowsm: [400, 1560, 1], peter: [640, 1590, 0.6], boat: [540, 1680, 0.85]}
-    do: [boat float start end amp=34 roll=9, peter float start end amp=34 roll=9, glowsm float start end amp=34 roll=9, peter fear start end]
-    fx: [rain start end, waves start end y=1700 color=#1679a6 amp=30]
+    do: [boat float start end amp=34 roll=9 px=540 py=1680, peter float start end amp=34 roll=9 px=540 py=1680, glowsm float start end amp=34 roll=9 px=540 py=1680, peter fear start end]
+    fx: [rain start end, waves start end y=1700 color=#1679a6 amp=30, wind start end n=14, spray 47.49 x=560 y=1640]
+    sfx: [syn_wave 47.39 -3]
   - id: asleep2
     scene: storm_vivid
     mood: stormvivid
-    cut: hard
     from: 48.89
     cam: {z: [2.0, 2.16], y: [1150, 1120]}
     chars: {glow: [540, 2080, 1.0], jesus: [540, 2080, 1.85], boatc: [480, 1990, 1.7]}
-    do: [jesus pray start end, jesus lean start end deg=-10, jesus float start end amp=10 roll=3, boatc float start end amp=10 roll=3, glow float start end amp=10 roll=3]
+    do: [jesus pray start end, jesus lean start end deg=-10, jesus float start end amp=10 roll=3 px=480 py=1990, boatc float start end amp=10 roll=3 px=480 py=1990, glow float start end amp=10 roll=3 px=480 py=1990]
     fx: [rain start end, waves start end y=1930 color=#1679a6 amp=20]
   - id: wake
     scene: storm_vivid
     mood: stormvivid
-    cut: hard
+    cut: whip
     from: 52.27
     cam: {z: [1.55, 1.6], y: [1260, 1250]}
     chars: {glow: [380, 2080, 0.8], jesus: [380, 2080, 1.4], peter: [740, 2090, 1.4, -1], boatc: [520, 2010, 1.5]}
-    do: [peter talk 52.67 56.33, peter fear start end, peter lean start end deg=8, jesus pray start end, jesus lean start end deg=-10, jesus float start end amp=12 roll=4, peter float start end amp=12 roll=4, boatc float start end amp=12 roll=4, glow float start end amp=12 roll=4]
+    do: [peter talk 52.67 56.33, peter fear start end, peter lean start end deg=8, jesus pray start end, jesus lean start end deg=-10, jesus float start end amp=12 roll=4 px=520 py=2010, peter float start end amp=12 roll=4 px=520 py=2010, boatc float start end amp=12 roll=4 px=520 py=2010, glow float start end amp=12 roll=4 px=520 py=2010]
     fx: [rain start end, waves start end y=1960 color=#1679a6 amp=24]
     sfx: [syn_impact 52.67 -8]
   - id: arise
     scene: storm_vivid
     mood: stormvivid
-    cut: hard
     from: 57.01
     cam: {z: [2.0, 2.06], y: [1150, 1140]}
     chars: {glow: [540, 2080, 1.0], jesus: [540, 2080, 1.85], boatc: [480, 1990, 1.7]}
-    do: [jesus pray start 57.81, jesus lean start 57.81 deg=-10, jesus look start end y=-6, jesus float start end amp=10 roll=3, boatc float start end amp=10 roll=3, glow float start end amp=10 roll=3]
+    do: [jesus pray start 57.81, jesus lean start 57.81 deg=-10, jesus look start end y=-6, jesus float start end amp=10 roll=3 px=480 py=1990, boatc float start end amp=10 roll=3 px=480 py=1990, glow float start end amp=10 roll=3 px=480 py=1990]
     fx: [rain start end, waves start end y=1930 color=#1679a6 amp=22]
   - id: rebuke
     scene: storm_vivid
     mood: stormvivid
-    cut: hard
     from: 59.31
     cam: {z: [1.46, 1.38], y: [1250, 1235]}
     chars: {glowbig: [540, 2080, 1.0], jesus: [540, 2080, 1.85], boatc: [480, 1990, 1.7]}
-    do: [jesus raise 59.51 end arm=A, jesus look start end y=-6, jesus float start end amp=8 roll=2, boatc float start end amp=8 roll=2, glowbig float start end amp=8 roll=2]
+    do: [jesus raise 59.51 end arm=A, jesus look start end y=-6, jesus float start end amp=8 roll=2 px=480 py=1990, boatc float start end amp=8 roll=2 px=480 py=1990, glowbig float start end amp=8 roll=2 px=480 py=1990]
     fx: [rain start end, waves start end y=1900 color=#1679a6 amp=20]
     sfx: [syn_whoosh 59.41 -10]
   - id: peace
     scene: storm_vivid
     mood: stormvivid
-    cut: hard
     from: 61.97
     cam: {z: [1.6, 1.5], y: [1220, 1230]}
     chars: {glowbig: [540, 2080, 1.0], jesus: [540, 2080, 1.85], boatc: [480, 1990, 1.7]}
     do: [jesus talk 62.27 64.11, jesus raise start 64.71 arm=A, jesus look start end y=-6]
-    fx: [rays 62.27 end x=540 y=760, motes 62.27 end x=540 y=900 n=14 color=#fff3d0, rain start 64.31, waves start end y=1900 color=#1679a6 amp=12]
+    fx: [rays 62.27 end x=540 y=760, bloom 62.27 64.71 x=540 y=640 r=420 a=0.55, motes 62.27 end x=540 y=900 n=14 color=#fff3d0, rain start 64.31, waves start end y=1900 color=#1679a6 amp=12]
     sfx: [syn_bell_low 62.32 -6, syn_cymbal 64.21 -12]
   - id: ceased
-    scene: storm_vivid
-    mood: stormvivid
+    scene: galilee_bright
+    mood: glory
+    cut: flash
     from: 64.61
     cam: {z: [1.08, 1.14], y: [1070, 1060]}
     chars: {glow: [470, 1600, 0.55], jesus: [470, 1600, 0.55], peter: [660, 1610, 0.55, -1], boat: [540, 1680, 0.85]}
-    do: [boat float start end amp=6 roll=2, jesus float start end amp=6 roll=2, peter float start end amp=6 roll=2, glow float start end amp=6 roll=2, peter look start end x=-6]
-    fx: [waves start end y=1720 color=#1679a6 amp=6]
+    do: [boat float start end amp=6 roll=2 px=540 py=1680, jesus float start end amp=6 roll=2 px=540 py=1680, peter float start end amp=6 roll=2 px=540 py=1680, glow float start end amp=6 roll=2 px=540 py=1680, peter look start end x=-6]
+    fx: [ripples start end x=540 y=1720, motes start end x=540 y=1000 n=10 color=#fffbe0]
+    sfx: [amb_calm 64.41 0, syn_lap 65.61 -4]
   - id: calm
     scene: galilee_bright
     mood: glory
     from: 66.99
     cam: {z: [1.0, 1.1], y: [1000, 1080]}
     chars: {glow: [470, 1620, 0.55], jesus: [470, 1620, 0.55], peter: [660, 1630, 0.55, -1], boat: [540, 1700, 0.85]}
-    do: [boat float start end amp=4 roll=1, jesus float start end amp=4 roll=1, peter float start end amp=4 roll=1, glow float start end amp=4 roll=1, peter look start end x=-6]
-    fx: [motes start end x=540 y=900 n=12 color=#fffbe0]
-    sfx: [syn_sparkle 67.09 -10]
+    do: [boat float start end amp=4 roll=1 px=540 py=1700, jesus float start end amp=4 roll=1 px=540 py=1700, peter float start end amp=4 roll=1 px=540 py=1700, glow float start end amp=4 roll=1 px=540 py=1700, peter look start end x=-6]
+    fx: [motes start end x=540 y=900 n=12 color=#fffbe0, ripples start end x=540 y=1740, sweep 67.19 d=1.6 a=0.45]
+    sfx: [syn_sparkle 67.09 -10, syn_lap 68.69 -4]
   - id: calmrope
     scene: galilee_bright
     mood: glory
-    cut: hard
     from: 69.73
     cam: {z: [1.3, 1.34], y: [1020, 1015]}
     chars: {rope: [600, 1460, 1.0]}
     do: [rope float start end amp=3 roll=1]
+    fx: [ripples start end x=560 y=1700]
+    sfx: [syn_lap 70.03 -4]
   - id: ask
     scene: galilee_bright
     mood: glory
-    cut: hard
     from: 72.06
     cam: {z: [2.0, 2.06], y: [1150, 1140]}
     chars: {glow: [540, 2080, 1.0], jesus: [540, 2080, 1.85], boatc: [480, 1990, 1.7]}
@@ -270,7 +263,6 @@ shots:
   - id: awe
     scene: galilee_bright
     mood: glory
-    cut: hard
     from: 76.97
     cam: {z: [2.0, 2.06], y: [1150, 1140]}
     chars: {peter: [540, 2080, 1.85, -1], boatc: [480, 1990, 1.7]}
@@ -278,7 +270,6 @@ shots:
   - id: awewide
     scene: galilee_bright
     mood: glory
-    cut: hard
     from: 79.47
     cam: {z: [1.42, 1.48], y: [1220, 1210]}
     chars: {glow: [400, 1840, 0.6], jesus: [400, 1840, 1.1], peter: [690, 1850, 1.1, -1], boatc: [520, 1900, 1.2]}
@@ -286,7 +277,6 @@ shots:
   - id: payoff
     scene: galilee_bright
     mood: glory
-    cut: hard
     from: 82.15
     cam: {z: [2.0, 2.06], y: [1150, 1140]}
     chars: {peter: [540, 2080, 1.85, -1], boatc: [480, 1990, 1.7]}
@@ -295,15 +285,18 @@ shots:
   - id: hold
     scene: galilee_bright
     mood: glory
-    cut: hard
     from: 88.23
     cam: {z: [1.25, 1.32], y: [1180, 1170]}
     chars: {glow: [450, 2000, .95], peter: [680, 2010, 1.3, -1], jesus: [450, 2000, 1.3]}
     do: [jesus welcome start end, jesus happy start end, peter look start end x=-6, peter happy start end]
+    fx: [motes start end x=540 y=1300 n=12 color=#fff3b0]
+    sfx: [amb_calm12 88.23 0]
   - id: sunset
     scene: galilee_sunset
     mood: golden
     from: 92.33
     cam: {z: [1.0, 0.94], y: [1080, 1060]}
     chars: {glowsm: [480, 1600, 1], boat: [540, 1660, 0.6]}
-    do: [boat float start end amp=4 roll=1, glowsm float start end amp=4 roll=1]
+    do: [boat float start end amp=4 roll=1 px=540 py=1660, glowsm float start end amp=4 roll=1 px=540 py=1660]
+    fx: [ripples start end x=540 y=1700, sweep 94.65 d=1.8 a=0.4]
+    sfx: [syn_lap 93.73 -5]
