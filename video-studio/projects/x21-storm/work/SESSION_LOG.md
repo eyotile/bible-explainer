@@ -1,0 +1,37 @@
+# x21-storm: session log
+
+Format 1 "defiant dialogue", Mark 4:35-41, Jesus calms the storm. Final: `svg/build/storm_post.mp4` (29.67 s, 16.8 MB),
+thumbnail `svg/build/storm_thumb.jpg`, `work/social.md`, `work/caption.txt`. QA: ALL PASS. Credits: 2.12 (ElevenLabs v4).
+
+## 1. User messages (verbatim) and what I did
+- (Brief from root session, not a user message): build the storm video, ~32 s, hook at 0.0, no narrator, wordless calm, gold Jesus captions, no comment ask.
+  -> Checked KJV verses, wrote script.md, voice requests, scenes_x21.py (moonwarm mood, galilee_calm scene, glow/bolt/flash/rope_hands props), make_yaml.py, gold caption support; built with placeholder audio. Asked to approve Gemini voices (~0.9 credits).
+- "Approve voices" -> Ran Gemini TTS (Charon / Iapetus). kie.ai Gemini was down 22:21-23:22 UTC (524 "generate task timeout", 0 credits each). Stopped retrying per LESSONS and asked: ElevenLabs v4 (~2 credits) or wait.
+- "Use ElevenLabs" -> 4 per-line ElevenLabs v4 jobs (Jesus = George, Peter = Liam), 2.12 credits. Loudnormed per line, transcribed, dialogue.py, YAML, build, fixes, ship (ALL PASS), thumbnail + social.md.
+
+## 2. Decisions and why
+- Peter voices the disciples (john puppet is John the Baptist, not in the boat).
+- One ElevenLabs job per line so the shout and the hushed payoff get different stability (hook 0.3, payoff 0.75) and their own loudness (hook -16, Jesus -17, payoff -19 LUFS).
+- Peter = Liam (new ElevenLabs voice; Chris is already Joseph). Jesus = George (established ElevenLabs Jesus).
+- Gaps: 1.2 s before "Peace, be still", 1.0 s before the payoff; 6.0 s wordless calm stretch between Jesus's lines (4.8 s of pure calm picture).
+- Caption text matched to KJV casing/punctuation by editing tx_*.json words ("Master," "carest" "Peace," "be" "how").
+- No comment-prompt end card (brief + playbook v2 say share line, no comment ask). This conflicts with CLAUDE.md's "End on a comment-prompt card"; flagged to root.
+- Music gain -9 dB -> 17.2 LU voice-over-music gap.
+- Shared-engine change (opt-in): `gold_speakers` in YAML colours that speaker's caption gold (compile.py + engine.js).
+
+## 3. Problems and fixes
+- kie.py first arg must be the project path, not the name (crashed writing its log; tasks had failed anyway, 0 credits).
+- Gemini outage ~1 h -> ElevenLabs v4 fallback after the user's yes.
+- ElevenLabs v4 on kie rejects `speed` and `style` (422, no charge). Only text, voice, stability, similarity_boost, language_code.
+- kie.py saved MP3s as .png without `--ext mp3`; renamed.
+- Sleeping-Jesus close-up was ~0.1 s with eyes closed: re-anchored t_sleep = cut1+.75, t_wake = peace.s-.7, t_peace = peace.s-.35, and 1.2 s pause before "Peace".
+- "Peace, be still" shot showed Jesus waist-deep in the sea (read as walking on water): added boatc gunwale in front at [480,1990,1.7], waves moved to y 1900.
+- Earlier art fixes: pillow (read as a hat) and a shoulder-hand prop (pale disc) removed; rope hands redrawn as knuckled fists (first read as barrels).
+- Music bed initially 3.6 LU over the voice at gain 11 -> gain -9.
+
+## 4. Lessons for next sessions
+- ElevenLabs v4 on kie.ai: send only text/voice/stability/similarity_boost/language_code; `speed`/`style` return 422. Use `--ext mp3`.
+- For shout vs whisper on ElevenLabs, one job per line with different stability, then loudnorm each line separately.
+- A cut placed by "line end minus X" can collapse to nothing when lines are close; give anchored shots a minimum length (check with snapshots at the exact times).
+- When Jesus speaks in a mid-shot on a boat story, put the boat gunwale in front of him or it reads as walking on water.
+- ElevenLabs Peter = Liam (reuse for Peter in later ElevenLabs posts).

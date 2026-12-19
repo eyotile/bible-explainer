@@ -14,9 +14,9 @@ r = lambda x: round(x, 2)
 
 # ---- timeline anchors
 cut1 = 1.8                                   # first cut (playbook: ~1.8 s)
-t_sleep = r(max(hook["e"] - .35, cut1 + .9))     # sleeping face while the shout ends
-t_wake = r(peace["s"] - 1.15)                # eyes open, he rises
-t_peace = r(peace["s"] - .45)
+t_sleep = r(cut1 + .75)                     # sleeping face while the shout ends
+t_wake = r(peace["s"] - .7)                # eyes open, he rises
+t_peace = r(peace["s"] - .35)
 calm0 = r(peace["e"] + .85)                  # wordless stretch begins
 t_ask = r(ask["s"] - .55)
 calm_len = t_ask - calm0
@@ -104,9 +104,9 @@ shot(id="asleep", scene="storm_sea", mood="storm", cut="hard", **{"from": t_slee
 # 4. "Peace, be still." the glow spreads
 shot(id="peace", scene="storm_sea", mood="storm", cut="hard", **{"from": t_peace},
      cam="{z: [1.46, 1.36], y: [1250, 1230]}",
-     chars="{glowbig: [540, 2080, 1.0], jesus: [540, 2080, 1.85]}",
-     do=f"[jesus talk {r(peace['s'])} {r(peace['e'])}, jesus raise {r(peace['s'] - .2)} {r(peace['e'] + .6)} arm=A, jesus look start end y=-4]",
-     fx=f"[rays {r(peace['s'])} end x=540 y=760, motes {r(peace['s'])} end x=540 y=900 n=12 color=#fff3d0, rain start {r(peace['e'] + .3)}, waves start end y=1720 color=#2f6fa3 amp=14]",
+     chars="{glowbig: [540, 2080, 1.0], jesus: [540, 2080, 1.85], boatc: [480, 1990, 1.7]}",
+     do=f"[jesus talk {r(peace['s'])} {r(peace['e'])}, jesus raise {r(peace['s'] - .2)} {r(peace['e'] + .6)} arm=A, jesus look start end y=-4, boatc float start end amp=6 roll=2]",
+     fx=f"[rays {r(peace['s'])} end x=540 y=760, motes {r(peace['s'])} end x=540 y=900 n=12 color=#fff3d0, rain start {r(peace['e'] + .3)}, waves start end y=1900 color=#2f6fa3 amp=14]",
      sfx=f"[syn_whoosh {r(peace['s'] - .25)} -8, syn_bell_low {r(peace['s'] + .05)} -6, syn_cymbal {r(peace['e'] + .1)} -12]")
 # 5. the wordless calm: wind dies, waves flatten, the light warms, the moon comes out
 shot(id="calm1", scene="storm_sea", mood="storm", **{"from": calm0},

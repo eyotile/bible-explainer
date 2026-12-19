@@ -1,6 +1,6 @@
 title: "Peace, be still (Jesus calms the storm)"
 out: build
-narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 23.1}
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 22.25}
 caption_style: story
 caption_words: 14
 gold_speakers: ["jesus"]
@@ -9,8 +9,8 @@ music:
   volume: 0.45
   cap: 0.45
   duck_ratio: 3
-  gain_db: 11
-  synth: ["0 dread 1.0", "4.25 rise 0.9", "6.85 slowmo 0.8", "10.26 glory 0.7", "13.05 tender 0.8", "17.6 promise 0.8", "26.3 end 0.8"]
+  gain_db: -9.0
+  synth: ["0 dread 1.0", "3.82 rise 0.9", "6.7 slowmo 0.8", "9.33 glory 0.7", "11.48 tender 0.8", "16.45 promise 0.8", "25.45 end 0.8"]
 tail: 7.4
 meta: {outcome: "The storm obeys him; fear gives way to awe", setting: "Sea of Galilee at night: the storm, Jesus asleep in the stern, the great calm under the moon", hook: "Master, carest thou not that we perish?"}
 log:
@@ -29,8 +29,8 @@ cast:
   rope: {prop: rope_hands}
   pillow: {prop: pillow}
 callouts:
-  - {fx: fade, text: "MARK 4:38-41", from: 0.25, to: 23.3, y: 150, size: 36, color: gold}
-  - {fx: fade, text: "Peace, be still. And the wind ceased, and there was a great calm.", label: "MARK 4:39 · KJV", label_color: gold, wrap: true, from: 26.5, to: 30.5, y: 760, size: 66, color: cream}
+  - {fx: fade, text: "MARK 4:38-41", from: 0.25, to: 22.45, y: 150, size: 36, color: gold}
+  - {fx: fade, text: "Peace, be still. And the wind ceased, and there was a great calm.", label: "MARK 4:39 · KJV", label_color: gold, wrap: true, from: 25.65, to: 29.65, y: 760, size: 66, color: cream}
 shots:
   - id: wide
     scene: storm_sea
@@ -47,7 +47,7 @@ shots:
     cut: hard
     from: 1.8
     cam: {z: [1.3, 1.38], y: [1020, 1000]}
-    chars: {flash: [540, -3000, 1], rope: [540, 1440, 1.0]}
+    chars: {flash: [540, -3000, 1], rope: [600, 1460, 1.0]}
     do: [rope shiver start end, rope float start end amp=16 roll=3, flash move 2.35 2.37 y=1900 e=lin, flash move 2.47 2.49 y=-3000 e=lin]
     fx: [rain start end, waves start end y=1560 color=#2a5d8f amp=34, shake 2.35 a=10 d=0.3]
     sfx: [syn_splash 2.3 -8]
@@ -55,25 +55,25 @@ shots:
     scene: storm_sea
     mood: storm
     cut: hard
-    from: 2.7
+    from: 2.55
     cam: {z: [2.0, 2.06], y: [1150, 1140]}
-    chars: {glow: [540, 2080, 1.0], pillow: [330, 1340, 0.8], jesus: [540, 2080, 1.85], boatc: [480, 1830, 1.7]}
-    do: [jesus pray start 3.55, jesus lean start 3.55 deg=-10, jesus float start end amp=10 roll=3, boatc float start end amp=10 roll=3, glow float start end amp=10 roll=3]
+    chars: {glow: [540, 2080, 1.0], jesus: [540, 2080, 1.85], boatc: [480, 1830, 1.7]}
+    do: [jesus pray start 3.47, jesus lean start 3.47 deg=-10, jesus float start end amp=10 roll=3, boatc float start end amp=10 roll=3, glow float start end amp=10 roll=3]
     fx: [rain start end, waves start end y=1930 color=#2f6fa3 amp=22]
   - id: peace
     scene: storm_sea
     mood: storm
     cut: hard
-    from: 4.25
+    from: 3.82
     cam: {z: [1.46, 1.36], y: [1250, 1230]}
-    chars: {glowbig: [540, 2080, 1.0], jesus: [540, 2080, 1.85]}
-    do: [jesus talk 4.7 6.0, jesus raise 4.5 6.6 arm=A, jesus look start end y=-4]
-    fx: [rays 4.7 end x=540 y=760, motes 4.7 end x=540 y=900 n=12 color=#fff3d0, rain start 6.3, waves start end y=1720 color=#2f6fa3 amp=14]
-    sfx: [syn_whoosh 4.45 -8, syn_bell_low 4.75 -6, syn_cymbal 6.1 -12]
+    chars: {glowbig: [540, 2080, 1.0], jesus: [540, 2080, 1.85], boatc: [480, 1990, 1.7]}
+    do: [jesus talk 4.17 5.85, jesus raise 3.97 6.45 arm=A, jesus look start end y=-4, boatc float start end amp=6 roll=2]
+    fx: [rays 4.17 end x=540 y=760, motes 4.17 end x=540 y=900 n=12 color=#fff3d0, rain start 6.15, waves start end y=1900 color=#2f6fa3 amp=14]
+    sfx: [syn_whoosh 3.92 -8, syn_bell_low 4.22 -6, syn_cymbal 5.95 -12]
   - id: calm1
     scene: storm_sea
     mood: storm
-    from: 6.85
+    from: 6.7
     cam: {z: [1.05, 1.1], y: [1080, 1070]}
     chars: {glow: [470, 1600, 0.55], jesus: [470, 1600, 0.55], peter: [660, 1610, 0.55, -1], boat: [540, 1680, 0.85]}
     do: [boat float start end amp=8 roll=2, jesus float start end amp=8 roll=2, peter float start end amp=8 roll=2, glow float start end amp=8 roll=2, peter look start end x=-6]
@@ -81,51 +81,51 @@ shots:
   - id: calm2
     scene: storm_sea
     mood: moonwarm
-    from: 8.71
+    from: 8.13
     cam: {z: [1.3, 1.34], y: [1020, 1015]}
-    chars: {rope: [540, 1440, 1.0]}
+    chars: {rope: [600, 1460, 1.0]}
     do: [rope float start end amp=3 roll=1]
     fx: [waves start end y=1560 color=#3a4a7a amp=5]
   - id: moon
     scene: galilee_calm
     mood: moonwarm
-    from: 10.26
+    from: 9.33
     cam: {z: [1.35, 1.0], y: [620, 1060]}
     chars: {glow: [470, 1560, 0.5], jesus: [470, 1560, 0.5], peter: [650, 1570, 0.5, -1], boat: [540, 1640, 0.78]}
     do: [boat float start end amp=3 roll=1, jesus float start end amp=3 roll=1, peter float start end amp=3 roll=1, glow float start end amp=3 roll=1, peter look start end x=-6]
     fx: [motes start end x=540 y=700 n=10 color=#fff3d0]
-    sfx: [syn_sparkle 10.86 -12]
+    sfx: [syn_sparkle 9.93 -12]
   - id: ask
     scene: galilee_calm
     mood: moonwarm
     cut: hard
-    from: 13.05
+    from: 11.48
     cam: {z: [1.46, 1.5], y: [1260, 1250]}
     chars: {glow: [540, 2080, 1.0], jesus: [540, 2080, 1.85]}
-    do: [jesus talk 13.6 17.2, jesus happy 16.8 end, jesus look start end x=6 y=2]
+    do: [jesus talk 12.03 15.87, jesus happy 15.47 end, jesus look start end x=6 y=2]
     fx: [motes start end x=540 y=900 n=10 color=#fff3d0]
   - id: payoff
     scene: galilee_calm
     mood: moonwarm
     cut: hard
-    from: 17.6
+    from: 16.45
     cam: {z: [1.46, 1.54], y: [1260, 1250]}
     chars: {peter: [540, 2080, 1.85]}
-    do: [peter talk 18.2 22.8, peter look start end x=-8 y=-4, peter shiver 18.2 19.4]
-    sfx: [syn_bell 22.9 -10]
+    do: [peter talk 17.05 21.95, peter look start end x=-8 y=-4, peter shiver 17.05 18.25]
+    sfx: [syn_bell 22.05 -10]
   - id: hold
     scene: galilee_calm
     mood: moonwarm
     cut: hard
-    from: 23.7
+    from: 22.85
     cam: {z: [1.25, 1.3], y: [1300, 1290]}
     chars: {glow: [450, 2000, 0.95], peter: [680, 2010, 1.3, -1], jesus: [450, 2000, 1.3]}
-    do: [jesus happy start end, jesus look start end x=6, peter look start end x=-6 y=-2, peter nod 24.5 25.3]
+    do: [jesus happy start end, jesus look start end x=6, peter look start end x=-6 y=-2, peter nod 23.65 24.45]
     fx: [motes start end x=540 y=900 n=8 color=#fff3d0]
   - id: verse
     scene: galilee_calm
     mood: moonwarm
-    from: 26.3
+    from: 25.45
     cam: {z: [1.0, 1.04], y: [1060, 1050]}
     chars: {glowsm: [470, 1560, 1], boat: [540, 1640, 0.6]}
     do: [boat float start end amp=3 roll=1, glowsm float start end amp=3 roll=1]

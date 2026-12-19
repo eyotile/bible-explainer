@@ -1,0 +1,20 @@
+{
+ "id": "storm",
+ "title": "Peace, be still (Jesus calms the storm)",
+ "series": null,
+ "scenes": [
+  "galilee_calm",
+  "storm_sea"
+ ],
+ "moods": [
+  "moonwarm",
+  "storm"
+ ],
+ "verse": null,
+ "outcome": "The storm obeys him; fear gives way to awe",
+ "setting": "Sea of Galilee at night: the storm, Jesus asleep in the stern, the great calm under the moon",
+ "hook": "Master, carest thou not that we perish?",
+ "asks": 0,
+ "dur": 29.65,
+ "shots": 11
+}
