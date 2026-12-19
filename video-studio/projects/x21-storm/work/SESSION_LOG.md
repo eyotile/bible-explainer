@@ -2,12 +2,14 @@
 
 Format 1 "defiant dialogue", Mark 4:35-41, Jesus calms the storm. Final: `svg/build/storm_post.mp4` (29.67 s, 16.8 MB),
 thumbnail `svg/build/storm_thumb.jpg`, `work/social.md`, `work/caption.txt`. QA: ALL PASS. Credits: 2.12 (ElevenLabs v4).
+**Status: TEST ONLY, not for posting (user's decision).**
 
 ## 1. User messages (verbatim) and what I did
 - (Brief from root session, not a user message): build the storm video, ~32 s, hook at 0.0, no narrator, wordless calm, gold Jesus captions, no comment ask.
   -> Checked KJV verses, wrote script.md, voice requests, scenes_x21.py (moonwarm mood, galilee_calm scene, glow/bolt/flash/rope_hands props), make_yaml.py, gold caption support; built with placeholder audio. Asked to approve Gemini voices (~0.9 credits).
 - "Approve voices" -> Ran Gemini TTS (Charon / Iapetus). kie.ai Gemini was down 22:21-23:22 UTC (524 "generate task timeout", 0 credits each). Stopped retrying per LESSONS and asked: ElevenLabs v4 (~2 credits) or wait.
 - "Use ElevenLabs" -> 4 per-line ElevenLabs v4 jobs (Jesus = George, Peter = Liam), 2.12 credits. Loudnormed per line, transcribed, dialogue.py, YAML, build, fixes, ship (ALL PASS), thumbnail + social.md.
+- "no  we won't post this it is a test" -> Not posted to Instagram. Marked the project as a test; told the root session.
 
 ## 2. Decisions and why
 - Peter voices the disciples (john puppet is John the Baptist, not in the boat).
