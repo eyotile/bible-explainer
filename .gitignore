@@ -36,3 +36,5 @@ video-studio/brand/puppets/.raster_jobs.json
 
 # thumbnails ship with every post
 !**/svg/build*/*_thumb.jpg
+tools/fastrender/node_modules/
+tools/fastrender/rs/target/

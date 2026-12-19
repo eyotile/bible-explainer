@@ -1,0 +1,13 @@
+[package]
+name = "fastraster"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+resvg = "0.51"
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
