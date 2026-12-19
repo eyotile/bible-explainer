@@ -17,7 +17,7 @@ import json, pathlib, sys
 P = pathlib.Path(__file__).resolve().parent.parent
 L = json.load(open(P / "work/lines.json"))
 assert len(L) == 14, f"expected 14 lines, got {len(L)}"
-gain = float(sys.argv[sys.argv.index("--gain") + 1]) if "--gain" in sys.argv else 6
+gain = float(sys.argv[sys.argv.index("--gain") + 1]) if "--gain" in sys.argv else -3
 r = lambda x: round(x, 2)
 S = [l["s"] for l in L]
 E = [l["e"] for l in L]
