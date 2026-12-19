@@ -5,11 +5,13 @@ caption_style: story
 caption_words: 8
 emph: ["hidest", "enemy", "perfect", "taken", "worshipped", "blessed", "ashes", "silent", "redeemer", "liveth", "whirlwind", "foundations", "sang", "seeth", "twice"]
 music:
-  volume: 0.45
-  cap: 0.45
-  duck_ratio: 3
-  gain_db: -3
-  synth: ["0 dread 1.0", "4.77 warm 0.8", "17.42 tense 0.9", "29.32 tears 0.8", "35.62 sad 0.8", "47.14 rise 0.8", "50.84 epic 0.9", "54.76 glory 0.8", "67.2 tender 0.8", "73.78 triumph 0.8", "78.32 end 0.8"]
+  file: ../assets/gen/music_a.mp3
+  volume: 0.6
+  cap: 0.6
+  duck_ratio: 4
+  gain_db: -10
+transition: {type: dissolve, d: 0.6}
+motion: {leaks: 0.3}
 tail: 5.5
 meta: {outcome: "Job loses everything, cries out, and is answered by God from the whirlwind; he sees God and is restored", setting: "Bright land of Uz; the storm of loss; the ash heap at sunset; the whirlwind and the stars; dawn; the restored land", hook: "Wherefore hidest thou thy face, and holdest me for thine enemy?"}
 log:
@@ -35,6 +37,7 @@ cast:
 callouts:
   - {fx: fade, text: "JOB 13:24", from: 0.25, to: 4.45, y: 150, size: 36, color: gold}
   - {fx: fade, text: "JOB 1:1", from: 5.07, to: 11.05, y: 150, size: 36, color: gold}
+  - {fx: grow, text: "THE STORY OF JOB", from: 4.57, to: 7.67, y: 560, size: 88, color: gold}
   - {fx: fade, text: "JOB 1:21", from: 29.62, to: 35.34, y: 150, size: 36, color: gold}
   - {fx: fade, text: "JOB 19:25", from: 47.44, to: 50.56, y: 150, size: 36, color: gold}
   - {fx: fade, text: "JOB 38:4-7", from: 56.78, to: 65.92, y: 150, size: 36, color: gold}
@@ -46,104 +49,89 @@ shots:
     scene: ash_sunset
     mood: dusk
     cut: hard
-    cam: {z: [1.12, 1.2], y: [1180, 1170]}
+    cam: {z: [1.12, 2.3], x: [540, 540], y: [1200, 1265]}
     chars: {glowsm: [540, 1360, 1.0], job: [540, 1640, 0.8], mound: [540, 1700, 0.75]}
-    do: [job talk 0.15 1.8, job look start end y=-6, job sad start end]
+    do: [job talk 0.15 4.05, job look start end y=-8, job sad start end]
     fx: [motes start end x=540 y=1500 n=10 color=#ffd090]
     sfx: [syn_impact 0.0 -6, syn_wind 0.0 -14]
-  - id: hand
-    scene: ash_sunset
-    mood: dusk
-    cut: hard
-    from: 1.8
-    cam: {z: [5.2, 5.6], x: [478, 478], y: [1515, 1510]}
-    chars: {job: [540, 2080, 1.85]}
-    do: [job shiver start end, job talk 1.8 2.8]
-  - id: cry
-    scene: ash_sunset
-    mood: dusk
-    cut: hard
-    from: 2.8
-    cam: {z: [2.0, 2.1], y: [1170, 1150]}
-    chars: {job: [540, 2080, 1.85]}
-    do: [job talk 2.8 4.05, job look start end y=-8, job sad start end]
   - id: uz
+    cut: flash
+    xf: 0.9
     scene: uz_pasture
     mood: midday
-    cut: hard
     from: 4.62
     cam: {z: [1.0, 1.12], x: [460, 620], y: [1100, 1080]}
     chars: {sh0: [180, 1600, .7], sh1: [330, 1660, .75, -1], sh2: [700, 1620, .7], sh3: [880, 1700, .8, -1], camel: [1000, 1520, .55, -1]}
     do: [sh0 float start end amp=4, sh1 float start end amp=5, sh2 float start end amp=4, sh3 float start end amp=5, camel move start end x=760 e=lin]
     fx: [motes start end x=540 y=900 n=8 color=#fff6c8]
-    sfx: [syn_sparkle 5.07 -14]
+    sfx: [syn_swish 4.17 -14, syn_sparkle 5.07 -14]
   - id: flocks
+    cut: push
+    xf: 0.6
     scene: uz_pasture
     mood: midday
-    cut: hard
     from: 11.18
     cam: {z: [1.45, 1.35], y: [1450, 1420]}
     chars: {camel: [880, 1560, .7, -1], camel2: [1020, 1600, .62, -1], sh0: [120, 1640, 1.0], sh1: [300, 1700, 1.05, -1], sh2: [470, 1650, .95], sh3: [620, 1730, 1.1, -1], sh4: [240, 1800, 1.2], sh5: [520, 1840, 1.25, -1]}
     do: [camel move start end x=820 e=lin, camel2 move start end x=940 e=lin, sh0 float start end amp=4, sh1 float start end amp=5, sh2 float start end amp=4, sh3 float start end amp=5, sh4 float start end amp=4, sh5 float start end amp=5]
   - id: loss
+    cut: flash
+    xf: 0.45
     scene: uz_storm
     mood: storm
-    cut: hard
     from: 17.32
     cam: {z: [1.2, 1.05], y: [1250, 1150]}
     chars: {sh0: [300, 1650, .9], sh1: [520, 1700, 1.0, -1], camel: [820, 1560, .6, -1]}
     do: [sh0 move 19.36 24.58 x=-300 e=in, sh1 move 20.4 24.58 x=-260 e=in, camel move 21.45 24.58 x=1500 e=in]
     fx: [shake 17.62 a=12 d=.5, dust 19.71 x=420 y=1650, rain start end]
-    sfx: [syn_taiko 17.52 -6, syn_hit 20.75 -10, syn_wind 17.62 -10]
+    sfx: [syn_impact 17.27 -6, syn_taiko 17.52 -6, syn_hit 20.75 -10, syn_wind 17.62 -10, syn_impact 22.84 -12]
   - id: rent
+    cut: dissolve
+    xf: 0.45
     scene: uz_storm
     mood: storm
-    cut: hard
     from: 25.06
     cam: {z: [1.3, 1.45], y: [1380, 1340]}
     chars: {job: [540, 1720, 1.0]}
     do: [job sad start end, job lean 27.1 end deg=14, job look start end y=6]
     fx: [rain start end]
   - id: gave
+    cut: push
+    xf: 0.35
     scene: uz_storm
     mood: storm
-    cut: hard
     from: 29.22
     cam: {z: [2.0, 2.1], y: [1170, 1150]}
     chars: {job: [540, 2080, 1.85]}
     do: [job talk 29.62 34.94, job sad start 32.55, job look start end y=-6, job happy 33.34 end]
     fx: [rays 32.81 end x=540 y=600]
-    sfx: [syn_bell_low 32.92 -12]
+    sfx: [syn_wind 29.22 -16, syn_bell_low 32.92 -12]
   - id: ashes
+    cut: dissolve
+    xf: 0.9
     scene: ash_sunset
     mood: dusk
-    cut: hard
     from: 35.57
-    cam: {z: [1.3, 1.15], y: [1300, 1250]}
+    sfx: [syn_drone 35.62 -18]
+    cam: {z: [1.2, 2.5], x: [540, 515], y: [1260, 1380]}
     chars: {glowsm: [540, 1360, 1.0], job: [540, 1640, 0.8], mound: [540, 1700, 0.75]}
-    do: [job sad start end, job look start end y=4]
+    do: [job sad start end, job look start end y=6, job shiver 39.8 end]
     fx: [motes start end x=540 y=1500 n=10 color=#ffd090]
-  - id: sherd
-    scene: ash_sunset
-    mood: dusk
-    cut: hard
-    from: 39.93
-    cam: {z: [5.0, 5.4], x: [478, 478], y: [1515, 1510]}
-    chars: {job: [540, 2080, 1.85]}
-    do: [job shiver start end]
   - id: silent
+    cut: dissolve
+    xf: 0.45
     scene: ash_sunset
     mood: dusk
-    cut: hard
     from: 42.86
     cam: {z: [1.0, 1.0], y: [1250, 760]}
     chars: {job: [540, 1640, 0.8], mound: [540, 1700, 0.75]}
     do: [job sad start end, job look start end y=-6]
     fx: [motes start end x=540 y=1200 n=8 color=#ffe0b0]
   - id: redeemer
+    cut: push
+    xf: 0.35
     scene: ash_sunset
     mood: dusk
-    cut: hard
     from: 47.09
     cam: {z: [2.0, 2.25], y: [1170, 1130]}
     chars: {glow: [420, 900, 1.0], job: [540, 2080, 1.85]}
@@ -151,9 +139,10 @@ shots:
     fx: [motes 47.44 end x=420 y=1000 n=10 color=#fff3d0]
     sfx: [syn_riser 47.24 -14]
   - id: rise
+    cut: dissolve
+    xf: 0.6
     scene: ash_sunset
     mood: dusk
-    cut: hard
     from: 50.84
     cam: {z: [1.15, 1.0], y: [1150, 760]}
     chars: {wind: [780, 2300, 0.55], job: [540, 1640, 0.8], mound: [540, 1700, 0.75]}
@@ -161,16 +150,19 @@ shots:
     fx: [motes start end x=640 y=1300 n=14 color=#fff0c0, shake 51.34 a=6 d=.8]
     sfx: [syn_wind 51.14 -6, syn_whoosh 53.04 -8]
   - id: cosmos
+    cut: flash
+    xf: 1.0
     scene: job_cosmos
     mood: cosmos
     from: 54.76
     cam: {z: [1.25, 1.0], y: [1500, 1000]}
     fx: [rays 54.76 end, motes start end x=540 y=900 n=14 color=#fff3d0]
-    sfx: [syn_sparkle 55.26 -12]
+    sfx: [syn_cymbal 53.96 -12, syn_sparkle 55.26 -12]
   - id: voice
+    cut: dissolve
+    xf: 0.7
     scene: job_cosmos
     mood: cosmos
-    cut: hard
     from: 56.38
     cam: {z: [1.0, 1.2], y: [900, 840]}
     chars: {wind: [540, 1500, 0.7]}
@@ -178,52 +170,59 @@ shots:
     fx: [rays start end, motes start end x=540 y=800 n=14 color=#fff3d0]
     sfx: [syn_bell_low 56.68 -8]
   - id: listen
+    cut: dissolve
+    xf: 0.45
     scene: ash_sunset
     mood: dusk
-    cut: hard
     from: 59.9
     cam: {z: [2.0, 2.1], y: [1170, 1150]}
     chars: {glow: [420, 900, 1.0], job: [540, 2080, 1.85]}
     do: [job look start end y=-10, job shiver start end]
   - id: stars
+    cut: dissolve
+    xf: 0.7
     scene: job_cosmos
     mood: cosmos
-    cut: hard
     from: 62.8
     cam: {z: [1.0, 1.3], y: [600, 560]}
     fx: [rays start end, motes start end x=540 y=600 n=14 color=#fff3d0]
     sfx: [syn_sparkle 63.54 -10]
   - id: drop
+    cut: dissolve
+    xf: 0.5
     scene: ash_sunset
     mood: dusk
-    cut: hard
     from: 65.87
-    cam: {z: [2.3, 2.4], y: [1640, 1640]}
+    cam: {z: [2.0, 2.15], y: [1640, 1640]}
     chars: {glowsm: [520, 1720, 0.8], shard: [520, 1330, 1.5]}
     do: [shard move 66.07 66.57 y=1730 e=in]
     fx: [motes 66.52 end x=520 y=1720 n=10 color=#ffe0c0]
     sfx: [thud 66.57 -10]
   - id: seeth
+    cut: flash
+    xf: 0.9
     scene: ash_dawn
     mood: jobdawn
-    cut: hard
     from: 67.2
     cam: {z: [3.0, 3.15], y: [1160, 1150]}
     chars: {glow: [300, 1300, 1.2], job: [540, 2080, 1.85]}
     do: [job talk 67.6 72.9, job look start end x=-4 y=-8, job happy 70.52 end]
     fx: [rays start end, motes start end x=400 y=1000 n=12 color=#fff3d0]
-    sfx: [syn_bell 70.25 -10]
+    sfx: [syn_swish 66.6 -14, syn_bell 70.25 -10]
   - id: restored
+    cut: push
+    xf: 0.9
     scene: uz_restored
     mood: midday
-    cut: hard
     from: 73.78
     cam: {z: [1.3, 1.05], y: [1400, 1150]}
     chars: {camel: [700, 1520, .55, -1], camel2: [1000, 1560, .6, -1], sh0: [100, 1640, .9], sh1: [260, 1700, .95, -1], sh2: [420, 1650, .85], sh3: [580, 1740, 1.0, -1], sh4: [200, 1820, 1.1], sh5: [470, 1860, 1.15, -1], sh6: [760, 1820, 1.05], sh7: [940, 1880, 1.1, -1]}
     do: [sh0 float start end amp=4, sh1 float start end amp=5, sh2 float start end amp=4, sh3 float start end amp=5, sh4 float start end amp=4, sh5 float start end amp=5, sh6 float start end amp=4, sh7 float start end amp=5]
     fx: [motes start end x=540 y=900 n=10 color=#fff6c8]
-    sfx: [syn_sparkle 75.78 -12]
+    sfx: [syn_swish 72.98 -14, syn_sparkle 75.78 -12, syn_bell_low 78.32 -14]
   - id: verse
+    cut: dissolve
+    xf: 0.8
     scene: uz_restored
     mood: midday
     from: 78.32

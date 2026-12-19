@@ -140,7 +140,8 @@ function poseChar(C, t, idx, mates) {
     if (!o.acts.some(m => (m.k === 'talk' || m.k === 'shout' || m.k === 'laugh') && E.win(t, m.t0, m.t1) > .3)) continue;
     const dir = Math.sign((o.x - P.x) * P.flip) || 1; P.lookX += 6 * dir; P.head += 2 * dir; }
   // lip sync from the narration visemes while talking (leads the audio by ~1.5 frames)
-  if (P.talk > .3 && P.mouth < 3) { const Lp = STORY.lips[Math.min(STORY.lips.length - 1, Math.floor((t + .05) * 30))] || 0; P.mouth = Lp; }
+  // speech wins over a sad frown (4); shouts and laughs (3) keep their own mouth
+  if (P.talk > .3 && (P.mouth < 3 || P.mouth === 4)) { const Lp = STORY.lips[Math.min(STORY.lips.length - 1, Math.floor((t + .05) * 30))] || 0; P.mouth = Lp; }
   const p = C.id;
   E.set(p, `translate(${(P.x + P.dx).toFixed(1)},${(P.y + P.dy).toFixed(1)}) scale(${(P.s * P.flip).toFixed(3)},${P.s.toFixed(3)}) rotate(${P.rot.toFixed(2)})`);
   E.set(p + '-up', `translate(0,-120) rotate(${P.lean.toFixed(2)}) scale(1,${(1 + P.breath).toFixed(4)}) translate(0,120)`);
@@ -178,12 +179,18 @@ function poseChar(C, t, idx, mates) {
 /* ---------------------------------------------------------------- camera, overlays, captions */
 function render(t) {
   const tb = E.$('boil-turb'); if (tb) tb.setAttribute('seed', String(1 + (Math.floor(t * 8) % 4)));
+  let flash = 0;
   for (const sh of STORY.shots) {
-    const pre = sh.hard ? 0 : .25;                     // hard cut on punchy beats, a quick dissolve otherwise
+    // transitions: hard cut, or the incoming shot eases in over the outgoing one for sh.xf s (dissolve / push / flash)
+    const pre = sh.hard ? 0 : (sh.xf != null ? sh.xf : .25);
     const on = t >= sh.t0 - pre && t < sh.t1 + .05;
     const g = E.$(sh.id); if (!g) continue;
     g.setAttribute('display', on ? 'inline' : 'none'); if (!on) continue;
-    g.setAttribute('opacity', pre ? Math.min(1, (t - sh.t0 + pre) / pre).toFixed(3) : '1');
+    const k = pre ? Math.min(1, Math.max(0, (t - sh.t0 + pre) / pre)) : 1, ks = k * k * (3 - 2 * k);   // smoothstep
+    g.setAttribute('opacity', ks.toFixed(3));
+    if (sh.xt === 'push' && k < 1) { const s = 1 + .07 * (1 - ks); g.setAttribute('transform', `translate(540,960) scale(${s.toFixed(4)}) translate(-540,-960)`); }
+    else g.removeAttribute('transform');
+    if (sh.xt === 'flash' && pre) flash = Math.max(flash, Math.sin(Math.PI * Math.min(1, (t - sh.t0 + pre) / (pre * 1.6))) * .6);
     const u = E.ease((t - sh.t0) / (sh.t1 - sh.t0), 'io');
     const z = sh.cam.z0 + (sh.cam.z1 - sh.cam.z0) * u, cx = sh.cam.x0 + (sh.cam.x1 - sh.cam.x0) * u, cy = sh.cam.y0 + (sh.cam.y1 - sh.cam.y0) * u;
     let kx = 0, ky = 0;
@@ -194,6 +201,16 @@ function render(t) {
     }
     sh.chars.forEach((c, i) => poseChar(c, t, i + sh.idx * 3, sh.chars));
     for (const f of sh.fx) FX[f.k] && FX[f.k](f, t);
+  }
+  // motion graphics: warm bloom on `flash` transitions; slow drifting light leaks (story `motion: {leaks: 0-1}`)
+  const xfl = E.$('xflash'); if (xfl) xfl.style.opacity = flash.toFixed(3);
+  const lk = (STORY.mg || {}).leaks || 0;
+  for (let i = 0; i < 2 && lk; i++) {
+    const el = E.$('leak' + i); if (!el) continue;
+    const a = t * (.11 + i * .05) + i * 2.4;
+    const x = 540 + Math.cos(a) * 520 - 450, y = 960 + Math.sin(a * 1.3) * 820 - 450;
+    el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${(1 + .25 * Math.sin(a * .7)).toFixed(3)})`;
+    el.style.opacity = (lk * (.55 + .45 * Math.sin(a * 1.7))).toFixed(3);
   }
   // overlays (stickers, verse card, labels, end card)
   for (const o of STORY.ovl) {

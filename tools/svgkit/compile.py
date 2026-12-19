@@ -249,6 +249,19 @@ svg{position:absolute;inset:0}
 """
 
 
+def _mg_html(S):
+    """Motion-graphics overlays: #xflash (warm bloom used by `flash` transitions) and, with `motion: {leaks: 0.0-1.0}`,
+    two soft light leaks that drift across the frame (screen blend, never fully covers the picture)."""
+    m = S.get("motion") or {}
+    out = ['<div id="xflash" style="position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none;opacity:0;'
+           'background:radial-gradient(circle at 50% 45%,#fffaf0 0%,#ffe2b0 35%,rgba(255,200,140,0) 75%)"></div>']
+    if m.get("leaks"):
+        for k, (c1, c2) in enumerate([("255,190,120", "255,120,150"), ("150,210,255", "255,230,170")]):
+            out.append(f'<div id="leak{k}" style="position:absolute;left:0;top:0;width:900px;height:900px;pointer-events:none;opacity:0;mix-blend-mode:screen;'
+                       f'background:radial-gradient(circle,rgba({c1},.55) 0%,rgba({c2},.22) 40%,rgba({c2},0) 70%)"></div>')
+    return "".join(out)
+
+
 def compile_story(spec):
     S, base, out = load(spec)
     W, lips, wav, a, b = words_and_lips(S, base, out)
@@ -416,7 +429,11 @@ def compile_story(spec):
                  if M["g"] > 0 else "")
         svg.append(f'<g id="{sid}" display="none"><defs>{haze}</defs>{"".join(lay_svg)}{grade}'
                    f'<rect x="0" y="0" width="1080" height="1920" fill="url(#{sid}-vig)" pointer-events="none"/></g>')
-        shots_js.append({"id": sid, "idx": i, "t0": t0, "t1": t1, "hard": sh.get("cut") == "hard", "cam": {"z0": z[0], "z1": z[1], "x0": cx[0], "x1": cx[1], "y0": cy[0], "y1": cy[1]},
+        # transitions: per shot `cut` (hard | dissolve | push | flash) and `xf` seconds; story default `transition: {type, d}`
+        tr = S.get("transition") or {}
+        xt = sh.get("cut") or (tr.get("type", "dissolve") if i else "hard")
+        xf = 0 if xt == "hard" else float(sh.get("xf", tr.get("d", .25)))
+        shots_js.append({"id": sid, "idx": i, "t0": t0, "t1": t1, "hard": xt == "hard", "xt": xt, "xf": xf, "cam": {"z0": z[0], "z1": z[1], "x0": cx[0], "x1": cx[1], "y0": cy[0], "y1": cy[1]},
                          "layers": lay_js, "chars": js_chars, "fx": fx, "shakes": shakes})
         for kind, at, *rest in [x.split() for x in sh.get("sfx", [])]:
             sfx_cues.append((kind, cue(at, t0, t1), float(rest[0]) if rest else 0.0))
@@ -595,7 +612,7 @@ def compile_story(spec):
             x["c"] = -1
         for i in pick[:1 if style == "story" else 2]:
             c["w"][i]["c"] = ci % 4; ci += 1
-    story = {"dur": dur, "shots": shots_js, "lips": lips, "caps": caps, "ovl": ovl, "guide": guide, "twos": S.get("twos", True)}
+    story = {"mg": S.get("motion") or {}, "dur": dur, "shots": shots_js, "lips": lips, "caps": caps, "ovl": ovl, "guide": guide, "twos": S.get("twos", True)}
     engine = (KIT / "engine.js").read_text()
     x_html, x_data = _xp.build(S, cue) if S.get("callouts") else ("", [])
     x_js = (f"const XC = {json.dumps(x_data, separators=(',', ':'))};" + _xp.JS) if x_data else "function renderX(t) {}"
@@ -604,7 +621,7 @@ def compile_story(spec):
   <div id="root" data-composition-id="story" data-width="1080" data-height="1920">
     <svg viewBox="0 0 1080 1920" width="1080" height="1920"><defs><filter id="smear" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.5"/></filter>
       <filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="boil-turb" type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed="1"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs>{"<defs>" + "".join(pup_defs.values()) + "</defs>" if pup_defs else ""}{"".join(svg)}</svg>
-    {"".join(ovl_html)}{x_html}
+    {_mg_html(S)}{"".join(ovl_html)}{x_html}
     <div id="caption" class="{S.get('caption_style', 'kids')}" data-k=""></div>
   </div>
   <script>
@@ -720,7 +737,7 @@ def compile_story(spec):
     import shutil
     (out / "assets/fonts").mkdir(parents=True, exist_ok=True)
     shutil.copy(ROOT / "library/fonts/LilitaOne.woff2", out / "assets/fonts/LilitaOne.woff2")
-    if S.get("grain", True):
+    if S.get("grain", False):
         shutil.copy(GRAIN, out / "assets/paper_grain.png")
     # episode record (for the variation guard) + authoring log (the human decisions behind this episode)
     meta = S.get("meta", {})

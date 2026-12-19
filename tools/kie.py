@@ -46,12 +46,19 @@ def main():
            "credits": d.get("creditsConsumed"), "fail": d.get("failMsg")}
     out = None
     if d["state"] == "success":
-        url = json.loads(d["resultJson"])["resultUrls"][0]
-        out = project / "assets" / "gen" / f"{name}.{ext}"
-        out.parent.mkdir(parents=True, exist_ok=True)
-        urllib.request.urlretrieve(url, out)
-        log["url"] = url
-        log["file"] = str(out.relative_to(project))
+        res = d.get("response") or json.loads(d.get("resultJson") or "{}")
+        if res.get("resultUrls"):
+            urls = [(name, res["resultUrls"][0])]
+        else:   # Suno music (ai-music-api/generate): several tracks in data[].audio_url -> name_a, name_b, ...
+            urls = [(f"{name}_{chr(97 + i)}", tr["audio_url"]) for i, tr in enumerate(res.get("data", []))]
+        files = []
+        for nm, url in urls:
+            out = project / "assets" / "gen" / f"{nm}.{ext}"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            urllib.request.urlretrieve(url, out)
+            files.append(str(out.relative_to(project)))
+        log["url"] = urls[0][1] if len(urls) == 1 else [u for _, u in urls]
+        log["file"] = files[0] if len(files) == 1 else files
     with open(project / "work" / "kie_log.jsonl", "a") as f:
         f.write(json.dumps(log) + "\n")
     print(json.dumps(log), flush=True)

@@ -2,7 +2,8 @@
 
 **Result:** `svg/build/job_post.mp4`, 82.75 s, 1080×1920, 48.1 MB. `story.py qa`: **ALL PASS** (−14.1 LUFS / TP −0.7, voice over music 17.3 LU, 15.2 shots/min, captions max 2 lines, bottom y 1476).
 **Thumbnail:** `svg/build/job_thumb.jpg` ("WHERE ARE YOU, GOD?", Job 13:24 tag). Social: `work/social.md`, caption `work/caption.txt`.
-**Credits spent: 17.48**: 6.00 Job puppet art, 0.38 Gemini (first hook takes, later replaced), 11.10 ElevenLabs v4 voices. All failed Gemini jobs were 0 credits.
+**Credits spent: 29.48**: 6.00 Job puppet art, 0.38 Gemini (first hook takes, later replaced), 11.10 ElevenLabs v4 voices, 12.00 Suno score. All failed Gemini jobs were 0 credits.
+**Polish pass (v3):** `job_post.mp4` re-rendered, 82.75 s, 42.2 MB, QA ALL PASS. There are no hard cuts, the music is a Suno score, lip sync is fixed, and motion graphics are added.
 **Not posted** (the root schedules posts).
 
 ## 1. User messages (verbatim) and what I did
@@ -30,6 +31,33 @@
      - the LORD Adam
 
    Then I levelled each voice to −16 LUFS, transcribed, assembled with dialogue.py, built and set the music to −3 dB (gap 17.3). Shipped, fixed caption length, shipped again (ALL PASS), and made the thumbnail.
+
+7. "i want you to make the animation to be perfect no glithch no scrathc . accurate movemnt no graphic cut all over the video and ad a background music that goes with the story and sfx in needed part and ad motion graphics to make more visualy stunning this has to be as a rule for all the ads"
+   → Watched frames and found five problems:
+     - every shot was a hard cut
+     - 5× close-ups blurred the 2× puppet rasters
+     - a static paper-grain overlay over moving art
+     - Job's mouth frozen in the `sad` frown (lip sync was skipped)
+     - synth-only music
+
+   I asked two questions: 12 credits for Suno (yes) and whether to change the shared engine as a rule for all ads (yes). Then I made these changes:
+     - kie.py: Suno support.
+     - compile.py and engine.js:
+       - `transition` / `cut` / `xf` with dissolve, push and flash
+       - a `motion: {leaks}` light-leak overlay
+       - speech now overrides the sad frown
+     - puppets.py: `RASTER_SCALE` 3.
+     - Grain off by default.
+     - The rule written into FAST.md and LESSONS.md.
+
+   In the video:
+     - merged the hook and the ash-heap shots into continuous push-ins (no ghosting)
+     - the Suno score (track A)
+     - more sound effects
+     - a title card
+     - light leaks
+
+   Shipped: QA ALL PASS, 0 brightness jumps.
 
 ## 2. Decisions and why
 - **Format:** the user's new direction overrode the 32 s brief. The root confirmed it as a standing rule: 60–120 s, a narrator, real lip sync, bright colour.

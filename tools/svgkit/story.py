@@ -94,7 +94,7 @@ def render(spec, S, out, draft=False):
         # paper grain goes on here, in the encode: as a live overlay in the page it cost ~80 ms per frame
         grain = out / "assets/paper_grain.png"
         gr = (f"-i {grain} -filter_complex \"[0:v][1:v]overlay=format=auto,format=yuv420p[v]\" -map [v] -map 0:a"
-              if S.get("grain", True) and grain.exists() else "-pix_fmt yuv420p")
+              if S.get("grain", False) and grain.exists() else "-pix_fmt yuv420p")
         sh(f"ffmpeg -v error -y -i {dst} {gr} -c:v libx264 -crf 19 -preset faster -c:a aac -b:a 192k -movflags +faststart -map_metadata -1 {post}")
         dst = post
     print("render:", dst, "ok" if dst.exists() else r.stderr[-400:], f"({time.time() - t_start:.0f}s)")
