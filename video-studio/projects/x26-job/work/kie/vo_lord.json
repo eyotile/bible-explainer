@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sadaltager"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "The voice of God speaking out of a whirlwind: deep, vast, ancient and utterly calm. Slow, resonant, unhurried, majestic but not angry; every word weighty, with space between phrases. Never theatrical or shouting.",
+   "text": "Where wast thou when I laid the foundations of the earth?"
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+title: "Wherefore hidest thou thy face (Job and the whirlwind)"
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 20.2}
+caption_style: story
+caption_words: 14
+emph: ["hidest", "enemy", "foundations", "earth", "seeth"]
+music:
+  volume: 0.45
+  cap: 0.45
+  duck_ratio: 3
+  gain_db: 4
+  synth: ["0 dread 1.0", "4.55 rise 0.9", "7.47 glory 0.8", "11.5 prophecy 0.8", "16.15 tender 0.8", "17.65 promise 0.8", "23.7 end 0.8"]
+tail: 7.7
+meta: {outcome: "Job stops demanding answers: he has seen God", setting: "Job on the ash heap under a violet night sky; the whirlwind lifts us to the stars and the curve of the earth; dawn breaks over the ashes", hook: "Wherefore hidest thou thy face, and holdest me for thine enemy?"}
+log:
+  scripture: "Job (KJV). Spoken word for word: 13:24 (Job), 38:4a to the question mark (the LORD, out of the whirlwind per 38:1), 42:5b from \"but now\" (Job). Verse card 42:5 in full. Potsherd and ashes: 2:8. Stars and morning: 38:7, 38:12."
+  format: "playbook v2, format 1 (defiant dialogue). No narrator. Hook at 0.0 s, first cut 1.8 s, wordless whirlwind/cosmos stretch, God as light with no face, shortest-line payoff at dawn, 4 s verse card."
+cast:
+  job: {puppet: job}
+  mound: {prop: ash_mound}
+  mounddawn: {prop: ash_mound, dawn: true}
+  wind: {prop: whirlwind}
+  shard: {prop: shard}
+  glow: {prop: dawn_glow}
+  glowsm: {prop: dawn_glow, r: 300}
+callouts:
+  - {fx: fade, text: "JOB 13:24", from: 0.15, to: 4.25, y: 150, size: 36, color: gold}
+  - {fx: fade, text: "JOB 38:4", from: 12.0, to: 16.0, y: 150, size: 36, color: gold}
+  - {fx: fade, text: "JOB 42:5", from: 18.2, to: 20.4, y: 150, size: 36, color: gold}
+  - {fx: fade, text: "I have heard of thee by the hearing of the ear: but now mine eye seeth thee.", label: "JOB 42:5 · KJV", label_color: gold, wrap: true, from: 23.9, to: 27.9, y: 700, size: 66, color: cream}
+shots:
+  - id: wide
+    scene: ash_night
+    mood: ashnight
+    cut: hard
+    cam: {z: [1.12, 1.2], y: [1180, 1170]}
+    chars: {glowsm: [540, 1360, 1.0], job: [540, 1640, 0.8], mound: [540, 1700, 0.75]}
+    do: [job talk 0.05 1.8, job look start end y=-6, job sad start end]
+    fx: [motes start end x=540 y=1500 n=10 color=#ffb070]
+    sfx: [syn_impact 0.0 -6, syn_wind 0.0 -12]
+  - id: hand
+    scene: ash_night
+    mood: ashnight
+    cut: hard
+    from: 1.8
+    cam: {z: [5.2, 5.6], x: [478, 478], y: [1515, 1510]}
+    chars: {job: [540, 2080, 1.85]}
+    do: [job shiver start end]
+    fx: [motes start end x=473 y=1600 n=8 color=#ffb070]
+  - id: face
+    scene: ash_night
+    mood: ashnight
+    cut: hard
+    from: 2.8
+    cam: {z: [2.0, 2.1], y: [1170, 1150]}
+    chars: {job: [540, 2080, 1.85]}
+    do: [job talk 2.8 3.85, job look start end y=-8, job sad start end]
+  - id: rise
+    scene: ash_night
+    mood: ashnight
+    cut: hard
+    from: 4.55
+    cam: {z: [1.15, 1.0], y: [1150, 720]}
+    chars: {wind: [760, 2300, 0.55], job: [540, 1640, 0.8], mound: [540, 1700, 0.75]}
+    do: [wind move 4.55 7.47 y=1500, wind float start end amp=18 roll=4, job look start end x=4 y=-8]
+    fx: [dust 4.85 x=540 y=1600, motes start end x=640 y=1300 n=14 color=#ffe0a0, shake 4.75 a=6 d=.8]
+    sfx: [syn_wind 4.55 -6, syn_riser 4.75 -8]
+  - id: cosmos
+    scene: job_cosmos
+    mood: cosmos
+    from: 7.47
+    cam: {z: [1.25, 1.0], y: [1500, 1000]}
+    fx: [rays 7.47 end, motes start end x=540 y=900 n=14 color=#fff3d0]
+    sfx: [syn_whoosh 7.47 -8, syn_sparkle 8.47 -12]
+  - id: voice
+    scene: job_cosmos
+    mood: cosmos
+    cut: hard
+    from: 11.5
+    cam: {z: [1.0, 1.25], y: [900, 820]}
+    chars: {wind: [540, 1500, 0.7]}
+    do: [wind float start end amp=10 roll=3]
+    fx: [rays start end, motes start end x=540 y=800 n=14 color=#fff3d0]
+    sfx: [syn_bell_low 11.9 -8]
+  - id: listen
+    scene: ash_night
+    mood: ashnight
+    cut: hard
+    from: 14.23
+    cam: {z: [2.0, 2.15], y: [1170, 1150]}
+    chars: {glow: [420, 900, 1.0], job: [540, 2080, 1.85]}
+    do: [job look start end y=-10, job shiver start end]
+  - id: shard
+    scene: ash_night
+    mood: ashnight
+    cut: hard
+    from: 16.15
+    cam: {z: [2.3, 2.4], y: [1640, 1640]}
+    chars: {glowsm: [520, 1720, 0.8], shard: [520, 1330, 1.5]}
+    do: [shard move 16.4 16.9 y=1730 e=in]
+    fx: [motes 16.85 end x=520 y=1720 n=10 color=#d8c8d0]
+    sfx: [thud 16.9 -10]
+  - id: payoff
+    scene: ash_dawn
+    mood: jobdawn
+    cut: hard
+    from: 17.65
+    cam: {z: [3.4, 3.55], y: [1150, 1140]}
+    chars: {glow: [300, 1300, 1.2], job: [540, 2080, 1.85]}
+    do: [job talk 18.2 19.9, job look start end x=-4 y=-8, job happy 19.7 end]
+    fx: [rays start end, motes start end x=400 y=1000 n=12 color=#fff3d0]
+    sfx: [syn_bell 18.0 -10]
+  - id: hold
+    scene: ash_dawn
+    mood: jobdawn
+    cut: hard
+    from: 20.8
+    cam: {z: [1.35, 1.2], y: [1300, 1250]}
+    chars: {glowsm: [540, 1300, 1.2], job: [540, 1700, 1.0], mounddawn: [540, 1730, 1.6]}
+    do: [job happy start end, job look start end x=-6 y=-6, job nod 21.7 22.5]
+    fx: [rays start end, motes start end x=540 y=1200 n=12 color=#fff3d0]
+  - id: verse
+    scene: ash_dawn
+    mood: jobdawn
+    from: 23.7
+    cam: {z: [1.15, 1.08], y: [1200, 1180]}
+    chars: {glowsm: [540, 1380, 1.0], job: [540, 1680, 0.8], mounddawn: [540, 1720, 1.3]}
+    do: [job happy start end, job look start end x=-6 y=-6]
+    fx: [rays start end]

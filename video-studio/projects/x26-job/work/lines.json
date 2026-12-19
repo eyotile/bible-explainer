@@ -1,0 +1,23 @@
+[
+ {
+  "k": 0,
+  "who": "job",
+  "s": 0.05,
+  "e": 3.85,
+  "text": "Wherefore hidest thou thy face, and holdest me for thine enemy?"
+ },
+ {
+  "k": 1,
+  "who": "lord",
+  "s": 12.0,
+  "e": 15.6,
+  "text": "Where wast thou when I laid the foundations of the earth?"
+ },
+ {
+  "k": 2,
+  "who": "job",
+  "s": 18.2,
+  "e": 19.9,
+  "text": "But now mine eye seeth thee."
+ }
+]
