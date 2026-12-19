@@ -1,0 +1,36 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Iapetus"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A rugged fisherman in his thirties, impulsive and earnest. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. This line: bold, passionate promise.",
+   "text": "Lord, I am ready to go with thee, both into prison, and to death."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A rugged fisherman in his thirties, impulsive and earnest. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. This line: startled, defensive, quick.",
+   "text": "Woman, I know him not."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A rugged fisherman in his thirties, impulsive and earnest. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. This line: irritated, curt.",
+   "text": "Man, I am not."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A rugged fisherman in his thirties, impulsive and earnest. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. This line: angry, desperate.",
+   "text": "Man, I know not what thou sayest."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A rugged fisherman in his thirties, impulsive and earnest. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical. This line: grieved, tearful, sincere.",
+   "text": "Lord, thou knowest all things; thou knowest that I love thee."
+  }
+ ]
+}

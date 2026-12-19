@@ -1,0 +1,149 @@
+[
+ {
+  "k": 0,
+  "who": "narrator",
+  "s": 0.3,
+  "e": 6.12,
+  "text": "He swore he would die for Jesus. Before sunrise, he said he never knew him."
+ },
+ {
+  "k": 1,
+  "who": "peter",
+  "s": 6.69,
+  "e": 12.25,
+  "text": "Lord, I am ready to go with thee, both into prison and to death."
+ },
+ {
+  "k": 2,
+  "who": "jesus",
+  "s": 12.77,
+  "e": 20.47,
+  "text": "I tell thee, Peter, the cock shall not crow this day, before that thou shalt thrice deny that thou knowest me."
+ },
+ {
+  "k": 3,
+  "who": "narrator",
+  "s": 21.2,
+  "e": 29.32,
+  "text": "That same night, soldiers arrested Jesus. Peter followed afar off into the high priest's courtyard and sat down by the fire."
+ },
+ {
+  "k": 4,
+  "who": "maid",
+  "s": 29.79,
+  "e": 31.23,
+  "text": "This man was also with him."
+ },
+ {
+  "k": 5,
+  "who": "peter",
+  "s": 31.71,
+  "e": 33.83,
+  "text": "Woman, I know him not."
+ },
+ {
+  "k": 6,
+  "who": "narrator",
+  "s": 34.46,
+  "e": 36.36,
+  "text": "A little later, another saw him."
+ },
+ {
+  "k": 7,
+  "who": "man",
+  "s": 36.78,
+  "e": 38.4,
+  "text": "Thou art also of them."
+ },
+ {
+  "k": 8,
+  "who": "peter",
+  "s": 38.88,
+  "e": 41.2,
+  "text": "Man, I am not."
+ },
+ {
+  "k": 9,
+  "who": "narrator",
+  "s": 41.88,
+  "e": 44.24,
+  "text": "About an hour after, a third was sure."
+ },
+ {
+  "k": 10,
+  "who": "man",
+  "s": 44.72,
+  "e": 49.98,
+  "text": "Of a truth this fellow also was with him, for he is a Galilaean."
+ },
+ {
+  "k": 11,
+  "who": "peter",
+  "s": 50.46,
+  "e": 52.58,
+  "text": "Man, I know not what thou sayest."
+ },
+ {
+  "k": 12,
+  "who": "narrator",
+  "s": 53.11,
+  "e": 56.47,
+  "text": "And immediately, while he yet spake, the cock crew."
+ },
+ {
+  "k": 13,
+  "who": "narrator",
+  "s": 57.95,
+  "e": 60.03,
+  "text": "And the Lord turned and looked upon Peter,"
+ },
+ {
+  "k": 14,
+  "who": "narrator",
+  "s": 61.01,
+  "e": 66.01,
+  "text": "not angry, not surprised. And Peter remembered every word."
+ },
+ {
+  "k": 15,
+  "who": "narrator",
+  "s": 66.79,
+  "e": 69.49,
+  "text": "And Peter went out and wept bitterly."
+ },
+ {
+  "k": 16,
+  "who": "narrator",
+  "s": 70.77,
+  "e": 77.11,
+  "text": "But that is not the end. On a bright morning by the sea, the risen Jesus asked him three times."
+ },
+ {
+  "k": 17,
+  "who": "jesus",
+  "s": 77.79,
+  "e": 81.99,
+  "text": "Simon, son of Jonas, lovest thou me,"
+ },
+ {
+  "k": 18,
+  "who": "peter",
+  "s": 82.77,
+  "e": 88.29,
+  "text": "Lord, thou knowest all things, thou knowest that I love thee."
+ },
+ {
+  "k": 19,
+  "who": "jesus",
+  "s": 89.07,
+  "e": 89.77,
+  "text": "feed my sheep."
+ },
+ {
+  "k": 20,
+  "who": "narrator",
+  "s": 90.85,
+  "e": 97.19,
+  "text": "Three denials, three questions. One look that said, I am not finished with you."
+ }
+]

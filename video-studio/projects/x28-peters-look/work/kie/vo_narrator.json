@@ -1,0 +1,56 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Orus"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. This line: a gripping hook, intimate.",
+   "text": "He swore he would die for Jesus. Before sunrise, he said he never knew Him."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. This line: tense, night falling.",
+   "text": "That same night, soldiers arrested Jesus. Peter followed afar off, into the high priest's courtyard, and sat down by the fire."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land.",
+   "text": "A little later, another saw him."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. This line: tension rising.",
+   "text": "About an hour after, a third was sure."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. This line: sudden, then hushed and slow.",
+   "text": "And immediately, while he yet spake, the cock crew. And the Lord turned, and looked upon Peter."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. This line: tender, quiet.",
+   "text": "Not angry. Not surprised. And Peter remembered every word."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. This line: heartbroken, slow.",
+   "text": "And Peter went out, and wept bitterly."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. This line: hope rising, brighter.",
+   "text": "But that is not the end. On a bright morning by the sea, the risen Jesus asked him three times:"
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. This line: warm, hopeful, final.",
+   "text": "Three denials. Three questions. One look that said: I am not finished with you."
+  }
+ ]
+}

@@ -42,7 +42,7 @@ def _arch(x, y, w, h, fill, lit=None):
     return (f'<path d="M{x - w / 2},{y} L{x - w / 2},{y - h + w / 2} A{w / 2},{w / 2} 0 0 1 {x + w / 2},{y - h + w / 2} L{x + w / 2},{y} Z" fill="{inner}"/>')
 
 
-def courtyard_fire(p):
+def courtyard_fire(p, pit=540):
     """The high priest's courtyard by night: violet stone walls with arches and lit windows, stars, warm paving
     around a stone fire pit at (540, 1600). Put fire fx at x~510..575, y~1590."""
     defs = ('<defs>' + _rad(p, "warm", "#ff9a3c", .9) + _rad(p, "warm2", "#ffb85a", .55, .5) + _rad(p, "win", "#ffc46a", 1, .3)
@@ -68,14 +68,14 @@ def courtyard_fire(p):
                       for r in range(1, 12) for k in range(16))
             + "".join(f'<path d="M{x},{1450 + r * 90} l0,90" stroke="#22193f" stroke-width="5" opacity=".45"/>'
                       for r in range(0, 11) for x in range(-560 + (r % 2) * 75, 1700, 150))
-            + f'<ellipse cx="540" cy="1610" rx="1000" ry="560" fill="url(#{p}-warm)" opacity=".75"/>'      # firelight pool
-            + f'<ellipse cx="540" cy="1420" rx="900" ry="700" fill="url(#{p}-warm2)" opacity=".55"/>'
+            + f'<ellipse cx="{pit}" cy="1610" rx="1000" ry="560" fill="url(#{p}-warm)" opacity=".75"/>'      # firelight pool
+            + f'<ellipse cx="{pit}" cy="1420" rx="900" ry="700" fill="url(#{p}-warm2)" opacity=".55"/>'
             # the fire pit: ring of stones and glowing coals
-            + '<ellipse cx="540" cy="1625" rx="190" ry="46" fill="#2a1424"/>'
-            + '<ellipse cx="540" cy="1615" rx="150" ry="30" fill="#ff7a2f"/><ellipse cx="540" cy="1612" rx="100" ry="18" fill="#ffd27a"/>'
-            + "".join(f'<ellipse cx="{540 + 175 * math.cos(a)}" cy="{1625 + 42 * math.sin(a)}" rx="34" ry="20" fill="{"#6a4a6a" if math.sin(a) < 0 else "#a8664a"}" stroke="{INK}" stroke-width="4"/>'
+            + f'<ellipse cx="{pit}" cy="1625" rx="190" ry="46" fill="#2a1424"/>'
+            + f'<ellipse cx="{pit}" cy="1615" rx="150" ry="30" fill="#ff7a2f"/><ellipse cx="{pit}" cy="1612" rx="100" ry="18" fill="#ffd27a"/>'
+            + "".join(f'<ellipse cx="{pit + 175 * math.cos(a)}" cy="{1625 + 42 * math.sin(a)}" rx="34" ry="20" fill="{"#6a4a6a" if math.sin(a) < 0 else "#a8664a"}" stroke="{INK}" stroke-width="4"/>'
                       for a in [k * math.pi / 6 for k in range(12)])
-            + '<path d="M450,1620 L620,1590 M470,1595 L630,1625" stroke="#3a2016" stroke-width="14" stroke-linecap="round"/>')
+            + f'<path d="M{pit - 90},1620 L{pit + 80},1590 M{pit - 70},1595 L{pit + 90},1625" stroke="#3a2016" stroke-width="14" stroke-linecap="round"/>')
     return [("far", .35, far), ("mid", .65, mid), ("near", 1.0, near)]
 
 
@@ -232,9 +232,32 @@ def verse_card(p, o):
     return f'<g id="{p}"><g id="{p}-up">{"".join(lines)}</g></g>'
 
 
+def seashore(p):
+    """Sea of Galilee at sunrise seen from the beach (John 21): calm_sea's sky and water, then a warm sand shore
+    from y~1650 with a small fire of coals and fish at (545, 1905). Stand people with feet at y 1820..1900."""
+    import scenes as _sc
+    lay = _sc.calm_sea(p)
+    far = lay[0][2]
+    sea = _sc._sea(1480, "#5c9ccc", "#e8f6ff", amp=12)
+    sand = (f'<defs><linearGradient id="{p}-sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3cf94"/>'
+            f'<stop offset="1" stop-color="#e2a86a"/></linearGradient>' + _rad(p, "coal", "#ff8a3a", .9, .3) + '</defs>'
+            f'<path d="M-700,1700 C-200,1640 300,1690 700,1660 C1100,1630 1500,1680 1900,1650 L1900,2600 L-700,2600 Z" fill="#d9a46e" opacity=".55"/>'
+            f'<path d="M-700,1730 C-200,1670 300,1720 700,1690 C1100,1660 1500,1710 1900,1680 L1900,2600 L-700,2600 Z" fill="url(#{p}-sand)" stroke="{INK}" stroke-width="6"/>'
+            + "".join(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r * .55:.0f}" fill="#c7925e" stroke="{INK}" stroke-width="3"/>'
+                      for x, y, r in [(-60, 1820, 16), (120, 2010, 12), (980, 1790, 14), (1130, 1960, 18), (260, 2200, 14), (860, 2150, 12)])
+            + f'<ellipse cx="545" cy="1900" rx="260" ry="110" fill="url(#{p}-coal)" opacity=".6"/>'
+            + '<ellipse cx="545" cy="1912" rx="92" ry="22" fill="#4a2a24" stroke="#2a1620" stroke-width="4"/>'
+            + '<ellipse cx="545" cy="1904" rx="70" ry="14" fill="#ff7a2f"/><ellipse cx="545" cy="1902" rx="42" ry="8" fill="#ffd27a"/>'
+            + "".join(f'<path d="M{x - 26},1886 Q{x},{1872} {x + 26},1886 L{x + 38},1876 L{x + 38},1896 L{x + 26},1886 Q{x},1900 {x - 26},1886 Z" '
+                      f'fill="#b8c4cc" stroke="{INK}" stroke-width="3"/>' for x in (515, 575)))
+    return [("far", .35, far), ("mid", .7, sea), ("near", 1.0, sand)]
+
+
 MOODS = {
     #               sky top    sky bottom  haze       rim        shadow tint  ink        grade colour  grade opacity
     "firelight": dict(top="#0f1440", bot="#33306e", haze="#4a3a78", rim="#ffb15a", tint="#2a1a4a", ink="#2a1622", grade="#ff9a4a", g=0.10),
+    "courtdusk": dict(top="#3a2c8e", bot="#c0568e", haze="#9a62a8", rim="#ffb860", tint="#3a2266", ink="#2a1634", grade="#ff9a62", g=0.07),
+    "firstlight": dict(top="#5d62c4", bot="#ffa6a0", haze="#e8a8c0", rim="#ffd6a0", tint="#4a3080", ink="#33203a", grade="#ffab95", g=0.09),
     "bluenight": dict(top="#16205a", bot="#5a6ab8", haze="#4a5aa0", rim="#bcd6ff", tint="#1c2a5a", ink="#1e2240", grade="#7f9be0", g=0.10),
 }
 
@@ -242,6 +265,8 @@ MOODS = {
 def register():
     import props, scenes, palette
     scenes.SCENES.setdefault("courtyard_fire", courtyard_fire)
+    scenes.SCENES.setdefault("courtyard_cu", lambda p: courtyard_fire(p, pit=-260))
+    scenes.SCENES.setdefault("seashore", seashore)
     scenes.SCENES.setdefault("gallery_night", gallery_night)
     scenes.SCENES.setdefault("fire_bokeh", fire_bokeh)
     scenes.SCENES.setdefault("gate_night", lambda p: _gate_night(p, False))

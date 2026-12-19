@@ -1,6 +1,6 @@
 # Social: x28-peters-look
 
-**YouTube title:** The moment Jesus looked at Peter #Shorts
+**YouTube title:** One Look Changed Peter #Shorts
 
 **Description (Instagram caption and YouTube description):**
 
