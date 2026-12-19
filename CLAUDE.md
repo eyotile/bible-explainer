@@ -11,7 +11,7 @@ This is a standalone project. It is not a Hyperscale project, so do not use Hype
 ## Hard rules
 - **Money:** kie.ai is the only paid service, used for Gemini TTS voices and GPT Image 2 art. Before each call, tell the user the exact cost and get a yes. Log every job.
 - **Posting:** everything goes to ONE Instagram account (biblyn_story) through `tools/ig_post.py`. Never post without the user's yes to that exact post; never ask for or print the token.
-- **Content:** no website, Biblyn mention or links in the video unless the user asks. End on a comment-prompt card. Scripture is KJV, quoted word for word when labelled.
+- **Content:** no website, Biblyn mention or links in the video unless the user asks. End on a 4 s verse card (playbook v2), not a comment-prompt card; put a specific share line in the post caption instead. Scripture is KJV, quoted word for word when labelled.
 - **Identity:**
   - Use only the puppet cast and the voice library.
   - Never copy another creator's character or voice.

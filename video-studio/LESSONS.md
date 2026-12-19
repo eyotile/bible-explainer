@@ -172,3 +172,11 @@ Each entry gives the mistake or discovery, then the rule. The source is in brack
 - **Sound.** −14 LUFS. The music bed dips under the voice and never goes silent; the voice sits about 11 LU over it.
 - **Captions.** Whole lines in white bold at about 70% of the frame height. Jesus and verse lines in gold.
 - **Post.** Never re-upload a cut. Comment prompts don't work, so test a specific share line or no CTA.
+
+### From x21-storm (Dec 19, first playbook v2 video: 29.7 s, QA pass, 2.12 credits)
+- **ElevenLabs v4 on kie rejects `speed` and `style`.** It returns 422 and doesn't charge. Send only text, voice, stability, similarity_boost and language_code, and use `--ext mp3`. kie.py's first argument is the project path.
+- **Use one ElevenLabs job per line when delivery changes** (shout vs whisper), and loudnorm each line.
+- **A mid-shot of Jesus in a boat needs the gunwale in front of him.** Without it he reads as walking on water.
+- **Gold captions:** YAML `gold_speakers: [jesus]` turns that speaker's captions gold (compile.py and engine.js).
+- **Gemini TTS was down again** from 22:21 to 23:22 UTC on Dec 18 (524 timeouts, no charge). The ElevenLabs v4 fallback works: George for Jesus, Liam for Peter.
+- **No comment card at the end.** Close on the verse card, as CLAUDE.md now says.
