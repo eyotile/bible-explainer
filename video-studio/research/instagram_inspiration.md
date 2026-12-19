@@ -40,7 +40,7 @@ Where they conflict, christthroughai wins, because it reaches 5–20× more peop
 - No narrator in formats 1 and 2. Jesus has a low male voice (about 90–110 Hz), warm and unhurried.
 
 ## Sound
-- Master at **−14 LUFS**. The music bed is continuous and **dips** 5–10 dB under the voice, never going to silence; keep the voice about 11 LU over the music.
+- Master at **−14 LUFS**. The music bed is continuous and **dips** 5–10 dB under the voice, never going to silence; keep the voice **≥ 15 LU** over the music (QA requires it; the reference accounts run about 11).
 - Put an SFX on the hook, the turn and the payoff.
 
 ## Captions

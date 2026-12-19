@@ -169,7 +169,7 @@ Each entry gives the mistake or discovery, then the rule. The source is in brack
 - **Spine.** Hook, then a short KJV question from Jesus, then one pushback, then a 4–10 s wordless action stretch, then the shortest-line payoff, an embrace, and a 4 s verse card.
 - **Picture.** One physical metaphor. Lit, painted scenes. Jesus drawn with a glow layer. Close-ups of hands and objects every 1–2 shots.
 - **Timing.** A 0.6–1.2 s gap after each line, and no narrator.
-- **Sound.** −14 LUFS. The music bed dips under the voice and never goes silent; the voice sits about 11 LU over it.
+- **Sound.** −14 LUFS. The music bed dips under the voice and never goes silent; the voice sits **≥ 15 LU** over it, as QA requires.
 - **Captions.** Whole lines in white bold at about 70% of the frame height. Jesus and verse lines in gold.
 - **Post.** Never re-upload a cut. Comment prompts don't work, so test a specific share line or no CTA.
 
@@ -226,3 +226,14 @@ Each entry gives the mistake or discovery, then the rule. The source is in brack
 - **Hiding and standing:** a front-wall prop listed after the puppet hides him. A move with `y=` upward is the "stands" beat.
 - **Glow:** big glow circles in close-up corners read as a sun. Keep them small until the light beat.
 - **Gemini TTS was down again** at 11:03 UTC Dec 19. Use the ElevenLabs v4 fallback: Will for Gideon, River for the angel.
+
+### From x29-psalm51 (Dec 19: 27.1 s, QA pass, 13.90 credits)
+- **Silent verse card:** the engine's sidechain ducking ends the music where the narration stem ends, so the verse card after the last word went silent. Fix either way:
+  - pre-duck the score yourself against a padded `vo.wav` and pass it as `music.file` with `duck:false`; or
+  - pad `vo` and set `narration.to` past the card.
+- **Aging up an existing character:** pass 2 `input_urls` to `gpt-image-2-image-to-image`: a style reference plus the puppet's `art.png` raw GitHub URL. The face carries over. That's how the adult `david_king` and `david_kneel` were made.
+- **Caption orphans** ("God" alone on line 2): join with a non-breaking space in `vo_tx.json` (`"O\u00a0God."`).
+- **Short, quiet reels** land at about −15.7 LUFS after the compile's single-pass loudnorm. A two-pass loudnorm brings them to −14.
+- **`social.py` bug:** it labels the hashtag count wrong ("(8)" for 4). Check the label by hand.
+- **Hiding a held prop:** put a code prop after the puppet (e.g. a ledge), and place a separate prop where the object now is.
+- **Voice mix resolved:** QA needs ≥ 15 LU voice over music, and the playbook now says ≥ 15 too.
