@@ -380,3 +380,11 @@ User's words: "make the animation to be perfect no glitch no scratch. accurate m
 - **File size:** a 96 s `_post.mp4` came out at 66.9 MB. Re-encode at CRF 22 to get under 50 MB.
 - **Paths:** kie.py needs the FULL project path, or the log write fails after a paid job.
 - **Voices (ElevenLabs):** narrator Eric, Thomas Roger, Peter Will, Jesus George.
+- **claude/x21-storm v3 (505854b), more engine changes. They overlap x26, so resolve by hand:**
+  - grain and twos are off by default.
+  - Held acts pre-roll 0.8 s, so no eyes pop open on cuts.
+  - `cut:` choices are dissolve (default 0.45 s eased), flash, whip or hard. x26 has dissolve/push/flash/hard with `xf` at 0.6 s; unify them into one API that keeps all the options.
+  - `float px= py=` keeps riders on a boat deck.
+  - New fx: `wind`, `spray`, `ripples`, `sweep` (light leak), `bloom`.
+  - `nature_sfx.py` writes `amb_storm`, `amb_calm`, `syn_thunder`, `syn_wave` and `syn_lap`.
+  - **Free composed score:** `projects/x21-storm/work/score.py` writes one key per story, cued to `lines.json`. Use it with `music: {file: ../assets/score.wav}`. It's a 0-credit alternative to the 12-credit Suno score; prefer it when it sounds good.
