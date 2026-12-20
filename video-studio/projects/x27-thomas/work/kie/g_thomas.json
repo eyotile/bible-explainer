@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Rasalgethi"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A man in his thirties, stubborn and wounded, grieving and defiant. Mid voice, honest and raw. Natural conversational pace.",
+   "text": "Except I shall see in his hands the print of the nails... I will not believe!\n\nPeter... I saw him die. I saw the nails.\n\nMy LORD... and my God."
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+vo_thomas_hook: task 43b3270ba572f41ddbb909fa2bd55fb2
+{"at": "2026-12-19T11:06:20", "name": "vo_thomas_hook", "model": "elevenlabs/text-to-speech-v4", "task": "43b3270ba572f41ddbb909fa2bd55fb2", "state": "success", "credits": 0.9, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/43b3270ba572f41ddbb909fa2bd55fb2.mp3", "file": "assets/gen/vo_thomas_hook.mp3"}

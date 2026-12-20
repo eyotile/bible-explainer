@@ -1,0 +1,2 @@
+vo_thomas_hook: task 6e5d47e21c9626ad61804a81aba6d29c
+{"at": "2026-12-19T11:02:53", "name": "vo_thomas_hook", "model": "google/gemini-3-8-flash-tts", "task": "6e5d47e21c9626ad61804a81aba6d29c", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}

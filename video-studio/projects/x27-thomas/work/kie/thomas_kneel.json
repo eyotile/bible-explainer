@@ -1,0 +1,9 @@
+{
+ "prompt": "Use the reference image: draw the SAME man (identical face, curly dark hair, short beard, olive-green tunic, brown belt, rust-orange cloak) in the same flat 2D vector cartoon style and outlines. New pose: he is kneeling on both knees, upright torso, both hands open and lifted slightly in front of his chest, palms up, looking up with wide awed eyes, tears of joy, mouth slightly open, deeply moved. Front view, three-quarter turned slightly to the right, full body including knees and feet visible with space around it, plain white background. Respectful, family-friendly. No text, no logo, no watermark, no halo.",
+ "input_urls": [
+  "https://tempfile.aiquickdraw.com/a2/a4691e68e7b1e22a620575ac16d9469d_1797678226461.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}
