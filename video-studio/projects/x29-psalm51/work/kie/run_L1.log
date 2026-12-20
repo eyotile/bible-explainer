@@ -1,0 +1,2 @@
+L1: task 319ccd284e1b2b00b27418e3d74f57eb
+{"at": "2026-12-19T11:06:09", "name": "L1", "model": "elevenlabs/text-to-speech-v4", "task": "319ccd284e1b2b00b27418e3d74f57eb", "state": "success", "credits": 0.34, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/319ccd284e1b2b00b27418e3d74f57eb.mp3", "file": "assets/gen/L1.mp3"}

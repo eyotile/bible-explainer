@@ -1,0 +1,26 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Algieba"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "Nathan the prophet, an older man in his sixties, wise and grave. A deep, smooth, calm male voice, measured and steady, never theatrical. This line: calmly beginning a story, gentle and simple",
+   "text": "There were two men in one city; the one rich, and the other poor."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "Nathan the prophet, an older man in his sixties, wise and grave. A deep, smooth, calm male voice, measured and steady, never theatrical. This line: firm, quiet, piercing, every word slow and heavy",
+   "text": "Thou art the man."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "Nathan the prophet, an older man in his sixties, wise and grave. A deep, smooth, calm male voice, measured and steady, never theatrical. This line: tender, merciful, full of grace",
+   "text": "The LORD also hath put away thy sin; thou shalt not die."
+  }
+ ]
+}

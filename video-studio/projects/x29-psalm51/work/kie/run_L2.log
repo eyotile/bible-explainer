@@ -1,0 +1,2 @@
+L2: task 15cdb34953a94563a9c7aecd9aabc4f7
+{"at": "2026-12-19T11:06:09", "name": "L2", "model": "elevenlabs/text-to-speech-v4", "task": "15cdb34953a94563a9c7aecd9aabc4f7", "state": "success", "credits": 0.78, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/15cdb34953a94563a9c7aecd9aabc4f7.mp3", "file": "assets/gen/L2.mp3"}

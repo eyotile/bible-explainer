@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Orus"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. Telling a serious Bible story with suspense and tenderness.",
+   "text": "No crown could cover it now. David did not argue. He did not run.\n\nThen David wrote a song you can still pray today. Psalm 51.\n\nGod doesn't want you to hide it. He wants you to bring it to Him."
+  }
+ ]
+}
