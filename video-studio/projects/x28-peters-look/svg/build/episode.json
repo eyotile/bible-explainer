@@ -1,0 +1,23 @@
+{
+ "id": "look",
+ "title": "The Look (Peter's denial, Luke 22:54-62)",
+ "series": null,
+ "scenes": [
+  "courtyard_fire",
+  "fire_bokeh",
+  "gallery_night",
+  "gate_night",
+  "gate_night_card"
+ ],
+ "moods": [
+  "bluenight",
+  "firelight"
+ ],
+ "verse": null,
+ "outcome": "Peter denies Jesus three times; the rooster crows; the Lord turns and looks at him; Peter goes out and weeps",
+ "setting": "The high priest's courtyard at night by a fire, a torch-lit colonnade, outside the gate in moonlight",
+ "hook": "a wordless look: the girl points, Peter shakes his head, the rooster crows, Jesus turns and looks",
+ "asks": 0,
+ "dur": 18.0,
+ "shots": 5
+}

@@ -1,0 +1,21 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Algieba"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A rough older man in his fifties, a servant of the high priest. Low, gravelly, blunt. Here he is a bystander warming his hands at a fire; this line: accusing.",
+   "text": "Thou art also of them."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A rough older man in his fifties, a servant of the high priest. Low, gravelly, blunt. Here he is a bystander at a fire; this line: confident, insisting.",
+   "text": "Of a truth this fellow also was with him: for he is a Galilaean."
+  }
+ ]
+}

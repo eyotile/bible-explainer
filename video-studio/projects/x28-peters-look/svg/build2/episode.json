@@ -1,0 +1,29 @@
+{
+ "id": "look2",
+ "title": "The Look v2 (Peter's denial and restoration, Luke 22, John 21)",
+ "series": null,
+ "scenes": [
+  "courtyard_cu",
+  "courtyard_fire",
+  "gate_night",
+  "judea_home",
+  "palace_night",
+  "seashore"
+ ],
+ "moods": [
+  "bluenight",
+  "courtdusk",
+  "dawn",
+  "firstlight",
+  "glory",
+  "lamp",
+  "night"
+ ],
+ "verse": null,
+ "outcome": "Peter denies Jesus three times; the Lord looks at him; Peter weeps; the risen Jesus restores him three times by the sea",
+ "setting": "the upper room (lamp), the arrest, the high priest's courtyard by the fire, the gate, the Sea of Galilee at sunrise",
+ "hook": "He swore he would die for Jesus. Before sunrise, he said he never knew Him.",
+ "asks": 0,
+ "dur": 100.91,
+ "shots": 24
+}

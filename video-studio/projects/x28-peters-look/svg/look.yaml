@@ -1,0 +1,82 @@
+title: "The Look (Peter's denial, Luke 22:54-62)"
+out: build
+# Wordless (playbook v2 format 3): no voice. The soundtrack (piano + strings, fire crackle, the rooster) rides as the
+# "narration" track for 0-16 s; its last 2 s ride as the music bed (tail.wav) so the engine's mix check has a reference.
+narration: {file: ../assets/soundtrack.wav, transcript: ../work/vo_tx.json, from: 0, to: 16.0, lipsync: none}
+music: {file: ../assets/tail.wav, volume: 1.0, cap: 1.0, duck: false}
+captions: false
+caption_style: story
+tail: 2.0
+meta: {outcome: "Peter denies Jesus three times; the rooster crows; the Lord turns and looks at him; Peter goes out and weeps", setting: "The high priest's courtyard at night by a fire, a torch-lit colonnade, outside the gate in moonlight", hook: "a wordless look: the girl points, Peter shakes his head, the rooster crows, Jesus turns and looks"}
+log:
+  scripture: "Luke 22:54-62 (KJV). On the card, word for word from 22:61 and 22:62 (checked with tools/verse.py): 'And the Lord turned, and looked upon Peter' ... 'And Peter went out, and wept bitterly.' Nothing spoken. The servant girl (22:56) points; Peter's denials (22:57-60) are shown as a head shake; the cock crows (22:60); Jesus is held by guards (22:63 'the men that held Jesus') and bound (John 18:12, 24)."
+  angle: "format 3 wordless moment (playbook v2, anchornsoul F1b): one look, one tear, music only, no captions except the verse card"
+  edits: "4 picture beats + verse card, 18 s; warm firelight vs blue-violet night palette; Jesus with a warm-white glow; servant girl as a code-drawn silhouette (user's choice, 0 credits); rooster crow synthesized as the only hard hit"
+  cta: "none in the video (no comment card, per batch-4 rules); a share line in the post caption"
+cast:
+  peter: {puppet: peter}
+  jesus: {puppet: jesus}
+  girl: {prop: girl_sil, rim: right}
+  guardL: {prop: guard_sil, side: left}
+  guardR: {prop: guard_sil, side: right}
+  rope: {prop: rope_bind, w: 120}
+  bloom: {prop: glow, color: "#ffa04a", rx: 360, ry: 320, op: 0.6, blend: screen}
+  warm: {prop: glow, color: "#ff9a48", rx: 190, ry: 300, op: 0.42, blend: screen}
+  shade: {prop: glow, color: "#140c34", rx: 150, ry: 300, op: 0.6, blend: multiply}
+  halo: {prop: glow, color: "#ffe2a8", rx: 250, ry: 430, op: 0.55, mid: 0.45}
+  halo2: {prop: glow, color: "#fff4dc", rx: 200, ry: 330, op: 0.22, blend: screen}
+  facewarm: {prop: glow, color: "#ff9440", rx: 150, ry: 210, op: 0.45, blend: screen}
+  facecool: {prop: glow, color: "#5a6ad8", rx: 150, ry: 220, op: 0.35, blend: multiply}
+  spill: {prop: glow, color: "#ffa24e", rx: 260, ry: 360, op: 0.35, blend: screen}
+  cool: {prop: glow, color: "#3a4cb0", rx: 230, ry: 360, op: 0.55, mid: 0.6, blend: multiply}
+  moon: {prop: glow, color: "#9fb4ff", rx: 260, ry: 360, op: 0.22, blend: screen}
+  shade2: {prop: glow, color: "#120a30", rx: 160, ry: 180, op: 0.55, blend: multiply}
+  tear: {prop: tear}
+  card: {prop: verse_card}
+shots:
+  # 1. the fire (held 4.8 s): the girl points, Peter shakes his head; the rooster crows (4.15 s)
+  - id: fire
+    scene: courtyard_fire
+    mood: firelight
+    cut: hard
+    cam: {z: [1.0, 1.1], y: [1080, 1040]}
+    chars: {bloom: [540, 1480, 1], girl: [250, 1720, 1.2], peter: [800, 1720, 1.25, -1], warm: [720, 1180, 1], shade: [880, 1420, 1]}
+    do: [girl point 1.2 3.9, girl lean 1.2 3.9 deg=4, peter sad 1.5 end, peter look 0.4 2.3 x=7 y=2, peter shake_head 2.3 3.7, peter look 4.15 end x=-2 y=-7, peter shiver 4.15 4.6]
+    fx: [fire start end x=505 y=1600, fire start end x=578 y=1606]
+  # 2. the look: Jesus, bound and held, is led past; he stops, turns and looks (the swell lands at 7.0 s)
+  - id: look
+    scene: gallery_night
+    from: 4.8
+    mood: firelight
+    cut: hard
+    cam: {z: [1.0, 3.3], x: [420, 540], y: [1240, 1070]}
+    chars: {halo: [260, 1080, 1], jesus: [260, 1560, 1.0], rope: [260, 1240, 1], guardL: [85, 1585, 1.0], guardR: [435, 1585, 1.0], halo2: [260, 1100, 1]}
+    do: [halo move start 6.8 x=540, jesus move start 6.8 x=540 e=out, rope move start 6.8 x=540 e=out, guardL move start 6.8 x=365 e=out, guardR move start 6.8 x=715 e=out, halo2 move start 6.8 x=540,
+         jesus walk start 6.7 style=tired, guardL walk start 6.8 style=tired, guardR walk start 6.8 style=tired, rope walk start 6.7 style=tired,
+         jesus look start 6.7 x=11, jesus look 6.9 end x=0 y=1, jesus sad 6.9 end]
+  # 3. Peter's eyes in the firelight; a tear
+  - id: eyes
+    scene: fire_bokeh
+    from: 9.4
+    mood: firelight
+    cut: hard
+    cam: {z: [3.9, 4.3], x: [528, 526], y: [1124, 1120]}
+    chars: {peter: [540, 2080, 1.85, -1], facewarm: [470, 1170, 1], facecool: [640, 1150, 1], shade2: [640, 1300, 1], tear: [500, 1122, 0.45]}
+    do: [peter sad start end, peter look start end x=4 y=4, tear move 10.0 12.2 y=1150 e=in]
+  # 4. he goes out into the night
+  - id: exit
+    scene: gate_night
+    from: 12.2
+    mood: bluenight
+    cut: hard
+    cam: {z: [1.15, 1.06], y: [1180, 1160]}
+    chars: {spill: [250, 1300, 1], peter: [330, 1600, 0.95], cool: [330, 1330, 1], moon: [800, 1200, 1]}
+    do: [peter move start 14.5 x=780 y=1700 e=io, cool move start 14.5 x=780 y=1430 e=io, peter walk start 14.5 style=tired, peter sad start end, peter look start end x=3 y=7]
+  # 5. the verse card over the same night (soft dissolve), Peter weeping
+  - id: card
+    scene: gate_night_card
+    from: 14.6
+    mood: bluenight
+    cam: {z: [1.06, 1.04], y: [1160, 1160]}
+    chars: {spill: [250, 1300, 1], peter: [780, 1700, 0.95], cool: [780, 1430, 1], card: [540, 900, 1]}
+    do: [peter sad start end, peter look start end x=3 y=9, peter lean start end deg=9, peter shiver 15.4 15.9, peter shiver 16.6 17.0]
