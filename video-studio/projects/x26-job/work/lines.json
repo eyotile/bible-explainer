@@ -1,0 +1,100 @@
+[
+ {
+  "k": 0,
+  "who": "job",
+  "s": 0.15,
+  "e": 4.05,
+  "text": "Wherefore hidest thou thy face, and holdest me for thine enemy?"
+ },
+ {
+  "k": 1,
+  "who": "narr",
+  "s": 5.07,
+  "e": 10.85,
+  "text": "There was a man in the land of Uz, whose name was Job, and that man was perfect and upright."
+ },
+ {
+  "k": 2,
+  "who": "narr",
+  "s": 11.48,
+  "e": 16.84,
+  "text": "He had seven sons, three daughters, seven thousand sheep, and three thousand camels."
+ },
+ {
+  "k": 3,
+  "who": "narr",
+  "s": 17.62,
+  "e": 24.58,
+  "text": "Then in a single day it was all taken. The flocks, the camels, even his children."
+ },
+ {
+  "k": 4,
+  "who": "narr",
+  "s": 25.36,
+  "e": 28.84,
+  "text": "Job tore his robe, fell to the ground, and worshipped."
+ },
+ {
+  "k": 5,
+  "who": "job",
+  "s": 29.62,
+  "e": 34.94,
+  "text": "The LORD gave, and the LORD hath taken away, blessed be the name of the LORD."
+ },
+ {
+  "k": 6,
+  "who": "narr",
+  "s": 35.92,
+  "e": 42.38,
+  "text": "Then sore boils covered him from head to foot. He sat down among the ashes with a broken piece of pottery."
+ },
+ {
+  "k": 7,
+  "who": "narr",
+  "s": 43.16,
+  "e": 46.56,
+  "text": "His friends said he must have sinned, and heaven was silent."
+ },
+ {
+  "k": 8,
+  "who": "job",
+  "s": 47.44,
+  "e": 50.16,
+  "text": "For I know that my redeemer liveth."
+ },
+ {
+  "k": 9,
+  "who": "narr",
+  "s": 51.14,
+  "e": 53.86,
+  "text": "Then the LORD answered Job out of the whirlwind,"
+ },
+ {
+  "k": 10,
+  "who": "lord",
+  "s": 56.78,
+  "e": 59.8,
+  "text": "Where wast thou when I laid the foundations of the earth?"
+ },
+ {
+  "k": 11,
+  "who": "lord",
+  "s": 60.58,
+  "e": 65.52,
+  "text": "When the morning stars sang together, and all the sons of God shouted for joy?"
+ },
+ {
+  "k": 12,
+  "who": "job",
+  "s": 67.6,
+  "e": 72.9,
+  "text": "I have heard of thee by the hearing of the ear, but now mine eye seeth thee."
+ },
+ {
+  "k": 13,
+  "who": "narr",
+  "s": 74.08,
+  "e": 76.92,
+  "text": "And the LORD gave Job twice as much as he had before."
+ }
+]

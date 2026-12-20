@@ -19,7 +19,7 @@ _cache = {}
 # art.svg at 2x and cached in <puppet>/raster/. The vector mode redrew the whole traced artwork 3-4 times per frame
 # through masks and clip-paths, which was most of the render time. Set `puppet_raster: false` in a story for vector.
 RASTER = True
-RASTER_SCALE = 2
+RASTER_SCALE = 3
 RASTER_VERSION = "r2"
 _parts = {}
 

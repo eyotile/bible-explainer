@@ -436,3 +436,19 @@ User's words: "make the animation to be perfect no glitch no scratch. accurate m
   - transitions that carry the subject;
   - keyframed camera;
   - a QA check for "dead seconds".
+
+## Polish rule (Dec 19, x26-job, user standing rule for all ads)
+- **The user calls hard cuts, ghosting and blur "glitches".** Use the engine's transitions:
+  - Story default `transition: {type: dissolve, d: 0.6}`.
+  - Per shot: `cut: dissolve|dip|push|flash|whip|hard` with `xf:` seconds (one API since the batch-4 merge; see FAST.md).
+  - `flash` adds a warm bloom (peak 0.6); `push` eases in from a 7% zoom.
+- **Never dissolve between two framings of the same character in the same scene.** It shows a double image. Use one shot with a camera push instead. [x26]
+- **`sad` used to freeze the mouth.** It set the frown mouth (4), and lip sync skipped any mouth ≥ 3. Fixed in engine.js: speech now wins over the frown. Check a mouth crop during speech. [x26]
+- **Old close-ups at 5× zoom blurred the 2× puppet rasters.** `RASTER_SCALE` is now 3; keep `cam z` ≤ 3 on puppets. [x26]
+- **Paper grain is now off by default** (`grain: true` turns it back on). A static texture over moving art looked like scratches. [x26]
+- **Suno on kie.ai:**
+  - Call: `kie.py <proj> music ai-music-api/generate input.json --ext mp3`. Input: `custom_mode: true, instrumental: true, model: V6, duration, title, style, negative_tags`.
+  - Cost: 12 credits for 2 tracks, saved as `music_a`/`music_b`, ~2 min.
+  - Pick the track whose loudness curve follows the story beats.
+  - As `music.file` with `volume`/`cap` 0.6, `duck_ratio` 4, `gain_db` −10, it gave a 17.9 LU gap. [x26]
+- **Motion graphics:** `motion: {leaks: 0.3}` adds two drifting screen-blend light leaks. Pair it with an animated title card (`fx: grow`) and motes or rays. [x26]

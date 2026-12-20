@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Algenib"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A weathered man in his fifties, worn and grieving, voice rough from weeping. Natural and emotionally honest, close to the microphone, never theatrical. This line: sitting in ashes, he looks up and cries out to God, raw, defiant and wounded, demanding an answer; strong, cracking voice, not shouting.",
+   "text": "Wherefore hidest thou thy face, and holdest me for thine enemy?"
+  }
+ ]
+}

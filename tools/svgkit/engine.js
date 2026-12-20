@@ -147,7 +147,8 @@ function poseChar(C, t, idx, mates) {
     if (!o.acts.some(m => (m.k === 'talk' || m.k === 'shout' || m.k === 'laugh') && E.win(t, m.t0, m.t1) > .3)) continue;
     const dir = Math.sign((o.x - P.x) * P.flip) || 1; P.lookX += 6 * dir; P.head += 2 * dir; }
   // lip sync from the narration visemes while talking (leads the audio by ~1.5 frames)
-  if (P.talk > .3 && P.mouth < 3) { const Lp = STORY.lips[Math.min(STORY.lips.length - 1, Math.floor((t + .05) * 30))] || 0; P.mouth = Lp; }
+  // speech wins over a sad frown (4); shouts and laughs (3) keep their own mouth
+  if (P.talk > .3 && (P.mouth < 3 || P.mouth === 4)) { const Lp = STORY.lips[Math.min(STORY.lips.length - 1, Math.floor((t + .05) * 30))] || 0; P.mouth = Lp; }
   const p = C.id;
   E.set(p, `translate(${(P.x + P.dx).toFixed(1)},${(P.y + P.dy).toFixed(1)}) scale(${(P.s * P.flip).toFixed(3)},${P.s.toFixed(3)}) rotate(${P.rot.toFixed(2)})`);
   E.set(p + '-up', `translate(0,-120) rotate(${P.lean.toFixed(2)}) scale(1,${(1 + P.breath).toFixed(4)}) translate(0,120)`);

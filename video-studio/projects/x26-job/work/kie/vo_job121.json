@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Algenib"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A weathered man in his fifties, worn and grieving, voice rough from weeping. Natural and emotionally honest, close to the microphone, never theatrical. This line: on his knees after losing everything, broken but still worshipping; slow, trembling, choosing to bless God through tears.",
+   "text": "The LORD gave, and the LORD hath taken away; blessed be the name of the LORD."
+  }
+ ]
+}

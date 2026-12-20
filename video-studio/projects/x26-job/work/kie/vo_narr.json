@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Orus"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land.",
+   "text": "There was a man in the land of Uz, whose name was Job; and that man was perfect and upright.\n\nHe had seven sons, three daughters, seven thousand sheep and three thousand camels.\n\nThen, in a single day, it was all taken. The flocks. The camels. Even his children.\n\nJob tore his robe, fell to the ground, and worshipped.\n\nThen sore boils covered him from head to foot. He sat down among the ashes, with a broken piece of pottery.\n\nHis friends said he must have sinned. And heaven was silent.\n\nThen the LORD answered Job out of the whirlwind.\n\nAnd the LORD gave Job twice as much as he had before."
+  }
+ ]
+}

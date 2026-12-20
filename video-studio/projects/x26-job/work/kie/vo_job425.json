@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Algenib"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A weathered man in his fifties, worn and grieving, voice rough from weeping. Natural and emotionally honest, close to the microphone, never theatrical. This line: hushed, trembling with awe, slow, tears of relief; he has finally seen God. Soft on the first half, almost a whisper on 'but now mine eye seeth thee'.",
+   "text": "I have heard of thee by the hearing of the ear: but now mine eye seeth thee."
+  }
+ ]
+}

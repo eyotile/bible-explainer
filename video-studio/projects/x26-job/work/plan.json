@@ -1,0 +1,18 @@
+{"lead": 0.15, "tail": 0.6,
+ "fix": {"hideest": "hidest", "wasst": "wast", "seeeth": "seeth", "lord": "LORD", "redeemer": "redeemer"},
+ "lines": [
+  {"who": "job",  "w": [0, 10],  "pause": 0.0},
+  {"who": "narr", "w": [0, 19],  "pause": 0.9},
+  {"who": "narr", "w": [20, 32], "pause": 0.45},
+  {"who": "narr", "w": [33, 48], "pause": 0.6},
+  {"who": "narr", "w": [49, 58], "pause": 0.6},
+  {"who": "job",  "w": [11, 26], "pause": 0.6},
+  {"who": "narr", "w": [59, 79], "pause": 0.8},
+  {"who": "narr", "w": [80, 90], "pause": 0.6},
+  {"who": "job",  "w": [27, 33], "pause": 0.7},
+  {"who": "narr", "w": [91, 99], "pause": 0.8},
+  {"who": "lord", "w": [0, 10],  "pause": 2.8},
+  {"who": "lord", "w": [11, 25], "pause": 0.6},
+  {"who": "job",  "w": [34, 50], "pause": 1.9},
+  {"who": "narr", "w": [100, 111], "pause": 1.0}
+ ]}

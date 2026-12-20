@@ -249,6 +249,19 @@ svg{position:absolute;inset:0}
 """
 
 
+def _mg_html(S):
+    """Motion-graphics overlays: #xflash (warm bloom used by `flash` transitions) and, with `motion: {leaks: 0.0-1.0}`,
+    two soft light leaks that drift across the frame (screen blend, never fully covers the picture)."""
+    m = S.get("motion") or {}
+    out = ['<div id="xflash" style="position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none;opacity:0;'
+           'background:radial-gradient(circle at 50% 45%,#fffaf0 0%,#ffe2b0 35%,rgba(255,200,140,0) 75%)"></div>']
+    if m.get("leaks"):
+        for k, (c1, c2) in enumerate([("255,190,120", "255,120,150"), ("150,210,255", "255,230,170")]):
+            out.append(f'<div id="leak{k}" style="position:absolute;left:0;top:0;width:900px;height:900px;pointer-events:none;opacity:0;mix-blend-mode:screen;'
+                       f'background:radial-gradient(circle,rgba({c1},.55) 0%,rgba({c2},.22) 40%,rgba({c2},0) 70%)"></div>')
+    return "".join(out)
+
+
 def compile_story(spec):
     S, base, out = load(spec)
     W, lips, wav, a, b = words_and_lips(S, base, out)
@@ -633,11 +646,13 @@ def compile_story(spec):
     story = {"mg": S.get("motion") or {}, "dur": dur, "shots": shots_js, "lips": lips, "caps": caps, "ovl": ovl, "guide": guide,
              "twos": S.get("twos", False), "flashA": S.get("flash_alpha", .85)}
     # opt-in motion upgrades (video-studio/research/cinetic_study.md); absent keys keep the old engine behaviour exactly
-    #   transition: {type: dissolve, d: 0.6, ease: smooth}   default cut, dissolve length (default 0.25 s) and curve (lin | smooth | io)
+    #   transition: {type: dissolve, d: 0.6, ease: smooth}   default cut, dissolve length (default 0.25 s) and curve (lin | smooth | io | step)
     #   camera: {ease: carry, live: 4, log_zoom: true}   camera never parks at a shot's ends and keeps moving
     #                                                    through dissolves; live = px of slow idle drift; zoom in log space
     if S.get("transition"):
-        story["xf"] = {"d": float(S["transition"].get("d", .25)), "ease": S["transition"].get("ease", "lin")}
+        # curve: lin by default; a block that names a `type` (x26 style) defaults to smoothstep, as x26 rendered it
+        story["xf"] = {"d": float(S["transition"].get("d", .25)),
+                       "ease": S["transition"].get("ease", "step" if "type" in S["transition"] else "lin")}
     if S.get("camera"):
         story["cam"] = {"ease": S["camera"].get("ease", "io"), "live": float(S["camera"].get("live", 0)),
                         "log": bool(S["camera"].get("log_zoom", S["camera"].get("ease") == "carry"))}
@@ -649,7 +664,7 @@ def compile_story(spec):
   <div id="root" data-composition-id="story" data-width="1080" data-height="1920">
     <svg viewBox="0 0 1080 1920" width="1080" height="1920"><defs><filter id="smear" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.5"/></filter>
       <filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="boil-turb" type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed="1"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs>{"<defs>" + "".join(pup_defs.values()) + "</defs>" if pup_defs else ""}{"".join(svg)}<rect id="tflash" x="0" y="0" width="1080" height="1920" fill="#fffdf2" opacity="0" pointer-events="none"/></svg>
-    {"".join(ovl_html)}{x_html}
+    {_mg_html(S)}{"".join(ovl_html)}{x_html}
     <div id="caption" class="{S.get('caption_style', 'kids')}" data-k=""></div>
   </div>
   <script>

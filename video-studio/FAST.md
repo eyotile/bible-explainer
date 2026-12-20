@@ -6,6 +6,16 @@
 
 > **Before writing any script:** read playbook v2 at the top of `video-studio/research/instagram_inspiration.md`. Pick a format (defiant dialogue about 32 s, KJV confession, or wordless moment), put a voice hook at 0.0 s, and use a dipping music bed at −14 LUFS.
 
+> **QUALITY RULE FOR EVERY AD (user, Dec 19, standing):** perfect, smooth animation with no glitches, scratches or jarring cuts.
+> - **Format:** 60–120 s. A narrator carries the story, the characters speak their KJV lines with real lip sync, and the colours are bright.
+> - **No hard cuts.** Set `transition: {type: dissolve, d: 0.6}` in the YAML. Use `cut: push`, `cut: flash`, `cut: whip` or `cut: dip` (with `xf:` seconds) at big moments. Only the first shot is `hard`.
+> - **Same character, same scene:** never dissolve between two framings of one character (it ghosts a double image). Make it ONE shot with a camera move (`cam z [1.1, 2.4]`).
+> - **Sharp puppets:** keep the camera at `z` ≤ 3 on a puppet. Rasters are 3x now; at 5x they blur. Grain is now off by default (a static texture over motion reads as scratches).
+> - **Lip sync must move.** Check that `~/.cache/toon` has `@anime-studio/cli` and that the build does not print "toon not available". Look at a mouth crop while someone speaks.
+> - **Real score:** a Suno instrumental (`ai-music-api/generate`, model V6, `duration` = video length + 8 s, 12 credits, needs the user's yes) as `music.file`, ducked under the voice. Write the story's emotional arc with timestamps in `style`. Set `gain_db` so `mix.gap` is 16–18.
+> - **Sound effects on every beat:** a swish into big transitions, impact or taiko on shocks, wind or a drone under grief, a cymbal or riser into reveals, a bell or sparkle on grace.
+> - **Motion graphics:** `motion: {leaks: 0.3}` (drifting light leaks), an animated title card (`fx: grow`) after the hook, motes and rays in light scenes, and the verse card at the end.
+
 Read this, `CLAUDE.md` and `LESSONS.md`. That is enough. Do **not** read old SESSION_LOGs: their lessons are already in LESSONS.md. Open one only when you copy that project's YAML as a template.
 
 ## 1. Setup (preinstalled by the environment; if `vs doctor` shows a gap, run this, ~35 s, safe to repeat)
