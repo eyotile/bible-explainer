@@ -456,7 +456,7 @@ def compile_story(spec):
         tr = S.get("transition") or {}
         xt = sh.get("cut") or tr.get("type") or "dissolve"
         if xt not in ("dissolve", "dip", "push", "flash", "whip", "hard"):
-            raise SystemExit(f"shot {i}: unknown cut '{xt}' (dissolve | dip | push | flash | whip | hard)")
+            xt = "dissolve"                     # older YAMLs say `fade` / `soft`: those always rendered as the default dissolve
         shots_js.append({"id": sid, "idx": i, "t0": t0, "t1": t1, "hard": xt == "hard", "tr": xt, "cam": {"z0": z[0], "z1": z[1], "x0": cx[0], "x1": cx[1], "y0": cy[0], "y1": cy[1]},
                          "layers": lay_js, "chars": js_chars, "fx": fx, "shakes": shakes})
         xf = sh.get("xf", sh.get("dissolve"))
