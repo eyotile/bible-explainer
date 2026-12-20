@@ -1,0 +1,6 @@
+file 'L06_god.wav'
+file 'sil.wav'
+file 'L08_god.wav'
+file 'sil.wav'
+file 'L13_god.wav'
+file 'sil.wav'

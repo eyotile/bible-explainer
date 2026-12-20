@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Alnilam"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A heavenly messenger, ageless. Calm, clear, gentle and kind, close to the microphone. A mature male voice, warm and steady. This line: soft and caring, waking a tired man, gentle encouragement.",
+   "text": "Arise and eat; because the journey is too great for thee."
+  }
+ ]
+}

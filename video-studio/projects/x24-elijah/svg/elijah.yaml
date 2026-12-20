@@ -1,0 +1,253 @@
+title: "It is enough (Elijah and the still small voice)"
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 103.93}
+caption_style: story
+grain: false
+twos: false
+emph: [enough, life, fire, Jezebel, runs, sleeps, Arise, forty, here, only, wind, earthquake, still, small, voice, seven, thousand, alone, whispered, whisper]
+music:
+  volume: 0.4
+  cap: 0.45
+  duck_ratio: 3
+  gain_db: 2
+  synth: ["0 sad 0.8", "7.84 tense 0.7", "20.2 tender 0.7", "36.47 prophecy 0.7", "39.35 dread 0.7", "51.09 war 1.0", "75.69 void 0.6", "77.97 tender 0.8", "82.45 glory 0.8", "91.21 promise 0.7", "104.08 end 0.8"]
+tail: 4.35
+meta: {outcome: "Elijah wanted to die; God fed him, let him rest, and spoke in a still small voice, not the storm", setting: "Noon in the wilderness under a juniper tree; the cave on Horeb; wind, earthquake and fire; dawn at the cave mouth", hook: "It is enough; now, O LORD, take away my life"}
+log:
+  scripture: "1 Kings 19 (KJV). Spoken word for word: 19:4 (Elijah), 19:7 (angel, clean trim), 19:9 and 19:11a (the LORD), 19:10 (Elijah, clean trim), 19:11-12 (narrator, the wind, earthquake, fire and still small voice), 19:15a and 19:18a (the LORD). Dramatised: Elijah 'Arise? I can barely lift my head.' and 'Seven thousand?'. God is voice and light only."
+  format: "user direction Dec 19: about 1:50, narrator voice-over plus lip-synced characters, bright colourful palette; hook at 0.2 s, storm with a wordless hush, verse card 19:12, no comment card (root update)."
+  voices: "ElevenLabs text-to-speech-v4 on kie.ai (Gemini TTS outage): narrator Eric, Elijah Bill, angel River, God Daniel"
+cast:
+  elijah: {puppet: elijah}
+  elijahm: {puppet: elijah_mantle}
+  angel: {puppet: angel}
+  bread: {prop: bread_jar}
+  staff: {prop: staff}
+  gusts: {prop: gusts}
+  light: {prop: godlight}
+  lightbig: {prop: godlight, r: 560}
+  rocks: {prop: rocks}
+  rocks2: {prop: rocks}
+  crack: {prop: crack}
+  flames: {prop: flames}
+  fire: {prop: firepit}
+  quiet: {prop: quiet}
+callouts:
+  - {fx: fade, text: "1 KINGS 19:4", from: 0.2, to: 7.52, y: 150, size: 36, color: gold}
+  - {fx: fade, text: "1 KINGS 19:7", from: 20.45, to: 24.55, y: 150, size: 36, color: gold}
+  - {fx: fade, text: "1 KINGS 19:9", from: 36.87, to: 38.97, y: 150, size: 36, color: gold}
+  - {fx: fade, text: "1 KINGS 19:10", from: 39.55, to: 45.81, y: 150, size: 36, color: gold}
+  - {fx: fade, text: "1 KINGS 19:11", from: 46.39, to: 69.23, y: 150, size: 36, color: gold}
+  - {fx: fade, text: "1 KINGS 19:12", from: 70.61, to: 81.97, y: 150, size: 36, color: gold}
+  - {fx: fade, text: "1 KINGS 19:15, 18", from: 82.85, to: 88.73, y: 150, size: 36, color: gold}
+  - {fx: slam, text: "FIRE FROM HEAVEN", from: 9.6, to: 11.42, y: 520, size: 72, color: gold}
+  - {fx: stamp, text: "ONE THREAT", from: 12.32, to: 14.6, y: 520, size: 90, color: red}
+  - {fx: map, from: 32.71, to: 36.37, a: "BEERSHEBA", b: "HOREB", ax: 260, ay: 700, bx: 800, by: 420}
+  - {fx: stamp, text: "40 DAYS", from: 32.91, to: 36.15, y: 900, size: 100, color: gold}
+  - {fx: grow, text: "a still small voice", from: 80.14, to: 82.35, y: 560, size: 72, color: cream}
+  - {fx: grow, text: "7,000", from: 86.7, to: 90.63, y: 520, size: 140, color: gold}
+  - {fx: fade, text: "JUST THE WHISPER", from: 102.88, to: 104.03, y: 520, size: 80, color: gold}
+  - {fx: fade, text: "And after the earthquake a fire; but the LORD was not in the fire: and after the fire a still small voice.", label: "1 KINGS 19:12 · KJV", label_color: gold, wrap: true, from: 104.18, to: 108.28, y: 900, size: 62, color: cream}
+shots:
+  - id: wide
+    scene: juniper_noon
+    mood: noon
+    cut: hard
+    cam: {z: [1.15, 1.3], y: [1250, 1300], x: [520, 500]}
+    chars: {elijah: [500, 1780, 1.05]}
+    do: [elijah lean start end deg=-7, elijah talk 0.2 1.8, elijah sad start end, elijah look start end x=-3 y=8]
+    fx: [motes start end x=820 y=420 n=10 color=#fff4d0, rays start end x=820 y=380]
+    sfx: [x24_desert 0.0 -12, syn_toll 0.05 -12]
+  - id: face
+    scene: juniper_noon
+    mood: noon
+    cut: hard
+    from: 1.8
+    cam: {z: [1.95, 2.08], y: [1170, 1150], x: [560, 560]}
+    chars: {elijah: [560, 2080, 1.85]}
+    do: [elijah lean start end deg=-5, elijah talk 1.8 7.12, elijah sad start end, elijah look start end x=-2 y=6]
+    fx: [motes start end x=800 y=500 n=8 color=#fff4d0]
+  - id: carmel
+    scene: mount_storm
+    mood: storm_mount
+    cut: hard
+    from: 7.84
+    cam: {z: [1.05, 1.12], y: [1080, 1060]}
+    chars: {light: [400, 1500, 1.0], flames: [400, 2400, 0.5], elijah: [860, 1780, 0.85, -1]}
+    do: [flames move 9.6 10.1 y=1700, flames float 10.1 end amp=8 roll=0, elijah look start end x=-8 y=-10, elijah happy start end]
+    fx: [shake 9.7 a=10 d=0.6, rays start end x=540 y=300]
+    sfx: [x24_blaze 9.6 -6]
+  - id: run
+    scene: juniper_noon
+    mood: noon
+    cut: hard
+    from: 11.42
+    cam: {z: [1.0, 1.06], y: [1100, 1090]}
+    chars: {elijah: [1150, 1760, 0.85, -1]}
+    do: [elijah move 11.52 17.48 x=420 e=lin, elijah walk 11.52 17.48 style=tired, elijah sad start end, elijah fall 17.63 18.23 dir=1]
+    sfx: [x24_steps 11.52 -14, syn_whoosh 13.78 -10, x24_desert 14.63 -16, thud 18.13 -10]
+  - id: angel
+    scene: juniper_noon
+    mood: noon
+    cut: hard
+    from: 20.2
+    cam: {z: [1.22, 1.38], y: [1300, 1480], x: [520, 480]}
+    chars: {light: [800, 1560, 0.8], elijah: [80, 1740, 1.1], angel: [820, 1740, 1.0, -1]}
+    do: [elijah fall start start dir=1, angel talk 20.55 24.25, elijah talk 25.03 27.99, elijah sad start end, angel look start end x=-6 y=4, light float start end amp=6 roll=0]
+    fx: [motes start end x=800 y=1000 n=14 color=#fff4d0]
+    sfx: [x24_shimmer 20.35 -14, syn_sparkle 20.3 -12]
+  - id: bread
+    scene: juniper_noon
+    mood: noon
+    cut: hard
+    from: 28.57
+    cam: {z: [1.9, 2.0], y: [1660, 1650], x: [540, 540]}
+    chars: {bread: [520, 1760, 1.3]}
+    fx: [motes start end x=520 y=1500 n=10 color=#ffd8a0]
+    sfx: [x24_crackle 28.57 -18, syn_swish 28.77 -16]
+  - id: walk
+    scene: mount_storm
+    mood: storm_mount
+    cut: soft
+    from: 32.61
+    cam: {z: [1.08, 1.12], y: [1100, 1095]}
+    chars: {elijah: [-100, 1745, 0.82]}
+    do: [elijah move 32.71 36.17 x=690 e=lin, elijah walk 32.71 36.47 style=tired]
+    sfx: [x24_steps 32.71 -16]
+  - id: cave
+    scene: cave_night
+    mood: cave_night
+    cut: soft
+    from: 36.47
+    cam: {z: [1.12, 1.2], y: [1100, 1090]}
+    chars: {fire: [330, 1700, 0.7], light: [560, 1460, 1.0], elijah: [700, 1740, 0.9, -1]}
+    do: [elijah look start end x=-4 y=-10, elijah shiver 36.97 37.57, light float start end amp=6 roll=0]
+    fx: [fire start end x=330 y=1690, motes start end x=540 y=900 n=12 color=#fff0c8]
+    sfx: [x24_crackle 36.47 -18, x24_shimmer 36.77 -16, syn_bell_low 36.82 -6]
+  - id: push
+    scene: cave_night
+    mood: cave_night
+    cut: hard
+    from: 39.35
+    cam: {z: [2.0, 2.06], y: [1160, 1150]}
+    chars: {fire: [180, 2120, 1.2], elijah: [560, 2080, 1.85]}
+    do: [elijah talk 39.65 45.51, elijah sad 40.25 end, elijah shake_head 39.65 40.45, elijah look start end x=4 y=-4]
+    fx: [fire start end x=180 y=2095]
+    sfx: [x24_crackle 39.35 -20]
+  - id: command
+    scene: cave_night
+    mood: cave_night
+    cut: hard
+    from: 46.19
+    cam: {z: [1.1, 1.0], y: [1100, 1080]}
+    chars: {lightbig: [560, 1460, 1.0], fire: [330, 1700, 0.7], elijah: [700, 1740, 0.9, -1]}
+    do: [elijah look start end x=-4 y=-12, elijah move 46.99 50.51 x=600, lightbig float start end amp=8 roll=0]
+    fx: [fire start end x=330 y=1690, rays start end x=560 y=700, motes start end x=540 y=900 n=12 color=#fff0c8]
+    sfx: [x24_shimmer 46.29 -16, syn_riser 46.49 -14]
+  - id: wind
+    scene: mount_storm
+    mood: storm_mount
+    cut: hard
+    from: 51.09
+    cam: {z: [1.05, 1.14], y: [1000, 980]}
+    chars: {gusts: [-200, 1500, 1.0], elijahm: [760, 1760, 0.7, -1]}
+    do: [gusts move 51.09 57.87 x=1700 e=lin, elijahm shiver 51.39 57.87]
+    fx: [shake 51.69 a=8 d=1.0, motes start end x=540 y=1100 n=16 color=#e8f6ff]
+    sfx: [x24_gale 51.09 -4]
+  - id: rocks
+    scene: mount_storm
+    mood: storm_mount
+    cut: hard
+    from: 57.87
+    cam: {z: [1.12, 1.2], y: [1040, 1020]}
+    chars: {gusts: [-300, 1300, 1.2], rocks: [300, 1480, 1.2], rocks2: [820, 1420, 1.4]}
+    do: [gusts move 57.87 63.87 x=1700 e=lin, rocks move 58.17 59.37 x=-500 y=600, rocks2 move 58.67 59.87 x=1500 y=500]
+    fx: [shake 58.17 a=12 d=0.8, shake 58.77 a=12 d=0.8]
+    sfx: [syn_whoosh 58.07 -6, thud 58.37 -6]
+  - id: quake
+    scene: mount_storm
+    mood: storm_mount
+    cut: hard
+    from: 63.87
+    cam: {z: [1.1, 1.14], y: [1080, 1070]}
+    chars: {crack: [540, 3000, 1.0]}
+    do: [crack move 63.92 64.22 y=1560]
+    fx: [shake 63.92 a=22 d=1.6, shake 66.27 a=14 d=0.9, motes 64.07 end x=540 y=1500 n=18 color=#e8eef8]
+    sfx: [x24_quake 63.87 -3]
+  - id: blaze
+    scene: mount_storm
+    mood: storm_mount
+    cut: hard
+    from: 70.21
+    cam: {z: [1.1, 1.18], y: [1060, 1040]}
+    chars: {flames: [540, 2600, 1.0]}
+    do: [flames float 70.71 end amp=10 roll=0, flames move 70.26 70.71 y=1700]
+    fx: [shake 70.31 a=12 d=0.7, motes 70.51 end x=540 y=1100 n=16 color=#ffb060]
+    sfx: [x24_blaze 70.21 -3]
+  - id: quiet
+    scene: cave_night
+    mood: cave_night
+    cut: soft
+    from: 75.69
+    cam: {z: [1.12, 1.18], y: [1100, 1090]}
+    chars: {quiet: [560, 1400, 1.0], fire: [330, 1700, 0.7], elijah: [700, 1740, 0.9, -1]}
+    do: [elijah look start end x=-6 y=-8]
+    fx: [fire start end x=330 y=1690, motes start end x=540 y=1000 n=10 color=#ffd8a0]
+    sfx: [x24_crackle 75.69 -22, x24_hush 75.89 -6]
+  - id: wrap
+    scene: cave_night
+    mood: cave_night
+    cut: hard
+    from: 77.97
+    cam: {z: [1.9, 2.0], y: [1160, 1150]}
+    chars: {quiet: [560, 1900, 1.4], elijahm: [560, 2080, 1.85]}
+    do: [elijahm look start end x=-2 y=-6]
+    fx: [motes start end x=540 y=900 n=10 color=#fff0c8]
+    sfx: [syn_bell 81.67 -14]
+  - id: dawn
+    scene: cave_dawn
+    mood: dawn_gold
+    cut: hard
+    from: 82.45
+    cam: {z: [1.12, 1.06], y: [1080, 1070]}
+    chars: {lightbig: [560, 1500, 1.0], elijahm: [700, 1780, 0.9]}
+    do: [elijahm move 82.55 89.06 x=560, elijahm look start end y=-8, lightbig float start end amp=6 roll=0]
+    fx: [motes start end x=560 y=1000 n=14 color=#fff4d0, rays start end x=560 y=1060]
+    sfx: [x24_birds 82.65 -16, x24_shimmer 82.75 -16, syn_sparkle 82.75 -14]
+  - id: seven
+    scene: cave_dawn
+    mood: dawn_gold
+    cut: hard
+    from: 89.06
+    cam: {z: [1.95, 2.0], y: [1160, 1150]}
+    chars: {elijahm: [560, 2080, 1.85]}
+    do: [elijahm talk 89.31 90.33, elijahm look start end x=-3 y=-10]
+  - id: out
+    scene: cave_dawn
+    mood: dawn_gold
+    cut: hard
+    from: 91.21
+    cam: {z: [1.0, 1.08], y: [1080, 1070]}
+    chars: {lightbig: [560, 1500, 1.0], elijah: [560, 1780, 0.9]}
+    do: [elijah look start end y=-6, elijah move 92.71 94.41 y=1700, elijah walk 92.71 94.41 style=tired]
+    fx: [motes start end x=560 y=1000 n=14 color=#fff4d0, rays start end x=560 y=1060]
+    sfx: [x24_birds 91.21 -18, x24_steps 92.71 -18]
+  - id: soft
+    scene: cave_dawn
+    mood: dawn_gold
+    cut: hard
+    from: 94.41
+    cam: {z: [1.95, 2.02], y: [1160, 1150]}
+    chars: {elijah: [560, 2080, 1.85]}
+    do: [elijah look start end x=-3 y=-10, elijah nod start end]
+    fx: [motes start end x=560 y=900 n=10 color=#fff4d0]
+  - id: end
+    scene: cave_dawn
+    mood: dawn_gold
+    cut: hard
+    from: 99.25
+    cam: {z: [1.08, 1.0], y: [1080, 1060]}
+    chars: {lightbig: [560, 1500, 1.0], elijah: [560, 1660, 0.75]}
+    do: [elijah move 99.25 108.28 y=1560]
+    fx: [motes start end x=560 y=1000 n=16 color=#fff4d0, rays start end x=560 y=1060]
+    sfx: [x24_birds 99.25 -20, syn_bell 104.08 -16]

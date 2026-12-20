@@ -1,0 +1,9 @@
+{
+ "prompt": "Use the reference image ONLY for the art style: copy its exact flat 2D vector cartoon style, line weight, clean dark-brown outlines, soft flat colours, face style (eyes, nose, smile), head-to-body proportions and lighting. Draw a NEW, different character (not Jesus, no sash unless described): Elijah the prophet: a rugged, weary Hebrew prophet in his fifties, sun-tanned weathered face with tired kind brown eyes, thick wild dark-brown hair with grey streaks falling to his shoulders, a full untamed dark beard with grey streaks reaching his chest, wearing a rough knee-length tunic of camel-brown woven hair, a wide brown leather belt (girdle of leather) around his waist, and a heavy dark-olive mantle (cloak) draped over both shoulders and hanging down his back, bare sandalled feet. Arms hanging loosely at his sides, calm neutral pose. Front view, full body, standing, whole body visible with space around it, plain white background. Biblical-era clothing, respectful and family-friendly. No staff, no text, no logo, no watermark, no halo.",
+ "input_urls": [
+  "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000795c81f6adf9ac380f2e3ad0.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}

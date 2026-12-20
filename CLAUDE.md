@@ -17,6 +17,13 @@ This is a standalone project. It is not a Hyperscale project, so do not use Hype
   - Never copy another creator's character or voice.
   - Never clone a voice without the speaker's recorded consent.
 - **Quality:** `python3 tools/svgkit/story.py qa <story>.yaml` must show ALL PASS. Then look at a contact sheet before delivering.
+- **User standard for every post** (details in FAST.md, top):
+  - Narrator plus lip-synced characters, 60–120 s, bright colours.
+  - No glitches or scratches (`grain: false`, `twos: false`).
+  - Real walking, never sliding.
+  - No ghosting dissolves.
+  - A story-following score, SFX where needed, and motion graphics.
+  - Check motion at 10 fps before delivering.
 - **Git:**
   - Work on your own branch `claude/<project>`. Never push to `main`; the root session merges.
   - Commit or push only when the user asks, except the end-of-session log below.

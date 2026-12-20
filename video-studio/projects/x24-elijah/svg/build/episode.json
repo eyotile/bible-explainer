@@ -1,0 +1,24 @@
+{
+ "id": "elijah",
+ "title": "It is enough (Elijah and the still small voice)",
+ "series": null,
+ "scenes": [
+  "cave_dawn",
+  "cave_night",
+  "juniper_noon",
+  "mount_storm"
+ ],
+ "moods": [
+  "cave_night",
+  "dawn_gold",
+  "noon",
+  "storm_mount"
+ ],
+ "verse": null,
+ "outcome": "Elijah wanted to die; God fed him, let him rest, and spoke in a still small voice, not the storm",
+ "setting": "Noon in the wilderness under a juniper tree; the cave on Horeb; wind, earthquake and fire; dawn at the cave mouth",
+ "hook": "It is enough; now, O LORD, take away my life",
+ "asks": 0,
+ "dur": 108.28,
+ "shots": 21
+}

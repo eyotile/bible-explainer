@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Algieba"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "The voice of God: a deep, calm, warm, unhurried male voice, resonant and gentle at once, low and steady, intimate and close, full of authority without any anger, never theatrical or booming. These lines: a soft, tender whisper, barely above a breath, very slow, like a still small voice in a silent cave.",
+   "text": "What doest thou here, Elijah?\n\nGo, return on thy way."
+  }
+ ]
+}

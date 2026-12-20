@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Algenib"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A weathered, rugged prophet in his fifties, worn out after a long flight through the desert. Gruff, hoarse, mid-low voice, natural and emotionally honest, close to the microphone, never theatrical. This line: utterly exhausted and defiant, cracking, speaking straight at God, a bitter plea to be done with life, slow, breaking at the end.",
+   "text": "It is enough; now, O LORD, take away my life; for I am not better than my fathers."
+  }
+ ]
+}
