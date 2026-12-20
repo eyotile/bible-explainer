@@ -1,0 +1,68 @@
+title: "She Loved Much (Luke 7)"
+out: build
+# wordless format 3: the music bed, the seal-crack hit, the payoff shimmer and Jesus's one line are pre-mixed in vo.wav
+# by work/make_audio.py (bed dips 8 dB under the line, voice 11.4 LU over it). No `music:` block on purpose.
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, to: 23.4, lipsync: loud}
+caption_style: story
+tail: 2.0
+meta: {outcome: "A sinful woman pours out her love at Jesus's feet and hears Thy sins are forgiven", setting: "Simon the Pharisee's house, a feast at night under oil lamps", hook: "A woman walks into a Pharisee's feast carrying an alabaster box, and every eye turns"}
+log:
+  scripture: "KJV word for word. Spoken: Luke 7:48 'Thy sins are forgiven.' (Jesus). Verse card: Luke 7:47 trimmed to 'Her sins, which are many, are forgiven; for she loved much' (exact substring, checked with verse.py). Action from Luke 7:37-38: she brought an alabaster box, stood at his feet behind him weeping, washed his feet with tears, wiped them with her hair, anointed them."
+  accuracy: "User chose 'open it': Luke 7 never says she broke the box (that is Mark 14:3, Bethany), so she opens the sealed flask; the hit is the seal snapping."
+  angle: "wordless moment (playbook v2 format 3): music only until the single spoken payoff, the room warms and brightens on 'forgiven'"
+  edits: "new puppets woman_alabaster and woman_alabaster_kneel; two painted inserts (hands and flask, hair and glowing perfume); scenes, table, Pharisee silhouette, guests and Jesus glow in tools/svgkit/scenes_x30.py; soundtrack pre-mixed so the bed can run at full level in the wordless stretch"
+  cta: "none on screen (comment prompts dropped in playbook v2); share line in the post caption"
+cast:
+  jesus: {puppet: jesus}
+  woman: {puppet: woman_alabaster}
+  kneel: {puppet: woman_alabaster_kneel}
+  simonp: {puppet: simon}
+  lift: {puppet: woman_alabaster_lift}
+  table: {prop: x30_table}
+  simon: {prop: x30_pharisee}
+  guests: {prop: x30_guests}
+  glow: {prop: x30_glow}
+  glow2: {prop: x30_glow, r: 300}
+callouts:
+  - {fx: fade, text: "LUKE 7:47 · KJV", from: 19.2, to: 25.4, y: 300, size: 40, color: gold}
+  - {fx: words, text: "Her sins, which are many, are forgiven; for she loved much", from: 19.5, to: 25.4, y: 520, color: "#ffffff"}
+shots:
+  - id: a
+    scene: x30_court
+    mood: midday
+    from: 0
+    cam: {z: [1.0, 1.04], y: [1000, 990]}
+    chars: {guests: [560, 1500, .75], simonp: [880, 1760, 1.0], jesus: [420, 1760, 1.0], woman: [150, 1780, .95]}
+    do: [simonp talk start 3, jesus look start end x=6 y=2]
+  - id: b
+    scene: x30_court
+    mood: midday
+    from: 4.8
+    cam: {z: [1.75, 1.85], y: [1420, 1440], x: [630, 620]}
+    chars: {jesus: [810, 1760, 1.05], kneel: [480, 1790, 1.15]}
+    do: [kneel sad start end]
+  - id: c
+    scene: x30_court_close
+    mood: midday
+    from: 7.6
+    cam: {z: [2.0, 2.05], y: [1180, 1170]}
+    chars: {simonp: [540, 2200, 2.0]}
+    do: [simonp talk start end]
+  - id: d
+    scene: x30_ins_hair_b
+    mood: midday
+    from: 10.4
+    cam: {z: [1.0, 1.1], y: [1000, 1100]}
+  - id: e
+    scene: x30_court_close
+    mood: midday
+    from: 13.8
+    cam: {z: [1.95, 2.02], y: [1170, 1160]}
+    chars: {jesus: [540, 2080, 1.85]}
+    do: [jesus talk start end]
+  - id: f
+    scene: x30_court_close
+    mood: midday
+    from: 17.5
+    cam: {z: [1.9, 2.05], x: [540, 540], y: [1300, 1270]}
+    chars: {lift: [540, 2420, 2.4]}

@@ -1,0 +1,20 @@
+{
+ "id": "test_court",
+ "title": "She Loved Much (Luke 7)",
+ "series": null,
+ "scenes": [
+  "x30_court",
+  "x30_court_close",
+  "x30_ins_hair_b"
+ ],
+ "moods": [
+  "midday"
+ ],
+ "verse": null,
+ "outcome": "A sinful woman pours out her love at Jesus's feet and hears Thy sins are forgiven",
+ "setting": "Simon the Pharisee's house, a feast at night under oil lamps",
+ "hook": "A woman walks into a Pharisee's feast carrying an alabaster box, and every eye turns",
+ "asks": 0,
+ "dur": 25.4,
+ "shots": 6
+}

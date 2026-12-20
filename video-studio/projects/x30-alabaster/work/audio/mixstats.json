@@ -1,0 +1,10 @@
+{
+ "line_at": 14.6,
+ "line_dur": 2.341,
+ "tempo": 0.88,
+ "voice_lufs": -14.4,
+ "bed_under_line_lufs": -25.8,
+ "gap_under_line": 11.4,
+ "bed_wordless_lufs": -16.2,
+ "total_lufs": -15.8
+}

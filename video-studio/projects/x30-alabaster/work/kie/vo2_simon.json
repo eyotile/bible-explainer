@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Algieba"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A proud, respectable religious teacher in his fifties. Deep, smooth, controlled voice. First line: a disapproving inner thought, low and judging, almost muttered. Then polite and formal to his guest, a little stiff, and finally slow and reluctant, as if he sees where the question leads.",
+   "text": "This man, if he were a prophet, would have known who and what manner of woman this is that toucheth him: for she is a sinner.\n\nMaster, say on.\n\nI suppose that he, to whom he forgave most."
+  }
+ ]
+}

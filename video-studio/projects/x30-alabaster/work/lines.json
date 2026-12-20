@@ -1,0 +1,142 @@
+[
+ {
+  "k": 0,
+  "who": "narrator",
+  "s": 0.4,
+  "e": 5.06,
+  "text": "She wasn't invited, and everyone in that room knew exactly who she was."
+ },
+ {
+  "k": 1,
+  "who": "narrator",
+  "s": 5.94,
+  "e": 8.68,
+  "text": "Simon the Pharisee had asked Jesus to dinner."
+ },
+ {
+  "k": 2,
+  "who": "narrator",
+  "s": 9.46,
+  "e": 13.12,
+  "text": "Then she walked in, carrying an alabaster box of perfume."
+ },
+ {
+  "k": 3,
+  "who": "narrator",
+  "s": 13.9,
+  "e": 15.8,
+  "text": "She knelt at his feet, weeping."
+ },
+ {
+  "k": 4,
+  "who": "narrator",
+  "s": 16.48,
+  "e": 21.4,
+  "text": "She washed his feet with her tears, wiped them with her hair, and poured out the perfume."
+ },
+ {
+  "k": 5,
+  "who": "narrator",
+  "s": 22.18,
+  "e": 25.26,
+  "text": "Simon said nothing out loud, but in his heart."
+ },
+ {
+  "k": 6,
+  "who": "simon",
+  "s": 25.88,
+  "e": 34.28,
+  "text": "This man, if he were a prophet, would have known who and what manner of woman this is that toucheth him, for she is a sinner."
+ },
+ {
+  "k": 7,
+  "who": "jesus",
+  "s": 35.3,
+  "e": 37.82,
+  "text": "Simon, I have somewhat to say unto thee."
+ },
+ {
+  "k": 8,
+  "who": "simon",
+  "s": 38.4,
+  "e": 39.68,
+  "text": "Master, say on,"
+ },
+ {
+  "k": 9,
+  "who": "jesus",
+  "s": 40.36,
+  "e": 54.12,
+  "text": "There was a certain creditor which had two debtors, the one owed five hundred pence and the other fifty, and when they had nothing to pay, he frankly forgave them both. Tell me, therefore, which of them will love him most?"
+ },
+ {
+  "k": 10,
+  "who": "simon",
+  "s": 55.1,
+  "e": 58.06,
+  "text": "I suppose that he to whom he forgave most."
+ },
+ {
+  "k": 11,
+  "who": "jesus",
+  "s": 58.74,
+  "e": 60.08,
+  "text": "Thou hast rightly judged."
+ },
+ {
+  "k": 12,
+  "who": "narrator",
+  "s": 61.06,
+  "e": 62.6,
+  "text": "Then Jesus turned to the woman."
+ },
+ {
+  "k": 13,
+  "who": "jesus",
+  "s": 63.28,
+  "e": 73.98,
+  "text": "Seest thou this woman? I entered into thine house. Thou gavest me no water for my feet, but she hath washed my feet with tears, and wiped them with the hairs of her head."
+ },
+ {
+  "k": 14,
+  "who": "jesus",
+  "s": 74.86,
+  "e": 78.7,
+  "text": "Her sins, which are many, are forgiven, for she loved much."
+ },
+ {
+  "k": 15,
+  "who": "jesus",
+  "s": 79.78,
+  "e": 81.0,
+  "text": "Thy sins are forgiven."
+ },
+ {
+  "k": 16,
+  "who": "narrator",
+  "s": 81.98,
+  "e": 83.26,
+  "text": "The guests began to whisper."
+ },
+ {
+  "k": 17,
+  "who": "guest",
+  "s": 83.68,
+  "e": 86.12,
+  "text": "Who is this that forgiveth sins also?"
+ },
+ {
+  "k": 18,
+  "who": "jesus",
+  "s": 87.1,
+  "e": 89.7,
+  "text": "Thy faith hath saved thee. Go in peace."
+ },
+ {
+  "k": 19,
+  "who": "narrator",
+  "s": 90.88,
+  "e": 98.8,
+  "text": "She came in with a jar of perfume and a lifetime of shame. She walked out, forgiven. Nobody is too far gone for him."
+ }
+]

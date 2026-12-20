@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Rasalgethi"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A dinner guest, a man in his thirties, whispering to the man beside him, shocked and uneasy, hushed and quick.",
+   "text": "Who is this that forgiveth sins also?"
+  }
+ ]
+}
