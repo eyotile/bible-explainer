@@ -1,0 +1,51 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Rasalgethi"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. Opening: tense and intriguing.",
+   "text": "The men who knew this sea best were sure they were about to drown. And the one man who could save them\u2026 was asleep."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. Calm, warm, a peaceful evening.",
+   "text": "It began as a quiet evening. Jesus had taught the crowds all day by the shore.\n\nSo they took him even as he was in the ship, and pushed off across the Sea of Galilee.\n\nBut this lake lies low between the hills, and the wind can fall on it in minutes."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. Urgent and dramatic, the storm hits.",
+   "text": "And there arose a great storm of wind, and the waves beat into the ship, so that it was now full."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. Quiet surprise, almost a smile.",
+   "text": "And Jesus? He was in the hinder part of the ship, asleep on a pillow."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. Slow, building awe.",
+   "text": "And he arose, and rebuked the wind, and said unto the sea,"
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. Hushed wonder, very slow.",
+   "text": "And the wind ceased, and there was a great calm."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. Low, awed.",
+   "text": "And they feared exceedingly\u2026 more than they had feared the storm."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. Tender and personal, speaking to one listener.",
+   "text": "They thought he didn't care. But he was in the boat the whole time. Whatever storm you're in tonight, he is in the boat with you."
+  }
+ ]
+}

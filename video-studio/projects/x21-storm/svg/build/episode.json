@@ -1,0 +1,25 @@
+{
+ "id": "storm",
+ "title": "Peace, be still (Jesus calms the storm)",
+ "series": null,
+ "scenes": [
+  "galilee_bright",
+  "galilee_shore",
+  "galilee_sunset",
+  "storm_vivid"
+ ],
+ "moods": [
+  "dusk",
+  "glory",
+  "golden",
+  "stormvivid",
+  "sunny"
+ ],
+ "verse": null,
+ "outcome": "They thought he did not care; he was in the boat the whole time, and the wind and sea obey him",
+ "setting": "Sea of Galilee: golden evening on the shore, sunset crossing, a sudden storm, Jesus asleep in the stern, the great calm",
+ "hook": "Master, carest thou not that we perish?",
+ "asks": 0,
+ "dur": 100.95,
+ "shots": 31
+}

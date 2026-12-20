@@ -45,7 +45,7 @@ export function makePlanner(scene, cacheDir, W = 1080, H = 1920) {
   function planShot(sh) {
     // sample the whole shot (plus its dissolve-in) and keep, per child, every distinct serialization
     const ts = [];
-    const pre = sh.hard ? 0 : (sh.xf ?? (scene.story.xf ? scene.story.xf.d : .25));   // the engine's dissolve length (xfade)
+    const pre = sh.tr === 'whip' ? .32 : sh.hard ? 0 : (sh.xf ?? (scene.story.xf ? scene.story.xf.d : .25));   // the engine's dissolve length (xfade; whip push-in .32 s)
     for (let t = Math.max(0, sh.t0 - pre); t < Math.min(scene.dur, sh.t1 + .05); t += 1 / 15) ts.push(t);
     const g = scene.byId(sh.id);
     const layerIds = new Set(sh.layers.map((l) => l.id));
@@ -150,8 +150,9 @@ export function makePlanner(scene, cacheDir, W = 1080, H = 1920) {
       const plan = plans.get(sh.id);
       const shotDefs = [...g.querySelectorAll('defs')].map(ser).join('');
       const passes = [];
+      const G = parseTransform(g.getAttribute('transform'));   // whole-shot move (whip slide, push zoom); identity otherwise
       for (const r of plan) {
-        const L = r.layer ? parseTransform(r.layer.getAttribute('transform')) : I;
+        const L = mul(G, r.layer ? parseTransform(r.layer.getAttribute('transform')) : I);
         if (r.static) {
           const [bx, by] = r.bb;
           let M = L, op = 1;
@@ -167,6 +168,9 @@ export function makePlanner(scene, cacheDir, W = 1080, H = 1920) {
         p.svg = `<svg ${NS} viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${rootDefs}${shotDefs}${p.svgBody}</svg>`; delete p.svgBody; }
       shots.push({ op: Number(g.getAttribute('opacity') ?? 1), passes });
     }
+    // x21 flash cut: the white #tflash rect sits on top of every shot, outside them
+    const tf = scene.byId('tflash'), tfo = tf ? Number(tf.getAttribute('opacity') ?? 0) : 0;
+    if (tfo > 0) shots.push({ op: 1, passes: [{ svg: `<svg ${NS} viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${ser(tf)}</svg>` }] });
     // the explainer's 'grey' beat sets a CSS filter on the whole scene
     const f = (scene.svg.getAttribute('style') || '').match(/grayscale\(([\d.]+)\)\s*brightness\(([\d.]+)\)/);
     return f ? { shots, grey: [+f[1], +f[2]] } : { shots };
