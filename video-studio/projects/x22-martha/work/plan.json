@@ -1,0 +1,18 @@
+{"lead": 0.4, "tail": 0.3, "fix": {},
+ "lines": [
+  {"who": "narrator", "w": [0, 11], "pause": 0.0},
+  {"who": "narrator", "w": [12, 30], "pause": 0.5},
+  {"who": "narrator", "w": [31, 49], "pause": 0.4},
+  {"who": "narrator", "w": [50, 53], "pause": 0.5},
+  {"who": "martha", "w": [0, 20], "pause": 0.35},
+  {"who": "narrator", "w": [54, 62], "pause": 0.7},
+  {"who": "jesus", "w": [0, 9], "pause": 0.4},
+  {"who": "jesus", "w": [10, 29], "pause": 0.6},
+  {"who": "narrator", "w": [63, 67], "pause": 0.7},
+  {"who": "narrator", "w": [69, 76], "pause": 0.2},
+  {"who": "narrator", "w": [77, 94], "pause": 0.8},
+  {"who": "jesus", "w": [30, 36], "pause": 0.5},
+  {"who": "martha", "w": [21, 33], "pause": 0.6},
+  {"who": "narrator", "w": [95, 101], "pause": 0.9},
+  {"who": "narrator", "w": [102, 112], "pause": 0.5}
+ ]}

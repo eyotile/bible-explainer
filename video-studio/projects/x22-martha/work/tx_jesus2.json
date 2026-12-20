@@ -1,0 +1,47 @@
+{
+ "source": "assets/vo_jesus2.wav",
+ "duration": 1.694292,
+ "language": "en",
+ "backend": "faster-whisper",
+ "model": "small",
+ "fast": false,
+ "words": [
+  {
+   "w": "But",
+   "s": 0.0,
+   "e": 0.14,
+   "p": 0.606
+  },
+  {
+   "w": "one",
+   "s": 0.14,
+   "e": 0.42,
+   "p": 0.981
+  },
+  {
+   "w": "thing",
+   "s": 0.42,
+   "e": 0.76,
+   "p": 0.998
+  },
+  {
+   "w": "is",
+   "s": 0.76,
+   "e": 1.1,
+   "p": 0.997
+  },
+  {
+   "w": "needful.",
+   "s": 1.1,
+   "e": 1.56,
+   "p": 0.832
+  }
+ ],
+ "segments": [
+  {
+   "s": 0.0,
+   "e": 1.56,
+   "text": "But one thing is needful."
+  }
+ ]
+}

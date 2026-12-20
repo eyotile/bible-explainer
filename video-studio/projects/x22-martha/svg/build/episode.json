@@ -1,0 +1,23 @@
+{
+ "id": "martha",
+ "title": "Lord, Dost Thou Not Care (Martha and Mary)",
+ "series": null,
+ "scenes": [
+  "counter_day",
+  "kitchen_day",
+  "meadow",
+  "tomb_dawn",
+  "valley"
+ ],
+ "moods": [
+  "dawn",
+  "midday"
+ ],
+ "verse": null,
+ "outcome": "Jesus wants your heart more than your help; busy Martha becomes believing Martha",
+ "setting": "a bright Bethany kitchen by day, green hills on the way in, Lazarus' tomb at dawn",
+ "hook": "Have you ever done everything for everyone... and felt like nobody noticed?",
+ "asks": 0,
+ "dur": 77.49,
+ "shots": 22
+}

@@ -1,0 +1,2 @@
+vo_jesus3: task 12b9c14078cb29df568ed81fabff79cf
+{"at": "2026-12-19T11:23:36", "name": "vo_jesus3", "model": "elevenlabs/text-to-speech-v4", "task": "12b9c14078cb29df568ed81fabff79cf", "state": "success", "credits": 1.12, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/12b9c14078cb29df568ed81fabff79cf.mp3", "file": "assets/gen/vo_jesus3.mp3"}

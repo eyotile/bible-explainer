@@ -1,0 +1,77 @@
+{
+ "source": "assets/vo_jesus1.wav",
+ "duration": 5.065042,
+ "language": "en",
+ "backend": "faster-whisper",
+ "model": "small",
+ "fast": false,
+ "words": [
+  {
+   "w": "Martha,",
+   "s": 0.0,
+   "e": 0.42,
+   "p": 0.968
+  },
+  {
+   "w": "Martha,",
+   "s": 0.88,
+   "e": 1.46,
+   "p": 0.98
+  },
+  {
+   "w": "thou",
+   "s": 2.06,
+   "e": 2.34,
+   "p": 0.944
+  },
+  {
+   "w": "art",
+   "s": 2.34,
+   "e": 2.56,
+   "p": 0.998
+  },
+  {
+   "w": "careful",
+   "s": 2.56,
+   "e": 3.1,
+   "p": 0.967
+  },
+  {
+   "w": "and",
+   "s": 3.1,
+   "e": 3.36,
+   "p": 0.962
+  },
+  {
+   "w": "troubled",
+   "s": 3.36,
+   "e": 3.74,
+   "p": 0.997
+  },
+  {
+   "w": "about",
+   "s": 3.74,
+   "e": 4.02,
+   "p": 0.995
+  },
+  {
+   "w": "many",
+   "s": 4.02,
+   "e": 4.44,
+   "p": 0.999
+  },
+  {
+   "w": "things.",
+   "s": 4.44,
+   "e": 4.78,
+   "p": 0.999
+  }
+ ],
+ "segments": [
+  {
+   "s": 0.0,
+   "e": 4.78,
+   "text": "Martha, Martha, thou art careful and troubled about many things."
+  }
+ ]
+}
