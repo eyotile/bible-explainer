@@ -1,0 +1,18 @@
+vo_a1: task fc0695502980343193be7f632eac1322
+{"at": "2026-12-19T11:25:02", "name": "vo_a1", "model": "google/gemini-3-8-flash-tts", "task": "fc0695502980343193be7f632eac1322", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_a1: task c4dc3d99c0a4b631abf80414a0eae73a
+{"at": "2026-12-19T11:26:45", "name": "vo_a1", "model": "google/gemini-3-8-flash-tts", "task": "c4dc3d99c0a4b631abf80414a0eae73a", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_a1: task 66b918774023a54d567a7e4869a68523
+{"at": "2026-12-19T11:28:24", "name": "vo_a1", "model": "google/gemini-3-8-flash-tts", "task": "66b918774023a54d567a7e4869a68523", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_a1: task 3e4c7e091d5ea653d91bf19dfb834837
+{"at": "2026-12-19T11:30:07", "name": "vo_a1", "model": "google/gemini-3-8-flash-tts", "task": "3e4c7e091d5ea653d91bf19dfb834837", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_a1: task 926bf458e891d43cdd465789b4ec2da7
+{"at": "2026-12-19T11:31:49", "name": "vo_a1", "model": "google/gemini-3-8-flash-tts", "task": "926bf458e891d43cdd465789b4ec2da7", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_a1: task 3761bc3535305900b3ed18f333b3614f
+{"at": "2026-12-19T11:33:41", "name": "vo_a1", "model": "google/gemini-3-8-flash-tts", "task": "3761bc3535305900b3ed18f333b3614f", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_a1: task 3e8a07ca4c6ce7d837fbc2293f4aac1e
+{"at": "2026-12-19T11:35:19", "name": "vo_a1", "model": "google/gemini-3-8-flash-tts", "task": "3e8a07ca4c6ce7d837fbc2293f4aac1e", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_a1: task 14f0df155649234efe20904e3b1cf908
+{"at": "2026-12-19T11:37:02", "name": "vo_a1", "model": "google/gemini-3-8-flash-tts", "task": "14f0df155649234efe20904e3b1cf908", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_a1: task e0d1646703d11c89d7208787da024bf2
+{"at": "2026-12-19T11:38:45", "name": "vo_a1", "model": "google/gemini-3-8-flash-tts", "task": "e0d1646703d11c89d7208787da024bf2", "state": "success", "credits": 0.18, "fail": null, "url": "https://file.aiquickdraw.com/as/e0d1646703d11c89d7208787da024bf2_1797680324789.wav", "file": "assets/gen/vo_a1.wav"}

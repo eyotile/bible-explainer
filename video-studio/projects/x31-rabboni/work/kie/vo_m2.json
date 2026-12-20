@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sulafat"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A young woman around thirty. Natural, conversational and emotionally honest. Soft and close to the microphone.; this line: tearful and pleading but firm, not looking at him, she thinks he is the gardener.",
+   "text": "Sir, if thou have borne him hence, tell me where thou hast laid him."
+  }
+ ]
+}

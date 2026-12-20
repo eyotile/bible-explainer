@@ -1,0 +1,65 @@
+{
+ "source": "assets/vo_a1.wav",
+ "duration": 5.71,
+ "language": "en",
+ "backend": "faster-whisper",
+ "model": "small",
+ "fast": false,
+ "words": [
+  {
+   "w": "Woman,",
+   "s": 0.0,
+   "e": 0.4,
+   "p": 0.596
+  },
+  {
+   "w": "why",
+   "s": 0.9,
+   "e": 1.34,
+   "p": 0.95
+  },
+  {
+   "w": "weepest",
+   "s": 1.34,
+   "e": 1.88,
+   "p": 0.811
+  },
+  {
+   "w": "thou?",
+   "s": 1.88,
+   "e": 2.36,
+   "p": 0.328
+  },
+  {
+   "w": "Woman,",
+   "s": 3.04,
+   "e": 3.54,
+   "p": 0.306
+  },
+  {
+   "w": "why",
+   "s": 4.14,
+   "e": 4.56,
+   "p": 0.986
+  },
+  {
+   "w": "weepest",
+   "s": 4.56,
+   "e": 5.18,
+   "p": 0.998
+  },
+  {
+   "w": "thou?",
+   "s": 5.18,
+   "e": 5.56,
+   "p": 0.809
+  }
+ ],
+ "segments": [
+  {
+   "s": 0.0,
+   "e": 5.56,
+   "text": "Woman, why weepest thou? Woman, why weepest thou?"
+  }
+ ]
+}

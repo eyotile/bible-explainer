@@ -1,0 +1,12 @@
+vo_j2: task 39dff4a55fca3a7efa27f5b61fb6e2f6
+{"at": "2026-12-19T11:06:02", "name": "vo_j2", "model": "google/gemini-3-8-flash-tts", "task": "39dff4a55fca3a7efa27f5b61fb6e2f6", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j2: task 953cc77fbcfd545fa2c9b04875015d28
+{"at": "2026-12-19T11:08:40", "name": "vo_j2", "model": "google/gemini-3-8-flash-tts", "task": "953cc77fbcfd545fa2c9b04875015d28", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j2: task 0f0077fb028c1d1899ec2693c5bf1988
+{"at": "2026-12-19T11:11:19", "name": "vo_j2", "model": "google/gemini-3-8-flash-tts", "task": "0f0077fb028c1d1899ec2693c5bf1988", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j2: task 0c51d884779d909de537cc6f586f65ad
+{"at": "2026-12-19T11:13:58", "name": "vo_j2", "model": "google/gemini-3-8-flash-tts", "task": "0c51d884779d909de537cc6f586f65ad", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j2: task 36ecf8c7e2a7192569b6f4cc625bbd5e
+{"at": "2026-12-19T11:16:40", "name": "vo_j2", "model": "google/gemini-3-8-flash-tts", "task": "36ecf8c7e2a7192569b6f4cc625bbd5e", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_j2: task e0eb63671e4a27736051fef3b6b37c0e
+{"at": "2026-12-19T11:19:23", "name": "vo_j2", "model": "google/gemini-3-8-flash-tts", "task": "e0eb63671e4a27736051fef3b6b37c0e", "state": "success", "credits": 0.14, "fail": null, "url": "https://file.aiquickdraw.com/as/e0eb63671e4a27736051fef3b6b37c0e_1797679160776.wav", "file": "assets/gen/vo_j2.wav"}

@@ -1,0 +1,35 @@
+{
+ "source": "assets/vo_j2.wav",
+ "duration": 4.53,
+ "language": "en",
+ "backend": "faster-whisper",
+ "model": "small",
+ "fast": false,
+ "words": [
+  {
+   "w": "Mary.",
+   "s": 0.0,
+   "e": 0.38,
+   "p": 0.416
+  },
+  {
+   "w": "Mary.",
+   "s": 1.2,
+   "e": 2.24,
+   "p": 0.826
+  },
+  {
+   "w": "Mary.",
+   "s": 3.4,
+   "e": 4.24,
+   "p": 0.969
+  }
+ ],
+ "segments": [
+  {
+   "s": 0.0,
+   "e": 4.24,
+   "text": "Mary. Mary. Mary."
+  }
+ ]
+}

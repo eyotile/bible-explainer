@@ -1,0 +1,30 @@
+{
+ "id": "rabboni",
+ "title": "Whom Seekest Thou (John 20)",
+ "series": null,
+ "scenes": [
+  "x31_garden_card",
+  "x31_garden_golden",
+  "x31_garden_predawn",
+  "x31_garden_sunrise",
+  "x31_lily_golden",
+  "x31_open_card",
+  "x31_open_golden",
+  "x31_open_predawn",
+  "x31_open_sunrise",
+  "x31_sunrise_hills",
+  "x31_tomb_inside_predawn"
+ ],
+ "moods": [
+  "x31_golden",
+  "x31_predawn",
+  "x31_sunrise"
+ ],
+ "verse": null,
+ "outcome": "The risen Jesus calls Mary Magdalene by name; her grief turns to joy and she runs to tell the disciples",
+ "setting": "The garden tomb, from dark before dawn to full sunrise",
+ "hook": "They have taken away my Lord, and I know not where they have laid him",
+ "asks": 0,
+ "dur": 105.38,
+ "shots": 20
+}

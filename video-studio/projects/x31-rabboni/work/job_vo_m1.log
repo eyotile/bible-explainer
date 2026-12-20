@@ -1,0 +1,2 @@
+vo_m1: task f40fad2067f9939bfffdec4bc4df130f
+{"at": "2026-12-19T11:02:53", "name": "vo_m1", "model": "google/gemini-3-8-flash-tts", "task": "f40fad2067f9939bfffdec4bc4df130f", "state": "success", "credits": 0.15, "fail": null, "url": "https://file.aiquickdraw.com/as/f40fad2067f9939bfffdec4bc4df130f_1797678171814.wav", "file": "assets/gen/vo_m1.wav"}
