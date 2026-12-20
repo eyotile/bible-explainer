@@ -1,0 +1,2 @@
+el_god: task 7f5aac170064652b9353b2f721af5de1
+{"at": "2026-12-19T11:37:29", "name": "el_god", "model": "elevenlabs/text-to-speech-v4", "task": "7f5aac170064652b9353b2f721af5de1", "state": "success", "credits": 2.13, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/7f5aac170064652b9353b2f721af5de1.mp3", "file": "assets/gen/el_god.mp3"}

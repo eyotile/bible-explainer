@@ -1,0 +1,2 @@
+el_jonah: task 4960315270d602c40736deefe691218a
+{"at": "2026-12-19T11:37:29", "name": "el_jonah", "model": "elevenlabs/text-to-speech-v4", "task": "4960315270d602c40736deefe691218a", "state": "success", "credits": 2.91, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/4960315270d602c40736deefe691218a.mp3", "file": "assets/gen/el_jonah.mp3"}

@@ -1,0 +1,2 @@
+vo_jonah_hook: task ad4250d0b0b08ad458c207578ec1c32f
+{"at": "2026-12-19T11:20:09", "name": "vo_jonah_hook", "model": "google/gemini-3-8-flash-tts", "task": "ad4250d0b0b08ad458c207578ec1c32f", "state": "success", "credits": 0.25, "fail": null, "url": "https://file.aiquickdraw.com/as/ad4250d0b0b08ad458c207578ec1c32f_1797679208067.wav", "file": "assets/gen/vo_jonah_hook.wav"}

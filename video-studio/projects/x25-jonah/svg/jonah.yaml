@@ -1,0 +1,220 @@
+title: "Doest Thou Well To Be Angry (Jonah 4)"
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 94.14}
+caption_style: story
+grain: false
+twos: false
+emph: [die, angry, believed, spared, gourd, glad, worm, withered, death, pity, spare, Nineveh, question, answer, people]
+music:
+  volume: 0.45
+  cap: 0.45
+  duck_ratio: 4
+  gain_db: 2
+  synth: ["0 hook_minor 0.8", "7.49 prophecy 0.8", "17.8 glory 0.85", "21.56 tense 0.85", "31.09 prophecy 0.85", "33.78 tense 0.8", "42.11 warm 0.85", "48.41 dream 0.8", "50.99 rise 0.7", "53.39 dread 0.85", "58.11 war 0.8", "62.78 tears 0.85", "65.82 prophecy 0.85", "69.18 tense 0.9", "72.79 tender 0.85", "77.33 glory 0.95", "82.27 promise 0.8", "87.93 tender 0.9", "94.17 glory 0.85"]
+tail: 5.6
+meta: {outcome: "Jonah grieves a gourd that grew in a night; God asks about a city full of people", setting: "colourful Nineveh by day, a sunny hill east of the city under a gourd booth, a moonlit night, a hot east wind, Nineveh at dusk", hook: "O LORD, take, I beseech thee, my life from me"}
+log:
+  scripture: "Jonah 4:3 (opening 'Therefore now' dropped), 4:2 (Jonah's quote from 'I knew'), 4:4, 4:8 (Jonah's words), 4:9, 4:10-11 (God's words to 'that great city'; card to 'much cattle'), KJV word for word; narrator paraphrases 3:5, 3:10, 4:1, 4:5-8 using KJV phrases"
+  angle: "the gourd against the city: we grieve small comforts while God grieves for people"
+  edits: "v2 at the user's request: narrator + lip-synced Jonah and God (voice and light), bright palette, 5.6 s wordless night, 4 s+ verse card 4:11 last, soft dissolves, no comment card"
+  cta: "none on video; what's-your-gourd question and share line in the caption (no links, no brand)"
+cast:
+  jonah: {puppet: jonah}
+  worm: {prop: worm}
+callouts:
+  - {fx: slam, text: "ANGRY AT MERCY?", from: 0.4, to: 3.91, y: 430, size: 70, color: gold}
+  - {fx: fade, text: "JONAH 4:3", from: 0.05, to: 7.27, y: 120, size: 40, color: gold}
+  - {fx: fade, text: "A DAY EARLIER", label: "Jonah 3:5", from: 7.69, to: 12.66, y: 330, size: 64, color: cream}
+  - {fx: fade, text: "JONAH 3:10", from: 18.1, to: 21.45, y: 120, size: 40, color: gold}
+  - {fx: stamp, text: "VERY ANGRY", from: 22.12, to: 23.99, y: 420, size: 80, color: red}
+  - {fx: fade, text: "JONAH 4:2", from: 24.27, to: 30.87, y: 120, size: 40, color: gold}
+  - {fx: fade, text: "JONAH 4:4", from: 31.29, to: 33.7, y: 230, size: 40, color: gold}
+  - {fx: words, text: "Doest thou well to be angry?", from: 31.49, to: 33.8, y: 400, color: "#ffffff"}
+  - {fx: fade, text: "JONAH 4:5", from: 34.08, to: 42.03, y: 120, size: 40, color: gold}
+  - {fx: fade, text: "JONAH 4:6", from: 42.41, to: 48.01, y: 120, size: 40, color: gold}
+  - {fx: fade, text: "JONAH 4:7", from: 53.49, to: 57.98, y: 120, size: 40, color: gold}
+  - {fx: fade, text: "JONAH 4:8", from: 58.36, to: 65.49, y: 120, size: 40, color: gold}
+  - {fx: fade, text: "JONAH 4:9", from: 65.97, to: 72.56, y: 120, size: 40, color: gold}
+  - {fx: words, text: "Doest thou well to be angry for the gourd?", from: 66.17, to: 69.0, y: 400, color: "#ffffff"}
+  - {fx: fade, text: "JONAH 4:10", from: 72.94, to: 77.15, y: 230, size: 40, color: gold}
+  - {fx: fade, text: "JONAH 4:11", from: 77.43, to: 81.09, y: 120, size: 40, color: gold}
+  - {fx: slam, text: "WHAT'S YOUR GOURD?", from: 88.28, to: 94.02, y: 420, size: 66, color: gold}
+  - {fx: fade, text: "JONAH 4:11", from: 94.27, to: 99.64, y: 230, size: 64, color: gold}
+  - {fx: words, text: "And should not I spare Nineveh, that great city, wherein are more than sixscore thousand persons that cannot discern between their right hand and their left hand; and also much cattle?", from: 94.32, to: 99.64, y: 640, color: "#ffffff"}
+shots:
+  - id: hook
+    scene: nineveh_day
+    mood: midday
+    from: 0
+    cam: {z: [2.0, 2.1], y: [1160, 1145]}
+    chars: {jonah: [540, 2080, 1.85]}
+    do: [jonah talk 0.05 7.07, jonah look 0 7.27 y=-6, jonah shake_head 7.12 7.57]
+    fx: [motes 0 7.57 x=880 y=300 n=8 color=#fff3b0]
+    sfx: [syn_toll 0 -12, syn_taiko 0.05 -16]
+  - id: preached
+    scene: nineveh_day
+    mood: midday
+    from: 7.49
+    cam: {z: [1.0, 1.1], y: [1300, 1260]}
+    chars: {jonah: [170, 1890, 0.8]}
+    do: [jonah point 7.49 12.66, jonah talk 7.69 12.17]
+    fx: [motes 7.49 17.72 x=540 y=900 n=10 color=#fff3b0]
+    sfx: [syn_whoosh 7.49 -13]
+  - id: spared
+    scene: nineveh_day
+    mood: glory
+    from: 17.8
+    cam: {z: [1.25, 1.12], y: [1250, 1250]}
+    fx: [motes 17.8 21.45 x=540 y=800 n=18 color=#fff3b0]
+    sfx: [syn_sparkle 18.1 -11]
+  - id: angry
+    scene: nineveh_day
+    mood: midday
+    from: 21.56
+    cam: {z: [2.0, 2.08], y: [1160, 1150]}
+    chars: {jonah: [540, 2080, 1.85]}
+    do: [jonah shake_head 21.56 23.99, jonah look 21.56 23.99 x=-5]
+    sfx: [syn_impact 22.01 -10]
+  - id: knew
+    scene: nineveh_day
+    mood: midday
+    from: 24.02
+    cam: {z: [1.9, 1.98], y: [1170, 1160]}
+    chars: {jonah: [560, 2080, 1.85]}
+    do: [jonah talk 24.27 30.67, jonah look 24.02 30.87 y=-5]
+    sfx: [syn_swish 24.02 -16]
+  - id: god_q
+    scene: heaven_light
+    mood: glory
+    from: 31.09
+    cam: {z: [1.0, 1.08], y: [1250, 1230]}
+    chars: {jonah: [540, 1840, 0.5]}
+    do: [jonah look 31.09 33.9 y=-8]
+    fx: [rays 31.09 33.9 x=540 y=700, motes 31.09 33.9 x=540 y=900 n=14 color=#fff3b0]
+    sfx: [syn_bell 31.29 -11]
+  - id: booth
+    scene: jonah_hill
+    mood: midday
+    from: 33.78
+    cam: {z: [1.35, 1.05], x: [380, 540], y: [1300, 1240]}
+    chars: {jonah: [560, 1880, 0.95]}
+    do: [jonah look 33.78 42.13 x=-6 y=2]
+    sfx: [syn_whoosh 33.78 -14]
+  - id: gourd
+    scene: gourd_green
+    mood: midday
+    from: 42.11
+    cam: {z: [1.0, 1.08], y: [1250, 1220]}
+    fx: [motes 42.11 45.06 x=560 y=1300 n=12 color=#e8ffb0, sparkle 42.71 x=560 y=1330, sparkle 43.31 x=760 y=1180]
+    sfx: [syn_sparkle 42.41 -12]
+  - id: glad
+    scene: jonah_hill
+    mood: midday
+    from: 45.06
+    cam: {z: [1.3, 1.36], y: [1330, 1320]}
+    chars: {jonah: [560, 1880, 0.95]}
+    do: [jonah happy 45.06 48.31, jonah look 45.06 48.31 y=-6]
+  - id: night
+    scene: jonah_hill_night
+    mood: midday
+    from: 48.41
+    cam: {z: [1.0, 1.1], y: [1250, 1240]}
+    chars: {jonah: [560, 1880, 0.95]}
+    do: [jonah look 48.41 50.89 y=8]
+    fx: [motes 48.41 50.89 x=820 y=420 n=10 color=#eafcff]
+    sfx: [syn_wind 48.41 -18]
+  - id: sunrise
+    scene: jonah_hill_dawn
+    mood: midday
+    from: 50.99
+    cam: {z: [1.08, 1.0], y: [1250, 1260]}
+    chars: {jonah: [560, 1880, 0.95]}
+    do: [jonah look 50.99 53.49 y=4]
+    fx: [motes 50.99 53.49 x=240 y=1150 n=8 color=#fff0c0]
+  - id: worm
+    scene: gourd_dawn
+    mood: midday
+    from: 53.39
+    cam: {z: [1.25, 1.4], y: [1250, 1290]}
+    chars: {worm: [150, 1450, 3.0]}
+    do: [worm move 53.39 56.06 x=480 y=1268 e=lin]
+    sfx: [syn_impact 54.35 -12]
+  - id: wither
+    scene: gourd_dry
+    mood: midday
+    from: 56.15
+    cam: {z: [1.3, 1.15], y: [1270, 1250]}
+    sfx: [syn_toll 56.28 -14]
+  - id: wind
+    scene: jonah_hill_bare
+    mood: midday
+    from: 58.11
+    cam: {z: [1.05, 1.15], y: [1250, 1240]}
+    chars: {jonah: [560, 1880, 0.95]}
+    do: [jonah sad 58.11 62.75, jonah look 58.11 62.75 x=-4 y=6]
+    fx: [shake 58.36 60.4, motes 58.36 62.75 x=900 y=1500 n=16 color=#ffd890, dust 58.56 x=760 y=1880 spread=160]
+    sfx: [syn_wind 58.11 -10]
+  - id: die
+    scene: jonah_hill_bare
+    mood: midday
+    from: 62.78
+    cam: {z: [2.0, 2.08], y: [1160, 1150]}
+    chars: {jonah: [540, 2080, 1.85]}
+    do: [jonah talk 63.03 65.29, jonah look 62.78 65.59 y=6, jonah sad 65.34 65.81]
+    sfx: [syn_heartbeat 62.83 -14]
+  - id: god_q2
+    scene: heaven_light
+    mood: glory
+    from: 65.82
+    cam: {z: [1.08, 1.0], y: [1240, 1250]}
+    chars: {jonah: [540, 1840, 0.5]}
+    do: [jonah look 65.82 69.1 y=-8]
+    fx: [rays 65.82 69.1 x=540 y=700, motes 65.82 69.1 x=540 y=900 n=14 color=#fff3b0]
+    sfx: [syn_bell 65.97 -12]
+  - id: push
+    scene: jonah_hill_bare
+    mood: midday
+    from: 69.18
+    cam: {z: [2.0, 2.12], y: [1160, 1140]}
+    chars: {jonah: [540, 2080, 1.85]}
+    do: [jonah talk 69.38 72.26, jonah shake_head 72.31 72.71]
+    sfx: [syn_impact 69.48 -10]
+  - id: pity
+    scene: heaven_light
+    mood: glory
+    from: 72.79
+    cam: {z: [1.0, 1.08], y: [1250, 1230]}
+    chars: {jonah: [540, 1840, 0.5]}
+    do: [jonah look 72.79 77.25 y=-8]
+    fx: [rays 72.79 77.25 x=540 y=700, motes 72.79 77.25 x=540 y=900 n=12 color=#fff3b0]
+  - id: reveal
+    scene: nineveh_dusk
+    mood: midday
+    from: 77.33
+    cam: {z: [1.25, 1.0], y: [1250, 1260]}
+    chars: {jonah: [880, 1880, 0.7, -1]}
+    do: [jonah look 77.33 81.79 x=-6 y=-2]
+    fx: [motes 77.33 82.37 x=540 y=1000 n=18 color=#ffe7a0]
+    sfx: [syn_riser 76.03 -16, syn_bell 77.73 -10]
+  - id: ends
+    scene: nineveh_dusk
+    mood: midday
+    from: 82.27
+    cam: {z: [1.0, 1.12], y: [1250, 1300]}
+    chars: {jonah: [880, 1880, 0.7, -1]}
+    do: [jonah look 82.27 87.8 x=-6 y=-2]
+    sfx: [syn_whoosh 82.27 -14]
+  - id: yours
+    scene: gourd_dry
+    mood: midday
+    from: 87.93
+    cam: {z: [1.15, 1.3], y: [1250, 1270]}
+    fx: [motes 87.93 94.12 x=540 y=1100 n=10 color=#fff3b0]
+    sfx: [syn_sparkle 88.18 -12]
+  - id: card
+    scene: nineveh_close
+    mood: midday
+    from: 94.17
+    cam: {z: [1.0, 1.05], y: [1250, 1238]}
+    fx: [motes 94.17 99.64 x=540 y=1250 n=14 color=#ffe7a0]
+    sfx: [syn_bell_low 94.22 -14]

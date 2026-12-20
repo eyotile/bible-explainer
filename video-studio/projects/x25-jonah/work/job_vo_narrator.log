@@ -1,0 +1,2 @@
+vo_narrator: task 03924041ef9634bc86fc07aa20c01b17
+{"at": "2026-12-19T11:32:43", "name": "vo_narrator", "model": "google/gemini-3-8-flash-tts", "task": "03924041ef9634bc86fc07aa20c01b17", "state": "success", "credits": 1.82, "fail": null, "url": "https://file.aiquickdraw.com/as/03924041ef9634bc86fc07aa20c01b17_1797679961541.wav", "file": "assets/gen/vo_narrator.wav"}

@@ -1,0 +1,2 @@
+el_narrator: task 10f704022d530a6861f51b0ff06a83c3
+{"at": "2026-12-19T11:37:37", "name": "el_narrator", "model": "elevenlabs/text-to-speech-v4", "task": "10f704022d530a6861f51b0ff06a83c3", "state": "success", "credits": 8.96, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/10f704022d530a6861f51b0ff06a83c3.mp3", "file": "assets/gen/el_narrator.mp3"}
