@@ -1,0 +1,2 @@
+el_n3: task d320d1f07a847d5ac5b67f33cb59ea51
+{"at": "2026-12-19T11:32:58", "name": "el_n3", "model": "elevenlabs/text-to-speech-v4", "task": "d320d1f07a847d5ac5b67f33cb59ea51", "state": "success", "credits": 2.24, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/d320d1f07a847d5ac5b67f33cb59ea51.mp3", "file": "assets/gen/el_n3.mp3"}

@@ -1,0 +1,2 @@
+el_gid2: task 277c47751b0dd09c3f59acfcfa1380c0
+{"at": "2026-12-19T11:23:45", "name": "el_gid2", "model": "elevenlabs/text-to-speech-v4", "task": "277c47751b0dd09c3f59acfcfa1380c0", "state": "success", "credits": 1.01, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/277c47751b0dd09c3f59acfcfa1380c0.mp3", "file": "assets/gen/el_gid2.mp3"}

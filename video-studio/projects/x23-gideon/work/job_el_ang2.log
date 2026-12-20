@@ -1,0 +1,2 @@
+el_ang2: task 2203f6f9ca3bef3287c7776b92b3caf3
+{"at": "2026-12-19T11:23:45", "name": "el_ang2", "model": "elevenlabs/text-to-speech-v4", "task": "2203f6f9ca3bef3287c7776b92b3caf3", "state": "success", "credits": 0.56, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/2203f6f9ca3bef3287c7776b92b3caf3.mp3", "file": "assets/gen/el_ang2.mp3"}

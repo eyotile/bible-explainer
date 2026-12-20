@@ -1,0 +1,282 @@
+title: "Where Be All His Miracles (Gideon in the Winepress)"
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 106.9}
+caption_style: story
+grain: false
+twos: false
+emph: [miracles, valour, might, sent, least, sign, fire, peace, Jehovahshalom, brave]
+music:
+  volume: 0.45
+  cap: 0.45
+  duck_ratio: 4
+  gain_db: 0
+  synth: ["0 hook_minor 0.8", "9.4 war 0.75", "16.0 tender 0.7", "22.5 promise 0.8", "27.2 dream 0.75", "31.2 rise 0.85", "36.4 glory 0.9", "43.5 warm 0.8",
+          "65.2 prophecy 0.8", "74.1 epic 0.95", "78.6 dread 0.7", "84.8 tender 0.85", "90.0 promise 0.9", "101.4 glory 1.0", "106.9 end 0.9"]
+tail: 5.8
+meta: {outcome: "God calls the man who is hiding, names him by what he will make of him, and gives him peace", setting: "Ophrah: the winepress where Gideon hides his wheat, the angel under the oak, the rock of fire, the altar Jehovahshalom", hook: "Oh my Lord, if the LORD be with us, why then is all this befallen us?"}
+log:
+  scripture: "Judges 6:13, 6:15, 6:17, 6:22 (Gideon), 6:12, 6:14, 6:16, 6:23 (the angel / the LORD), KJV word for word; 6:14 trimmed to two clauses for speech, full verse on the card; narrator retells 6:11 and 6:19-24"
+  angle: "the angel calls a man hiding in a winepress 'mighty man of valour'; God's call comes before the courage, and with it his peace"
+  edits: "v2 after user feedback: ~1:53, narrator (ElevenLabs Eric) links scenes, Gideon and the angel speak ~46% with lip sync, bright house palette"
+  cta: "none on video; caption carries a share line"
+cast:
+  gideon: {puppet: gideon}
+  angel: {puppet: angel}
+  wall: {prop: press_wall}
+  wheat: {prop: wheat}
+  offer: {prop: offering}
+  offerb: {prop: offering, burnt: 1}
+  altar: {prop: altar}
+callouts:
+  - {fx: fade, text: "JUDGES 6:13", from: 0.1, to: 8.87, y: 120, size: 40, color: gold}
+  - {fx: fade, text: "JUDGES 6:12", from: 22.74, to: 26.0, y: 120, size: 40, color: gold}
+  - {fx: fade, text: "JUDGES 6:14", from: 39.15, to: 42.9, y: 120, size: 40, color: gold}
+  - {fx: fade, text: "JUDGES 6:15", from: 44.09, to: 53.41, y: 120, size: 40, color: gold}
+  - {fx: fade, text: "JUDGES 6:16", from: 54.29, to: 58.89, y: 120, size: 40, color: gold}
+  - {fx: fade, text: "JUDGES 6:17", from: 59.77, to: 64.86, y: 120, size: 40, color: gold}
+  - {fx: fade, text: "JUDGES 6:22", from: 78.98, to: 84.52, y: 120, size: 40, color: gold}
+  - {fx: fade, text: "JUDGES 6:23", from: 85.4, to: 89.32, y: 120, size: 40, color: gold}
+  - {fx: slam, text: "7 YEARS", from: 9.8, to: 11.7, y: 560, size: 120, color: gold}
+  - {fx: map, from: 11.8, to: 15.9, a: "MIDIAN", b: "ISRAEL", ax: 860, ay: 640, bx: 240, by: 860}
+  - {fx: stamp, text: "MIGHTY MAN OF VALOUR?", from: 27.4, to: 29.3, y: 560, size: 70, color: gold, wrap: 1}
+  - {fx: grow, text: "WHO HE WOULD BECOME", from: 34.2, to: 36.4, y: 520, size: 64, color: gold, wrap: 1}
+  - {fx: slam, text: "A SIGN!", from: 74.2, to: 76.6, y: 420, size: 110, color: gold}
+  - {fx: grow, text: "JEHOVAH-SHALOM", label: "THE LORD IS PEACE", from: 93.3, to: 96.6, y: 300, size: 72, color: gold}
+  - {fx: slam, text: "GOD SENDS YOU", from: 103.9, to: 106.7, y: 520, size: 96, color: gold, wrap: 1}
+  - {fx: fade, text: "JUDGES 6:14", from: 107.1, to: 112.4, y: 300, size: 44, color: gold}
+  - {fx: words, text: "Go in this thy might, and thou shalt save Israel from the hand of the Midianites: have not I sent thee?", from: 107.1, to: 112.4, y: 640, color: "#ffffff"}
+shots:
+  # --- hook: Gideon 6:13 (0.0-8.87)
+  - id: hook_wide
+    scene: ophrah
+    mood: midday
+    from: 0
+    cam: {z: [1.0, 1.06], y: [1320, 1320]}
+    chars: {angel: [250, 1440, 0.66], gideon: [730, 1930, 1.0, -1], wall: [720, 1990, 0.85]}
+    do: [gideon talk 0.0 1.8, gideon look 0 1.8 x=-6 y=-4, angel float 0 1.8, angel look 0 1.8 x=6 y=4]
+    sfx: [thud 0.0 -6, syn_impact 0.05 -12]
+  - id: gid_cu1
+    scene: press_inside
+    mood: midday
+    from: 1.8
+    cam: {z: [2.0, 2.1], y: [1160, 1150]}
+    chars: {gideon: [540, 2080, 1.85]}
+    do: [gideon talk 1.8 5.4, gideon shake_head 3.2 4.3, gideon look 1.8 5.4 x=-4 y=-6]
+  - id: wheat_cu
+    scene: press_inside
+    mood: midday
+    from: 5.4
+    cam: {z: [2.6, 2.45], x: [520, 560], y: [1820, 1800]}
+    chars: {wheat: [540, 2000, 1.0]}
+  - id: gid_cu2
+    scene: press_inside
+    mood: midday
+    from: 6.6
+    cam: {z: [2.2, 2.3], x: [560, 550], y: [1140, 1130]}
+    chars: {gideon: [540, 2080, 1.85]}
+    do: [gideon talk 6.6 8.9, gideon nod 7.4 8.6, gideon look 6.6 9.4 x=5 y=-8]
+  # --- narrator: the Midianites, Gideon hiding (9.69-21.72)
+  - id: raid
+    scene: ophrah_raid
+    mood: midday
+    from: 9.4
+    cam: {z: [1.6, 1.75], x: [660, 860], y: [1200, 1190]}
+    fx: [dust 13.9 15.6 x=600 y=1150]
+    sfx: [syn_taiko 9.8 -8, syn_wind 9.6 -14, syn_drone 9.6 -16, whoosh 11.8 -14]
+  - id: thresh
+    scene: press_inside
+    mood: midday
+    from: 16.0
+    cam: {z: [1.38, 1.46], x: [560, 570], y: [1580, 1570]}
+    chars: {gideon: [720, 1930, 1.0, -1], wheat: [400, 1990, 0.6]}
+    do: [gideon lean 16.0 21.9 deg=10, gideon hop 17.6 18.0, gideon hop 18.8 19.2, gideon look 16.0 18.4 x=-8 y=-2, gideon look 19.4 21.9 x=8 y=-6, gideon shiver 20.6 21.4]
+    sfx: [thud 17.7 -12, thud 18.9 -12]
+  # --- angel 6:12 (22.74-26.0)
+  - id: angel_cu1
+    scene: oak_close
+    mood: midday
+    from: 21.9
+    cam: {z: [2.0, 2.08], y: [1160, 1150]}
+    chars: {angel: [540, 2080, 1.85]}
+    do: [angel float 21.9 26.2 amp=6, angel talk 22.74 26.0, angel look 21.9 26.2 x=-4 y=6]
+    fx: [motes 21.9 26.2 x=540 y=900 n=10]
+    sfx: [syn_bell 22.6 -16, syn_whoosh 21.9 -18]
+  # --- narrator: the irony, then the light (27.38-36.37)
+  - id: gid_react
+    scene: press_inside
+    mood: midday
+    from: 26.2
+    cam: {z: [2.0, 2.15], y: [1160, 1150]}
+    chars: {gideon: [540, 2080, 1.85]}
+    do: [gideon look 26.2 27.4 x=-10 y=0, gideon look 27.4 29.2 x=10 y=0, gideon shake_head 28.0 29.0]
+    sfx: [syn_hit 27.4 -14]
+  - id: hiding
+    scene: ophrah
+    mood: midday
+    from: 29.2
+    cam: {z: [1.15, 1.3], x: [600, 680], y: [1500, 1560]}
+    chars: {angel: [250, 1440, 0.66], gideon: [730, 1990, 1.0, -1], wall: [720, 1990, 0.85]}
+    do: [gideon shiver 29.2 31.2, angel float 29.2 31.2]
+  - id: light
+    scene: press_lit
+    mood: golden
+    from: 31.2
+    cam: {z: [1.8, 2.15], y: [1200, 1160]}
+    chars: {gideon: [540, 2080, 1.85]}
+    do: [gideon look 31.2 36.4 x=-6 y=-12, gideon happy 34.6 36.4]
+    fx: [rays 31.2 36.4 x=300 y=200, motes 31.2 36.4 x=420 y=1000 n=14]
+    sfx: [syn_riser 31.0 -14, syn_sparkle 34.2 -16]
+  # --- angel 6:14 (39.15-42.9), wordless swell first
+  - id: angel_go
+    scene: oak_close
+    mood: golden
+    from: 36.4
+    cam: {z: [1.6, 1.95], y: [1300, 1180]}
+    chars: {angel: [540, 2080, 1.85]}
+    do: [angel float 36.4 41.3 amp=6, angel happy 36.4 38.9, angel talk 39.15 40.8, angel look 36.4 41.3 x=-6 y=6]
+    fx: [rays 36.4 41.3 x=540 y=300, motes 36.4 41.3 x=540 y=900 n=12]
+  - id: payoff
+    scene: oak_close
+    mood: golden
+    from: 41.3
+    cam: {z: [2.3, 2.45], y: [1110, 1100]}
+    chars: {angel: [540, 2080, 1.85]}
+    do: [angel talk 41.75 42.9, angel nod 42.9 43.5, angel look 41.3 43.5 x=-6 y=8]
+    sfx: [syn_bell 41.7 -14]
+  # --- Gideon climbs out; 6:15 (44.09-53.41)
+  - id: stand
+    scene: ophrah
+    mood: midday
+    from: 43.5
+    cam: {z: [1.15, 1.28], x: [620, 540], y: [1420, 1430]}
+    chars: {angel: [330, 1880, 1.0], gideon: [680, 1880, 1.0, -1]}
+    do: [gideon nod 43.5 44.1, gideon talk 44.09 45.6, angel float 43.5 45.6, angel look 43.5 45.6 x=6 y=2]
+    sfx: [syn_swish 43.5 -18]
+  - id: gid_cu3
+    scene: field
+    mood: midday
+    from: 45.6
+    cam: {z: [2.0, 2.08], x: [760, 760], y: [1160, 1150]}
+    chars: {gideon: [760, 2080, 1.85, -1]}
+    do: [gideon talk 45.6 48.4, gideon shake_head 46.0 47.0, gideon look 45.6 48.4 x=-6 y=-2]
+  - id: gid_cu3b
+    scene: field
+    mood: midday
+    from: 48.4
+    cam: {z: [2.3, 2.4], x: [760, 760], y: [1120, 1110]}
+    chars: {gideon: [760, 2080, 1.85, -1]}
+    do: [gideon talk 48.4 53.5, gideon look 48.4 51.0 x=-6 y=-2, gideon look 51.0 53.6 x=-2 y=8, gideon shake_head 51.4 52.4]
+  # --- angel 6:16 (54.29-58.89)
+  - id: angel_cu2
+    scene: oak_close
+    mood: midday
+    from: 53.6
+    cam: {z: [2.0, 2.1], y: [1160, 1150]}
+    chars: {angel: [540, 2080, 1.85]}
+    do: [angel float 53.6 59.2 amp=6, angel talk 54.29 58.9, angel nod 55.6 56.8, angel look 53.6 59.2 x=-6 y=4]
+  # --- Gideon 6:17 (59.77-64.86)
+  - id: gid_cu4
+    scene: field
+    mood: midday
+    from: 59.2
+    cam: {z: [2.05, 2.15], x: [760, 760], y: [1160, 1150]}
+    chars: {gideon: [760, 2080, 1.85, -1]}
+    do: [gideon talk 59.77 64.9, gideon nod 60.4 61.2, gideon look 59.2 65.2 x=-8 y=-4]
+  # --- narrator: the offering and the fire (65.84-78.2)
+  - id: offer_wide
+    scene: field
+    mood: midday
+    from: 65.2
+    cam: {z: [1.1, 1.2], x: [560, 580], y: [1420, 1440]}
+    chars: {angel: [370, 1880, 1.0], offer: [620, 1910, 0.85], gideon: [850, 1890, 1.0, -1]}
+    do: [angel float 65.2 71.2, gideon look 65.2 71.2 x=-6 y=6, angel look 65.2 71.2 x=6 y=6]
+  - id: touch
+    scene: field
+    mood: midday
+    from: 71.2
+    cam: {z: [1.12, 1.2], x: [610, 610], y: [1500, 1520]}
+    chars: {angel: [370, 1880, 1.0], offer: [620, 1910, 0.85], gideon: [850, 1890, 1.0, -1]}
+    do: [gideon look 71.2 74.1 x=-6 y=6, angel float 71.2 74.1, angel look 71.2 74.1 x=6 y=6]
+    fx: [motes 71.2 74.1 x=620 y=1500 n=8]
+    sfx: [syn_riser 72.6 -14]
+  - id: fire
+    scene: field
+    mood: golden
+    from: 74.1
+    cut: hard
+    cam: {z: [1.22, 1.14], x: [610, 610], y: [1520, 1500]}
+    chars: {angel: [370, 1880, 1.0], offer: [620, 1910, 0.85], gideon: [850, 1890, 1.0, -1]}
+    do: [gideon hop 74.1 74.5, gideon look 74.1 77.0 x=-8 y=2, gideon shiver 74.5 77.0, angel float 74.1 77.0, angel happy 74.6 77.0]
+    fx: [burst 74.1 74.6 x=620 y=1690, fire 74.1 77.0 x=620 y=1690, shake 74.15 a=12, sparkle 74.3 75.6 x=620 y=1560]
+    sfx: [syn_impact 74.1 -8, whoosh 74.15 -10, syn_wind 74.4 -16, syn_hit 74.2 -14]
+  - id: gone
+    scene: field
+    mood: midday
+    from: 77.0
+    cam: {z: [1.1, 1.14], x: [560, 560], y: [1420, 1420]}
+    chars: {offerb: [620, 1910, 0.85], gideon: [850, 1890, 1.0, -1]}
+    do: [gideon look 77.0 78.6 x=-10 y=0, gideon shiver 77.6 78.6]
+    fx: [sparkle 77.0 78.4 x=300 y=1600, motes 77.0 78.6 x=300 y=1500 n=10]
+    sfx: [syn_sparkle 77.0 -14, syn_swish 77.0 -18]
+  # --- Gideon 6:22 (78.98-84.52)
+  - id: gid_cu5
+    scene: field
+    mood: midday
+    from: 78.6
+    cam: {z: [2.0, 2.15], x: [760, 760], y: [1160, 1150]}
+    chars: {gideon: [760, 2080, 1.85, -1]}
+    do: [gideon talk 78.98 84.6, gideon shiver 78.98 81.2, gideon look 78.6 84.8 x=-8 y=-6]
+  # --- the LORD 6:23, voice from above (85.4-89.32)
+  - id: peace
+    scene: glory
+    mood: glory
+    from: 84.8
+    cam: {z: [1.8, 2.0], y: [1220, 1180]}
+    chars: {gideon: [540, 2080, 1.85, -1]}
+    do: [gideon look 84.8 90.0 x=0 y=-12, gideon happy 88.6 90.0]
+    fx: [rays 84.8 90.0 x=540 y=200, motes 84.8 90.0 x=540 y=900 n=14]
+    sfx: [syn_bell_low 85.3 -14, syn_riser 84.4 -18]
+  # --- narrator: the altar and the meaning (90.5-106.43)
+  - id: altar
+    scene: field_gold
+    mood: golden
+    from: 90.0
+    cam: {z: [1.15, 1.35], x: [560, 600], y: [1460, 1480]}
+    chars: {altar: [460, 1900, 0.95], gideon: [800, 1890, 1.0, -1]}
+    do: [gideon look 90.0 96.6 x=-6 y=4, gideon nod 93.4 94.4, gideon happy 94.6 96.6]
+    fx: [build 90.9 93.0 target=altar n=10, sparkle 93.3 94.6 x=470 y=1450, motes 90.0 96.6 x=460 y=1400 n=12]
+    sfx: [thud 91.1 -16, thud 91.5 -16, thud 91.9 -16, thud 92.3 -16, thud 92.7 -16, syn_sparkle 93.3 -14, syn_bell 93.4 -16]
+  - id: hid_again
+    scene: press_inside
+    mood: midday
+    from: 96.6
+    cam: {z: [1.38, 1.46], x: [560, 570], y: [1580, 1570]}
+    chars: {gideon: [720, 1930, 1.0, -1], wheat: [400, 1990, 0.6]}
+    do: [gideon lean 96.6 98.8 deg=10, gideon shiver 96.6 98.8, gideon look 96.6 98.8 x=-8 y=-2]
+  - id: hero
+    scene: field_gold
+    mood: golden
+    from: 98.8
+    cam: {z: [1.0, 1.25], y: [1400, 1440]}
+    chars: {gideon: [600, 1880, 1.15, -1]}
+    do: [gideon look 98.8 100.4 x=-6 y=-4, gideon nod 99.6 100.4, gideon happy 100.4 101.4]
+    fx: [motes 98.8 101.4 x=540 y=1300 n=16]
+    sfx: [syn_swish 98.8 -18]
+  - id: brave
+    scene: field_gold
+    mood: golden
+    from: 101.4
+    cam: {z: [1.8, 2.15], x: [760, 760], y: [1200, 1160]}
+    chars: {gideon: [760, 2080, 1.85, -1]}
+    do: [gideon happy 101.4 106.9, gideon nod 104.0 105.0, gideon look 101.4 106.9 x=-4 y=-4]
+    fx: [rays 101.4 106.9 x=300 y=300, motes 101.4 106.9 x=540 y=1000 n=14]
+  # --- verse card (6:14)
+    sfx: [syn_riser 102.4 -16, syn_cymbal 103.9 -14]
+  - id: card
+    scene: verse_bg
+    mood: golden
+    from: 106.9
+    cut: fade
+    cam: {z: [1.0, 1.04], y: [1000, 990]}
+    fx: [motes 106.9 112.7 x=540 y=1200 n=14]
+    sfx: [syn_bell 107.1 -16]

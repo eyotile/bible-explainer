@@ -1,0 +1,2 @@
+el_angel_b: task e07bdd87b81c495c9b161ba559958002
+{"at": "2026-12-19T11:06:05", "name": "el_angel_b", "model": "elevenlabs/text-to-speech-v4", "task": "e07bdd87b81c495c9b161ba559958002", "state": "success", "credits": 0.56, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/e07bdd87b81c495c9b161ba559958002.mp3", "file": "assets/gen/el_angel_b.mp3"}

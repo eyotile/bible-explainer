@@ -17,13 +17,23 @@ This is a standalone project. It is not a Hyperscale project, so do not use Hype
   - Never copy another creator's character or voice.
   - Never clone a voice without the speaker's recorded consent.
 - **Quality:** `python3 tools/svgkit/story.py qa <story>.yaml` must show ALL PASS. Then look at a contact sheet before delivering.
-- **User standard for every post** (details in FAST.md, top):
-  - Narrator plus lip-synced characters, 60–120 s, bright colours.
-  - No glitches or scratches (`grain: false`, `twos: false`).
-  - Real walking, never sliding.
-  - No ghosting dissolves.
-  - A story-following score, SFX where needed, and motion graphics.
-  - Check motion at 10 fps before delivering.
+- **The user's standard for every post (set Dec 19; details in FAST.md, top):**
+  - **Length and voices:**
+    - 60–120 s, never over 2 minutes (aim for about 1:30–1:55).
+    - A narrator who links the scenes.
+    - Characters who speak their own lines with lip sync, about 40–50% of the speech.
+  - **Look:** bright, colourful scenes (the house style of blue sky, clouds, green hills, warm light), never muted or "cozy".
+  - **Clean animation:**
+    - No glitches or scratches (`grain: false`, `twos: false`, both the default now).
+    - No glitches: nothing slides through a wall, pops in or out, or starts before its cue. Real walking, never sliding.
+    - Movement fits the action, with no sad or happy expression while a character talks.
+    - No character or prop cut off by the frame edge.
+    - Smooth, soft transitions between shots (no ghosting dissolves); a hard cut only on a punch beat.
+    - Check frame strips around every move and every cut (motion at 10 fps) before shipping.
+  - **Sound:** a music bed that follows the story beat by beat and never goes silent, with sound effects on the key moments (impacts, fire, steps, reveals, transitions).
+  - **Motion graphics:**
+    - Animated titles and graphics on narrator beats (slam, stamp, grow, map, timeline, build).
+    - Effects that make the picture feel alive (rays, motes, sparkle, fire), kept clear of captions.
 - **Git:**
   - Work on your own branch `claude/<project>`. Never push to `main`; the root session merges.
   - Commit or push only when the user asks, except the end-of-session log below.

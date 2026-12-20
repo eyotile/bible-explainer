@@ -1,0 +1,2 @@
+el_n4: task a3c1f5cb6f96b9a1fd441b97a8a8eb48
+{"at": "2026-12-19T11:33:02", "name": "el_n4", "model": "elevenlabs/text-to-speech-v4", "task": "a3c1f5cb6f96b9a1fd441b97a8a8eb48", "state": "success", "credits": 2.58, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/a3c1f5cb6f96b9a1fd441b97a8a8eb48.mp3", "file": "assets/gen/el_n4.mp3"}
