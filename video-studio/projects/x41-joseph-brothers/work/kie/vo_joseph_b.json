@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Iapetus"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his late thirties, a ruler who has hidden his heart for years. Low, soft baritone, calm and steady, kind. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical.; this line: tender, urgent, comforting frightened men",
+   "text": "Now therefore be not grieved, nor angry with yourselves, that ye sold me hither: for God did send me before you to preserve life."
+  }
+ ]
+}

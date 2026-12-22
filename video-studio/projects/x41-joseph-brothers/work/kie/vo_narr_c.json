@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sadaltager"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land.; this line: moved, warm at the end",
+   "text": "He weeps so loud, the whole palace hears.\n\nYears later, their father dies. The brothers fear he'll pay them back.\n\nThey tore off his coat to get rid of him. God put him in a royal robe, to save them."
+  }
+ ]
+}

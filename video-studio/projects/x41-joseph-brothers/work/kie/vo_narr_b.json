@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sadaltager"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land.; this line: building tension",
+   "text": "In Egypt: a slave. A prisoner. Then Pharaoh's own ring, and a robe of fine linen.\n\nNow famine brings the brothers to bow before him. They don't know him.\n\nThe brother who sold him now offers himself for the youngest, Benjamin. And Joseph breaks."
+  }
+ ]
+}
