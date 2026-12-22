@@ -468,3 +468,4 @@ User's words: "make the animation to be perfect no glitch no scratch. accurate m
 - **Callouts must last ≥ 0.8 s.** An `@word` start can land right on the `to`.
 - **Scan the final render at 2–3 fps.** The 12-frame preview sheet misses glitches.
 - **Close-up backdrops need colour in world y ≈ 700–1650.**
+- (x27 v3) **Ghosting also happens between close-ups of two different speakers.** Check frames at t0−0.12 of every soft cut. On same-character reframes and on speaker close-up to speaker close-up, use `cut: hard` (or `dip` or `push`). Keep dissolves for wides, inserts and scene changes. This is the allowed exception to "no hard cuts".
