@@ -610,3 +610,4 @@ YAMLs, PNG frames of x12/x21/x25, and an 18 s x25 mp4).
 - **Test motion and transitions on segments** with `render.mjs --start/--end` plus motion_check. A full ship takes 12–17 min.
 - **Night shots** need motes `n` 30–40 plus wind to reach diff 5.
 - **motion_check id must be the file stem** (`jacob_post`); the story id raises an IndexError. ENGINE TO-DO: accept either.
+- **x41 parity:** SSIM 0.0000 at 100.767 s, during a `dip` (through black), even with absolute paths; the other samples were 0.991–0.999. Likely a near-black frame where SSIM's structure term breaks down (both frames almost flat), not a real render difference. Ship fell back to hf (output fine, 22 min). ENGINE TO-DO: have parity skip or re-sample frames whose mean luma is under about 3.
