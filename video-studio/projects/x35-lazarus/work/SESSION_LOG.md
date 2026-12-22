@@ -57,3 +57,4 @@ Child session of the root (batch 5). Branch `claude/x35-lazarus`. Not posted to 
 - **Thumbnail**: `svg/build/lazarus_thumb.jpg`.
 - **Caption**: `work/caption.txt`. Social copy: `work/social.md`.
 - **Credits**: 41.53 of 45.
+- **Engine fix (root 165b800)**: applied as commit ed822dc; music bed now carries under the verse card (last 2 s fade from −36 to −52 dB instead of −91 dB silence). Re-shipped: QA ALL PASS, gap 16.8 LU.

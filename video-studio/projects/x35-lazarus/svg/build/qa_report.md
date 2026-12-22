@@ -8,7 +8,7 @@
 - PASS shot changes: 10.9 per minute (6-24: calm for kids, up to the reference median of 24)
 - PASS visual change (story format): 10 scene(s), 3 moods
 - PASS safe zones (stickers inside 60..940 x 230..1480, clear of Reels/TikTok/Shorts buttons): all inside
-- PASS voice over music: 16.7 LU gap (voice -16.9 / music+fx -33.6 LUFS; need >= 15)
+- PASS voice over music: 16.8 LU gap (voice -16.9 / music+fx -33.7 LUFS; need >= 15)
 - PASS complete ending: last word at 91.75s, 7.12s held after it (>= 1.8), every word captioned
 - PASS captions (story): longest phrase 40 chars = 2 line(s), bottom at y 1476 (<= 1480)
 - PASS header clear of the platform top bar: no header
