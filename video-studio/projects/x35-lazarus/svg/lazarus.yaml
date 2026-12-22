@@ -1,0 +1,241 @@
+title: "Jesus Wept (John 11)"
+out: build
+motion_preset: cinematic
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 96.87, lipsync: toon}
+caption_style: story
+caption_words: 8
+gold_speakers: [jesus]
+grain: false
+twos: false
+transition: {type: dissolve, d: 0.6}
+motion: {leaks: 0.3}
+camera: {handheld: 1.25, handheld_cu: 1.0}
+secondary: {breath: 1.6, blink: true, sway: 1.5, nod: 1.3}
+emph: [dead, stone, late, resurrection, life, believe, weeping, wept, grave, forth, Loose, end]
+music:
+  file: ../assets/music.mp3
+  volume: 0.6
+  cap: 0.6
+  duck_ratio: 4
+  gain_db: -11.5
+tail: 0
+meta: {outcome: "Jesus weeps with grieving sisters, then calls Lazarus out of the sealed tomb", setting: "Bethany: the road into the village and a cave tomb sealed with a stone, grey-blue morning to blazing gold", hook: "Lord, if thou hadst been here, my brother had not died."}
+log:
+  scripture: "John 11 KJV, word for word (checked with tools/verse.py): Martha 11:21, 11:24, 11:27 (trimmed at 'God'), 11:39b; Jesus 11:23, 11:25 (trimmed at the colon), 11:26b, 11:39a, 11:43, 11:44b; Mary 11:32b. Narrator quotes 11:35 and 11:38b exactly; the rest of the narration is plain modern English. Verse card 11:25 in full up to 'live'."
+  angle: "the stone: four days late, he still wept with them, and the stone was not the end"
+  edits: "ElevenLabs v4 voices (Gemini TTS timed out 3 rounds): narrator cjVigY5qzO86Huf0OWal, Jesus George, Martha Alice, Mary Matilda. New puppets lazarus, martha_grief, sisters_embrace. Scenes in tools/svgkit/scenes_x35.py. Suno V6 score take A."
+  cta: "share line in the caption: Send this to someone who is grieving."
+cast:
+  jesus: {puppet: jesus}
+  martha: {puppet: martha_grief}
+  mary: {puppet: mary_bethany}
+  lazarus: {puppet: lazarus}
+  sisters: {puppet: sisters_embrace}
+  stone: {prop: x35_stone}
+  mourners: {prop: x35_mourners}
+  glow: {prop: x31_glow}
+  halo: {prop: x31_halo, op: .8}
+callouts:
+  - {fx: grow, text: "JESUS WEPT", label: "JOHN 11", from: 4.05, to: 5.9, y: 420, size: 90, color: gold}
+  - {fx: stamp, text: "4 DAYS", from: 7.9, to: 10.8, y: 440, size: 100, color: cream}
+  - {fx: grow, text: "FOUR DAYS LATE", from: 15.4, to: 17.4, y: 420, size: 64, color: gold}
+  - {fx: fade, text: "JOHN 11:35 · KJV", from: 53.2, to: 57.9, y: 300, size: 40, color: gold}
+  - {fx: words, text: "Jesus wept.", from: 53.29, to: 57.9, y: 460, color: "#ffffff"}
+  - {fx: grow, text: "A STONE LAY UPON IT", from: 61.3, to: 62.9, y: 420, size: 52, color: cream}
+  - {fx: slam, text: "COME FORTH", from: 75.39, to: 77.6, y: 360, size: 80, color: gold}
+  - {fx: grow, text: "NOT THE END", from: 89.9, to: 91.9, y: 420, size: 80, color: gold}
+  - {fx: fade, text: "JOHN 11:25 · KJV", from: 92.2, to: 96.8, y: 260, size: 40, color: gold}
+  - {fx: fade, text: "I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live", from: 92.5, to: 96.8, y: 640, size: 60, color: "#ffffff", wrap: true}
+shots:
+  # 1. hook: Martha hurries to Jesus on the road into Bethany
+  - id: hook
+    scene: x35_road_grey
+    mood: x35_grey
+    from: 0
+    cut: hard
+    cam: {z: [1.35, 1.55], x: [500, 560], y: [1380, 1340]}
+    chars: {martha: [250, 1790, 1.0], jesus: [760, 1780, 1.0, -1]}
+    do: [martha move 0 1.6 x=420, martha walk 0 1.6, martha look start end x=8 y=0, jesus look start end x=-8 y=2]
+    fx: [wind 0 end s=0.8]
+    sfx: [syn_wind 0 -26, syn_steps 0.1 -20]
+  # 2. title over the sealed tomb, mourners; focus racks from the hills onto the stone
+  - id: sealed
+    scene: x35_tomb_grey
+    mood: x35_grey
+    from: 4.0
+    cam: {z: [1.0, 1.18], x: [560, 560], y: [1280, 1300]}
+    dof: {rack: [0.35, 1.0], at: [5.6, 7.2]}
+    chars: {mourners: [560, 1720, .85], stone: [560, 1320, 1.0]}
+    fx: [wind 4 end s=0.6, motes 4 end x=560 y=900 n=8 color=#eef2ff]
+    sfx: [syn_hit 4.05 -12, x24_hush 4.2 -22, syn_toll 7.9 -16]
+  # 3. Jesus comes up the road; Martha waits; camera pushes in for the talk
+  - id: road
+    scene: x35_road_grey
+    mood: x35_grey
+    from: 11.0
+    cam: {z: [1.05, 1.5], x: [620, 600], y: [1350, 1360]}
+    chars: {martha: [400, 1790, 1.0], jesus: [1080, 1780, 1.0, -1]}
+    do: [jesus move 11.4 15.6 x=760, jesus walk 11.4 15.6, martha sad start 19.6, martha look start end x=8 y=1, jesus look 15.6 end x=-8 y=2,
+         jesus talk 17.95 19.61, martha talk 20.39 24.09, jesus nod 22.0 23.2]
+    sfx: [syn_swish 11.0 -18, syn_steps 11.5 -20]
+  # 4. Jesus: I am the resurrection, and the life. Believest thou this?
+  - id: resurrection
+    scene: x35_open_grey
+    mood: x35_grey
+    from: 24.6
+    cut: push
+    cam: {z: [1.8, 2.25], y: [1170, 1160]}
+    chars: {halo: [540, 2080, 1.85], jesus: [540, 2080, 1.85], glow: [540, 2080, 1.85]}
+    do: [jesus talk 24.97 27.35, jesus talk 28.03 28.95, jesus look start end x=-5 y=2, jesus hand_chest 25.0 27.2]
+    fx: [motes start end x=-220 y=1000 n=8 color=#fff3cf, motes start end x=1300 y=1000 n=8 color=#fff3cf]
+    sfx: [syn_bell_low 25.0 -20]
+  # 5. Martha: Yea, Lord: I believe
+  - id: believe
+    scene: x35_open_grey
+    mood: x35_grey
+    from: 29.3
+    cut: hard
+    cam: {z: [1.8, 2.2], y: [1180, 1170]}
+    chars: {martha: [540, 2080, 1.85]}
+    do: [martha talk 29.73 34.33, martha look start end x=6 y=-3, martha sad 34.5 end]
+  # 6. Mary has fallen at his feet; the camera comes down to her for her words
+  - id: mary
+    scene: x35_road_grey
+    mood: x35_grey
+    from: 35.2
+    cut: dip
+    xf: 0.5
+    cam: {z: [1.15, 1.75], x: [560, 470], y: [1380, 1480]}
+    chars: {jesus: [700, 1780, 1.0, -1], mary: [440, 1800, 1.05]}
+    do: [mary sad start 40.2, mary look start end x=8 y=-6, jesus look start end x=-7 y=7, mary talk 40.41 44.71]
+    sfx: [syn_swish 35.2 -18, thud 37.7 -24]
+  # 7. her tears
+  - id: weep
+    scene: x35_open_grey
+    mood: x35_grey
+    from: 45.3
+    cut: push
+    cam: {z: [1.8, 2.2], y: [1300, 1290]}
+    chars: {mary: [540, 1920, 2.0]}
+    do: [mary sad start end, mary look start end x=4 y=-8]
+    sfx: [syn_heartbeat 45.6 -22]
+  # 8. the mourners weeping; Jesus sees them
+  - id: mourners
+    scene: x35_road_grey
+    mood: x35_grey
+    from: 49.4
+    cut: dip
+    xf: 0.5
+    cam: {z: [1.08, 1.32], x: [560, 600], y: [1360, 1350]}
+    chars: {mourners: [560, 1700, .8], martha: [330, 1790, 1.0], jesus: [800, 1780, 1.0, -1]}
+    do: [martha sad start end, jesus sad 50.5 end, jesus look start end x=-8 y=3]
+    fx: [wind 49.4 end s=0.6]
+    sfx: [syn_wind 49.4 -24]
+  # 9. JESUS WEPT: held on his face
+  - id: wept
+    scene: x35_open_warm
+    mood: x35_warm
+    from: 53.0
+    cut: dip
+    xf: 0.5
+    cam: {z: [2.0, 2.45], y: [1170, 1150], handheld: 0.3}
+    chars: {halo: [540, 2080, 1.85], jesus: [540, 2080, 1.85], glow: [540, 2080, 1.85]}
+    do: [jesus sad start end, jesus look start end x=-3 y=6]
+    fx: [motes start end x=-220 y=1000 n=10 color=#fff3cf, motes start end x=1300 y=1000 n=10 color=#fff3cf]
+    sfx: [syn_bell_low 53.3 -18]
+  # 10. to the grave: Jesus walks up; Martha and the mourners follow
+  - id: grave
+    scene: x35_tomb_warm
+    mood: x35_warm
+    from: 58.3
+    cut: dip
+    xf: 0.5
+    cam: {z: [1.0, 1.25], x: [560, 600], y: [1300, 1320]}
+    chars: {mourners: [300, 1720, .8], stone: [560, 1320, 1.0], martha: [170, 1800, .95], jesus: [1160, 1800, .95, -1]}
+    do: [jesus move 58.4 61.6 x=900, jesus walk 58.4 61.6, martha sad start end, jesus look 61.6 end x=-8 y=0]
+    fx: [motes start end x=560 y=900 n=8 color=#ffe8c0]
+    sfx: [syn_swish 58.3 -18, x24_birds 58.4 -26, syn_steps 58.6 -20]
+  # 11. "Take ye away the stone."
+  - id: take
+    scene: x35_door_warm
+    mood: x35_warm
+    from: 63.1
+    cut: hard
+    cam: {z: [1.7, 1.85], x: [780, 760], y: [1220, 1210]}
+    chars: {jesus: [820, 2060, 1.75, -1], glow: [820, 2060, 1.75]}
+    do: [jesus talk 63.35 64.63, jesus point 63.4 64.8, jesus look start end x=-8 y=1]
+  # 12. Martha: he stinketh
+  - id: stinketh
+    scene: x35_open_warm
+    mood: x35_warm
+    from: 65.1
+    cut: hard
+    cam: {z: [1.8, 2.2], y: [1180, 1170]}
+    chars: {martha: [540, 2080, 1.85]}
+    do: [martha talk 65.41 69.91, martha fear 65.3 69.9, martha look start end x=6 y=0]
+  # 13. the stone rolls away (whip in); light breathes out of the cave
+  - id: roll
+    scene: x35_tomb_warm
+    mood: x35_warm
+    from: 70.4
+    cut: whip
+    cam: {z: [1.0, 1.22], x: [620, 600], y: [1300, 1310]}
+    chars: {mourners: [250, 1720, .8], stone: [560, 1320, 1.0], jesus: [940, 1800, .95, -1]}
+    do: [stone move 71.2 74.0 x=990 e=io, stone fall 71.2 74.0 dir=1, jesus look start end x=-8 y=0]
+    fx: [shake 74.0 a=10 d=.4, dust 73.9 x=1000 y=1500, bloom 73.6 end x=560 y=1330 r=300 color=#ffe8a0, rays 73.8 end x=560 y=1330]
+    sfx: [syn_whoosh 70.4 -16, x35_roll 71.1 -10, syn_impact 74.0 -10]
+  # 14. LAZARUS, COME FORTH
+  - id: forth
+    scene: x35_open_warm
+    mood: x35_warm
+    from: 75.1
+    cut: hard
+    cam: {z: [1.6, 1.95], y: [1240, 1180]}
+    chars: {halo: [540, 2080, 1.85], jesus: [540, 2080, 1.85], glow: [540, 2080, 1.85]}
+    do: [jesus talk 75.39 77.01, jesus yell 75.39 77.0, jesus raise 75.3 78.6, jesus look start end x=-6 y=-2]
+    fx: [rays 75.4 end x=540 y=700, motes start end x=-220 y=1000 n=10 color=#ffe8a0, motes start end x=1300 y=1000 n=10 color=#ffe8a0]
+    sfx: [syn_taiko 75.39 -12, syn_riser 77.4 -16]
+  # 15. he that was dead came forth: Lazarus in the glowing doorway
+  - id: lazarus
+    scene: x35_door_open
+    mood: x35_gold
+    from: 79.5
+    cut: flash
+    xf: 0
+    cam: {z: [1.25, 1.55], x: [540, 540], y: [1260, 1240]}
+    chars: {lazarus: [540, 1478, .8]}
+    do: [lazarus look start end x=0 y=-2]
+    fx: [bloom start end x=540 y=1300 r=340 color=#fff1b8, rays start end x=540 y=1200, motes start end x=540 y=1100 n=14 color=#fff3b0]
+    sfx: [syn_cymbal 79.5 -14, x24_shimmer 79.7 -14]
+  # 16. "Loose him, and let him go."
+  - id: loose
+    scene: x35_open_gold
+    mood: x35_gold
+    from: 83.4
+    cut: dip
+    xf: 0.5
+    cam: {z: [1.8, 2.2], y: [1170, 1160]}
+    chars: {halo: [540, 2080, 1.85], jesus: [540, 2080, 1.85], glow: [540, 2080, 1.85]}
+    do: [jesus talk 83.73 85.33, jesus welcome 83.6 86.0, jesus look start end x=-6 y=1, jesus happy 85.6 end]
+    fx: [motes start end x=-220 y=1000 n=10 color=#fff3b0, motes start end x=1300 y=1000 n=10 color=#fff3b0]
+    sfx: [syn_sparkle 85.4 -16]
+  # 17. the sisters embrace; Lazarus free; the stone lies aside
+  - id: embrace
+    scene: x35_tomb_gold
+    mood: x35_gold
+    from: 86.6
+    cut: dip
+    xf: 0.5
+    cam: {z: [1.25, 1.05], x: [560, 560], y: [1360, 1330]}
+    chars: {stone: [990, 1320, 1.0], sisters: [330, 1800, 1.0], lazarus: [700, 1790, .95], jesus: [930, 1800, .95, -1]}
+    do: [stone fall 85.0 85.1 dir=1, jesus happy start end, lazarus look start end x=-8 y=0, jesus look start end x=-8 y=1]
+    fx: [rays start end x=560 y=700, motes start end x=560 y=900 n=14 color=#fff3b0, sparkle 87.2 x=330 y=1150]
+    sfx: [syn_sparkle 87.0 -14, x24_birds 86.7 -24]
+  # 18. verse card
+  - id: card
+    scene: x35_card
+    mood: x35_gold
+    from: 92.0
+    cam: {z: [1.0, 1.08], y: [960, 940]}
+    fx: [motes start end x=540 y=1300 n=12 color=#fff3b0]
+    sfx: [syn_bell 92.2 -16]

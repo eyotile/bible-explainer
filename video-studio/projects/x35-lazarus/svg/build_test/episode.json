@@ -1,0 +1,27 @@
+{
+ "id": "test_scenes",
+ "title": "x35 scene test",
+ "series": null,
+ "scenes": [
+  "x35_card",
+  "x35_door_open",
+  "x35_open_grey",
+  "x35_open_warm",
+  "x35_road_gold",
+  "x35_road_grey",
+  "x35_tomb_grey",
+  "x35_tomb_warm"
+ ],
+ "moods": [
+  "x35_gold",
+  "x35_grey",
+  "x35_warm"
+ ],
+ "verse": null,
+ "outcome": null,
+ "setting": null,
+ "hook": null,
+ "asks": 0,
+ "dur": 34.0,
+ "shots": 8
+}

@@ -1,0 +1,9 @@
+{
+ "prompt": "Use the first reference image ONLY for the art style: copy its exact flat 2D vector cartoon style, line weight, clean dark-brown outlines, soft flat colours, face style (eyes, nose), head-to-body proportions and lighting. Draw a NEW, different character (not Jesus, no sash): Lazarus of Bethany, a man in his early thirties just raised from the dead, standing upright facing the viewer, full figure, his whole body wound in cream-white linen grave-cloth strips from shoulders to ankles (bound hand and foot, arms wrapped close to his sides), the linen face napkin pushed back off his head and hanging over one shoulder so his face is fully visible, short dark-brown hair and a short neat dark beard, warm olive skin, eyes wide open, a gentle amazed hopeful look with the mouth closed. Bare feet peeking from the wrappings. Whole figure visible with space around it. Plain white background. Biblical-era clothing, modest, respectful and reverent, family-friendly. No text, no logo, no watermark, no halo.",
+ "input_urls": [
+  "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000795c81f6adf9ac380f2e3ad0.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}

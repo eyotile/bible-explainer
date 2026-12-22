@@ -1,0 +1,11 @@
+{
+ "prompt": "Use the first reference image ONLY for the art style: copy its exact flat 2D vector cartoon style, line weight, clean dark-brown outlines, soft flat colours, face style (eyes, nose), head-to-body proportions and lighting. The second reference image is Martha and the third is her sister Mary: draw BOTH SAME women with identical faces, hair and clothes (Martha: orange-red headscarf, mustard-yellow dress, no apron; Mary: blue veil over long dark hair, dusty-rose dress, cream sash), standing and hugging each other tightly in a joyful embrace, side by side, faces both visible to the viewer, eyes closed with happy tears, smiling, full figures standing on the ground. Whole group visible with space around it. Plain white background. Biblical-era clothing, modest, respectful and reverent, family-friendly. No text, no logo, no watermark, no halo.",
+ "input_urls": [
+  "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000795c81f6adf9ac380f2e3ad0.png",
+  "https://raw.githubusercontent.com/eyotile/bible-explainer/main/video-studio/brand/puppets/martha/art.png",
+  "https://raw.githubusercontent.com/eyotile/bible-explainer/main/video-studio/brand/puppets/mary_bethany/art.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}

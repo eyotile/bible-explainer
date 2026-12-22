@@ -1,0 +1,142 @@
+[
+ {
+  "k": 0,
+  "who": "martha",
+  "s": 0.05,
+  "e": 3.95,
+  "text": "Lord, if thou hadst been here, my brother had not died."
+ },
+ {
+  "k": 1,
+  "who": "narrator",
+  "s": 6.07,
+  "e": 11.01,
+  "text": "Lazarus was dead. Four days in a tomb, sealed behind a stone."
+ },
+ {
+  "k": 2,
+  "who": "narrator",
+  "s": 11.69,
+  "e": 17.13,
+  "text": "His sisters had sent for Jesus while he was sick, and Jesus came four days late."
+ },
+ {
+  "k": 3,
+  "who": "jesus",
+  "s": 17.95,
+  "e": 19.61,
+  "text": "Thy brother shall rise again."
+ },
+ {
+  "k": 4,
+  "who": "martha",
+  "s": 20.39,
+  "e": 24.09,
+  "text": "I know that he shall rise again in the resurrection at the last day."
+ },
+ {
+  "k": 5,
+  "who": "jesus",
+  "s": 24.97,
+  "e": 27.35,
+  "text": "I am the resurrection and the life."
+ },
+ {
+  "k": 6,
+  "who": "jesus",
+  "s": 28.03,
+  "e": 28.95,
+  "text": "Believest thou this?"
+ },
+ {
+  "k": 7,
+  "who": "martha",
+  "s": 29.73,
+  "e": 34.33,
+  "text": "Yea, Lord: I believe that thou art the Christ, the Son of God."
+ },
+ {
+  "k": 8,
+  "who": "narrator",
+  "s": 35.51,
+  "e": 39.79,
+  "text": "Then Mary came. She fell at his feet and said the very same words."
+ },
+ {
+  "k": 9,
+  "who": "mary",
+  "s": 40.41,
+  "e": 44.71,
+  "text": "Lord, if thou hadst been here, my brother had not died."
+ },
+ {
+  "k": 10,
+  "who": "narrator",
+  "s": 45.89,
+  "e": 52.21,
+  "text": "He saw her weeping. He knew what he was about to do, and still he did not rush past her pain."
+ },
+ {
+  "k": 11,
+  "who": "narrator",
+  "s": 53.29,
+  "e": 54.15,
+  "text": "Jesus wept."
+ },
+ {
+  "k": 12,
+  "who": "narrator",
+  "s": 58.53,
+  "e": 62.57,
+  "text": "Then he came to the grave. It was a cave and a stone lay upon it."
+ },
+ {
+  "k": 13,
+  "who": "jesus",
+  "s": 63.35,
+  "e": 64.63,
+  "text": "Take ye away the stone."
+ },
+ {
+  "k": 14,
+  "who": "martha",
+  "s": 65.41,
+  "e": 69.91,
+  "text": "Lord, by this time he stinketh: for he hath been dead four days."
+ },
+ {
+  "k": 15,
+  "who": "narrator",
+  "s": 70.79,
+  "e": 71.61,
+  "text": "They rolled it away,"
+ },
+ {
+  "k": 16,
+  "who": "jesus",
+  "s": 75.39,
+  "e": 77.01,
+  "text": "Lazarus, come forth!"
+ },
+ {
+  "k": 17,
+  "who": "narrator",
+  "s": 79.79,
+  "e": 82.95,
+  "text": "and the dead man walked out, still wrapped in his grave clothes."
+ },
+ {
+  "k": 18,
+  "who": "jesus",
+  "s": 83.73,
+  "e": 85.33,
+  "text": "Loose him and let him go."
+ },
+ {
+  "k": 19,
+  "who": "narrator",
+  "s": 87.91,
+  "e": 91.75,
+  "text": "The stone was never the end of his story, and it isn't the end of yours."
+ }
+]

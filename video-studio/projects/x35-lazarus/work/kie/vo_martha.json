@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sulafat"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A young woman in her early twenties. Natural, conversational and emotionally honest. Soft and close to the microphone. She is Martha, grieving her brother: the first line raw, hurt and pleading, almost a reproach; then steady faith; then a quiet, tearful confession of belief; the last line a worried, practical protest.",
+   "text": "Lord, if thou hadst been here, my brother had not died.\n\nI know that he shall rise again in the resurrection at the last day.\n\nYea, Lord: I believe that thou art the Christ, the Son of God.\n\nLord, by this time he stinketh: for he hath been dead four days."
+  }
+ ]
+}
