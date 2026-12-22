@@ -594,3 +594,13 @@ YAMLs, PNG frames of x12/x21/x25, and an 18 s x25 mp4).
 - **Check props in qa_keyframes, not just the preview:** the coat read as a T-shirt and needed a redraw.
 - **Glory mood plus a large screen glow** washes out a close-up.
 - **New characters:** joseph_egypt, judah, benjamin.
+
+### From x32-zacchaeus (Dec 22: 96.4 s, QA pass, motion 6.39 / 0.1% still, gap 17.4 LU, 36.66 credits)
+- **Cue lookup:** callout cues are global (`@name#2`), but shot do/fx/sfx cues search from the shot's start. For a word said just before the cut, use start+x.
+- **Never put quotes inside flow-list cues.**
+- **Suno `style` must be under 1000 characters.** A 422 costs nothing.
+- **Two face close-ups at the same screen spot ghost** with both dissolve AND push. Use dip, or a hard cut on the punch beat.
+- **Layering:** a tree a puppet climbs is ordered tree → puppet → leaves. A seated table's base sits lower than the feet.
+- **social.py derives the thumbnail name from `_post.mp4`,** so a copy with another name gets overwritten.
+- **Ship time:** native ship took about 15 min for a 96 s cinematic video.
+- **Voices:** Eric narrator, George Jesus, Chris Zacchaeus, Bill crowd. New characters: zacchaeus, zacchaeus_give.
