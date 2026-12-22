@@ -478,7 +478,7 @@ The user picked this account for its "epic, natural" motion. It's a 3D-cartoon h
 **Rules (motion), effective now:**
 1. **Camera on every shot:** an eased move of at least ×1.10 zoom or 120 px of travel. Holds still drift.
 2. **Motion floor:** run `python3 -I tools/motion_check.py <dir> <id>` (reads `<dir>/<id>.mp4` and writes `<id>.motion.json`) before shipping. Target a median 10 fps frame difference ≥ 5 and < 10% near-still frames. (x25 measured 1.3 and 40%; fix with bigger camera moves, idle motion, particles, wind, cloth.)
-3. **Whips need blur.** Until the engine adds directional blur, use `push` or a cut on action instead of `cut: whip`.
+3. **Whips need blur.** Built (Dec 22): with `motion_preset: cinematic` a `cut: whip` smears horizontally by its speed. Without the preset, use `push` or a cut on action.
 4. **One particle or physics event per 10 s** (dust, embers, water spray, sparks, falling leaves), each with an SFX.
 5. **AI clips (only with the user's approval of a price quote):**
    - start from our engine render or puppet art;
@@ -505,3 +505,38 @@ The user picked this account for its "epic, natural" motion. It's a 3D-cartoon h
 - Higgsfield: about 120 credits (Kling 3.0 = 10 per 5 s, Seedance 2.6 Flash = 7.5, Hailuo = 6).
 - Plus about 58 kie credits for start frames, TTS and Suno.
 - kie.ai video for comparison: Kling 3.0 std ≈ 75 per 5 s clip; Seedance 2.0 Fast ≈ 34.
+
+## Motion upgrade, path A (Dec 22): `motion_preset: cinematic`
+**Rule (user-approved path A): new projects use `motion_preset: cinematic`; check `motion_check` before ship** (median frame
+difference ≥ 5, < 10% near-still; `/root/.cache/video-studio/venv/bin/python -I tools/motion_check.py <dir> <id>`).
+Existing project YAMLs stay as they are: without the key they render byte-identical (checked: story markup/STORY JSON for 14
+YAMLs, PNG frames of x12/x21/x25, and an 18 s x25 mp4).
+
+**What it does** (keys in FAST.md, "Cinematic motion"):
+- **Handheld camera:** two-octave Perlin noise on camera x/y (as camera moves, so near layers shift more), roll and zoom breath;
+  seeded per shot, calmer on close-ups, captions/callouts untouched (they are screen-space HTML). A tremor octave was dropped: at
+  10 fps it read as jitter.
+- **Camera floor:** shots with tiny moves are stretched to ×1.10 and 2%/s (cap ×1.2, z ≤ 3). Opt out per shot with `cam: {lock: true}`.
+- **Depth of field:** per-layer blur by distance from `focus`; racks with `dof: {rack: [d0, d1], at: [cue, cue]}`. The native
+  renderer blurs static layers once per shot.
+- **Adaptive motion blur (native):** each frame is posed at both ends of the shutter; only frames where layers or puppet parts travel
+  > 4 px get sub-frames (≈1 per 4 px, ≤ 5), summed in linear light. Rain sheets don't trigger it.
+- **Character life:** breathing 1.35× with chest and shoulders, eyelid-squash blinks (3–6 s, 120–150 ms, never while `sad` or
+  closed), head nods/tilts from speech stress (smoothed loudness), robe-hem and beard-tip sway as a strip mesh warp that
+  follows wind (`wind ... s=`) and lags behind moves. Mouth states are identical to the old engine on every frame (x12, x25).
+
+**Measured (full videos, native):**
+| | median diff | near-still | render 100 s |
+|---|---|---|---|
+| x25-jonah before → after | 1.49 → **5.18** | 35.6% → **0.7%** | 142 s → 143–159 s |
+| x12-peter before → after | 2.94 → **4.68** | 13.3% → **0.1%** | 125 s → 165 s |
+- x12 stays under 5 because of its dark, low-contrast night-prayer shots; storm shots now blur. A dark story may need
+  `camera: {handheld: 0.9}` or bigger written moves.
+- motion_check's "handheld-jitter" flag (> 1.2) now shows only on shots with busy fx (worm, wind dust), as before.
+
+**Limits:**
+- Hair outside the head ellipse (long hair on shoulders, veils) is not cut, so only beards (rigs with `beard: true`) and robe hems sway.
+- The sub-frame blur is native-only.
+- Rack focus draws that layer live every frame (slower); keep it to a few shots.
+- No perspective, body acting or head turns: that is still path B (AI clips).
+
