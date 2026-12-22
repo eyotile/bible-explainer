@@ -15,9 +15,9 @@ if FAKE or not (P.parents[2] / "video-studio/brand/puppets/joseph_egypt").exists
     PUP = {"joseph": "simon", "judah": "peter", "benj": "daniel"}      # stand-ins until the new puppets exist
 
 # pause after each line (s): the wordless beats live here
-PAUSE = {"j_hook": 1.7, "n1": .5, "n2": .3, "n3": .6, "n4": .8, "n5": .6, "n6": .9, "u1": .9, "n7": .6, "j_out": .5,
-         "n8": .8, "j_near": 3.6, "j_grief": 5.6, "n9": .7, "j_fear": .5, "j_good": 1.1, "n10": 0.0}
-CARD = 4.6
+PAUSE = {"j_hook": 1.4, "n1": .5, "n2": .3, "n3": .6, "n4": .6, "n5": .5, "n6": .7, "u1": .8, "n7": .6, "j_out": .5,
+         "n8": .6, "j_near": 2.4, "j_grief": 3.7, "n9": .6, "j_fear": .5, "j_good": .9, "n10": 0.0}
+CARD = 4.5
 
 
 def fake_lines():
@@ -173,8 +173,8 @@ shot(id="later", scene="x41_hall", mood="dusk", cut="dip", xf=0.45, **{"from": r
 co(fx="type", text="YEARS LATER", **{"from": r2(S["n9"]), "to": r2(S["n9"] + 2.2)}, y=480, size=60, color="#ffffff")
 co(fx="fade", text="GENESIS 50:15", **{"from": r2(S["n9"] + 2.4), "to": r2(E["n9"] + .3)}, y=240, size=40, color="#ffffff")
 # 14 "Fear not ... God meant it unto good" (warm close)
-shot(id="good", scene="x41_hall_cu_warm", mood="glory", cut="push", xf=0.45, **{"from": r2(S["j_fear"] - .3)},
-     cam={"z": [1.45, 1.8], "y": [1250, 1200]}, chars={"joseph": [540, 2080, 1.85], "glow": [540, 2080, 1.7]},
+shot(id="good", scene="x41_hall_cu_warm", mood="golden", cut="push", xf=0.45, **{"from": r2(S["j_fear"] - .3)},
+     cam={"z": [1.45, 1.8], "y": [1250, 1200]}, chars={"joseph": [540, 2080, 1.85], "glow": [540, 2080, 1.3]},
      do=[f"joseph talk {S['j_fear']} {E['j_fear']}", f"joseph talk {S['j_good']} {E['j_good']}", "joseph look start end x=-4 y=0",
          f"joseph happy {r2(E['j_good'] + .25)} end"],
      fx=MOTES("#fff6d0") + [f"rays {S['j_good']} end"], sfx=[f"x24_shimmer {r2(S['j_good'] - .1)} -12"])
@@ -208,7 +208,7 @@ story = {
     "caption_style": "story", "caption_words": 8, "grain": False, "twos": False,
     "gold_speakers": ["joseph"],
     "emph": ["Joseph", "coat", "pit", "silver", "Egypt", "Benjamin", "brother", "God", "good", "robe"],
-    "music": ({"file": "../assets/gen/music_a.mp3", "volume": 0.6, "cap": 0.6, "duck_ratio": 4, "gain_db": -8}
+    "music": ({"file": "../assets/gen/music_a.mp3", "volume": 0.6, "cap": 0.6, "duck_ratio": 4, "gain_db": -10}
               if (P / "assets/gen/music_a.mp3").exists() and not FAKE else
               {"volume": .45, "cap": .45, "duck_ratio": 4, "gain_db": 2,
                "synth": ["0 tears 0.8", f"{r2(S['n2'] - .3)} dream 0.7", f"{r2(S['n2'] + 4)} dread 0.7", f"{r2(S['n5'])} rise 0.8",

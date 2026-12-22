@@ -1,0 +1,2 @@
+L_u1: task 6499b1016e5e531ce063cc76c985acb1
+{"at": "2026-12-22T19:28:09", "name": "L_u1", "model": "elevenlabs/text-to-speech-v4", "task": "6499b1016e5e531ce063cc76c985acb1", "state": "success", "credits": 1.9, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/6499b1016e5e531ce063cc76c985acb1.mp3", "file": "assets/gen/L_u1.mp3"}

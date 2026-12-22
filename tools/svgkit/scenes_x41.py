@@ -198,17 +198,17 @@ STRIPES = ("#c8463a", "#e89a2e", "#f2cc4a", "#5aa860", "#3a7ac8", "#7a5ab8", "#d
 
 def _coat_shape(torn):
     """An ankle-length robe hung up: wide sleeves, stripes of many (warm, earthy) colours; torn: ragged hem, a rip, dark stains."""
-    hem = ("L200,0 L-200,0" if not torn else
-           "L200,-30 L150,0 L100,-50 L40,-5 L-20,-60 L-80,-10 L-140,-45 L-200,0")
-    body = f"M-90,-720 L90,-720 L260,-640 L300,-470 L190,-450 L170,-560 L150,-300 {hem} L-150,-300 L-170,-560 L-190,-450 L-300,-470 L-260,-640 Z"
+    hem = ("L225,0 L-225,0" if not torn else
+           "L225,-25 L170,0 L110,-50 L45,-5 L-20,-60 L-85,-10 L-150,-45 L-225,0")
+    body = f"M-85,-720 L85,-720 L225,-668 Q300,-520 330,-345 L238,-318 Q200,-440 158,-548 {hem} L-158,-548 Q-200,-440 -238,-318 L-330,-345 Q-300,-520 -225,-668 Z"
     clip = f'<clipPath id="CLIP"><path d="{body}"/></clipPath>'
-    stripes = "".join(f'<path d="M{-420 + i * 70},-760 l70,0 l40,780 l-70,0 Z" fill="{STRIPES[i % 7]}"/>' for i in range(13))
+    stripes = "".join(f'<path d="M{-470 + i * 48},-760 l48,0 l14,780 l-48,0 Z" fill="{STRIPES[i % 7]}" stroke="#fff1d6" stroke-width="5" stroke-opacity=".7"/>' for i in range(20))
     s = (clip + f'<g clip-path="url(#CLIP)">{stripes}'
-         + '<rect x="-320" y="-760" width="640" height="780" fill="#fff4dc" opacity=".12"/>'
-         + '<path d="M-300,-470 L300,-470 L300,-440 L-300,-440 Z" fill="#3a2414" opacity=".18"/></g>'
+         + '<rect x="-340" y="-760" width="680" height="780" fill="#fff4dc" opacity=".14"/>'
+         + '<path d="M-340,-372 L-238,-318 L-330,-345 Z" fill="#3a2414" opacity=".15"/><path d="M340,-372 L238,-318 L330,-345 Z" fill="#3a2414" opacity=".15"/></g>'
          + f'<path d="{body}" fill="none" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>'
          + f'<path d="M-40,-720 Q0,-670 40,-720" fill="none" stroke="{INK}" stroke-width="7"/>'
-         + f'<path d="M-160,-330 Q0,-300 160,-330" fill="none" stroke="#7a4a2a" stroke-width="14"/>')
+         + f'<path d="M-188,-372 Q0,-344 188,-372 L192,-332 Q0,-304 -192,-332 Z" fill="#8a5230" stroke="{INK}" stroke-width="6"/>')
     if torn:
         s += (f'<path d="M-30,-660 L10,-560 L-20,-470 L20,-360" fill="none" stroke="{INK}" stroke-width="9" stroke-linecap="round"/>'
               f'<path d="M-24,-650 L12,-560 L-14,-470 L22,-365" fill="none" stroke="#f6e8d0" stroke-width="4"/>'

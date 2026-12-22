@@ -1,0 +1,2 @@
+L_j_hook: task 3f98b06fcc0c67c76949560f58384340
+{"at": "2026-12-22T19:27:21", "name": "L_j_hook", "model": "elevenlabs/text-to-speech-v4", "task": "3f98b06fcc0c67c76949560f58384340", "state": "success", "credits": 0.45, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/3f98b06fcc0c67c76949560f58384340.mp3", "file": "assets/gen/L_j_hook.mp3"}

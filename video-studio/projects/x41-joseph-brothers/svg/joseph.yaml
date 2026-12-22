@@ -2,10 +2,10 @@ motion_preset: cinematic
 title: I Am Joseph (Genesis 45)
 out: build
 narration:
-  file: ../assets/vo_fake.wav
-  transcript: ../work/vo_tx_fake.json
+  file: ../assets/vo.wav
+  transcript: ../work/vo_tx.json
   from: 0
-  to: 122.15
+  to: 107.91
 caption_style: story
 caption_words: 8
 grain: false
@@ -24,22 +24,11 @@ emph:
 - good
 - robe
 music:
-  volume: 0.45
-  cap: 0.45
+  file: ../assets/gen/music_a.mp3
+  volume: 0.6
+  cap: 0.6
   duck_ratio: 4
-  gain_db: 2
-  synth:
-  - 0 tears 0.8
-  - 9.71 dream 0.7
-  - 14.01 dread 0.7
-  - 25.71 rise 0.8
-  - 32.31 tense 0.7
-  - 53.82 tears 0.8
-  - 68.38 dread 0.7
-  - 78.85 promise 0.85
-  - 95.67 sad 0.7
-  - 105.44 glory 0.9
-  - 117.95 end 0.8
+  gain_db: -10
 transition:
   type: dissolve
   d: 0.6
@@ -57,11 +46,11 @@ log:
   cta: 'share line in caption: Send this to someone you need to forgive.'
 cast:
   joseph:
-    puppet: simon
+    puppet: joseph_egypt
   judah:
-    puppet: peter
+    puppet: judah
   benj:
-    puppet: daniel
+    puppet: benjamin
   b1:
     puppet: gideon
   b2:
@@ -90,155 +79,155 @@ cast:
 callouts:
 - fx: fade
   text: GENESIS 45:3
-  from: 0.25
-  to: 3.67
+  from: 0.31
+  to: 3.3699999999999997
   y: 240
   size: 40
   color: '#ffffff'
 - fx: grow
   text: I AM JOSEPH
-  from: 4.12
-  to: 7.27
+  from: 3.82
+  to: 6.85
   y: 520
   size: 96
   color: gold
 - fx: rise
   text: A COAT OF MANY COLOURS
-  from: 11.21
-  to: 13.61
+  from: 10.75
+  to: 13.15
   y: 500
   size: 58
   color: '#ffffff'
 - fx: stamp
   text: 20 PIECES OF SILVER
-  from: 19.87
-  to: 21.77
+  from: 17.53
+  to: 19.43
   y: 520
   size: 60
   color: '#e6eef8'
 - fx: stamp
   text: SLAVE
-  from: 26.55
-  to: 27.51
+  from: 24.12
+  to: 25.28
   y: 420
   size: 84
   color: '#ffffff'
 - fx: stamp
   text: PRISONER
-  from: 27.51
-  to: 28.47
+  from: 25.28
+  to: 26.44
   y: 560
   size: 84
   color: '#ffffff'
 - fx: grow
   text: RULER OF EGYPT
-  from: 28.71
-  to: 32.01
+  from: 26.73
+  to: 30.65
   y: 500
   size: 76
   color: gold
 - fx: fade
   text: GENESIS 42:6-8
-  from: 32.31
-  to: 37.8
+  from: 31.03
+  to: 35.53
   y: 240
   size: 40
   color: '#ffffff'
 - fx: fade
   text: GENESIS 44:33-34
-  from: 38.4
-  to: 53.22
+  from: 36.11
+  to: 47.01
   y: 240
   size: 40
   color: '#ffffff'
 - fx: grow
   text: BENJAMIN
-  from: 57.49
-  to: 60.09
+  from: 50.91
+  to: 53.15
   y: 500
   size: 80
   color: gold
 - fx: fade
   text: GENESIS 45:1-2
-  from: 61.09
-  to: 67.88
+  from: 54.33
+  to: 61.29
   y: 240
   size: 40
   color: '#ffffff'
 - fx: fade
   text: GENESIS 45:4
-  from: 68.38
-  to: 75.55
+  from: 61.77
+  to: 67.91
   y: 240
   size: 40
   color: '#ffffff'
 - fx: slam
   text: WHOM YE SOLD
-  from: 73.95
-  to: 76.85
+  from: 66.31
+  to: 69.21
   y: 520
   size: 78
   color: '#ffffff'
 - fx: fade
   text: GENESIS 45:5
-  from: 78.85
-  to: 90.37
+  from: 70.19
+  to: 79.71
   y: 240
   size: 40
   color: '#ffffff'
 - fx: fade
   text: GENESIS 45:14
-  from: 91.57
-  to: 95.27
+  from: 80.91
+  to: 82.89
   y: 240
   size: 40
   color: '#ffffff'
 - fx: grow
   text: TO PRESERVE LIFE
-  from: 88.07
-  to: 90.67
+  from: 77.41
+  to: 80.01
   y: 500
   size: 68
   color: gold
 - fx: type
   text: YEARS LATER
-  from: 95.67
-  to: 97.87
+  from: 83.29
+  to: 85.49
   y: 480
   size: 60
   color: '#ffffff'
 - fx: fade
   text: GENESIS 50:15
-  from: 98.07
-  to: 101.15
+  from: 85.69
+  to: 87.87
   y: 240
   size: 40
   color: '#ffffff'
 - fx: fade
   text: GENESIS 50:19
-  from: 101.55
-  to: 105.14
+  from: 88.35
+  to: 91.69
   y: 240
   size: 40
   color: '#ffffff'
 - fx: fade
   text: GENESIS 50:20
-  from: 105.44
-  to: 110.63
+  from: 92.17
+  to: 96.87
   y: 240
   size: 40
   color: gold
 - fx: rise
   text: THE TORN COAT
-  from: 111.53
-  to: 114.09
+  from: 97.75
+  to: 100.13
   y: 480
   size: 64
   color: '#ffffff'
 - fx: grow
   text: THE ROYAL ROBE
-  from: 114.74
-  to: 117.75
+  from: 100.78
+  to: 103.61
   y: 480
   size: 64
   color: gold
@@ -247,8 +236,8 @@ callouts:
   label: GENESIS 50:20 · KJV
   label_color: gold
   wrap: true
-  from: 118.2
-  to: 121.95
+  from: 104.06
+  to: 107.71
   y: 640
   size: 58
   color: '#ffffff'
@@ -273,7 +262,7 @@ shots:
     - 2080
     - 1.3
   do:
-  - joseph talk 0.15 3.37
+  - joseph talk 0.21 3.07
   - joseph look start end x=-6 y=2
   fx:
   - motes start end x=-220 y=1100 n=8 color=#fff1b0
@@ -287,7 +276,7 @@ shots:
   mood: midday
   cut: whip
   xf: 0.35
-  from: 3.62
+  from: 3.32
   cam:
     z:
     - 1.1
@@ -303,8 +292,8 @@ shots:
     - 1.0
     - 0.55
     at:
-    - 5.02
-    - 6.02
+    - 4.72
+    - 5.72
   chars:
     b1:
     - 250
@@ -349,14 +338,14 @@ shots:
   - motes start end x=-220 y=1100 n=8 color=#fff1b0
   - motes start end x=1300 y=1100 n=8 color=#fff1b0
   sfx:
-  - syn_swish 3.37 -12
-  - syn_taiko 4.52 -8
+  - syn_swish 3.07 -12
+  - syn_taiko 4.22 -8
 - id: coat
   scene: x41_canaan
   mood: golden
   cut: dip
   xf: 0.4
-  from: 9.81
+  from: 9.35
   cam:
     z:
     - 1.0
@@ -376,15 +365,15 @@ shots:
   - motes start end x=-220 y=1100 n=8 color=#fff1b0
   - motes start end x=1300 y=1100 n=8 color=#fff1b0
   sfx:
-  - syn_swish 9.61 -14
-  - x24_birds 9.81 -20
-  - syn_sparkle 11.61 -16
+  - syn_swish 9.15 -14
+  - x24_birds 9.35 -20
+  - syn_sparkle 11.15 -16
 - id: pit
   scene: x41_pit
   mood: midday
   cut: flash
   xf: 0.35
-  from: 13.59
+  from: 12.56
   cam:
     z:
     - 1.0
@@ -409,15 +398,15 @@ shots:
   fx:
   - dust start end x=540 y=1500
   sfx:
-  - syn_hit 13.59 -10
-  - thud 16.69 -10
-  - syn_bell_low 20.37 -14
+  - syn_hit 12.56 -10
+  - thud 15.49 -10
+  - syn_bell_low 18.03 -14
 - id: blood
   scene: x41_canaan
   mood: dusk
   cut: dip
   xf: 0.4
-  from: 21.67
+  from: 19.51
   cam:
     z:
     - 1.25
@@ -433,13 +422,13 @@ shots:
   fx:
   - wind start end s=.6
   sfx:
-  - syn_drone 21.67 -16
+  - syn_drone 19.51 -16
 - id: egypt
   scene: x41_nile
   mood: midday
   cut: dip
   xf: 0.4
-  from: 25.46
+  from: 22.86
   cam:
     z:
     - 1.0
@@ -464,17 +453,17 @@ shots:
   - motes start end x=-220 y=1100 n=8 color=#fff1b0
   - motes start end x=1300 y=1100 n=8 color=#fff1b0
   sfx:
-  - syn_swish 25.31 -14
-  - syn_hit 26.67 -12
-  - syn_hit 27.51 -12
-  - syn_riser 28.11 -14
-  - syn_sparkle 29.43 -12
+  - syn_swish 22.71 -14
+  - syn_hit 24.27 -12
+  - syn_hit 25.28 -12
+  - syn_riser 26.01 -14
+  - syn_sparkle 27.6 -12
 - id: bow
   scene: x41_hall
   mood: midday
   cut: push
   xf: 0.5
-  from: 32.11
+  from: 30.83
   cam:
     z:
     - 1.1
@@ -530,14 +519,14 @@ shots:
   - motes start end x=-220 y=1100 n=8 color=#fff1b0
   - motes start end x=1300 y=1100 n=8 color=#fff1b0
   sfx:
-  - x24_desert 32.11 -24
-  - syn_toll 33.71 -16
+  - x24_desert 30.83 -24
+  - syn_toll 32.43 -16
 - id: judah
   scene: x41_hall_cu
   mood: midday
   cut: push
   xf: 0.45
-  from: 38.15
+  from: 35.86
   cam:
     z:
     - 1.5
@@ -554,18 +543,18 @@ shots:
     - 2080
     - 1.85
   do:
-  - judah talk 38.4 52.92
+  - judah talk 36.11 46.71
   - judah look start end x=6 y=-2
   fx:
   - motes start end x=-220 y=1100 n=8 color=#fff1b0
   - motes start end x=1300 y=1100 n=8 color=#fff1b0
   sfx:
-  - syn_heartbeat 38.6 -16
+  - syn_heartbeat 36.31 -16
 - id: breaks
   scene: x41_hall_cu
   mood: golden
   cut: hard
-  from: 53.72
+  from: 47.59
   cam:
     z:
     - 1.5
@@ -583,19 +572,19 @@ shots:
     - 2080
     - 1.3
   do:
-  - joseph sad 56.42 end
+  - joseph sad 50.29 end
   - joseph look start end x=-5 y=3
   fx:
   - motes start end x=-220 y=1100 n=8 color=#fff1b0
   - motes start end x=1300 y=1100 n=8 color=#fff1b0
   sfx:
-  - syn_drone 53.82 -18
+  - syn_drone 47.69 -18
 - id: out
   scene: x41_hall
   mood: golden
   cut: dip
   xf: 0.35
-  from: 60.79
+  from: 54.03
   cam:
     z:
     - 1.12
@@ -641,22 +630,22 @@ shots:
     - 0.8
     - -1
   do:
-  - joseph talk 61.09 64.04
-  - joseph sad 64.34 end
+  - joseph talk 54.33 57.01
+  - joseph sad 57.31 end
   - judah fear start end
   - benj fear start end
   fx:
   - motes start end x=-220 y=1100 n=8 color=#fff1b0
   - motes start end x=1300 y=1100 n=8 color=#fff1b0
   sfx:
-  - syn_impact 60.99 -10
-  - syn_swish 64.14 -16
+  - syn_impact 54.23 -10
+  - syn_swish 57.11 -16
 - id: reveal
   scene: x41_hall
   mood: golden
   cut: dip
   xf: 0.35
-  from: 68.08
+  from: 61.47
   cam:
     z:
     - 1.3
@@ -672,8 +661,8 @@ shots:
     - 1.0
     - 0.7
     at:
-    - 75.45
-    - 76.45
+    - 67.81
+    - 68.81
   chars:
     b1:
     - 250
@@ -713,26 +702,26 @@ shots:
     - 1665
     - 0.75
   do:
-  - joseph talk 68.38 75.25
-  - judah fear 74.25 end
-  - benj fear 74.25 end
-  - b1 lean 75.35 end deg=-9
-  - b2 lean 75.45 end deg=-9
-  - b3 lean 75.35 end deg=-9
-  - b4 lean 75.55 end deg=-9
-  - judah lean 75.35 end deg=-8
+  - joseph talk 61.77 67.61
+  - judah fear 66.61 end
+  - benj fear 66.61 end
+  - b1 lean 67.71 end deg=-9
+  - b2 lean 67.81 end deg=-9
+  - b3 lean 67.71 end deg=-9
+  - b4 lean 67.91 end deg=-9
+  - judah lean 67.71 end deg=-8
   fx:
   - motes start end x=-220 y=1100 n=8 color=#fff1b0
   - motes start end x=1300 y=1100 n=8 color=#fff1b0
   sfx:
-  - syn_heartbeat 75.35 -10
-  - syn_taiko 75.3 -8
+  - syn_heartbeat 67.71 -10
+  - syn_taiko 67.66 -8
 - id: embrace
   scene: x41_hall_warm
   mood: golden
   cut: flash
   xf: 0.5
-  from: 78.55
+  from: 69.89
   cam:
     z:
     - 1.2
@@ -758,28 +747,28 @@ shots:
     - 1650
     - 0.9
   do:
-  - joseph talk 78.85 90.07
-  - joseph walk 90.37 91.57 style=tired
-  - joseph move 90.37 91.57 x=610
-  - joseph lean 91.47 end deg=-10
-  - benj lean 91.57 end deg=8
-  - joseph sad 91.67 end
-  - benj sad 91.67 end
-  - benj fear start 89.57
+  - joseph talk 70.19 79.41
+  - joseph walk 79.71 80.91 style=tired
+  - joseph move 79.71 80.91 x=610
+  - joseph lean 80.81 end deg=-10
+  - benj lean 80.91 end deg=8
+  - joseph sad 81.01 end
+  - benj sad 81.01 end
+  - benj fear start 78.91
   fx:
   - motes start end x=-220 y=1100 n=8 color=#fff6d0
   - motes start end x=1300 y=1100 n=8 color=#fff6d0
-  - sparkle 91.67 end target=joseph
+  - sparkle 81.01 end target=joseph
   sfx:
-  - syn_sparkle 78.65 -14
-  - x24_steps 90.37 -14
-  - x24_shimmer 91.57 -10
+  - syn_sparkle 69.99 -14
+  - x24_steps 79.71 -14
+  - x24_shimmer 80.91 -10
 - id: later
   scene: x41_hall
   mood: dusk
   cut: dip
   xf: 0.45
-  from: 95.37
+  from: 82.99
   cam:
     z:
     - 1.1
@@ -830,14 +819,14 @@ shots:
   - motes start end x=-220 y=1100 n=8 color=#ffd8a0
   - motes start end x=1300 y=1100 n=8 color=#ffd8a0
   sfx:
-  - syn_toll 95.87 -14
-  - syn_heartbeat 98.17 -14
+  - syn_toll 83.49 -14
+  - syn_heartbeat 85.79 -14
 - id: good
   scene: x41_hall_cu_warm
-  mood: glory
+  mood: golden
   cut: push
   xf: 0.45
-  from: 101.25
+  from: 88.05
   cam:
     z:
     - 1.45
@@ -853,24 +842,24 @@ shots:
     glow:
     - 540
     - 2080
-    - 1.7
+    - 1.3
   do:
-  - joseph talk 101.55 104.94
-  - joseph talk 105.44 110.23
+  - joseph talk 88.35 91.49
+  - joseph talk 92.17 96.47
   - joseph look start end x=-4 y=0
-  - joseph happy 110.48 end
+  - joseph happy 96.72 end
   fx:
   - motes start end x=-220 y=1100 n=8 color=#fff6d0
   - motes start end x=1300 y=1100 n=8 color=#fff6d0
-  - rays 105.44 end
+  - rays 92.17 end
   sfx:
-  - x24_shimmer 105.34 -12
+  - x24_shimmer 92.07 -12
 - id: torncoat
   scene: x41_canaan
   mood: golden
   cut: dip
   xf: 0.35
-  from: 111.03
+  from: 97.25
   cam:
     z:
     - 1.2
@@ -886,11 +875,11 @@ shots:
   fx:
   - wind start end s=.6
   sfx:
-  - syn_swish 110.93 -16
+  - syn_swish 97.15 -16
 - id: robe
   scene: x41_hall_warm
   mood: glory
-  from: 114.44
+  from: 100.48
   cam:
     z:
     - 1.05
@@ -945,14 +934,14 @@ shots:
   - rays start end
   - sparkle start end target=joseph
   sfx:
-  - syn_bell 114.74 -12
-  - syn_riser 116.35 -16
+  - syn_bell 100.78 -12
+  - syn_riser 102.21 -16
 - id: verse
   scene: x41_verse
   mood: golden
   cut: dip
   xf: 0.4
-  from: 117.95
+  from: 103.81
   cam:
     z:
     - 1.0
@@ -964,5 +953,5 @@ shots:
   - motes start end x=540 y=1300 n=12 color=#fff1c8
   - rays start end
   sfx:
-  - syn_cymbal 117.75 -14
-  - syn_bell 118.25 -12
+  - syn_cymbal 103.61 -14
+  - syn_bell 104.11 -12
