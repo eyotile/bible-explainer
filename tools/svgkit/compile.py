@@ -825,7 +825,9 @@ def compile_story(spec):
                   f"afade=t=in:d=1,afade=t=out:st={dur - 2}:d=2,volume={min(mus.get('volume', .10), mus.get('cap', .14))},volume={mus.get('gain_db', 0)}dB" + ("[m0]" if mus.get("duck", True) else "[m]"))
         if mus.get("duck", True):
             # ducking: the music sits up in the gaps and drops ~10 dB whenever the narrator speaks (voice stays clear)
-            fc.append("[v]asplit=2[v][vk]")
+            # pad the key to full length: sidechaincompress stops where its key stops, which silenced the music tail
+            fc.append(f"[v]asplit=2[v][vk0]")
+            fc.append(f"[vk0]apad=whole_dur={dur}[vk]")
             fc.append(f"[m0][vk]sidechaincompress=threshold={mus.get('duck_threshold', .006)}:ratio={mus.get('duck_ratio', 20)}:attack=8:release=450:knee=3[m]")
         mix += "[m]"
     n0 = len(inp) // 2
