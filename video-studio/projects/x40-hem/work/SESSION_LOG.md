@@ -36,4 +36,5 @@ Thumbnail `svg/build/hem_thumb.jpg`; caption `work/caption.txt`; social `work/so
 - **ElevenLabs fallback per line** (one JSON per line, loudnorm −16, concat per role with 1 s gaps, `vs transcribe`, then `dialogue.py` with word indices) took about 5 minutes end to end.
 - **Pad vo.wav to the video end** when narration.to = end − 2, or the build reads past the file.
 - **motion_check:** `python3 -I tools/motion_check.py <build dir> <name>_post`, and install opencv-python-headless first.
+- Root engine fix 165b800 applied after the first ship (music tail was −91 dB in the last 1.4 s; now −33.5 dB fading). Re-shipped, QA ALL PASS.
 - `social.py` takes the project name (`x40-hem`), not a path.
