@@ -5,6 +5,8 @@ Based on deep studies of 3 accounts, 32 reels with transcripts, cut timing and l
 - `account_anchornsoul.md` (A1–A17, median 48K)
 - `account_askjesus.md` (Q1–Q14, median 10.5K)
 
+**Motion and narration-machinery study (Dec 22):** `account_buzzirat.md`: a non-faith 3D-cartoon "strange trick, then why" account made with AI image-to-video. It holds measured camera and motion numbers against our renders, the paradox → scoffer → pivot → analogy → callback spine, and the hybrid AI-clip plan with prices. Use it for HOW the picture moves; keep this playbook for format and hooks.
+
 Where they conflict, christthroughai wins, because it reaches 5–20× more people. The older sample-based rules E1–E27 further down are superseded where they differ. Use techniques only, never their characters, art, names or lines. KJV only in Bible characters' mouths.
 
 ## Pick ONE format per video
