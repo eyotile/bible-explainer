@@ -544,3 +544,12 @@ YAMLs, PNG frames of x12/x21/x25, and an 18 s x25 mp4).
 ### Batch 5 setup lessons (Dec 22)
 - **Engine to children while GitHub push is 403:** put a gzip+base64 `git diff` on a private artifact and send each child the URL plus the sha256. Each child reads it with Artifact `read`, decodes, checks the hash, runs `git apply --index`, then `setup.sh`. All 10 applied it cleanly.
 - **Spending approval does not relay.** A child session's auto-mode check refuses kie.ai jobs approved only in the root ("lets go" in root ≠ yes in child). Tell the user up front: each child will ask for a yes in its own chat, and they must answer there. Children should do all free work first (script, verses, scenes, fake-audio layout), then ask once with the full quote.
+
+### From x36-bartimaeus (Dec 22: first cinematic-engine post, 88 s, QA 15/15, motion 6.35 / 1.1% still, 40.88 credits)
+- **Music must cover the verse card.** The score spans only `narration.to` + tail. With `to` at the last word, the verse card had no music. Set `narration.to` = end − 2 (pad the voice) and `tail: 2`.
+- **`yell`/`fear` alone don't move lips.** Every spoken span still needs `talk` (this corrects "fear and yell keep lip sync": they keep it only alongside `talk`).
+- **Clean big cut:** `cut: flash` with `xf: 0` is a clean cut under a white bloom, with no ghosting. `dip` goes through black.
+- **DOF POV recipe (blind → sight):** `dof {strength 1.25, rack [3.2, 1.0], at ["@word","@word+1.3"]}`, plus fx grey from 0.45 s before the shot to the same word.
+- **Prop options** are flat cast keys (`{prop: x36_cloak, heap: 1}`), not `o:`.
+- **Gemini TTS was down Dec 22 from 18:38 UTC.** Switch to ElevenLabs v4 after one failed round; don't burn retries.
+- **Artifact patch delivery:** Artifact `read` may not save a file. The base64 can be recovered from the session's own transcript jsonl; check the sha256.
