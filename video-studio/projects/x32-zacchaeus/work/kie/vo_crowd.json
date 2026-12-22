@@ -1,0 +1,21 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Algieba"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A disapproving older man in his fifties in a crowd, low and sour. This line: muttering, scandalised whisper.",
+   "text": "That he was gone to be guest with a man that is a sinner."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A disapproving older man in his fifties in a crowd, low and sour. This line: grumbling to his neighbour, disgusted.",
+   "text": "That he was gone to be guest with a man that is a sinner."
+  }
+ ]
+}

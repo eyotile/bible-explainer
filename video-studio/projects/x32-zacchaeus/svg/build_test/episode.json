@@ -1,0 +1,24 @@
+{
+ "id": "test_scenes",
+ "title": "x32 scene test",
+ "series": null,
+ "scenes": [
+  "x32_canopy",
+  "x32_house",
+  "x32_house_cu",
+  "x32_street",
+  "x32_street_cu"
+ ],
+ "moods": [
+  "x32_gold",
+  "x32_tree",
+  "x32_warm"
+ ],
+ "verse": null,
+ "outcome": null,
+ "setting": null,
+ "hook": null,
+ "asks": 0,
+ "dur": 24.0,
+ "shots": 6
+}
