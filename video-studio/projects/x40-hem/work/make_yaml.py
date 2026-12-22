@@ -75,9 +75,9 @@ if FAKE:   # silent stand-in narration + a word-timed transcript spread over the
         ws = l["text"].split(); d = (l["e"] - l["s"]) / len(ws)
         words += [{"w": x, "s": r(l["s"] + i * d), "e": r(l["s"] + (i + 1) * d), "p": .9, "who": l["who"]} for i, x in enumerate(ws)]
     (P / "work/test/fake_tx.json").write_text(json.dumps({"source": "fake", "duration": end, "words": words}))
-    w(f"narration: {{file: ../work/test/fake_vo.wav, transcript: ../work/test/fake_tx.json, from: 0, to: {r(end - .2)}, lipsync: none}}")
+    w(f"narration: {{file: ../work/test/fake_vo.wav, transcript: ../work/test/fake_tx.json, from: 0, to: {r(end - 2)}, lipsync: none}}")
 else:
-    w(f"narration: {{file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: {r(end - .2)}, lipsync: toon}}")
+    w(f"narration: {{file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: {r(end - 2)}, lipsync: toon}}")
 w("caption_style: story")
 w("caption_words: 8")
 w("gold_speakers: [jesus]")
@@ -95,7 +95,7 @@ w(f"  gain_db: {gain}")
 w("transition: {type: dissolve, d: 0.6, ease: smooth}")
 w("camera: {ease: carry, live: 3}")
 w("motion: {leaks: 0.3}")
-w(f"tail: {r(end - (E[13] + .3))}")
+w("tail: 2")
 w('meta: {outcome: "A woman sick for twelve years touches the hem of Jesus in the crowd, is healed, and he calls her Daughter", '
   'setting: "A bright, crowded Galilee street by the lake, mid-morning", hook: "Twelve years. Every doctor. Every coin. Gone."}')
 w("log:")
