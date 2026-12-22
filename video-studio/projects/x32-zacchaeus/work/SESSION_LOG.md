@@ -33,6 +33,15 @@ files, push once, message @parent, don't post).
   Zacchaeus Chris, crowd Bill. Levelled each to −16 LUFS, transcribed, assembled with `dialogue.py`.
 - Built, set `gain_db` from mix.gap, shipped.
 
+**Root (cross-session, 3 messages read late):** lessons from x35/x36 and engine fix 165b800 (pad the duck key so music plays under
+the verse card). My render had music silent for the last ~1 s (−91 dB at 95.5 s) → applied the fix as given (own commit), re-shipped:
+−28.9 dB at 91 s, −40 dB at 95.5 s (fade-out).
+
+## Result
+`svg/build/zacchaeus_post.mp4`: 96.4 s, 40.0 MB (CRF 22), −14.2 LUFS, peak −1.4 dBTP, voice/music gap 17.4 LU. QA ALL PASS, parity
+PASS (SSIM 0.9959). motion_check: 16 shots, median diff 6.39, near-still 0.1%. Thumbnail `svg/build/zacchaeus_thumb.jpg` (copy in
+`work/`). Credits 36.66 (puppets 12, Suno 12, ElevenLabs 12.66; Gemini attempts 0). Push to origin: 403 (not retried).
+
 ## 2. Decisions and why
 - **Narrated story, 14 lines, 94 s + card.** Characters speak 38% of the speech (Jesus 19:5 and 19:9–10, Zacchaeus 19:8, the crowd
   19:7); I kept the narrator at natural ElevenLabs speed rather than speed him up to reach 40%.
@@ -77,4 +86,7 @@ files, push once, message @parent, don't post).
 - **A tree a puppet climbs:** chars order `tree, puppet, leaves` (trunk behind him, front foliage over him).
 - **Native ship took ~15 min here** (adaptive motion blur on a 96 s story with handheld camera), not ~2.5 min; plan for it.
 - **Seated puppets behind a table:** put the table's base lower than the puppets' feet.
+- **social.py names the thumbnail after the video** (`_post.mp4` → `_thumb.jpg`): give it a copy named `<name>_post.mp4`, or it
+  overwrites the copy. Its Instagram hashtag count label is wrong (said 8 for 4); fix by hand.
+- **Read cross-session notifications as soon as they are queued**: the root's music-tail fix arrived mid-render and cost a re-ship.
 - **ElevenLabs v4 voices for x32:** Eric (narrator), George (Jesus), Chris (Zacchaeus), Bill (crowd); ~1.12 credits/100 chars.
