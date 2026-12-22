@@ -22,6 +22,12 @@ RASTER = True
 RASTER_SCALE = 3
 RASTER_VERSION = "r2"
 _parts = {}
+# motion_preset: cinematic (compile.py sets CINE): the body's lower half and a bearded head's chin are also cut into thin
+# horizontal strips (strips.json beside parts.json), which engine.js skews one by one as a mesh warp so robe hems and
+# beard tips sway and trail behind moves. Off by default: stories without the preset get exactly the old markup.
+CINE = False
+STRIP_VERSION = "s2"
+_strips = {}
 
 
 def _stamp(name):
@@ -107,6 +113,81 @@ def _cut(name):
     (rd / "stamp").write_text(_stamp(name))
 
 
+def ensure_strips(name):
+    """Cut (or reuse) the sway strips of one puppet: N bands from the waist to the feet of body.png, and (bearded rigs
+    only) 3 bands from under the mouth to the chin of head.png. Detects the robe hem from the row widths of the cut-out."""
+    if name in _strips:
+        return _strips[name]
+    import numpy as np
+    from PIL import Image
+    rd = ROOT / name / "raster"
+    f = rd / "strips.json"
+    stamp = _stamp(name) + "-" + STRIP_VERSION
+    if f.exists():
+        j = json.loads(f.read_text())
+        if j.get("stamp") == stamp:
+            _strips[name] = j
+            return j
+    r, parts, k = load(name), _parts[name], RASTER_SCALE
+    j = {"stamp": stamp}
+    if not r.get("static") and "body" in parts:
+        b = parts["body"]
+        im = Image.open(rd / b["file"])
+        a = np.asarray(im.getchannel("A")) > 40
+        row = a.sum(1)                                            # opaque width per raster row
+        to_art = lambda rr: b["y"] + rr / k
+        to_row = lambda y: int(round((y - b["y"]) * k))
+        neck, feet = r["head"]["neck"][1], r["feet"]
+        wy = neck + .40 * (feet - neck)                           # waist: below the sash on these figures
+        # hem: going down from the waist the robe keeps widening; where the width falls under half its widest, the legs start
+        hem, runmax, lo = None, 0, to_row(wy + .30 * (feet - wy))
+        for rr in range(max(0, to_row(wy)), len(row)):
+            runmax = max(runmax, row[rr])
+            if rr >= lo and runmax > 0 and row[rr] < .5 * runmax:
+                hem = to_art(rr - 1)
+                break
+        if not hem or hem > feet - 8:
+            hem = wy + .80 * (feet - wy)
+        n = 8
+        ys = [wy + (feet + 6 - wy) * i / n for i in range(n + 1)]
+        keys = []
+        top = im.crop((0, 0, im.width, max(1, to_row(ys[0]) + 1)))
+        top.save(rd / "body_top.png", compress_level=3)
+        keys.append({"file": "body_top.png", "x": b["x"], "y": b["y"], "w": im.width / k, "h": top.height / k})
+        for i in range(n):
+            ra, rb = max(0, to_row(ys[i]) - 1), min(im.height, to_row(ys[i + 1]) + 1)
+            if rb <= ra:
+                continue
+            fn = f"body_s{i}.png"
+            im.crop((0, ra, im.width, rb)).save(rd / fn, compress_level=3)
+            keys.append({"file": fn, "x": b["x"], "y": to_art(ra), "w": im.width / k, "h": (rb - ra) / k, "band": i})
+        j["body"] = {"parts": keys, "ys": [round(y, 2) for y in ys], "wy": round(wy, 2), "hem": round(hem, 2), "feet": feet}
+        h, m = r["head"], r.get("mouth", {})
+        if "head" in parts and m.get("beard") is True:
+            hp = parts["head"]
+            hi = Image.open(rd / hp["file"])
+            y0 = m["cy"] + max(m["ry"] * 1.9, 14) + 3
+            y1 = min(h["cy"] + h["ry"], hp["y"] + hi.height / k)
+            if y1 - y0 >= 12:
+                hb = [y0 + (y1 + 4 - y0) * i / 3 for i in range(4)]
+                hr = lambda y: int(round((y - hp["y"]) * k))
+                hk = []
+                t_ = hi.crop((0, 0, hi.width, max(1, hr(hb[0]) + 1)))
+                t_.save(rd / "head_top.png", compress_level=3)
+                hk.append({"file": "head_top.png", "x": hp["x"], "y": hp["y"], "w": hi.width / k, "h": t_.height / k})
+                for i in range(3):
+                    ra, rb = max(0, hr(hb[i]) - 1), min(hi.height, hr(hb[i + 1]) + 1)
+                    if rb <= ra:
+                        continue
+                    fn = f"head_s{i}.png"
+                    hi.crop((0, ra, hi.width, rb)).save(rd / fn, compress_level=3)
+                    hk.append({"file": fn, "x": hp["x"], "y": hp["y"] + ra / k, "w": hi.width / k, "h": (rb - ra) / k, "band": i})
+                j["head"] = {"parts": hk, "ys": [round(y, 2) for y in hb]}
+    f.write_text(json.dumps(j))
+    _strips[name] = j
+    return j
+
+
 def copy_rasters(out):
     """Put the parts used by this story into <build>/assets/pp/ (paths the page loads)."""
     dst = pathlib.Path(out) / "assets/pp"
@@ -116,10 +197,16 @@ def copy_rasters(out):
             src, tgt = ROOT / n / "raster" / pt["file"], dst / f'{n}-{pt["file"]}'
             if not tgt.exists() or tgt.stat().st_mtime < src.stat().st_mtime:
                 shutil.copy2(src, tgt)
+    for n, st in _strips.items():
+        for grp in ("body", "head"):
+            for pt in (st.get(grp) or {}).get("parts", []):
+                src, tgt = ROOT / n / "raster" / pt["file"], dst / f'{n}-{pt["file"]}'
+                if not tgt.exists() or tgt.stat().st_mtime < src.stat().st_mtime:
+                    shutil.copy2(src, tgt)
 
 
-def _img(name, key):
-    pt = _parts[name][key]
+def _img(name, key, pt=None):
+    pt = pt or _parts[name][key]
     return f'<image href="assets/pp/{name}-{pt["file"]}" x="{pt["x"]:.1f}" y="{pt["y"]:.1f}" width="{pt["w"]:.1f}" height="{pt["h"]:.1f}" preserveAspectRatio="none"/>'
 
 
@@ -212,6 +299,13 @@ def instance(p, o):
         body = f'<g mask="url(#ppm-{name}-body)">{use}</g>'
         head = f'<g clip-path="url(#ppc-{name}-head)">{use}</g>'
         arm = lambda key: f'<g clip-path="url(#ppc-{name}-{key})">{use}</g>'
+    st = ensure_strips(name) if (RASTER and CINE and not r.get("static")) else {}
+    if st.get("body"):      # sway strips: a rigid top plus skewable bands (ids <p>-st<i>)
+        body = "".join(_img(name, None, pt) if "band" not in pt else f'<g id="{p}-st{pt["band"]}">{_img(name, None, pt)}</g>'
+                       for pt in st["body"]["parts"])
+    if st.get("head"):
+        head = "".join(_img(name, None, pt) if "band" not in pt else f'<g id="{p}-hs{pt["band"]}">{_img(name, None, pt)}</g>'
+                       for pt in st["head"]["parts"])
     if r.get("static"):     # a prop drawn as artwork (manger, donkey): breathes and bobs, no face
         W = (r["size"][0] * .3) * k
         return (f'<g id="{p}"><ellipse cx="0" cy="4" rx="{W:.0f}" ry="14" fill="#000" opacity=".16"/>'
@@ -231,4 +325,13 @@ def instance(p, o):
 
 def js(o):
     r = load(o["puppet"])
-    return {"ak": r.get("arm_k", .35), "am": r.get("arm_max", 28), "arms": sorted(r.get("arms", {}))}
+    out = {"ak": r.get("arm_k", .35), "am": r.get("arm_max", 28), "arms": sorted(r.get("arms", {}))}
+    if CINE and RASTER and not r.get("static"):
+        st = ensure_strips(o["puppet"])
+        (ay_, by_), ery = [e[1] for e in r["eyes"]], r.get("eye_r", [11, 10])[1]
+        out["st"] = {"lid": round(min(ay_, by_) - ery * 1.6, 1)}
+        if st.get("body"):
+            out["st"].update({k: st["body"][k] for k in ("ys", "wy", "hem", "feet")})
+        if st.get("head"):
+            out["st"]["hb"] = st["head"]["ys"]
+    return out

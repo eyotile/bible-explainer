@@ -130,7 +130,10 @@ def render(spec, S, out, draft=False, engine="hf"):
             extra = (f" --grain {grain}" if S.get("grain", False) and grain.exists() else "") + " --crf 19 --preset faster"
             mb = S.get("motion_blur")       # opt-in (cinetic study): {samples: 4, shutter: 0.5}; native engine only
             if mb and not draft:
-                extra += f" --samples {int(mb.get('samples', 4))} --shutter {float(mb.get('shutter', .5))}"
+                # adaptive (motion_preset: cinematic): only frames whose camera/layers/puppet parts travel more than
+                # `threshold` px over the shutter get sub-frames (about one per `step` px); without it every frame does
+                extra += (f" --samples {int(mb.get('samples', 4))} --shutter {float(mb.get('shutter', .5))}"
+                          f" --adapt {float(mb.get('threshold', 4)) if mb.get('adaptive') else 0} --step {float(mb.get('step', 3))}")
             target = dst if draft else post
             target.unlink(missing_ok=True)
             r = sh(f"node {FAST / 'render.mjs'} {out} {target} --fps {15 if draft else 30}{'' if draft else extra}")
@@ -142,6 +145,8 @@ def render(spec, S, out, draft=False, engine="hf"):
                 print("render:", target, "[native] ok", f"({time.time() - t_start:.0f}s)")
                 return True
     if engine == "hf":
+        if S.get("motion_blur") and not draft:
+            print("render: motion_blur is native-only; the hf render has no sub-frame blur (whip blur, depth of field, handheld still apply)")
         r = sh(f"vs hf render -o {dst} --fps {15 if draft else 30} {'--quality draft' if draft else ''}", cwd=out)
     if not draft:
         post = out / f"{name}_post.mp4"
