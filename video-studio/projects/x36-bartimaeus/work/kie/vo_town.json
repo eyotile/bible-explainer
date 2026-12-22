@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Puck"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A young man in his twenties from the crowd, friendly and excited, slightly breathless, encouraging.; this line: leaning down to the blind man, eager and kind.",
+   "text": "Be of good comfort, rise; he calleth thee.\n\nBe of good comfort, rise; he calleth thee."
+  }
+ ]
+}

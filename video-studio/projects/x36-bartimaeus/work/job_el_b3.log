@@ -1,0 +1,2 @@
+el_b3: task 8aea185545d7aa13a88d33f491c2cb6f
+{"at": "2026-12-22T18:44:58", "name": "el_b3", "model": "elevenlabs/text-to-speech-v4", "task": "8aea185545d7aa13a88d33f491c2cb6f", "state": "fail", "credits": 0.0, "fail": "Internal Error, Please try again later."}

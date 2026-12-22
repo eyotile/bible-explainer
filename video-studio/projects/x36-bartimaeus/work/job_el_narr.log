@@ -1,0 +1,2 @@
+el_narr: task 1b8e3e8d1c4be3db4d1af0ee1e13b268
+{"at": "2026-12-22T18:44:39", "name": "el_narr", "model": "elevenlabs/text-to-speech-v4", "task": "1b8e3e8d1c4be3db4d1af0ee1e13b268", "state": "success", "credits": 7.62, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/1b8e3e8d1c4be3db4d1af0ee1e13b268.mp3", "file": "assets/gen/el_narr.mp3"}

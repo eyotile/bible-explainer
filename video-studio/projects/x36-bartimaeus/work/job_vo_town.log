@@ -1,0 +1,2 @@
+vo_town: task f704dc0b59de2a4123d3d6e611a867d4
+{"at": "2026-12-22T18:38:31", "name": "vo_town", "model": "google/gemini-3-8-flash-tts", "task": "f704dc0b59de2a4123d3d6e611a867d4", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}

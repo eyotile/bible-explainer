@@ -1,0 +1,2 @@
+el_b2: task 9b8b68c2d83d038d1ee16296adeb46d7
+{"at": "2026-12-22T18:44:49", "name": "el_b2", "model": "elevenlabs/text-to-speech-v4", "task": "9b8b68c2d83d038d1ee16296adeb46d7", "state": "success", "credits": 0.45, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/9b8b68c2d83d038d1ee16296adeb46d7.mp3", "file": "assets/gen/el_b2.mp3"}

@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Algenib"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A blind beggar in his forties, a weathered, raspy, urgent voice, desperate and full of hope.; this line: a raw cracking yell, the loudest of all, voice breaking with need.",
+   "text": "Thou son of David, have mercy on me!"
+  }
+ ]
+}

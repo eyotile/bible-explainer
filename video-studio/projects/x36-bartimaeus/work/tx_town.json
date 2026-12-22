@@ -1,0 +1,65 @@
+{
+ "source": "assets/vo_town.wav",
+ "duration": 3.52,
+ "language": "en",
+ "backend": "faster-whisper",
+ "model": "small",
+ "fast": false,
+ "words": [
+  {
+   "w": "Be",
+   "s": 0.0,
+   "e": 0.22,
+   "p": 0.702
+  },
+  {
+   "w": "of",
+   "s": 0.22,
+   "e": 0.36,
+   "p": 0.994
+  },
+  {
+   "w": "good",
+   "s": 0.36,
+   "e": 0.56,
+   "p": 0.989
+  },
+  {
+   "w": "comfort,",
+   "s": 0.56,
+   "e": 1.0,
+   "p": 0.99
+  },
+  {
+   "w": "rise;",
+   "s": 1.36,
+   "e": 1.86,
+   "p": 0.757
+  },
+  {
+   "w": "he",
+   "s": 2.44,
+   "e": 2.54,
+   "p": 0.768
+  },
+  {
+   "w": "calleth",
+   "s": 2.54,
+   "e": 3.02,
+   "p": 0.954
+  },
+  {
+   "w": "thee.",
+   "s": 3.02,
+   "e": 3.24,
+   "p": 0.989
+  }
+ ],
+ "segments": [
+  {
+   "s": 0.0,
+   "e": 3.24,
+   "text": "Be of good comfort, rise, he calleth thee."
+  }
+ ]
+}

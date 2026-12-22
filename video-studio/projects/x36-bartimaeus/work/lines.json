@@ -1,0 +1,128 @@
+[
+ {
+  "k": 0,
+  "who": "bart",
+  "s": 0.0,
+  "e": 3.32,
+  "text": "Jesus, thou son of David, have mercy on me!"
+ },
+ {
+  "k": 1,
+  "who": "narr",
+  "s": 6.04,
+  "e": 11.82,
+  "text": "Jericho. A blind beggar named Bartimaeus sits by the road, wrapped in his old cloak."
+ },
+ {
+  "k": 2,
+  "who": "narr",
+  "s": 12.6,
+  "e": 15.26,
+  "text": "He has heard that Jesus of Nazareth is passing by."
+ },
+ {
+  "k": 3,
+  "who": "narr",
+  "s": 15.94,
+  "e": 19.72,
+  "text": "And the crowd turns on him. Many of them tell him to be quiet."
+ },
+ {
+  "k": 4,
+  "who": "narr",
+  "s": 20.4,
+  "e": 22.46,
+  "text": "So he cries out even louder."
+ },
+ {
+  "k": 5,
+  "who": "bart",
+  "s": 23.14,
+  "e": 25.88,
+  "text": "Thou son of David, have mercy on me!"
+ },
+ {
+  "k": 6,
+  "who": "bart",
+  "s": 26.46,
+  "e": 29.52,
+  "text": "Thou son of David, have mercy on me!"
+ },
+ {
+  "k": 7,
+  "who": "narr",
+  "s": 30.7,
+  "e": 35.34,
+  "text": "And Jesus stops. He stands still in the road and tells them to call him."
+ },
+ {
+  "k": 8,
+  "who": "town",
+  "s": 36.06,
+  "e": 39.3,
+  "text": "Be of good comfort, rise; he calleth thee."
+ },
+ {
+  "k": 9,
+  "who": "narr",
+  "s": 40.08,
+  "e": 41.78,
+  "text": "Bartimaeus throws off his cloak."
+ },
+ {
+  "k": 10,
+  "who": "narr",
+  "s": 45.56,
+  "e": 52.28,
+  "text": "For a beggar, a cloak was his warmth at night and his bed in the dust. He leaves it on the road and comes to Jesus."
+ },
+ {
+  "k": 11,
+  "who": "jesus",
+  "s": 53.1,
+  "e": 55.22,
+  "text": "What wilt thou that I should do unto thee?"
+ },
+ {
+  "k": 12,
+  "who": "narr",
+  "s": 56.1,
+  "e": 58.7,
+  "text": "Jesus knows what he needs. But he asks."
+ },
+ {
+  "k": 13,
+  "who": "bart",
+  "s": 59.48,
+  "e": 61.96,
+  "text": "Lord, that I might receive my sight."
+ },
+ {
+  "k": 14,
+  "who": "jesus",
+  "s": 62.94,
+  "e": 65.92,
+  "text": "Go thy way; thy faith hath made thee whole."
+ },
+ {
+  "k": 15,
+  "who": "narr",
+  "s": 69.9,
+  "e": 73.88,
+  "text": "Immediately, he can see. And he follows Jesus down the road."
+ },
+ {
+  "k": 16,
+  "who": "narr",
+  "s": 74.86,
+  "e": 78.12,
+  "text": "The crowd told him to be quiet. Jesus told him to come."
+ },
+ {
+  "k": 17,
+  "who": "narr",
+  "s": 78.9,
+  "e": 83.02,
+  "text": "So don't stop calling. He still stops for the one who cries out."
+ }
+]

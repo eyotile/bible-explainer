@@ -1,0 +1,22 @@
+{
+ "id": "bartimaeus",
+ "title": "What Wilt Thou? (Bartimaeus, Mark 10)",
+ "series": null,
+ "scenes": [
+  "x36_ground",
+  "x36_road",
+  "x36_road_card",
+  "x36_road_cu"
+ ],
+ "moods": [
+  "x36_glory",
+  "x36_noon"
+ ],
+ "verse": null,
+ "outcome": "Blind Bartimaeus will not be hushed; Jesus stops, asks what he wants, and heals him; he follows Jesus",
+ "setting": "The sunny dusty road outside Jericho, palm trees, green hills, a crowd",
+ "hook": "Jesus, thou son of David, have mercy on me!",
+ "asks": 0,
+ "dur": 88.17,
+ "shots": 13
+}

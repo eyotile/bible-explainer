@@ -1,0 +1,8 @@
+vo_b1: task 1ed3cd6eb7feba0107f6b49cc98a4ca6
+{"at": "2026-12-22T18:40:13", "name": "vo_b1", "model": "google/gemini-3-8-flash-tts", "task": "1ed3cd6eb7feba0107f6b49cc98a4ca6", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_b1: task 8102184607eda0e36a47908fe2b43e19
+{"at": "2026-12-22T18:41:24", "name": "vo_b1", "model": "google/gemini-3-8-flash-tts", "task": "8102184607eda0e36a47908fe2b43e19", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_b1: task 4bef54c62c23b01699de4bf0d53a0d71
+{"at": "2026-12-22T18:42:48", "name": "vo_b1", "model": "google/gemini-3-8-flash-tts", "task": "4bef54c62c23b01699de4bf0d53a0d71", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
+vo_b1: task 3e7504de69ec3f2ed977ce819caaba4c
+{"at": "2026-12-22T18:43:43", "name": "vo_b1", "model": "google/gemini-3-8-flash-tts", "task": "3e7504de69ec3f2ed977ce819caaba4c", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
