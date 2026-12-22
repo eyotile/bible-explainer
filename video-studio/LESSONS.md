@@ -562,3 +562,7 @@ YAMLs, PNG frames of x12/x21/x25, and an 18 s x25 mp4).
 - **Rolling stone:** a prop drawn about its centre rolls with `move x=` plus `fall dir=1`. SFX: library/sfx/x35_roll.wav.
 - **File size:** a ~99 s cinematic ship came out at 51 MB. Re-encode at CRF 22 with `-c:a copy` (36 MB). Engine to-do: make ship's CRF adaptive to the 50 MB limit.
 - **social.py bug:** it labels 4 hashtags as "(8)" (cosmetic; engine to-do).
+
+### Engine fix (Dec 22, root 165b800): music now runs under the verse card
+- **Bug:** `sidechaincompress` output ends where its key (the voice) ends, so every ducked score went silent for the last 2 s or more, including under the verse card. Padding the VO didn't help, because the video grew by the same amount.
+- **Fix:** in compile.py, `[vk0]apad=whole_dur={dur}[vk]` before the sidechain. Tested on an x25 copy: the last 1.8 s went from −91 dB to −24.8 dB, and lint is OK. Diagnosed by the x35 session.
