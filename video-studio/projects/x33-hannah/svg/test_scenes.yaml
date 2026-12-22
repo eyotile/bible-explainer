@@ -1,0 +1,48 @@
+title: "x33 scene test"
+out: build_test
+motion_preset: cinematic
+grain: false
+twos: false
+narration: {file: ../work/test_vo.wav, transcript: ../work/test_tx.json, to: 29, lipsync: none}
+captions: false
+cast:
+  hannah: {puppet: ruth}
+  eli: {puppet: simeon}
+  seat: {prop: x33_seat}
+  post: {prop: x33_post}
+  glow: {prop: x33_glow}
+shots:
+  - id: a
+    scene: x33_shiloh_dusk
+    mood: x33_dusk
+    from: 0
+    cam: {z: [1.0, 1.08], y: [1000, 990]}
+    chars: {post: [860, 1640, 1.0], eli: [860, 1880, 1.0], seat: [860, 1660, 0.8], hannah: [330, 1720, 1.0]}
+  - id: b
+    scene: x33_shiloh_cu_dusk
+    mood: x33_dusk
+    from: 6
+    cam: {z: [1.9, 2.0], y: [1180, 1170]}
+    chars: {hannah: [540, 2080, 1.85]}
+  - id: c
+    scene: x33_ramah_rain
+    mood: x33_rain
+    from: 12
+    cam: {z: [1.0, 1.1], y: [1000, 990]}
+    chars: {hannah: [560, 1720, 1.0]}
+  - id: d
+    scene: x33_ramah_bloom
+    mood: x33_bloom
+    from: 16
+    cam: {z: [1.0, 1.1], y: [1000, 990]}
+  - id: e
+    scene: x33_ramah_gold
+    mood: x33_gold
+    from: 20
+    cam: {z: [1.0, 1.1], y: [1000, 990]}
+  - id: f
+    scene: x33_shiloh_gold
+    mood: x33_gold
+    from: 24
+    cam: {z: [1.0, 1.08], y: [1000, 990]}
+    chars: {post: [860, 1640, 1.0], eli: [860, 1880, 1.0], seat: [860, 1660, 0.8], glow: [330, 1720, 1.0], hannah: [330, 1720, 1.0]}

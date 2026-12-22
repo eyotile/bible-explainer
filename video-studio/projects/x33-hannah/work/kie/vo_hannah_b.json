@@ -1,0 +1,21 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sulafat"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A young woman in her early twenties. Natural, conversational and emotionally honest. Soft and close to the microphone. Now a woman around thirty, holding her young son; this line: soft, full of wonder, reminding the old priest who she is.",
+   "text": "I am the woman that stood by thee here, praying unto the LORD."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A young woman in her early twenties. Natural, conversational and emotionally honest. Soft and close to the microphone. Now a woman around thirty, holding her young son; this line: overflowing with quiet joy and gratitude, voice trembling with happiness.",
+   "text": "For this child I prayed; and the LORD hath given me my petition which I asked of him."
+  }
+ ]
+}

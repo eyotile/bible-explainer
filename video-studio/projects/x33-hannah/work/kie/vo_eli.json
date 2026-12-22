@@ -1,0 +1,21 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Algieba"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man now an elderly priest in his nineties, his voice aged and a little gravelly. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical.; this line: stern and disapproving, scolding a woman he thinks is drunk.",
+   "text": "How long wilt thou be drunken? put away thy wine from thee."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man now an elderly priest in his nineties, his voice aged and a little gravelly. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical.; this line: softened and kind, a tender blessing.",
+   "text": "Go in peace: and the God of Israel grant thee thy petition that thou hast asked of him."
+  }
+ ]
+}
