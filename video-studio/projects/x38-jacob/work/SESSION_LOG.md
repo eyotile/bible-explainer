@@ -56,3 +56,8 @@ narrator + lip-synced KJV lines, bright night → warm dawn, verse card Gen 32:2
 - `svg/build/jacob_post.mp4`: 94.97 s, 46.3 MB, −14.6 LUFS, QA ALL PASS, parity SSIM 0.9956, motion_check median 5.1, 0.8% near-still.
 - Thumbnail `svg/build/jacob_thumb.jpg` (t 36.2, the wrestle), `work/social.md`, `work/caption.txt` (4 hashtags, share line).
 - Credits: Jacob puppet 6 + wrestle pair 6 + Suno 12 + ElevenLabs 11.76 = **35.76** of 45 (Gemini 13 failed calls, 0; Suno 422, 0).
+
+## 6. After the root's check
+- Root asked whether fixes 165b800 (music under verse card) and 38b9408 (absolute overlay paths) were in. The tail measured −59.4 dB (silent), so both were applied as given (commits a14869b, d3b3d29) and the post re-shipped (no credits).
+- Re-ship: QA ALL PASS, parity 0.9956, voice gap 17.4 LU, motion 5.1 / 0.8% still, last 2 s now max −19.3 dB (music audible under the verse card).
+- Lesson: measure the last 2 s (`ffmpeg -sseof -2 ... volumedetect`) before reporting; QA does not catch a silent verse card.
