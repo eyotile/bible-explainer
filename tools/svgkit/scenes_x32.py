@@ -340,12 +340,21 @@ def table(p, o):
 
 
 def poor(p, o):
-    """A poor man's open hands reaching in from the right edge (the coins slide to him). Base at y=0."""
+    """A poor man's two hands holding up an empty wooden bowl, sleeves rising from below the frame (the coins slide into it).
+    Base (y=0) is the bowl's rim line; the sleeves run 520 px below it, out of frame."""
+    skin, sl, sl2 = "#c08a5e", "#8f7f6c", "#6f6050"
     return (f'<g id="{p}"><g id="{p}-up">'
-            f'<path d="M0,0 Q-40,-60 -150,-60 Q-200,-58 -210,-30 Q-190,-10 -140,-16 Q-80,-10 -40,30 Z" fill="#c08a5e" stroke="{INK}" stroke-width="6"/>'
-            f'<path d="M0,40 Q60,-40 220,-60 L260,120 Q120,110 0,120 Z" fill="#8a7a6a" stroke="{INK}" stroke-width="6"/>'
-            f'<path d="M-150,-60 q-8,-20 8,-26 M-120,-62 q-6,-22 10,-26 M-92,-60 q-4,-20 12,-22" stroke="{INK}" stroke-width="5" fill="none"/>'
-            f'</g></g>')
+            f'<path d="M-430,520 Q-300,260 -150,70 Q-120,40 -90,60 Q-80,90 -100,120 Q-210,300 -250,520 Z" fill="{sl}" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<path d="M430,520 Q300,260 150,70 Q120,40 90,60 Q80,90 100,120 Q210,300 250,520 Z" fill="{sl2}" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<path d="M-330,420 Q-260,330 -200,300 M330,420 Q260,330 200,300" stroke="{INK}" stroke-width="5" fill="none" opacity=".5"/>'
+            f'<path d="M-150,-6 Q0,-30 150,-6 Q140,90 0,100 Q-140,90 -150,-6 Z" fill="#9a6a3e" stroke="{INK}" stroke-width="7"/>'
+            f'<ellipse cx="0" cy="-8" rx="150" ry="30" fill="#4e3020" stroke="{INK}" stroke-width="7"/>'
+            f'<path d="M-130,30 Q0,48 130,30" fill="none" stroke="#c89060" stroke-width="6" opacity=".7"/>'
+            f'<path d="M-118,30 Q-150,40 -150,70 Q-140,96 -100,90 L-60,60 Q-80,40 -118,30 Z" fill="{skin}" stroke="{INK}" stroke-width="6"/>'
+            f'<path d="M118,30 Q150,40 150,70 Q140,96 100,90 L60,60 Q80,40 118,30 Z" fill="{skin}" stroke="{INK}" stroke-width="6"/>'
+            + "".join(f'<path d="M{x},{y} q{d * 14},-10 {d * 26},-4" stroke="{INK}" stroke-width="5" fill="none"/>'
+                      for x, y, d in ((-146, 44, 1), (-150, 60, 1), (146, 44, -1), (150, 60, -1)))
+            + '</g></g>')
 
 
 def register():

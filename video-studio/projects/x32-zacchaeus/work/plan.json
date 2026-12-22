@@ -1,0 +1,125 @@
+{
+ "lead": 0.05,
+ "tail": 4.4,
+ "fix": {
+  "zaccheus": "Zacchaeus",
+  "zacheus": "Zacchaeus",
+  "zakeus": "Zacchaeus",
+  "forsomuch": "forsomuch",
+  "today": "to day"
+ },
+ "lines": [
+  {
+   "who": "narr1",
+   "w": [
+    0,
+    12
+   ],
+   "pause": 0.0
+  },
+  {
+   "who": "narr1",
+   "w": [
+    13,
+    31
+   ],
+   "pause": 2.3
+  },
+  {
+   "who": "narr1",
+   "w": [
+    32,
+    54
+   ],
+   "pause": 0.6
+  },
+  {
+   "who": "narr1",
+   "w": [
+    55,
+    63
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "narr2",
+   "w": [
+    0,
+    11
+   ],
+   "pause": 0.7
+  },
+  {
+   "who": "jesus",
+   "w": [
+    0,
+    14
+   ],
+   "pause": 0.7
+  },
+  {
+   "who": "narr2",
+   "w": [
+    12,
+    25
+   ],
+   "pause": 0.6
+  },
+  {
+   "who": "crowd",
+   "w": [
+    0,
+    13
+   ],
+   "pause": 0.3
+  },
+  {
+   "who": "narr2",
+   "w": [
+    26,
+    33
+   ],
+   "pause": 0.6
+  },
+  {
+   "who": "narr2",
+   "w": [
+    34,
+    40
+   ],
+   "pause": 5.2
+  },
+  {
+   "who": "zac",
+   "w": [
+    0,
+    28
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "jesus",
+   "w": [
+    15,
+    47
+   ],
+   "pause": 0.7
+  },
+  {
+   "who": "narr3",
+   "w": [
+    0,
+    17
+   ],
+   "pause": 0.9
+  },
+  {
+   "who": "narr3",
+   "w": [
+    18,
+    28
+   ],
+   "pause": 0.6
+  }
+ ]
+}

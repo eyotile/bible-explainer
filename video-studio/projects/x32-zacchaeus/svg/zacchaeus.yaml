@@ -1,0 +1,281 @@
+title: "Come Down (Luke 19)"
+out: build
+motion_preset: cinematic
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 94.4, lipsync: toon}
+caption_style: story
+caption_words: 7
+grain: false
+twos: false
+gold_speakers: [jesus]
+motion: {leaks: 0.3}
+transition: {type: dissolve, d: 0.6}
+emph: [Zacchaeus, Jericho, hated, tree, sycamore, Jesus, stopped, joy, sinner, chose, half, fourfold, salvation, lost, table, gone, name]
+music: {file: ../assets/music.wav, volume: 0.45, cap: 0.45, duck_ratio: 3, gain_db: -5.5}
+tail: 0.3
+meta:
+  outcome: "Jesus stops under the sycamore, calls the hated tax collector by name and eats at his house; Zacchaeus gives half to the poor and restores fourfold"
+  setting: "Jericho street in gold afternoon light with teal shadows; a sycamore; Zacchaeus' courtyard at golden hour"
+  hook: "The most hated man in Jericho climbed a tree… and Jesus stopped walking."
+log:
+  scripture: "Luke 19:1-10 KJV, checked with tools/verse.py. Spoken word for word: 19:5 (Jesus), 19:7 (the crowd), 19:8 (Zacchaeus), 19:9-10 (Jesus). Narrator retells 19:1-4 and 19:6 in plain English. Verse card: Luke 19:10 in full."
+  angle: "up the tree vs at the table: watching Jesus from a distance vs sitting face to face with him; nobody is too far gone"
+  edits: "batch 5 rules: cinematic preset, narrator + lip-synced KJV characters, bright gold/teal palette, warmer payoff, Suno score, synthesized street/crowd/coin/leaf SFX, 4 s verse card"
+  cta: "caption share line: Send this to someone who thinks they're too far gone."
+cast:
+  jesus: {puppet: jesus}
+  zac: {puppet: zacchaeus}
+  zgive: {puppet: zacchaeus_give}
+  simon: {puppet: simon}
+  tree: {prop: x32_tree}
+  leaves: {prop: x32_leaves}
+  crowd: {prop: x32_crowd, n: 6, seed: 2, w: 1000}
+  crowd2: {prop: x32_crowd, n: 5, seed: 5, w: 900}
+  mob: {prop: x32_crowd, n: 7, seed: 9, w: 1100}
+  taxt: {prop: x32_taxtable}
+  table: {prop: x32_table}
+  pile: {prop: x32_coins, n: 9, seed: 3}
+  c1: {prop: x32_coin}
+  c2: {prop: x32_coin}
+  c3: {prop: x32_coin}
+  poor: {prop: x32_poor}
+callouts:
+  - {fx: grow, text: "COME DOWN", from: "@walking.e+0.35", to: "@His-0.65", y: 470, size: 100, color: gold}
+  - {fx: fade, text: "LUKE 19:1–10", from: "@walking.e+0.5", to: "@His-0.65", y: 300, size: 40, color: cream}
+  - {fx: fade, text: "CHIEF TAX COLLECTOR", from: "@Chief-0.1", to: "@rich-0.25", y: 360, size: 54, color: cream}
+  - {fx: stamp, text: "RICH", from: "@rich", to: "@To-0.2", y: 400, size: 110, color: gold}
+  - {fx: stamp, text: "TRAITOR", from: "@traitor", to: "@One-0.65", y: 400, size: 88, color: red}
+  - {fx: fade, text: "JERICHO", from: "@Jericho#2-0.1", to: "@Zacchaeus#2-0.65", y: 330, size: 84, color: gold}
+  - {fx: stamp, text: "TOO SHORT", from: "@short-0.05", to: "@So-0.65", y: 380, size: 70, color: cream}
+  - {fx: fade, text: "A SYCAMORE TREE", from: "@sycamore-0.1", to: "@Jesus#3-0.65", y: 330, size: 60, color: gold}
+  - {fx: grow, text: "HE STOPPED", from: "@stopped#2-0.05", to: "@up-0.45", y: 380, size: 80, color: cream}
+  - {fx: fade, text: "LUKE 19:5", from: "@Zacchaeus#3-0.2", to: "@for-0.55", y: 250, size: 40, color: gold}
+  - {fx: grow, text: "COME DOWN", from: "@come-0.05", to: "@for-0.55", y: 400, size: 100, color: gold}
+  - {fx: grow, text: "WITH JOY", from: "@joy-0.1", to: "@But#2-0.65", y: 380, size: 90, color: gold}
+  - {fx: fade, text: "LUKE 19:7", from: "@That#2-0.2", to: "@Of#2-0.65", y: 250, size: 40, color: gold}
+  - {fx: stamp, text: "A SINNER", from: "@sinner-0.05", to: "@Of#2-0.65", y: 400, size: 78, color: red}
+  - {fx: grow, text: "JESUS CHOSE HIS", from: "@chose-0.1", to: "@his#3.e+1.2", y: 380, size: 64, color: gold}
+  - {fx: fade, text: "LUKE 19:8", from: "@Behold-0.2", to: "@This-0.65", y: 250, size: 40, color: gold}
+  - {fx: stamp, text: "HALF", from: "@half-0.05", to: "@if-0.2", y: 420, size: 110, color: gold}
+  - {fx: stamp, text: "4×", from: "@fourfold-0.05", to: "@This-0.65", y: 420, size: 150, color: gold}
+  - {fx: fade, text: "LUKE 19:9–10", from: "@This-0.2", to: "@For#2-0.65", y: 250, size: 40, color: gold}
+  - {fx: grow, text: "SALVATION", from: "@salvation-0.1", to: "@For#2-0.65", y: 400, size: 100, color: gold}
+  - {fx: grow, text: "TO SEEK AND TO SAVE", from: "@seek-0.1", to: "@Up#3-0.65", y: 400, size: 50, color: gold}
+  - {fx: fade, text: "UP THE TREE", label: "watching from a distance", from: "@Up#3-0.1", to: "@At#3-0.65", y: 380, size: 80, color: "#bfe6ff"}
+  - {fx: fade, text: "AT THE TABLE", label: "face to face", from: "@At#3-0.1", to: "@You-0.4", y: 380, size: 80, color: gold}
+  - {fx: grow, text: "NOT TOO FAR GONE", from: "@far-0.2", to: "@already-0.3", y: 400, size: 60, color: gold}
+  - {fx: fade, text: "HE KNOWS YOUR NAME", from: "@knows-0.1", to: "@name#2.e+0.15", y: 400, size: 58, color: cream}
+  - {fx: fade, text: "LUKE 19:10 · KJV", from: "@name#2.e+0.8", to: "end", y: 420, size: 44, color: gold}
+  - {fx: fade, text: "For the Son of man is come to seek and to save that which was lost.", wrap: true, from: "@name#2.e+1.0", to: "end", y: 640, size: 66, color: "#ffffff"}
+shots:
+  # 1. hook (0.0 s): a face in the sycamore leaves, peering down the street
+  - id: hook
+    scene: x32_canopy
+    mood: x32_tree
+    cut: hard
+    cam: {z: [1.45, 1.75], y: [1230, 1190]}
+    chars: {zac: [540, 2050, 1.7], leaves: [540, 3500, 2.0]}
+    do: [zac look start 1.6 x=-8 y=5, zac look 1.6 end x=6 y=7]
+    fx: [motes start end x=540 y=900 n=10 color=#fff3b0]
+    sfx: [x32_rustle 0.05 -12, x24_birds 0.2 -26]
+  # 2. "...and Jesus stopped walking": Jesus in the crowd stops dead
+  - id: stop
+    scene: x32_street
+    from: "@Jesus-0.3"
+    mood: x32_gold
+    cam: {z: [1.25, 1.32], x: [520, 560], y: [1380, 1370]}
+    chars: {crowd2: [820, 1650, 0.8], crowd: [420, 1700, 0.85], jesus: [330, 1790, 1.0]}
+    do: [jesus walk start @stopped, jesus move start @stopped x=500 e=out, jesus look @stopped end x=6 y=-9]
+    sfx: [x32_market start -24, syn_steps start -18]
+  # 3. title: the sycamore over the street, COME DOWN
+  - id: title
+    scene: x32_street
+    from: "@walking.e+0.15"
+    mood: x32_gold
+    cut: whip
+    cam: {z: [1.0, 1.12], x: [620, 660], y: [1220, 1180]}
+    chars: {tree: [800, 1800, 1.0], crowd2: [300, 1680, 0.8]}
+    fx: [rays start end x=200 y=500, motes start end x=700 y=900 n=14 color=#fff3b0]
+    sfx: [syn_whoosh start -14, syn_hit start+0.2 -10]
+  # 4. who he was: the tax table, coins and a ledger
+  - id: booth
+    scene: x32_street_cu
+    from: "@His-0.3"
+    mood: x32_gold
+    cam: {z: [1.3, 1.42], y: [1360, 1330]}
+    chars: {crowd2: [200, 1600, 0.7], zac: [560, 1850, 1.0], taxt: [560, 1860, 1.0]}
+    do: [zac look start @rich x=-6 y=6, zac happy @rich @To, zac look @rich end x=8 y=1, zac look @traitor end x=-9 y=2]
+    fx: [motes start end x=540 y=900 n=8 color=#fff3b0, sparkle @rich target=taxt]
+    sfx: [x32_coins start -14, x32_clink @rich+0.1 -12, syn_impact @traitor -14, x32_market start -26]
+  # 5. Jesus comes through Jericho with the crowd
+  - id: comes
+    scene: x32_street
+    from: "@One-0.3"
+    mood: x32_gold
+    cam: {z: [1.12, 1.18], x: [420, 600], y: [1360, 1350]}
+    chars: {crowd2: [800, 1650, 0.8], crowd: [300, 1690, 0.85], jesus: [180, 1780, 0.95]}
+    do: [jesus walk start end, jesus move start end x=600 e=io, jesus look start end x=4 y=1]
+    fx: [motes start end x=540 y=900 n=10 color=#fff3b0]
+    sfx: [x32_market start -22, syn_steps start -20]
+  # 6. too short: Zacchaeus behind the crowd wall
+  - id: short
+    scene: x32_street_cu
+    from: "@Zacchaeus-0.3"
+    mood: x32_gold
+    cut: push
+    cam: {z: [1.3, 1.36], y: [1380, 1370]}
+    chars: {mob: [560, 1880, 1.3], zac: [360, 1890, 0.9]}
+    do: [zac walk start @crowd, zac move start @crowd x=700 e=io, zac walk @crowd end, zac move @crowd end x=520 e=io, zac look start end x=3 y=-10]
+    sfx: [x32_murmur start -18, x32_market start -22]
+  # 7. he ran ahead and climbed the sycamore
+  - id: climb
+    scene: x32_street
+    from: "@So-0.3"
+    mood: x32_gold
+    cut: whip
+    cam: {z: [1.0, 1.1], x: [520, 640], y: [1260, 1200]}
+    chars: {tree: [800, 1800, 1.0], zac: [140, 1800, 0.85], leaves: [800, 1800, 1.0]}
+    do: [zac walk start @climbed, zac move start @climbed x=760 e=io, zac walk @climbed @tree.e, zac move @climbed @tree.e x=800 y=1060 e=io, zac look @tree.e end x=-8 y=6]
+    fx: [motes start end x=700 y=900 n=10 color=#fff3b0]
+    sfx: [syn_steps @ran -14, x32_rustle @climbed -10, x32_rustle @tree -12]
+  # 8. Jesus comes to that exact spot, stops, looks up (focus racks to the far branches)
+  - id: arrive
+    scene: x32_street_cu
+    from: "@Jesus-0.3"
+    mood: x32_gold
+    cam: {z: [1.35, 1.5], y: [1340, 1300]}
+    chars: {crowd2: [820, 1640, 0.75], crowd: [300, 1720, 0.9], jesus: [260, 1850, 1.05]}
+    do: [jesus walk start @stopped, jesus move start @stopped x=560 e=out, jesus look start @looked x=5 y=2, jesus look @looked end x=2 y=-12]
+    dof: {rack: [1.0, 0.35], at: ["@looked", "@up.e"]}
+    sfx: [syn_steps start -18, syn_heartbeat @stopped -14]
+  # 9. his point of view: the face in the leaves
+  - id: seen
+    scene: x32_canopy
+    from: "@looked-0.15"
+    xf: 0.4
+    mood: x32_tree
+    cam: {z: [1.6, 1.72], y: [1210, 1190]}
+    chars: {zac: [540, 2050, 1.7], leaves: [540, 3500, 2.0]}
+    do: [zac look start end x=0 y=10]
+    sfx: [x32_rustle start -18]
+  # 10. "Zacchaeus, make haste, and come down;"
+  - id: call
+    scene: x32_street_cu
+    from: "@Zacchaeus-0.35"
+    cut: hard
+    mood: x32_gold
+    cam: {z: [1.8, 1.92], y: [1200, 1180]}
+    chars: {jesus: [540, 2080, 1.85]}
+    do: [jesus talk @Zacchaeus @down.e, jesus look start end x=2 y=-10]
+    fx: [rays start end x=240 y=500, motes start end x=540 y=900 n=10 color=#fff3b0]
+    sfx: [syn_bell @Zacchaeus+0.05 -16]
+  # 11. "for to day I must abide at thy house": he can't believe it
+  - id: react
+    scene: x32_canopy
+    from: "@for-0.25"
+    cut: dip
+    mood: x32_tree
+    cam: {z: [1.7, 1.85], y: [1200, 1180]}
+    chars: {zac: [540, 2050, 1.7], leaves: [540, 3500, 2.0]}
+    do: [zac look start end x=0 y=10, zac happy @house.e+0.1 end]
+    fx: [sparkle @house target=zac]
+    sfx: [syn_sparkle @house.e -14]
+  # 12. he hurried down and welcomed him with joy
+  - id: drop
+    scene: x32_street
+    from: "@hurried-0.35"
+    mood: x32_gold
+    cam: {z: [1.05, 1.15], x: [600, 640], y: [1260, 1240]}
+    chars: {tree: [800, 1800, 1.0], zac: [800, 1060, 0.85], leaves: [800, 1800, 1.0], jesus: [380, 1800, 1.0]}
+    do: [zac walk @hurried @down.e+0.3, zac move @hurried @down.e+0.3 y=1800 e=in, zac walk @down.e+0.3 @joy, zac move @down.e+0.3 @joy x=620 e=out, zac happy @joy end, zac look @joy end x=-8, jesus look start end x=8 y=-2, jesus welcome @welcomed end]
+    fx: [motes start end x=600 y=900 n=12 color=#fff3b0, sparkle @joy target=zac]
+    sfx: [x32_rustle @hurried -10, syn_steps @down -16, syn_sparkle @joy -14]
+  # 13. the crowd grumbles: "a man that is a sinner"
+  - id: grumble
+    scene: x32_street_cu
+    from: "@But-0.3"
+    mood: x32_gold
+    cut: push
+    cam: {z: [1.75, 1.85], y: [1220, 1200]}
+    chars: {crowd2: [540, 1700, 0.85], simon: [540, 2150, 1.85]}
+    do: [simon look start @That x=9 y=2, simon shake_head @grumble @grumble.e+0.6, simon talk @That @sinner.e, simon look @That end x=-6 y=3]
+    sfx: [x32_murmur @grumble-0.2 -12, x32_murmur @sinner.e -18]
+  # 14. of every house in Jericho, his; then the wordless table: coins slide to the poor
+  - id: house
+    scene: x32_house
+    from: "@Of-0.3"
+    mood: x32_warm
+    cam: {z: [1.05, 1.4], x: [560, 600], y: [1360, 1440]}
+    chars: {jesus: [390, 1890, 1.0], zac: [740, 1905, 0.85, -1], table: [580, 1910, 1.08], pile: [500, 1670, 1.0], c1: [540, 1680, 1.0], c2: [490, 1682, 1.0], c3: [560, 1678, 1.0], poor: [830, 1730, 0.62]}
+    do: [jesus look start end x=8 y=1, zac look start end x=6 y=3, jesus happy @his.e+0.4 end, c1 move @his.e+1.0 @his.e+2.0 x=800 y=1716 e=out, c2 move @his.e+2.1 @his.e+3.0 x=835 y=1718 e=out, c3 move @his.e+3.1 @his.e+4.0 x=865 y=1716 e=out]
+    fx: [rays start end x=860 y=500, motes start end x=600 y=1100 n=14 color=#ffe7a0, sparkle @his.e+4.1 x=830 y=1700]
+    sfx: [syn_bell @chose -14, x32_coins @his.e+1.0 -10, x32_coins @his.e+2.1 -11, x32_coins @his.e+3.1 -10, x32_clink @his.e+4.0 -10, x24_birds start -28]
+  # 15. and at that table, Zacchaeus stood up
+  - id: stand
+    scene: x32_house
+    from: "@And-0.3"
+    mood: x32_warm
+    cut: dip
+    cam: {z: [1.35, 1.45], x: [560, 600], y: [1380, 1340]}
+    chars: {jesus: [360, 1895, 1.0], zac: [720, 1915, 0.95, -1], table: [560, 1920, 1.1]}
+    do: [zac walk @stood @up.e+0.2, zac move @stood @up.e+0.2 y=1780 e=out, zac look start end x=-8 y=1, jesus look start end x=8 y=-3]
+    sfx: [syn_swish @stood -16]
+  # 16. "Behold, Lord, the half of my goods I give to the poor..."
+  - id: vow
+    scene: x32_house_cu
+    from: "@Behold-0.35"
+    mood: x32_warm
+    cam: {z: [1.6, 1.7], y: [1240, 1220]}
+    chars: {zgive: [620, 2140, 1.75]}
+    do: [zgive talk @Behold @fourfold.e, zgive look start end x=-4 y=1]
+    fx: [motes start end x=540 y=1000 n=12 color=#ffe7a0, sparkle @fourfold target=zgive]
+    sfx: [syn_impact @fourfold.e+0.05 -12]
+  # 17. "This day is salvation come to this house..."
+  - id: salvation
+    scene: x32_house_cu
+    from: "@This-0.35"
+    mood: x32_warm
+    cut: dip
+    cam: {z: [1.8, 1.9], y: [1200, 1185]}
+    chars: {jesus: [540, 2080, 1.85]}
+    do: [jesus talk @This @Abraham.e, jesus look start end x=5 y=1]
+    fx: [rays start end x=540 y=500, motes start end x=540 y=1000 n=14 color=#fff3cf, sparkle @salvation target=jesus]
+    sfx: [syn_bell @salvation -14]
+  # 18. "For the Son of man is come to seek and to save that which was lost."
+  - id: seek
+    scene: x32_house
+    from: "@For-0.35"
+    mood: x32_warm
+    cut: dip
+    cam: {z: [1.3, 1.45], x: [560, 560], y: [1340, 1320]}
+    chars: {jesus: [380, 1880, 1.0], zac: [740, 1880, 0.85, -1], table: [560, 1910, 1.08]}
+    do: [jesus talk @For @lost.e, jesus look start end x=8 y=2, jesus welcome @seek end, zac happy start end, zac look start end x=-8 y=-3]
+    fx: [rays start end x=380 y=500, motes start end x=540 y=1000 n=16 color=#fff3cf]
+    sfx: [syn_sparkle @lost.e+0.1 -12]
+  # 19. up the tree: watching from a distance
+  - id: uptree
+    scene: x32_canopy
+    from: "@Up-0.35"
+    mood: x32_tree
+    cam: {z: [1.25, 1.4], y: [1260, 1220]}
+    chars: {zac: [540, 2050, 1.5], leaves: [540, 3500, 1.9]}
+    do: [zac look start end x=-6 y=8]
+    sfx: [syn_whoosh start -16, x32_rustle start+0.2 -20]
+  # 20. at the table: face to face. "You are not too far gone. He already knows your name."
+  - id: table
+    scene: x32_house
+    from: "@At-0.35"
+    mood: x32_warm
+    cam: {z: [1.15, 1.6], x: [560, 560], y: [1360, 1300]}
+    chars: {jesus: [390, 1880, 1.0], zac: [730, 1880, 0.85, -1], table: [560, 1910, 1.08]}
+    do: [jesus look start end x=8 y=2, jesus happy start end, zac happy start end, zac look start end x=-8 y=-3]
+    fx: [rays start end x=560 y=450, motes start end x=560 y=1000 n=18 color=#fff3cf, sparkle @name target=jesus]
+    sfx: [syn_swish start -18, syn_bell @name -14]
+  # 21. verse card (4 s): the sycamore in full golden light
+  - id: card
+    scene: x32_street
+    from: "@name.e+0.5"
+    mood: x32_warm
+    cam: {z: [1.05, 1.15], x: [640, 660], y: [1200, 1160]}
+    chars: {tree: [800, 1800, 1.0]}
+    fx: [rays start end x=200 y=500, motes start end x=600 y=900 n=18 color=#fff3b0]
+    sfx: [syn_bell start+0.3 -12, syn_sparkle start+0.5 -14]
