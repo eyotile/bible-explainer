@@ -1,0 +1,26 @@
+{
+ "id": "hagar",
+ "title": "Thou God seest me (Hagar in the wilderness)",
+ "series": null,
+ "scenes": [
+  "beer_glory",
+  "beer_gold",
+  "beer_noon",
+  "beer_well",
+  "heaven_sky",
+  "shur_spring"
+ ],
+ "moods": [
+  "hagar_glory",
+  "hagar_gold",
+  "hagar_memory",
+  "hagar_noon"
+ ],
+ "verse": null,
+ "outcome": "Hagar, cast out with an empty bottle and a dying son, is heard by God, sees a well, and remembers the name she gave Him: Thou God seest me",
+ "setting": "The wilderness of Beersheba at noon and in golden light; a heavenly sky; the well; a spring on the way to Shur (flashback)",
+ "hook": "She was thrown out with a bottle of water and a child.",
+ "asks": 0,
+ "dur": 88.35,
+ "shots": 14
+}

@@ -1,0 +1,2 @@
+el_hagar: task 980e6d78bc0a5ef8411729b20a6beb3b
+{"at": "2026-12-22T20:01:31", "name": "el_hagar", "model": "elevenlabs/text-to-speech-v4", "task": "980e6d78bc0a5ef8411729b20a6beb3b", "state": "success", "credits": 1.12, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/980e6d78bc0a5ef8411729b20a6beb3b.mp3", "file": "assets/gen/el_hagar.mp3"}
