@@ -1,0 +1,2 @@
+vo_narr_a: task c7fea36b07f5325b07cf8a4308e88df7
+{"at": "2026-12-22T19:15:16", "name": "vo_narr_a", "model": "google/gemini-3-8-flash-tts", "task": "c7fea36b07f5325b07cf8a4308e88df7", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
