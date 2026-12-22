@@ -553,3 +553,12 @@ YAMLs, PNG frames of x12/x21/x25, and an 18 s x25 mp4).
 - **Prop options** are flat cast keys (`{prop: x36_cloak, heap: 1}`), not `o:`.
 - **Gemini TTS was down Dec 22 from 18:38 UTC.** Switch to ElevenLabs v4 after one failed round; don't burn retries.
 - **Artifact patch delivery:** Artifact `read` may not save a file. The base64 can be recovered from the session's own transcript jsonl; check the sha256.
+
+### From x35-lazarus (Dec 22: 98.9 s, QA pass, motion 5.66 / 2.7% still, 41.53 credits)
+- **The cinematic defaults fall short on dialogue-heavy stories** (median diff about 4.2). Fix: `camera: {handheld: 1.25, handheld_cu: 1.0}`, `secondary: {breath: 1.6, sway: 1.5, nod: 1.3}` and wider push-ins gave 5.7. Consider these as defaults when more than 50% of the runtime is dialogue.
+- **`cut: flash` with any length**, or under a story-wide `transition d`, is a crossfade and ghosts faces. Use `xf: 0`. For soft joins between character shots, `cut: dip` with `xf: 0.5` is safe.
+- **`motion_check` reads `<id>.mp4`,** so pass `<name>_post` for the shipped file.
+- **Long verses** in a `fade` callout need `wrap: true`.
+- **Rolling stone:** a prop drawn about its centre rolls with `move x=` plus `fall dir=1`. SFX: library/sfx/x35_roll.wav.
+- **File size:** a ~99 s cinematic ship came out at 51 MB. Re-encode at CRF 22 with `-c:a copy` (36 MB). Engine to-do: make ship's CRF adaptive to the 50 MB limit.
+- **social.py bug:** it labels 4 hashtags as "(8)" (cosmetic; engine to-do).
