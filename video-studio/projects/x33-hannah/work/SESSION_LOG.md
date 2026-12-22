@@ -1,6 +1,6 @@
 # x33-hannah "A Woman of a Sorrowful Spirit": session log (Dec 22)
 
-**Result:** `svg/build/hannah_post.mp4`
+**Result:** `svg/build/hannah_post.mp4` (re-shipped with the root engine fix 165b800 so the music plays under the verse card)
 - 94.0 s, 45.0 MB, −14.0 LUFS (peak −1.5 dBFS).
 - QA ALL PASS; parity PASS (SSIM 0.994).
 - motion_check: median diff 5.25, 5.9% near-still.
@@ -71,6 +71,8 @@ Gemini TTS: 15 timed-out calls at 0 credits. One "Invalid voice_id Charlotte" at
 - **Thumbnail:** `--focus` must be the face in the *video* frame. The first try (540,520) put the title over her face; at t 21.4 the face is at (540,880).
 - **social.py** takes the project name (`x33-hannah`), not a path, and needs `work/caption.txt` first.
 
+- **Silent verse card** (root's check after delivery): the last 2 s measured −54.7 dB because the sidechain ducker stopped where the voice key stopped. Applied root engine fix 165b800 in compile.py (pad the key with `apad`, commit f69b960) and re-shipped: QA ALL PASS, gap 16.9 LU, −14.0 LUFS, last 2 s now −23.0 dB (music fading out under the card).
+
 ## 4. Lessons for next sessions
 - **Gemini down:** don't loop for 30 minutes when the user is present. Ask about the ElevenLabs v4 fallback after 3 timeout rounds.
 - **ElevenLabs v4 on kie:**
@@ -82,3 +84,4 @@ Gemini TTS: 15 timed-out calls at 0 credits. One "Invalid voice_id Charlotte" at
 - **Soft dusk gradients and flat verse cards** measure low on motion_check. `camera: {handheld: 1.05}` plus denser motes reached 5.25 without visible shake.
 - **Keep titles off the next shot:** a callout before a `dip` must end at least `xf + 0.6` s before the next shot's `from`.
 - **Global `fix` map:** don't map "lord" to "LORD" when a line says "my lord" to a person (1 Sam 1:15). Edit those words in tx_*.json.
+- **Check the tail after every ship:** `ffmpeg -sseof -2 -i <post>.mp4 -af volumedetect -f null -`. Below about −60 dB means the music died under the verse card.
