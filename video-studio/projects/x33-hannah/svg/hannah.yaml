@@ -22,8 +22,8 @@ log:
   accuracy: "Her prayer is a whispered inner voice: she spake in her heart, only her lips moved (1:13). Samuel returns weaned and young (1:24), so he is a small child in her arms, not a newborn. Eli sat on a seat by a post of the temple (1:9)."
   format: "narrated story (user standard Dec 19): narrator links scenes, Hannah and Eli speak KJV with lip sync, bright palette, verse card end, cinematic motion"
 cast:
-  hannah: {puppet: ruth}
-  mother: {puppet: mary}
+  hannah: {puppet: hannah}
+  mother: {puppet: hannah_samuel}
   eli: {puppet: simeon}
   seat: {prop: x33_seat}
   seatg: {prop: x33_seat, c: '#f2d29a', c2: '#e0b070'}
@@ -39,12 +39,12 @@ callouts:
   - {fx: grow, text: "SORROWFUL", from: 5.14, to: 8.39, y: 530, size: 100, color: gold}
   - {fx: grow, text: "SPIRIT", from: 5.34, to: 8.39, y: 650, size: 100, color: gold}
   - {fx: stamp, text: "YEAR AFTER YEAR", from: 16.22, to: 18.83, y: 420, size: 64, color: cream}
-  - {fx: stamp, text: "EMPTY ARMS", from: 19.16, to: 22.13, y: 420, size: 80, color: gold}
+  - {fx: stamp, text: "EMPTY ARMS", from: 19.16, to: 21.88, y: 420, size: 80, color: gold}
   - {fx: fade, text: "1 SAMUEL 1:11", from: 26.27, to: 33.87, y: 150, size: 36, color: gold}
   - {fx: fade, text: "1 SAMUEL 1:15", from: 34.47, to: 45.31, y: 150, size: 36, color: gold}
   - {fx: fade, text: "1 SAMUEL 1:17", from: 49.77, to: 56.77, y: 150, size: 36, color: gold}
   - {fx: timeline, from: 64.66, to: 71.36, y: 380, marks: [["RAIN", 0.12, 64.96], ["BLOSSOM", 0.5, 67.14], ["HARVEST", 0.88, 69.35]]}
-  - {fx: grow, text: "SAMUEL", from: 74.66, to: 77.06, y: 420, size: 110, color: gold}
+  - {fx: grow, text: "SAMUEL", from: 74.31, to: 76.61, y: 420, size: 110, color: gold}
   - {fx: map, from: 77.16, to: 83.23, a: "RAMAH", b: "SHILOH", ax: 260, ay: 560, bx: 820, by: 400}
   - {fx: fade, text: "1 SAMUEL 1:26", from: 83.63, to: 88.6, y: 150, size: 36, color: gold}
   - {fx: fade, text: "1 SAMUEL 1:27", from: 88.9, to: 95.73, y: 150, size: 36, color: gold}
@@ -109,7 +109,7 @@ shots:
     cut: hard
     from: 45.61
     cam: {z: [1.8, 2.1], x: [600, 560], y: [1200, 1170]}
-    chars: {back: [560, 2080, 1.85], glow: [560, 2080, 1.85], eli: [560, 2080, 1.85], seat: [560, 2080, 1.85]}
+    chars: {glow: [560, 2080, 1.85], eli: [560, 2080, 1.85], seat: [560, 2080, 1.85]}
     do: [eli talk 49.77 56.47, eli look start end x=-8 y=2]
     fx: [rays 51.78 end x=300 y=300, motes start end x=1300 y=1100 n=10 color=#ffe0a0, sparkle 53.79 x=300 y=600]
     sfx: [syn_sparkle 53.45 -14]

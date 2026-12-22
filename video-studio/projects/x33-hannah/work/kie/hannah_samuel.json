@@ -1,0 +1,10 @@
+{
+ "prompt": "Use the first reference image ONLY for the art style: copy its exact flat 2D vector cartoon style, line weight, clean dark-brown outlines, soft flat colours, face style and proportions. The second reference image is the character Hannah: keep her face, hair, cream veil, deep teal-blue mantle, ochre-gold dress, terracotta-rose sash and sandals exactly the same. Draw Hannah now joyful and peaceful, a soft warm smile with mouth closed, eyes open looking forward, holding her little son Samuel, a weaned toddler about two years old with short dark curly hair and a small cream linen tunic, sitting on her left hip, held securely with both of her arms; the child looks forward with a happy calm face, mouth closed. Front view, full body, standing, whole body visible with space around it. Plain white background. Biblical-era clothing, respectful, family-friendly. No text, no logo, no watermark, no halo.",
+ "input_urls": [
+  "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000795c81f6adf9ac380f2e3ad0.png",
+  "https://tempfile.aiquickdraw.com/a2/f91285d2e80281bf3ef690a9c48eec54_1797966811971.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}
