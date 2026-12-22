@@ -611,3 +611,11 @@ YAMLs, PNG frames of x12/x21/x25, and an 18 s x25 mp4).
 - **Night shots** need motes `n` 30–40 plus wind to reach diff 5.
 - **motion_check id must be the file stem** (`jacob_post`); the story id raises an IndexError. ENGINE TO-DO: accept either.
 - **x41 parity:** SSIM 0.0000 at 100.767 s, during a `dip` (through black), even with absolute paths; the other samples were 0.991–0.999. Likely a near-black frame where SSIM's structure term breaks down (both frames almost flat), not a real render difference. Ship fell back to hf (output fine, 22 min). ENGINE TO-DO: have parity skip or re-sample frames whose mean luma is under about 3.
+
+### From x39-hagar (Dec 22: 88.4 s, QA pass, motion 5.73 / 0.5% still, gap 17.6 LU, 40.31 credits)
+- **Use absolute paths for `social.py --video` too;** a relative path puts the thumbnail under tools/svgkit/. (story.py is fixed in 38b9408.)
+- **`welcome`/`happy` hold an open mouth.** End them with the line, or the character looks like it keeps talking.
+- **A dip between two white-sky shots fails the flash check.** Use `flash xf: 0` there.
+- **ElevenLabs v4 reads about 15% faster than Gemini,** so lengthen beat pauses.
+- **The transcriber can invent a word in a pause** (p 0.002). Check low-probability words.
+- **New characters:** hagar, hagar_sit, ishmael. Voices: Eric narrator, Sarah = Hagar (add to voices.md), River angel.
