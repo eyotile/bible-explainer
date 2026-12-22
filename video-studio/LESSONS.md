@@ -585,3 +585,12 @@ YAMLs, PNG frames of x12/x21/x25, and an 18 s x25 mp4).
 - **Bug:** `story.py ship <relative yaml>` let overlays.mjs write relative sprite paths. fastraster joins them onto the build dir, so the load failed silently: no captions, callouts or verse card. Parity then failed and ship fell back to the slow hf render.
 - **Fix:** story.py resolves the spec path, and buildOverlays does `path.resolve(build)`. Tested: frames.jsonl now holds absolute sprite paths.
 - **For builds already affected:** delete `build/.fastrender-cache/{ovl-*,sprites-*}` once.
+
+### From x41-joseph-brothers (Dec 22: 1:50, QA pass, motion 5.38 / 4.3% still, 43.79 credits)
+- **Gemini outage handling:** ask about ElevenLabs v4 after 2 rounds of instant timeouts. Run one job per line, 4 s apart (no 429s). Cast: Eric narrator, Daniel Joseph, Roger Judah.
+- **The transcriber gives a file's first word `s=0.0`** over the lead silence. Fix it before cutting lines (x41 work/assemble_el.py, make_plan.py).
+- **Run ship in the background** with a ≥ 60 min timeout: an hf parity fallback makes it about 22 min.
+- **Posts over ~100 s exceed 50 MB** at ship's default (60.6 MB at 110 s). Re-encode two-pass at about 3.2 Mbps. This is now the 3rd session to hit it; ENGINE TO-DO: make ship size-aware.
+- **Check props in qa_keyframes, not just the preview:** the coat read as a T-shirt and needed a redraw.
+- **Glory mood plus a large screen glow** washes out a close-up.
+- **New characters:** joseph_egypt, judah, benjamin.
