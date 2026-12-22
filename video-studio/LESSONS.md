@@ -604,3 +604,9 @@ YAMLs, PNG frames of x12/x21/x25, and an 18 s x25 mp4).
 - **social.py derives the thumbnail name from `_post.mp4`,** so a copy with another name gets overwritten.
 - **Ship time:** native ship took about 15 min for a 96 s cinematic video.
 - **Voices:** Eric narrator, George Jesus, Chris Zacchaeus, Bill crowd. New characters: zacchaeus, zacchaeus_give.
+
+### From x38-jacob (Dec 22: 95.0 s, QA pass, motion 5.1 / 0.8% still, gap 17.3 LU, 35.76 credits)
+- **Bright scenes:** `dip` goes through black, so use `whip` there. `flash` needs `xf: 0` (confirmed again).
+- **Test motion and transitions on segments** with `render.mjs --start/--end` plus motion_check. A full ship takes 12–17 min.
+- **Night shots** need motes `n` 30–40 plus wind to reach diff 5.
+- **motion_check id must be the file stem** (`jacob_post`); the story id raises an IndexError. ENGINE TO-DO: accept either.
