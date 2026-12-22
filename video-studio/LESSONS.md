@@ -540,3 +540,7 @@ YAMLs, PNG frames of x12/x21/x25, and an 18 s x25 mp4).
 - Rack focus draws that layer live every frame (slower); keep it to a few shots.
 - No perspective, body acting or head turns: that is still path B (AI clips).
 
+
+### Batch 5 setup lessons (Dec 22)
+- **Engine to children while GitHub push is 403:** put a gzip+base64 `git diff` on a private artifact and send each child the URL plus the sha256. Each child reads it with Artifact `read`, decodes, checks the hash, runs `git apply --index`, then `setup.sh`. All 10 applied it cleanly.
+- **Spending approval does not relay.** A child session's auto-mode check refuses kie.ai jobs approved only in the root ("lets go" in root ≠ yes in child). Tell the user up front: each child will ask for a yes in its own chat, and they must answer there. Children should do all free work first (script, verses, scenes, fake-audio layout), then ask once with the full quote.
