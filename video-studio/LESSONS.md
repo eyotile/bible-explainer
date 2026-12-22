@@ -469,3 +469,39 @@ User's words: "make the animation to be perfect no glitch no scratch. accurate m
 - **Scan the final render at 2–3 fps.** The 12-frame preview sheet misses glitches.
 - **Close-up backdrops need colour in world y ≈ 700–1650.**
 - (x27 v3) **Ghosting also happens between close-ups of two different speakers.** Check frames at t0−0.12 of every soft cut. On same-character reframes and on speaker close-up to speaker close-up, use `cut: hard` (or `dip` or `push`). Keep dissolves for wides, inserts and scene changes. This is the allowed exception to "no hard cuts".
+
+## Motion study, @buzzirat (Dec 22). Full report: `research/account_buzzirat.md`
+The user picked this account for its "epic, natural" motion. It's a 3D-cartoon history/engineering repost account, not faith, with small reach (median 4.1K plays). Learn its **motion craft**, not its numbers. It is AI image-to-video (about 85% sure): one still per shot, 1.5–3 s clips, a TTS narrator.
+
+**Measured gap:** their median frame difference is 17 vs ours 1.3 (x25) to 3.0 (x12). 0.2–8.6% of their frames are near-still, vs 40% of ours. The camera moves on 76% of their shots; their push-ins median ×1.05, ours about ×1.02.
+
+**Rules (motion), effective now:**
+1. **Camera on every shot:** an eased move of at least ×1.10 zoom or 120 px of travel. Holds still drift.
+2. **Motion floor:** run `python3 tools/motion_check.py <post.mp4>` before shipping. Target a median 10 fps frame difference ≥ 5 and < 10% near-still frames. (x25 measured 1.3 and 40%; fix with bigger camera moves, idle motion, particles, wind, cloth.)
+3. **Whips need blur.** Until the engine adds directional blur, use `push` or a cut on action instead of `cut: whip`.
+4. **One particle or physics event per 10 s** (dust, embers, water spray, sparks, falling leaves), each with an SFX.
+5. **AI clips (only with the user's approval of a price quote):**
+   - start from our engine render or puppet art;
+   - ≤ 3 s in the edit, mouths closed, no text in the pixels;
+   - checked at 10 fps for morphs;
+   - never dissolve between an AI clip and a puppet shot.
+   - Speaking KJV close-ups stay on puppets with toon lip sync.
+
+**Story techniques to try** (optional; inspiration, not rules):
+- a **paradox open** (a strange act from the passage, stated as fact, ≤ 18 words, at 0.0 s);
+- a **scoffer early, then a callback** at the end that reuses the scoffer's words;
+- a "Wait, why…?" pivot and an "Ever…?" analogy at 60–80% of the runtime;
+- big number counters over repeated actions;
+- end 0.3–2 s after the last word so it loops.
+
+**Engine backlog (path A, about 3–4 days):**
+- A1 camera-grammar lint
+- A2 handheld noise
+- A3 real motion blur on whips/fast moves (cinetic `motion_blur` exists on the native renderer)
+- A4 depth of field
+- secondary motion: hair and cloth sway, breathing, blinks
+
+**Path B pilot (needs the user's yes on price):** "Gideon's 300" (Judg 7), 6 AI hero shots.
+- Higgsfield: about 120 credits (Kling 3.0 = 10 per 5 s, Seedance 2.6 Flash = 7.5, Hailuo = 6).
+- Plus about 58 kie credits for start frames, TTS and Suno.
+- kie.ai video for comparison: Kling 3.0 std ≈ 75 per 5 s clip; Seedance 2.0 Fast ≈ 34.
