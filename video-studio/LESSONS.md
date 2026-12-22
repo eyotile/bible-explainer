@@ -461,3 +461,82 @@ User's words: "make the animation to be perfect no glitch no scratch. accurate m
   - Pick the track whose loudness curve follows the story beats.
   - As `music.file` with `volume`/`cap` 0.6, `duck_ratio` 4, `gain_db` −10, it gave a 17.9 LU gap. [x26]
 - **Motion graphics:** `motion: {leaks: 0.3}` adds two drifting screen-blend light leaks. Pair it with an animated title card (`fx: grow`) and motes or rays. [x26]
+
+### From x30-alabaster v2.1 (Dec 22: 1:43, QA pass, 53.2 credits; v1 was rejected)
+- **Voice quotes from character count:** Gemini costs about 0.32 credits per 100 characters, ElevenLabs v4 about 1.1.
+- **`burst` fx draws a hard white star.** Never put it on faces.
+- **Callouts must last ≥ 0.8 s.** An `@word` start can land right on the `to`.
+- **Scan the final render at 2–3 fps.** The 12-frame preview sheet misses glitches.
+- **Close-up backdrops need colour in world y ≈ 700–1650.**
+- (x27 v3) **Ghosting also happens between close-ups of two different speakers.** Check frames at t0−0.12 of every soft cut. On same-character reframes and on speaker close-up to speaker close-up, use `cut: hard` (or `dip` or `push`). Keep dissolves for wides, inserts and scene changes. This is the allowed exception to "no hard cuts".
+
+## Motion study, @buzzirat (Dec 22). Full report: `research/account_buzzirat.md`
+The user picked this account for its "epic, natural" motion. It's a 3D-cartoon history/engineering repost account, not faith, with small reach (median 4.1K plays). Learn its **motion craft**, not its numbers. It is AI image-to-video (about 85% sure): one still per shot, 1.5–3 s clips, a TTS narrator.
+
+**Measured gap:** their median frame difference is 17 vs ours 1.3 (x25) to 3.0 (x12). 0.2–8.6% of their frames are near-still, vs 40% of ours. The camera moves on 76% of their shots; their push-ins median ×1.05, ours about ×1.02.
+
+**Rules (motion), effective now:**
+1. **Camera on every shot:** an eased move of at least ×1.10 zoom or 120 px of travel. Holds still drift.
+2. **Motion floor:** run `python3 -I tools/motion_check.py <dir> <id>` (reads `<dir>/<id>.mp4` and writes `<id>.motion.json`) before shipping. Target a median 10 fps frame difference ≥ 5 and < 10% near-still frames. (x25 measured 1.3 and 40%; fix with bigger camera moves, idle motion, particles, wind, cloth.)
+3. **Whips need blur.** Built (Dec 22): with `motion_preset: cinematic` a `cut: whip` smears horizontally by its speed. Without the preset, use `push` or a cut on action.
+4. **One particle or physics event per 10 s** (dust, embers, water spray, sparks, falling leaves), each with an SFX.
+5. **AI clips (only with the user's approval of a price quote):**
+   - start from our engine render or puppet art;
+   - ≤ 3 s in the edit, mouths closed, no text in the pixels;
+   - checked at 10 fps for morphs;
+   - never dissolve between an AI clip and a puppet shot.
+   - Speaking KJV close-ups stay on puppets with toon lip sync.
+
+**Story techniques to try** (optional; inspiration, not rules):
+- a **paradox open** (a strange act from the passage, stated as fact, ≤ 18 words, at 0.0 s);
+- a **scoffer early, then a callback** at the end that reuses the scoffer's words;
+- a "Wait, why…?" pivot and an "Ever…?" analogy at 60–80% of the runtime;
+- big number counters over repeated actions;
+- end 0.3–2 s after the last word so it loops.
+
+**Engine backlog (path A, about 3–4 days):**
+- A1 camera-grammar lint
+- A2 handheld noise
+- A3 real motion blur on whips/fast moves (cinetic `motion_blur` exists on the native renderer)
+- A4 depth of field
+- secondary motion: hair and cloth sway, breathing, blinks
+
+**Path B pilot (needs the user's yes on price):** "Gideon's 300" (Judg 7), 6 AI hero shots.
+- Higgsfield: about 120 credits (Kling 3.0 = 10 per 5 s, Seedance 2.6 Flash = 7.5, Hailuo = 6).
+- Plus about 58 kie credits for start frames, TTS and Suno.
+- kie.ai video for comparison: Kling 3.0 std ≈ 75 per 5 s clip; Seedance 2.0 Fast ≈ 34.
+
+## Motion upgrade, path A (Dec 22): `motion_preset: cinematic`
+**Rule (user-approved path A): new projects use `motion_preset: cinematic`; check `motion_check` before ship** (median frame
+difference ≥ 5, < 10% near-still; `/root/.cache/video-studio/venv/bin/python -I tools/motion_check.py <dir> <id>`).
+Existing project YAMLs stay as they are: without the key they render byte-identical (checked: story markup/STORY JSON for 14
+YAMLs, PNG frames of x12/x21/x25, and an 18 s x25 mp4).
+
+**What it does** (keys in FAST.md, "Cinematic motion"):
+- **Handheld camera:** two-octave Perlin noise on camera x/y (as camera moves, so near layers shift more), roll and zoom breath;
+  seeded per shot, calmer on close-ups, captions/callouts untouched (they are screen-space HTML). A tremor octave was dropped: at
+  10 fps it read as jitter.
+- **Camera floor:** shots with tiny moves are stretched to ×1.10 and 2%/s (cap ×1.2, z ≤ 3). Opt out per shot with `cam: {lock: true}`.
+- **Depth of field:** per-layer blur by distance from `focus`; racks with `dof: {rack: [d0, d1], at: [cue, cue]}`. The native
+  renderer blurs static layers once per shot.
+- **Adaptive motion blur (native):** each frame is posed at both ends of the shutter; only frames where layers or puppet parts travel
+  > 4 px get sub-frames (≈1 per 4 px, ≤ 5), summed in linear light. Rain sheets don't trigger it.
+- **Character life:** breathing 1.35× with chest and shoulders, eyelid-squash blinks (3–6 s, 120–150 ms, never while `sad` or
+  closed), head nods/tilts from speech stress (smoothed loudness), robe-hem and beard-tip sway as a strip mesh warp that
+  follows wind (`wind ... s=`) and lags behind moves. Mouth states are identical to the old engine on every frame (x12, x25).
+
+**Measured (full videos, native):**
+| | median diff | near-still | render 100 s |
+|---|---|---|---|
+| x25-jonah before → after | 1.49 → **5.18** | 35.6% → **0.7%** | 142 s → 143–159 s |
+| x12-peter before → after | 2.94 → **4.68** | 13.3% → **0.1%** | 125 s → 165 s |
+- x12 stays under 5 because of its dark, low-contrast night-prayer shots; storm shots now blur. A dark story may need
+  `camera: {handheld: 0.9}` or bigger written moves.
+- motion_check's "handheld-jitter" flag (> 1.2) now shows only on shots with busy fx (worm, wind dust), as before.
+
+**Limits:**
+- Hair outside the head ellipse (long hair on shoulders, veils) is not cut, so only beards (rigs with `beard: true`) and robe hems sway.
+- The sub-frame blur is native-only.
+- Rack focus draws that layer live every frame (slower); keep it to a few shots.
+- No perspective, body acting or head turns: that is still path B (AI clips).
+
