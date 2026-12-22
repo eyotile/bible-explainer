@@ -19,6 +19,12 @@ node tools/fastrender/render.mjs <project>/svg/build out.mp4 [--start s --end s]
 node tools/fastrender/parity.mjs <project>/svg/build [--n 8] [--at 1.5,40] [--min 0.98]
 ```
 
+Motion blur: `--samples n --shutter s` gives up to n sub-frames per frame, summed in linear light by fastraster. It is adaptive:
+only frames whose layers or puppet parts travel more than `--adapt` px (default 4; 0 = every frame) over the shutter get
+sub-frames, about one per `--step` px (default 3). `story.py` passes these from the story's `motion_blur:` key.
+Cinematic stories (`motion_preset: cinematic`) also send `"aff"` (rotated/skewed parts use fastraster's affine kernel),
+pre-blurred depth-of-field layers and a per-shot whip `"blur"`.
+
 Caches live in `<build>/.fastrender-cache/` (git-ignored with the build): static layer SVGs, overlay frames, sprites.
 They are keyed by content, so a rebuild after a YAML edit only re-captures what changed.
 

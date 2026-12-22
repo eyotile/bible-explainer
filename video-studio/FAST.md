@@ -4,6 +4,12 @@
 
 > **USER RULE #2 (Dec 19):** perfect animation. No glitches or scratches, accurate movement, smooth camera moves and soft transitions instead of hard cuts (about 8–14 a minute), music that follows the story, SFX only at story moments, and stunning motion graphics (animated verse cards, light rays, particles, parallax). Details are in LESSONS.md, "USER STANDING RULE #2". Recipe: `grain: false`, `twos: false`, no `cut: hard`, planted puppets with camera moves, callouts and fx on every beat, Suno-composed music (12 credits), SFX on every hit.
 
+> **MOTION RULE (Dec 22, path A built): new projects use `motion_preset: cinematic`; check `motion_check` before ship.**
+> Put `motion_preset: cinematic` at the top of every NEW story YAML (old YAMLs stay as they are and render unchanged). It turns on
+> a handheld camera, depth of field, adaptive motion blur, whip blur and character life (breathing, eyelid blinks, nods on stressed
+> words, robe-hem and beard sway). Before `ship`, render and run `python3 -I tools/motion_check.py <dir> <id>` (venv python:
+> `/root/.cache/video-studio/venv/bin/python`): median frame difference ≥ 5, < 10% near-still. Keys and numbers: "Cinematic motion" below.
+
 > **Before writing any script:** read playbook v2 at the top of `video-studio/research/instagram_inspiration.md`. Pick a format (defiant dialogue about 32 s, KJV confession, or wordless moment), put a voice hook at 0.0 s, and use a dipping music bed at −14 LUFS.
 
 > **QUALITY RULE FOR EVERY AD (user, Dec 19, standing):** perfect, smooth animation with no glitches, scratches or jarring cuts.
@@ -87,6 +93,28 @@ Chrome screenshots taken once per look, with HyperFrames' own fonts. `ship` then
 (`parity: PASS`, full-frame SSIM ≥ 0.98, worst frame in `svg/build/parity_worst.jpg`) and re-renders with HyperFrames on a FAIL.
 - Force an engine: `--engine hf` (the reference; use it if a native frame ever looks wrong) or `--engine native`.
 - Check by hand: `python3 tools/svgkit/story.py parity svg/<name>.yaml [n]`.
+
+## Cinematic motion (`motion_preset: cinematic`, Dec 22)
+One line turns it all on; any key below overrides the preset one key at a time (the story wins). Before/after:
+`research/motion_upgrade_before_after.jpg`.
+```yaml
+motion_preset: cinematic          # new projects: always
+camera: {handheld: 0.8}           # preset: ease carry, live 3, handheld 0.8 (std ~22 px sway at ~0.7 Hz, roll ~0.2 deg, zoom breath),
+                                  #   min_move 0.10 + min_rate 0.02/s (tiny camera moves are stretched, up to x1.2, z <= 3);
+                                  #   handheld_cu 0.7 (calmer on close-ups, z >= 1.7); 0 = locked
+dof: {focus: 1.0, strength: 1.0}  # far layers blur by distance from the focus depth (stage = 1.0); `dof: false` turns it off
+motion_blur: {samples: 5, shutter: 0.5, adaptive: true, threshold: 4, step: 4}   # native only; only frames that move get sub-frames
+secondary: {breath: 1.35, blink: true, sway: 1.0, nod: 1.0}                      # character life; lip sync is untouched
+whip_blur: true                   # `cut: whip` smears horizontally (both engines)
+shots:
+  - cam: {z: [1.0, 1.2], handheld: 0.3}       # per shot: calmer (or 0); `lock: true` skips the min_move stretch
+    dof: {rack: [1.0, 0.35], at: ["@word", "@word+1"]}   # per shot: rack focus from the stage to the far layer
+    fx: [wind 0 end s=1.5]                     # robe hems sway harder in wind (s = strength)
+```
+- **Cost (native, 4 cores):** x25 full 100 s render 142 s → 143–159 s; x12 (storm, falls) 125 s → 165 s. Rain alone never triggers
+  sub-frames; falls, whips and fast camera do. HF renders skip the sub-frame blur (handheld, DOF, sway and whip blur still apply).
+- **Parity:** cinematic x25/x12/x19/e05 PASS (min SSIM 0.9946–0.9968). Whip frames were already ~0.90–0.97 before this change (HF hides the
+  outgoing shot's puppets mid-whip); `ship` samples 6 even frames, so it rarely lands on one.
 
 ## 6. Caption
 Write `work/caption.txt` for the post: the hook line, the key verse quoted exactly with "(Book c:v, KJV)" (check it with `python3 tools/verse.py "<ref>"`), one or two sentences of story, the CTA, then hashtags. No links or brand. Template: `video-studio/projects/x13-ruth-naomi/work/caption.txt`. The root uploads it to Drive with the video.

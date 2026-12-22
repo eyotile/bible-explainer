@@ -36,9 +36,9 @@ fn resolvers(res_dir: &str) -> usvg::Resolvers<'static> {
 /// Fast path for the usual camera move (translate + uniform scale, no rotation): bilinear resample of a cached
 /// premultiplied RGBA raster straight onto the frame with source-over (SWAR: two 8-bit channels per u32 op),
 /// skipping fully transparent texels and copying opaque ones. Returns false on rotation/skew (caller uses tiny-skia).
-fn project(dst: &mut tiny_skia::Pixmap, src: &tiny_skia::Pixmap, m: &[f32], op: f32) -> bool {
+fn project(dst: &mut tiny_skia::Pixmap, src: &tiny_skia::Pixmap, m: &[f32], op: f32, aff: bool) -> bool {
     if m[1].abs() > 1e-6 || m[2].abs() > 1e-6 || m[0] <= 0.0 || m[3] <= 0.0 {
-        return false;
+        return aff && project_affine(dst, src, m, op);
     }
     const MASK: u32 = 0x00FF_00FF;
     #[inline(always)]
@@ -97,6 +97,99 @@ fn project(dst: &mut tiny_skia::Pixmap, src: &tiny_skia::Pixmap, m: &[f32], op: 
     true
 }
 
+/// Any affine m (rotation, skew: the handheld roll, sway strips): bilinear resample by walking the inverse map along each
+/// destination row, same texel blend and source-over as `project`. Only used when the frame says "aff" (cinematic
+/// stories), so older stories keep tiny-skia's path pixel for pixel.
+fn project_affine(dst: &mut tiny_skia::Pixmap, src: &tiny_skia::Pixmap, m: &[f32], op: f32) -> bool {
+    const MASK: u32 = 0x00FF_00FF;
+    #[inline(always)]
+    fn lerp(a: u32, b: u32, w: u32) -> u32 {
+        let rb = (((a & MASK) * (256 - w) + (b & MASK) * w) >> 8) & MASK;
+        let ag = ((((a >> 8) & MASK) * (256 - w) + ((b >> 8) & MASK) * w) >> 8) & MASK;
+        rb | (ag << 8)
+    }
+    let det = (m[0] as f64) * (m[3] as f64) - (m[1] as f64) * (m[2] as f64);
+    if det.abs() < 1e-12 { return true; }
+    let (a, b, c, d, e, f) = (m[0] as f64, m[1] as f64, m[2] as f64, m[3] as f64, m[4] as f64, m[5] as f64);
+    // inverse: sx = ia*x + ic*y + ie ; sy = ib*x + id*y + iff
+    let (ia, ib, ic, id) = (d / det, -b / det, -c / det, a / det);
+    let (ie, iff) = ((c * f - d * e) / det, (b * e - a * f) / det);
+    let opw = (op.clamp(0.0, 1.0) * 256.0).round() as u32;
+    let (dw, dh) = (dst.width() as i64, dst.height() as i64);
+    let (sw, sh) = (src.width() as i64, src.height() as i64);
+    let s: &[u32] = unsafe { std::slice::from_raw_parts(src.data().as_ptr() as *const u32, (sw * sh) as usize) };
+    let dd: &mut [u32] = unsafe { std::slice::from_raw_parts_mut(dst.data_mut().as_mut_ptr() as *mut u32, (dw * dh) as usize) };
+    let at = |x: i64, y: i64| -> u32 { if x < 0 || y < 0 || x >= sw || y >= sh { 0 } else { s[(y * sw + x) as usize] } };
+    let (mut x0, mut y0, mut x1, mut y1) = (f64::MAX, f64::MAX, f64::MIN, f64::MIN);
+    for (px, py) in [(-1.0, -1.0), (sw as f64 + 1.0, -1.0), (-1.0, sh as f64 + 1.0), (sw as f64 + 1.0, sh as f64 + 1.0)] {
+        let (qx, qy) = (a * px + c * py + e, b * px + d * py + f);
+        x0 = x0.min(qx); y0 = y0.min(qy); x1 = x1.max(qx); y1 = y1.max(qy);
+    }
+    let xa = (x0.floor().max(0.0) as i64).min(dw); let xb = (x1.ceil().max(0.0) as i64).min(dw);
+    let ya = (y0.floor().max(0.0) as i64).min(dh); let yb = (y1.ceil().max(0.0) as i64).min(dh);
+    // 16.16 fixed point walk along each row (no float work per pixel)
+    const ONE: f64 = 65536.0;
+    let (dxs, dys) = ((ia * ONE).round() as i64, (ib * ONE).round() as i64);
+    let (swf, shf) = ((sw as i64) << 16, (sh as i64) << 16);
+    for y in ya..yb {
+        let py = y as f64 + 0.5;
+        let mut fx = ((ia * (xa as f64 + 0.5) + ic * py + ie - 0.5) * ONE).round() as i64;
+        let mut fy = ((ib * (xa as f64 + 0.5) + id * py + iff - 0.5) * ONE).round() as i64;
+        let row = (y * dw) as usize;
+        for x in xa..xb {
+            let (gx, gy) = (fx, fy);
+            fx += dxs; fy += dys;
+            if gx < -65536 || gy < -65536 || gx >= swf || gy >= shf { continue; }
+            let (xi, yi) = (gx >> 16, gy >> 16);
+            let (wx, wy) = (((gx >> 8) & 255) as u32, ((gy >> 8) & 255) as u32);
+            let (p, q, r, t) = if xi >= 0 && yi >= 0 && xi + 1 < sw && yi + 1 < sh {
+                let i = (yi * sw + xi) as usize;
+                unsafe { (*s.get_unchecked(i), *s.get_unchecked(i + 1), *s.get_unchecked(i + sw as usize), *s.get_unchecked(i + sw as usize + 1)) }
+            } else {
+                (at(xi, yi), at(xi + 1, yi), at(xi, yi + 1), at(xi + 1, yi + 1))
+            };
+            if (p | q | r | t) == 0 { continue; }
+            let mut px = if (p & q & r & t) >> 24 == 255 && p == q && p == r && p == t { p } else { lerp(lerp(p, q, wx), lerp(r, t, wx), wy) };
+            if opw < 256 { px = lerp(0, px, opw); }
+            let sa = px >> 24;
+            let k = row + x as usize;
+            if sa >= 255 { dd[k] = px; continue; }
+            let dp = dd[k];
+            let inv = 255 - sa;
+            let rb = (((dp & MASK) * inv + 0x0080_0080) >> 8) & MASK;
+            let ag = ((((dp >> 8) & MASK) * inv + 0x0080_0080) >> 8) & MASK;
+            dd[k] = px.wrapping_add(rb | (ag << 8));
+        }
+    }
+    true
+}
+
+/// Horizontal motion blur of a whole shot (whip): three box passes approximate a Gaussian of `sigma` px (premultiplied).
+fn hblur(pm: &mut tiny_skia::Pixmap, sigma: f32) {
+    if sigma < 0.5 { return; }
+    let (w, h) = (pm.width() as usize, pm.height() as usize);
+    let r = (((12.0 * sigma * sigma / 3.0 + 1.0).sqrt() - 1.0) / 2.0).round().max(1.0) as usize;
+    let data = pm.data_mut();
+    let mut tmp = vec![0u8; w * 4];
+    let n = (2 * r + 1) as u32;
+    for _pass in 0..3 {
+        for y in 0..h {
+            let row = &mut data[y * w * 4..(y + 1) * w * 4];
+            tmp.copy_from_slice(row);
+            for ch in 0..4 {
+                let px = |i: i64| -> u32 { tmp[(i.clamp(0, w as i64 - 1) as usize) * 4 + ch] as u32 };
+                let mut acc: u32 = 0;
+                for i in -(r as i64)..=(r as i64) { acc += px(i); }
+                for x in 0..w {
+                    row[x * 4 + ch] = ((acc + n / 2) / n) as u8;
+                    acc += px(x as i64 + r as i64 + 1);
+                    acc -= px(x as i64 - r as i64);
+                }
+            }
+        }
+    }
+}
+
 /// CSS `grayscale(g) brightness(b)` on the scene (the explainer's grey beat), applied before overlays.
 fn grey(frame: &mut tiny_skia::Pixmap, j: &serde_json::Value) {
     let Some(g) = j["grey"].as_array() else { return };
@@ -123,6 +216,12 @@ fn main() {
     let mut frame = tiny_skia::Pixmap::new(w, h).unwrap();
     let mut shot = tiny_skia::Pixmap::new(w, h).unwrap();
     let mut out = BufWriter::with_capacity(1 << 24, std::io::stdout().lock());
+    // motion blur: sub-frames tagged "acc":[j,n] are summed in linear light and written once, as their average
+    let to_lin: Vec<u32> = (0..256).map(|v| { let c = v as f64 / 255.0;
+        ((if c <= 0.04045 { c / 12.92 } else { ((c + 0.055) / 1.055).powf(2.4) }) * 65535.0).round() as u32 }).collect();
+    let to_srgb: Vec<u8> = (0..65536).map(|v| { let l = v as f64 / 65535.0;
+        ((if l <= 0.0031308 { l * 12.92 } else { 1.055 * l.powf(1.0 / 2.4) - 0.055 }) * 255.0).round().clamp(0.0, 255.0) as u8 }).collect();
+    let mut acc: Vec<u32> = Vec::new();
     let (mut t_cache_build, mut t_draw, mut t_live, mut n) = (0f64, 0f64, 0f64, 0u32);
     let stdin = std::io::stdin();
     for line in stdin.lock().lines() {
@@ -133,11 +232,14 @@ fn main() {
         let j: serde_json::Value = serde_json::from_str(&line).expect("bad json");
         frame.fill(tiny_skia::Color::BLACK);
         let mut greyed = false;
+        let aff = j["aff"].as_bool() == Some(true) || j["aff"].as_i64() == Some(1);
         for s in j["shots"].as_array().unwrap() {
             if s["overlay"].as_bool() == Some(true) && !greyed { grey(&mut frame, &j); greyed = true; }
             let op = s["op"].as_f64().unwrap_or(1.0) as f32;
-            // a dissolving shot is drawn on its own canvas, then blended in with its opacity
-            let target: &mut tiny_skia::Pixmap = if op < 0.999 {
+            let sblur = s["blur"].as_f64().unwrap_or(0.0) as f32;
+            // a dissolving (or whip-blurred) shot is drawn on its own canvas, then blended in with its opacity
+            let own = op < 0.999 || sblur >= 0.5;
+            let target: &mut tiny_skia::Pixmap = if own {
                 shot.fill(tiny_skia::Color::TRANSPARENT);
                 &mut shot
             } else {
@@ -173,7 +275,7 @@ fn main() {
                     let op = p["op"].as_f64().unwrap_or(1.0) as f32;
                     let q = match std::env::var("FR_QUALITY").as_deref() { Ok("nearest") => tiny_skia::FilterQuality::Nearest, Ok("bicubic") => tiny_skia::FilterQuality::Bicubic, _ => tiny_skia::FilterQuality::Bilinear };
                     let paint = tiny_skia::PixmapPaint { quality: q, opacity: op, ..Default::default() };
-                    if std::env::var("FR_SKIA").is_ok() || !project(target, pm, &m, op) {
+                    if std::env::var("FR_SKIA").is_ok() || !project(target, pm, &m, op, aff) {
                         target.draw_pixmap(0, 0, pm.as_ref(), &paint, tiny_skia::Transform::from_row(m[0], m[1], m[2], m[3], m[4], m[5]), None);
                     }
                     t_draw += t0.elapsed().as_secs_f64();
@@ -193,7 +295,7 @@ fn main() {
                             .pre_scale(g("w") / pm.width() as f32, g("h") / pm.height() as f32);
                         let m = [t.sx, t.ky, t.kx, t.sy, t.tx, t.ty];
                         let op = p["op"].as_f64().unwrap_or(1.0) as f32;
-                        if !project(target, pm, &m, op) {
+                        if !project(target, pm, &m, op, aff) {
                             let paint = tiny_skia::PixmapPaint { quality: tiny_skia::FilterQuality::Bilinear, opacity: op, ..Default::default() };
                             target.draw_pixmap(0, 0, pm.as_ref(), &paint, t, None);
                         }
@@ -208,12 +310,26 @@ fn main() {
                     t_live += t0.elapsed().as_secs_f64();
                 }
             }
-            if op < 0.999 {
+            if own {
+                if sblur >= 0.5 { hblur(&mut shot, sblur); }
                 let paint = tiny_skia::PixmapPaint { opacity: op, ..Default::default() };
                 frame.draw_pixmap(0, 0, shot.as_ref(), &paint, tiny_skia::Transform::identity(), None);
             }
         }
         if !greyed { grey(&mut frame, &j); }
+        if let Some(a) = j["acc"].as_array() {
+            let (k, cnt) = (a[0].as_u64().unwrap_or(0) as usize, a[1].as_u64().unwrap_or(1).max(1) as usize);
+            if k == 0 { acc.clear(); acc.resize((w * h * 3) as usize, 0); }
+            for (i, px) in frame.data().chunks_exact(4).enumerate() {
+                acc[i * 3] += to_lin[px[0] as usize]; acc[i * 3 + 1] += to_lin[px[1] as usize]; acc[i * 3 + 2] += to_lin[px[2] as usize];
+            }
+            if k + 1 < cnt { continue; }
+            let c = cnt as u32;
+            for (i, px) in frame.data_mut().chunks_exact_mut(4).enumerate() {
+                px[0] = to_srgb[((acc[i * 3] + c / 2) / c) as usize]; px[1] = to_srgb[((acc[i * 3 + 1] + c / 2) / c) as usize];
+                px[2] = to_srgb[((acc[i * 3 + 2] + c / 2) / c) as usize]; px[3] = 255;
+            }
+        }
         out.write_all(frame.data()).unwrap();
         n += 1;
     }
