@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sadaltager"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land.",
+   "text": "Then God opened her eyes, and she saw a well of water.\n\nShe filled the empty bottle, and gave the boy a drink.\n\nThrown out by people. Never out of God's sight.\n\nYears before, she had run away alone, and an angel found her by a spring of water.\n\nThat day, she gave God a name."
+  }
+ ]
+}
