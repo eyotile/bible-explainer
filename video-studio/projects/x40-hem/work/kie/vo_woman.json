@@ -1,0 +1,21 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Achernar"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A woman in her thirties, worn by long illness, gentle and weary. Soft, low, close to the microphone. This line: a desperate whisper to herself, hope breaking through.",
+   "text": "If I may touch but his clothes, I shall be whole."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A woman in her thirties, worn by long illness, gentle and weary. Soft, low, close to the microphone. This line: an even softer breathless whisper, reaching, almost a prayer.",
+   "text": "If I may touch but his clothes, I shall be whole."
+  }
+ ]
+}

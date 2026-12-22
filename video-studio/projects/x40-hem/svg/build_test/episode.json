@@ -1,0 +1,22 @@
+{
+ "id": "test_scenes",
+ "title": "scene test",
+ "series": null,
+ "scenes": [
+  "x40_close",
+  "x40_low",
+  "x40_street",
+  "x40_street_warm"
+ ],
+ "moods": [
+  "x40_gold",
+  "x40_morning"
+ ],
+ "verse": null,
+ "outcome": null,
+ "setting": null,
+ "hook": null,
+ "asks": 0,
+ "dur": 17.5,
+ "shots": 4
+}

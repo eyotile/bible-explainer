@@ -1,0 +1,23 @@
+{
+ "id": "hem_fake",
+ "title": "If I May Touch But His Clothes (Mark 5)",
+ "series": null,
+ "scenes": [
+  "x40_close",
+  "x40_close_warm",
+  "x40_low",
+  "x40_street",
+  "x40_street_warm"
+ ],
+ "moods": [
+  "x40_gold",
+  "x40_morning"
+ ],
+ "verse": null,
+ "outcome": "A woman sick for twelve years touches the hem of Jesus in the crowd, is healed, and he calls her Daughter",
+ "setting": "A bright, crowded Galilee street by the lake, mid-morning",
+ "hook": "Twelve years. Every doctor. Every coin. Gone.",
+ "asks": 0,
+ "dur": 97.78,
+ "shots": 14
+}
