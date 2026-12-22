@@ -477,7 +477,7 @@ The user picked this account for its "epic, natural" motion. It's a 3D-cartoon h
 
 **Rules (motion), effective now:**
 1. **Camera on every shot:** an eased move of at least ×1.10 zoom or 120 px of travel. Holds still drift.
-2. **Motion floor:** run `python3 tools/motion_check.py <post.mp4>` before shipping. Target a median 10 fps frame difference ≥ 5 and < 10% near-still frames. (x25 measured 1.3 and 40%; fix with bigger camera moves, idle motion, particles, wind, cloth.)
+2. **Motion floor:** run `python3 -I tools/motion_check.py <dir> <id>` (reads `<dir>/<id>.mp4` and writes `<id>.motion.json`) before shipping. Target a median 10 fps frame difference ≥ 5 and < 10% near-still frames. (x25 measured 1.3 and 40%; fix with bigger camera moves, idle motion, particles, wind, cloth.)
 3. **Whips need blur.** Until the engine adds directional blur, use `push` or a cut on action instead of `cut: whip`.
 4. **One particle or physics event per 10 s** (dust, embers, water spray, sparks, falling leaves), each with an SFX.
 5. **AI clips (only with the user's approval of a price quote):**
