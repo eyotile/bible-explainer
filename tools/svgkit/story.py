@@ -322,6 +322,7 @@ def register(out):
 
 if __name__ == "__main__":
     cmd, spec = sys.argv[1], sys.argv[2]
+    spec = str(pathlib.Path(spec).resolve())
     if cmd == "study":
         dst = rea_decompose(pathlib.Path(spec).resolve(), BREAK / sys.argv[3])
         from benchmark import profile
