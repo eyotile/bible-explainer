@@ -580,3 +580,8 @@ YAMLs, PNG frames of x12/x21/x25, and an 18 s x25 mp4).
 - **Don't map "lord" → "LORD" globally** when a line has "my lord" addressed to a man (1 Sam 1:15). Fix the words in the tx json instead.
 - **Dusk gradients and flat verse cards score low on motion.** `camera: {handheld: 1.05}` plus denser motes on the card took it from 4.53 to 5.25.
 - **Characters:** new puppets hannah and hannah_samuel (toddler on her hip). Eli = simeon.
+
+### Engine fix (Dec 22, root, found by x39): a relative ship path dropped every overlay
+- **Bug:** `story.py ship <relative yaml>` let overlays.mjs write relative sprite paths. fastraster joins them onto the build dir, so the load failed silently: no captions, callouts or verse card. Parity then failed and ship fell back to the slow hf render.
+- **Fix:** story.py resolves the spec path, and buildOverlays does `path.resolve(build)`. Tested: frames.jsonl now holds absolute sprite paths.
+- **For builds already affected:** delete `build/.fastrender-cache/{ovl-*,sprites-*}` once.
