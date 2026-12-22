@@ -461,3 +461,10 @@ User's words: "make the animation to be perfect no glitch no scratch. accurate m
   - Pick the track whose loudness curve follows the story beats.
   - As `music.file` with `volume`/`cap` 0.6, `duck_ratio` 4, `gain_db` −10, it gave a 17.9 LU gap. [x26]
 - **Motion graphics:** `motion: {leaks: 0.3}` adds two drifting screen-blend light leaks. Pair it with an animated title card (`fx: grow`) and motes or rays. [x26]
+
+### From x30-alabaster v2.1 (Dec 22: 1:43, QA pass, 53.2 credits; v1 was rejected)
+- **Voice quotes from character count:** Gemini costs about 0.32 credits per 100 characters, ElevenLabs v4 about 1.1.
+- **`burst` fx draws a hard white star.** Never put it on faces.
+- **Callouts must last ≥ 0.8 s.** An `@word` start can land right on the `to`.
+- **Scan the final render at 2–3 fps.** The 12-frame preview sheet misses glitches.
+- **Close-up backdrops need colour in world y ≈ 700–1650.**
