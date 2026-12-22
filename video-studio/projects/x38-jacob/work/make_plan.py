@@ -12,5 +12,5 @@ for k, (who, text) in enumerate(L):
     a = n.get(who, 0)
     plan.append({"who": who, "w": [a, a + c - 1], "pause": PAUSE.get(k, 0.7)})
     n[who] = a + c
-json.dump({"lead": 0.05, "tail": 5.8, "fix": {}, "lines": plan}, open(P / "work/plan.json", "w"), indent=1)
+json.dump({"lead": 0.05, "tail": 0.6, "fix": {}, "lines": plan}, open(P / "work/plan.json", "w"), indent=1)
 print("words per role:", n)
