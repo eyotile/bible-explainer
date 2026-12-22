@@ -63,3 +63,16 @@
   - motion_check: median diff 5.38, still 4.3%, 13 shots.
   - Lip sync seen moving in mouth crops for Joseph (0–2 s, 93 s) and Judah (40 s).
 - **Thumbnail:** `svg/build/joseph_thumb.jpg` (Judah worried, "THEY DIDN'T KNOW HIM", Genesis 45).
+
+## Update after the root's engine fixes
+- **Root message:** check whether the final post has music in its last 2 s. It was silent (−91 dB): the ducking key stopped where the voice stopped.
+  - Applied root fix 165b800 (pad the sidechain key, 7af13ad).
+  - Applied root fix 38b9408 (absolute overlay paths, e97ccd9).
+  - Cleared the overlay caches and re-shipped (no credits).
+- **Result:**
+  - QA ALL PASS.
+  - Music now −24.8 dB under the verse card and −33.1 dB in the final 2 s fade.
+  - 46.9 MB, −14.6 LUFS.
+  - motion_check: diff median 5.37, still 4.3%.
+- **Parity still fails on one sample** (SSIM 0 at 100.767 s) even with absolute paths, so that frame has another cause. Ship fell back to HF, as before. Worth a root look.
+- **Lesson:** check the last 2 s of every post with `ffmpeg -sseof -2 -i <post> -af volumedetect -f null -`; −91 dB means the music died with the voice.
