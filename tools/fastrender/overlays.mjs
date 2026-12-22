@@ -135,6 +135,7 @@ html,body{background:transparent!important}
 `;
 
 export async function buildOverlays(build, { pages = Math.min(4, os.availableParallelism()), fps = 30, log = console.error } = {}) {
+  build = path.resolve(build);   // sprite paths are joined onto the build dir by fastraster; a relative build silently dropped every overlay
   const story = fs.readFileSync(path.join(build, 'compositions/story.html'), 'utf8');
   const fontCss = hfFontCss(build);
   const inner = story.slice(story.indexOf('<template>') + 10, story.lastIndexOf('</template>'));
