@@ -572,3 +572,11 @@ YAMLs, PNG frames of x12/x21/x25, and an 18 s x25 mp4).
 - **motion_check** needs `opencv-python-headless`; add it to setup.sh (engine to-do).
 - **social.py** takes the project name, not a path.
 - **ElevenLabs cast used:** narrator Eric, Jesus George, Peter Liam, woman Matilda.
+
+### From x33-hannah (Dec 22: 94.0 s, QA pass, motion 5.25 / 5.9% still, gap 17.7 LU, 36.55 credits)
+- **`cut: push` cross-fades like a dissolve and ghosts.** Between two sizes of the same character, use `whip` or `dip`.
+- **Narration timing:** set `narration.to` = last word + 0.3 and let the tail carry the card. Setting `to` = the video's end doubles the verse card. With root fix 165b800, the music runs under the tail anyway.
+- **kie ElevenLabs refuses the voice "Charlotte".** "Laura" works (used for Hannah). v4 bills about 1.12 per 100 characters.
+- **Don't map "lord" → "LORD" globally** when a line has "my lord" addressed to a man (1 Sam 1:15). Fix the words in the tx json instead.
+- **Dusk gradients and flat verse cards score low on motion.** `camera: {handheld: 1.05}` plus denser motes on the card took it from 4.53 to 5.25.
+- **Characters:** new puppets hannah and hannah_samuel (toddler on her hip). Eli = simeon.
