@@ -566,3 +566,9 @@ YAMLs, PNG frames of x12/x21/x25, and an 18 s x25 mp4).
 ### Engine fix (Dec 22, root 165b800): music now runs under the verse card
 - **Bug:** `sidechaincompress` output ends where its key (the voice) ends, so every ducked score went silent for the last 2 s or more, including under the verse card. Padding the VO didn't help, because the video grew by the same amount.
 - **Fix:** in compile.py, `[vk0]apad=whole_dur={dur}[vk]` before the sidechain. Tested on an x25 copy: the last 1.8 s went from −91 dB to −24.8 dB, and lint is OK. Diagnosed by the x35 session.
+
+### From x40-hem (Dec 22: 84.1 s, QA pass, motion 5.32 / 0.1% still, gap 17.6 LU, 33.17 credits)
+- **Second pose of a new character:** pass the first pose's fresh kie URL as `input_urls[0]` so the face matches (woman_hem → woman_hem_reach).
+- **motion_check** needs `opencv-python-headless`; add it to setup.sh (engine to-do).
+- **social.py** takes the project name, not a path.
+- **ElevenLabs cast used:** narrator Eric, Jesus George, Peter Liam, woman Matilda.
