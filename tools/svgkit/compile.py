@@ -44,9 +44,41 @@ SERIES = {"story_time": ("STORY TIME", "#3fa7f0"), "brave": ("BRAVE IN THE BIBLE
           "big_question": ("BIG QUESTION", "#f5a623")}
 
 
+# motion_preset: cinematic (research/motion_upgrade, after the @buzzirat study): every key below is a default the story
+# can override key by key (e.g. `camera: {handheld: 0}` keeps the preset but locks the camera). Stories without
+# `motion_preset` are untouched.
+PRESETS_MOTION = {
+    "cinematic": {
+        "camera": {"ease": "carry", "live": 3, "handheld": 0.8, "min_move": 0.10, "min_rate": 0.02},
+        "dof": {"focus": 1.0, "strength": 1.0},
+        "motion_blur": {"samples": 5, "shutter": 0.5, "adaptive": True, "threshold": 4, "step": 4},
+        "secondary": {"breath": 1.35, "blink": True, "sway": 1.0, "nod": 1.0},
+        "whip_blur": True,
+    },
+}
+
+
+def apply_preset(S):
+    """Merge a motion preset under the story's own keys (dicts merge one level deep; the story wins)."""
+    name = S.get("motion_preset")
+    if not name:
+        return S
+    if name not in PRESETS_MOTION:
+        raise SystemExit(f"unknown motion_preset: {name} (have: {', '.join(PRESETS_MOTION)})")
+    for k, v in PRESETS_MOTION[name].items():
+        if isinstance(v, dict):
+            mine = S.get(k)
+            if mine is False or mine is None and k in S:
+                continue                                  # `dof: false` switches one part of the preset off
+            S[k] = {**v, **(mine or {})}
+        else:
+            S.setdefault(k, v)
+    return S
+
+
 def load(spec_path):
     spec_path = pathlib.Path(spec_path).resolve()
-    S = yaml.safe_load(open(spec_path))
+    S = apply_preset(yaml.safe_load(open(spec_path)))
     base = spec_path.parent
     out = base / S.get("out", "build")
     (out / "compositions").mkdir(parents=True, exist_ok=True)
@@ -112,6 +144,9 @@ MUSIC_STYLES = {
 }
 
 
+_LOUD = []
+
+
 def words_and_lips(S, base, out):
     n = S["narration"]
     wav = (base / n["file"]).resolve()
@@ -128,6 +163,7 @@ def words_and_lips(S, base, out):
     env = [math.sqrt(sum(v * v for v in x[i:i + hop]) / hop) for i in range(0, len(x) - hop, hop)]
     top = sorted(env)[int(len(env) * .97)] or 1
     lv = [2 if e / top > .55 else 1 if e / top > .18 else 0 for e in env]
+    _LOUD[:] = [min(9, int(round(9 * e / top))) for e in env]   # speech loudness 0-9 per 1/30 s (cinematic nods)
     for i in range(1, len(lv) - 1):
         if lv[i] != lv[i - 1] and lv[i] != lv[i + 1]:
             lv[i] = lv[i - 1]
@@ -275,6 +311,7 @@ def compile_story(spec):
                 w["s"] = round(w["s"] + pz, 3); w["e"] = round(w["e"] + pz, 3)
         fi = int(round(ta * 30))
         lips = lips[:fi] + [0] * int(round(pz * 30)) + lips[fi:]
+        _LOUD[:] = _LOUD[:fi] + [0] * int(round(pz * 30)) + _LOUD[fi:]
         pauses.append((ta, pz, ask))
     outro = S.get("outro")
     tail = max(S.get("tail", 1.5), 3.2 if outro else 2.0)
@@ -298,6 +335,10 @@ def compile_story(spec):
     svg, shots_js, ovl, ovl_html, sfx_cues, verse_windows = [], [], [], [], [], []
     pup_defs = {}
     _pp.RASTER = S.get("puppet_raster", True)
+    sec = S.get("secondary") or {}
+    _pp.CINE = bool(sec.get("sway") or sec.get("blink"))
+    cam_s = S.get("camera") or {}
+    dof_s = S.get("dof") or None
     if _pp.RASTER:
         _pp.ensure_rasters({c["puppet"] for c in S.get("cast", {}).values() if isinstance(c, dict) and "puppet" in c})
     bake_jobs = []
@@ -314,6 +355,19 @@ def compile_story(spec):
         layers = SCENES[sh["scene"]](sid)
         cam = sh.get("cam", {})
         z, cx, cy = cam.get("z", [1, 1.06]), cam.get("x", [540, 540]), cam.get("y", [960, 960])
+        mm = cam.get("min_move", cam_s.get("min_move", 0))
+        if mm and not cam.get("lock"):
+            # camera grammar (buzzirat rule 1): every shot moves at least x(1+mm) zoom or 120 px, and long shots keep zooming
+            # at min_rate per second (log), up to x1.2 in all; smaller moves are stretched in their own direction (z <= 3)
+            z = list(z)
+            dur_s = max(.1, (starts[i + 1] if i + 1 < len(shots) else dur) - starts[i])
+            need = min(1.2, max(1 + mm, math.exp(float(cam_s.get("min_rate", 0)) * dur_s)))
+            travel = math.hypot(cx[1] - cx[0], cy[1] - cy[0]) * (z[0] + z[1]) / 2
+            if abs(math.log(max(z[1], .01) / max(z[0], .01))) < math.log(need) - 1e-6 and travel < 120:
+                if z[1] >= z[0] or z[0] / need < 1.0:
+                    z[1] = round(min(3.0, z[0] * need), 4)
+                else:
+                    z[1] = round(z[0] / need, 4)
         js_chars, stage_extra, fx = [], [], []
         for who, place in (sh.get("chars") or {}).items():
             x, y, s = place[:3]
@@ -415,7 +469,20 @@ def compile_story(spec):
                 stage_extra += [f'<path id="{fid}f{j}" d="M0,0 C-60,-10 -70,-90 -20,-150 C-20,-100 10,-110 0,-190 C60,-130 80,-40 50,-10 C40,0 20,4 0,0 Z" '
                                 f'fill="{c}" stroke="#4a2c1a" stroke-width="{6 - j * 2}"/>' for j, c in enumerate(("#ff7a2f", "#ffb43c", "#fff0a0"))]
             fx.append(f)
-        lay_svg, lay_js = [], []
+        lay_svg, lay_js, dof_defs = [], [], []
+        # depth of field (opt-in `dof: {focus, strength}` story default, per shot `dof: {focus, strength, rack: [d0, d1], at: [cue, cue]}`
+        # or `dof: false`): layers blur by their distance from the focus depth (stage = 1.0)
+        shot_dof, sdof = None, sh.get("dof")
+        if sdof is not False and (dof_s or sdof):
+            dd = {**(dof_s or {}), **(sdof or {})}
+            f0 = f1 = float(dd.get("focus", 1.0))
+            r0 = r1 = t0
+            if dd.get("rack"):
+                f0, f1 = float(dd["rack"][0]), float(dd["rack"][1])
+                at = dd.get("at", ["start+0.3", "start+1.3"])
+                r0, r1 = cue(at[0], t0, t1), cue(at[1], t0, t1)
+            if float(dd.get("strength", 1.0)) > 0:
+                shot_dof = {"k": round(4.5 * float(dd.get("strength", 1.0)), 3), "f0": f0, "f1": f1, "r0": r0, "r1": r1}
         haze = (f'<linearGradient id="{sid}-haze" x1="0" x2="0" y1="600" y2="1500" gradientUnits="userSpaceOnUse">'
                 f'<stop offset="0" stop-color="{M["haze"]}" stop-opacity="0"/><stop offset=".55" stop-color="{M["haze"]}" stop-opacity=".85"/>'
                 f'<stop offset="1" stop-color="{M["haze"]}" stop-opacity=".4"/></linearGradient>')
@@ -446,9 +513,14 @@ def compile_story(spec):
                 art = f'{defs}<image href="{fn}" x="{bx:.0f}" y="{by:.0f}" width="{bw:.0f}" height="{bh:.0f}" preserveAspectRatio="none"/>'
             lay_svg.append(f'<g id="{lid}">{art}{extra}</g>')
             lay_js.append({"id": lid, "d": depth})
+            if shot_dof:
+                dof_defs.append(f'<filter id="{lid}-dof" x="-10%" y="-10%" width="120%" height="120%">'
+                                f'<feGaussianBlur id="{lid}-dofb" stdDeviation="0"/></filter>')
         grade = (f'<rect x="0" y="0" width="1080" height="1920" fill="{M["grade"]}" opacity="{M["g"]}" style="mix-blend-mode:multiply" pointer-events="none"/>'
                  if M["g"] > 0 else "")
-        svg.append(f'<g id="{sid}" display="none"><defs>{haze}</defs>{"".join(lay_svg)}{grade}'
+        mbd = (f'<filter id="{sid}-mb" x="-15%" y="-5%" width="130%" height="110%"><feGaussianBlur id="{sid}-mbb" stdDeviation="0 0"/></filter>'
+               if S.get("whip_blur") and (sh.get("cut") == "whip" or (i + 1 < len(shots) and shots[i + 1].get("cut") == "whip")) else "")
+        svg.append(f'<g id="{sid}" display="none"><defs>{haze}{"".join(dof_defs)}{mbd}</defs>{"".join(lay_svg)}{grade}'
                    f'<rect x="0" y="0" width="1080" height="1920" fill="url(#{sid}-vig)" pointer-events="none"/></g>')
         # transitions (one API): per-shot `cut: dissolve | dip | push | flash | whip | hard`, story default `transition: {type, d, ease}`.
         #   length: per-shot `xf` (alias `dissolve`), else transition.d, else the engine default (0.25 s); whip is a fixed 0.32 s push-off;
@@ -459,6 +531,12 @@ def compile_story(spec):
             xt = "dissolve"                     # older YAMLs say `fade` / `soft`: those always rendered as the default dissolve
         shots_js.append({"id": sid, "idx": i, "t0": t0, "t1": t1, "hard": xt == "hard", "tr": xt, "cam": {"z0": z[0], "z1": z[1], "x0": cx[0], "x1": cx[1], "y0": cy[0], "y1": cy[1]},
                          "layers": lay_js, "chars": js_chars, "fx": fx, "shakes": shakes})
+        if shot_dof:
+            shots_js[-1]["dof"] = shot_dof
+        if mbd:
+            shots_js[-1]["mb"] = True
+        if "handheld" in cam:
+            shots_js[-1]["hand"] = float(cam["handheld"])
         xf = sh.get("xf", sh.get("dissolve"))
         if xf is not None:
             shots_js[-1]["xf"] = float(xf)
@@ -656,6 +734,29 @@ def compile_story(spec):
     if S.get("camera"):
         story["cam"] = {"ease": S["camera"].get("ease", "io"), "live": float(S["camera"].get("live", 0)),
                         "log": bool(S["camera"].get("log_zoom", S["camera"].get("ease") == "carry"))}
+        hh = float(S["camera"].get("handheld", 0) or 0)
+        if hh > 0 or any("hand" in x for x in shots_js):
+            # handheld: std of px / roll (deg) / zoom breath at intensity 1, base frequency (Hz), close-up damping, overscan
+            story["cam"]["hand"] = {"a": hh, "px": 28.0, "rot": .25, "zb": .007, "f": .72, "cu": float(S["camera"].get("handheld_cu", .7)),
+                                    "cu_z": 1.7, "seed": float(S["camera"].get("seed", 1)), "os": round(1 + .025 * max(hh, .6), 4)}
+    #   secondary: {breath, blink, sway, nod}   cinematic character life (breathing, eyelid blinks, hem/beard sway, talk nods)
+    sec = S.get("secondary") or {}
+    if any(sec.get(k) for k in ("breath", "blink", "sway", "nod")):
+        story["cine"] = {"breath": float(sec.get("breath", 1) or 1), "blink": bool(sec.get("blink")), "sway": float(sec.get("sway", 0) or 0),
+                         "nod": float(sec.get("nod", 0) or 0)}
+        if story["cine"]["nod"]:
+            # speech stress for head nods: a 0.27 s centred average of the loudness above its 1 s centred average, smoothed
+            # again (0.2 s), so the head moves on stressed words, not on every syllable (0-9 per 1/30 s)
+            L = [v / 9 for v in _LOUD[:len(lips)]]
+
+            def box(x, r):
+                out, n = [], len(x)
+                for i in range(n):
+                    a_, b_ = max(0, i - r), min(n, i + r + 1)
+                    out.append(sum(x[a_:b_]) / (b_ - a_))
+                return out
+            st_ = box([max(0.0, f_ - s_) for f_, s_ in zip(box(L, 4), box(L, 15))], 3)
+            story["loud"] = [min(9, int(round(v * 18))) for v in st_]
     engine = (KIT / "engine.js").read_text()
     x_html, x_data = _xp.build(S, cue) if S.get("callouts") else ("", [])
     x_js = (f"const XC = {json.dumps(x_data, separators=(',', ':'))};" + _xp.JS) if x_data else "function renderX(t) {}"

@@ -54,10 +54,12 @@ export function makePlanner(scene, cacheDir, W = 1080, H = 1920) {
     const seen2 = new Map();  // element -> Set of serializations without its own transform/opacity
     const mt = new Map();     // element -> its full matrices over the samples
     const mats = new Map();   // layer element -> list of matrices
+    const dofs = new Map();   // layer element -> set of depth-of-field blur values (engine.js `data-dof`; none = sharp)
     for (const t of ts) {
       scene.pose(t);
       for (const gr of groups) {
-        if (gr !== g) { if (!mats.has(gr)) mats.set(gr, []); mats.get(gr).push(parseTransform(gr.getAttribute('transform'))); }
+        if (gr !== g) { if (!mats.has(gr)) mats.set(gr, []); mats.get(gr).push(parseTransform(gr.getAttribute('transform')));
+          if (!dofs.has(gr)) dofs.set(gr, new Set()); dofs.get(gr).add(gr.getAttribute('filter') ? gr.getAttribute('data-dof') : ''); }
         for (const c of kids(gr)) { if (gr === g && layerIds.has(c.getAttribute('id'))) continue;
           if (!seen.has(c)) { seen.set(c, new Set()); seen2.set(c, new Set()); mt.set(c, []); }
           seen.get(c).add(ser(c));
@@ -89,22 +91,30 @@ export function makePlanner(scene, cacheDir, W = 1080, H = 1920) {
         scale = Math.min(2, Math.max(1, scale));
       }
       const layerDefs = isLayer ? children.filter(isDefs) : [];
+      // depth of field: a layer blurred by one constant amount over the shot is pre-blurred once in its static rasters;
+      // a racking focus (the blur changes) draws the whole layer live, blurred each frame
+      const dv = isLayer ? dofs.get(gr) : null;
+      const dofConst = dv && dv.size === 1 && [...dv][0] ? gr.getAttribute('filter') : null;
+      const dofLive = dv && dv.size > 1;
+      if (dofConst && +[...dv][0] >= 1.5) scale = 1;   // a blurred layer needs no extra resolution (and blurs 4x faster)
       let run = null;
       for (const c of children) {
         if (isDefs(c)) continue;
+        if (dofLive) { if (!run || run.static) plan.push(run = { static: false, layer: gr, els: [c], bb, scale, layerDefs }); else run.els.push(c); continue; }
         if (isMoving(c)) {
           const [rbb, rsc] = region(mt.get(c));
-          plan.push({ static: true, moving: c, layer: isLayer ? gr : null, els: [c], bb: rbb, scale: rsc, layerDefs });
+          plan.push({ static: true, moving: c, layer: isLayer ? gr : null, els: [c], bb: rbb, scale: rsc, layerDefs, flt: dofConst });
           run = null; continue;
         }
         const st = isStatic(c);
-        if (!run || run.static !== st) plan.push(run = { static: st, layer: isLayer ? gr : null, els: [c], bb, scale, layerDefs });
+        if (!run || run.static !== st) plan.push(run = { static: st, layer: isLayer ? gr : null, els: [c], bb, scale, layerDefs, flt: st ? dofConst : null });
         else run.els.push(c);
       }
     }
     // write each static run once
     for (const r of plan.filter((p) => p.static)) {
-      const body = r.moving ? strip(r.moving) : r.els.map(ser).join('');
+      let body = r.moving ? strip(r.moving) : r.els.map(ser).join('');
+      if (r.flt) body = `<g filter="${r.flt}">${body}</g>`;
       const defs = ser(scene.svg.querySelector('defs')) + [...g.querySelectorAll('defs')].map(ser).join('') + r.layerDefs.map(ser).join('');
       const [bx, by, bw, bh] = r.bb;
       const svg = `<svg ${NS} viewBox="${bx} ${by} ${bw} ${bh}" width="${bw}" height="${bh}">${defs}${body}</svg>`;
@@ -120,13 +130,17 @@ export function makePlanner(scene, cacheDir, W = 1080, H = 1920) {
   const live = (passes, markup) => { const prev = passes[passes.length - 1];
     if (prev && prev.svgBody !== undefined) prev.svgBody += markup; else passes.push({ svgBody: markup }); };
   const mstr = (m) => `matrix(${m.map((v) => +v.toFixed(5)).join(',')})`;
-  function emit(el, M, op, passes, layerDefs) {
+  function emit(el, M, op, passes, layerDefs, flt) {
     if (el.nodeType !== 1 || el.getAttribute('display') === 'none') return;
     const tag = (el.localName || el.tagName).toLowerCase();
     const o = Number(el.getAttribute('opacity') ?? 1);
     if (!(o > 0)) return;
     if (tag === 'defs') { live(passes, ser(el)); return; }
     const Mel = mul(M, parseTransform(el.getAttribute('transform')));
+    if (flt) {   // inside a depth-of-field blurred layer: drawn live under the layer's own filter
+      live(passes, `<g transform="${mstr(M)}"${op < 1 ? ` opacity="${op}"` : ''}>${layerDefs.map(ser).join('')}<g filter="${flt}">${ser(el)}</g></g>`);
+      return;
+    }
     if (tag === 'image' && !SPECIAL.some((a) => el.hasAttribute(a))) {
       const [x, y, w, h] = ['x', 'y', 'width', 'height'].map((k) => Number(el.getAttribute(k) || 0));
       passes.push({ img: el.getAttribute('href') || el.getAttribute('xlink:href'), m: Mel, x, y, w, h, op: op * o });
@@ -158,15 +172,19 @@ export function makePlanner(scene, cacheDir, W = 1080, H = 1920) {
           let M = L, op = 1;
           if (r.moving) { if (r.moving.getAttribute('display') === 'none') continue;
             M = mul(L, parseTransform(r.moving.getAttribute('transform'))); op = Number(r.moving.getAttribute('opacity') ?? 1); if (!(op > 0)) continue; }
-          passes.push({ cache: r.key, file: r.file, scale: r.scale, op, m: mul(mul(M, [1, 0, 0, 1, bx, by]), [1 / r.scale, 0, 0, 1 / r.scale, 0, 0]) });
+          const pass = { cache: r.key, file: r.file, scale: r.scale, op, m: mul(mul(M, [1, 0, 0, 1, bx, by]), [1 / r.scale, 0, 0, 1 / r.scale, 0, 0]) };
+          if (r.moving) pass.mv = 1;   // an fx sheet sliding on its own (rain, waves, motes): adaptive motion blur ignores it
+          passes.push(pass);
         } else {
           // live content: walk it so puppet parts (<image>) become cached-raster passes; vectors stay live SVG
-          for (const el of r.els) emit(el, L, 1, passes, r.layerDefs);
+          const flt = r.layer && r.layer.getAttribute('filter');
+          for (const el of r.els) emit(el, L, 1, passes, r.layerDefs, flt);
         }
       }
       for (const p of passes) if (p.svgBody !== undefined) {
         p.svg = `<svg ${NS} viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${rootDefs}${shotDefs}${p.svgBody}</svg>`; delete p.svgBody; }
-      shots.push({ op: Number(g.getAttribute('opacity') ?? 1), passes });
+      const mb = g.getAttribute('filter') ? Number(g.getAttribute('data-mb') || 0) : 0;   // whip blur (engine.js, cinematic)
+      shots.push(mb ? { op: Number(g.getAttribute('opacity') ?? 1), passes, blur: mb } : { op: Number(g.getAttribute('opacity') ?? 1), passes });
     }
     // x21 flash cut: the white #tflash rect sits on top of every shot, outside them
     const tf = scene.byId('tflash'), tfo = tf ? Number(tf.getAttribute('opacity') ?? 0) : 0;

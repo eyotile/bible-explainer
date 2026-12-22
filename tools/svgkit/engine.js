@@ -86,6 +86,44 @@ function setHose(id, d) { const g = E.$(id); if (!g) return; for (const c of g.c
 /* seeded smooth noise (value noise, cosine-eased): one seed per character so a crowd never moves in sync */
 function noise(seed, x) { const i = Math.floor(x), f = x - i, u = (1 - Math.cos(f * Math.PI)) / 2;
   const a = E.hash(seed * 131.7 + i), b = E.hash(seed * 131.7 + i + 1); return (a + (b - a) * u) * 2 - 1; }
+/* ---------------------------------------------------------------- cinematic motion (opt-in: STORY.cine, motion_preset: cinematic)
+   Every path below runs only when its STORY key is present, so stories without the preset pose exactly as before. */
+const CINE = STORY.cine || null;
+/* 1D gradient (Perlin) noise with a quintic fade: C2-smooth, so the handheld camera never jerks; about -1..1 */
+function perlin(seed, x) { const i = Math.floor(x), f = x - i, u = f * f * f * (f * (f * 6 - 15) + 10);
+  const g0 = E.hash(seed * 57.31 + i) * 2 - 1, g1 = E.hash(seed * 57.31 + i + 1) * 2 - 1;
+  return 2 * (g0 * f + (g1 * (f - 1) - g0 * f) * u); }
+/* two octaves (a slow sway and a light wobble), like a person holding a camera. No fast tremor: at 10 fps it reads
+   as jitter (tools/motion_check.py), and the sway alone carries the motion */
+function fbm(seed, x) { return .9 * perlin(seed, x) + .1 * perlin(seed + 11, x * 2.13); }
+/* handheld camera: [dx px, dy px, roll deg, zoom breath] in screen units, seeded per shot (reproducible renders).
+   At intensity 1 the drift has a std of H.px (about 4x that at its rare peaks), so `handheld: 0.6` sways ~10 px at ~0.5 Hz.
+   Calmer on close-ups (a held dialogue face); per-shot `cam: {handheld: x}` overrides the story intensity. */
+function camHand(t, sh) {
+  const H = STORY.cam && STORY.cam.hand; if (!H) return null;
+  let a = sh.hand ?? H.a; if (!(a > 0)) return null;
+  if ((sh.cam.z0 + sh.cam.z1) / 2 >= H.cu_z) a *= H.cu;
+  const s = H.seed + sh.idx * 7.77, f = H.f, n = a * 3.9;   // fbm has a std of about 0.256: px/rot/zb are standard deviations
+  return [n * H.px * fbm(s, t * f), n * H.px * .8 * fbm(s + 101, t * f * 1.13), n * H.rot * fbm(s + 202, t * f * .9), n * H.zb * fbm(s + 303, t * f * .6)];
+}
+/* depth of field: blur (layer px) for a layer at depth d; focus can rack between two depths over a window */
+function dofSigma(t, sh, d) {
+  const D = sh.dof; const u = D.r1 > D.r0 ? E.ease((t - D.r0) / (D.r1 - D.r0), 'io') : (t >= D.r0 ? 1 : 0);
+  const fo = D.f0 + (D.f1 - D.f0) * u;
+  return Math.round(D.k * Math.abs(d - fo) * 20) / 20;
+}
+/* speech loudness (0..1) from the narration, 30 per second: drives nods and tilts while a character talks */
+function loud(t) { const L = STORY.loud; if (!L) return 0; const x = Math.max(0, Math.min(L.length - 1.001, t * 30)), i = Math.floor(x), f = x - i;
+  return ((L[i] || 0) * (1 - f) + (L[i + 1] || 0) * f) / 9; }   // speech stress 0..1, smoothed at compile time
+let WIND = 0;   // wind strength of the shot being posed (fx wind), set by render()
+/* cinematic blinks: every 3-6 s, 120-150 ms, closing faster than they open (eyelid squash, not a pop) */
+function lifeC(C, seed) {
+  if (C._lifeC) return C._lifeC;
+  const bl = []; let t = .8 + E.hash(seed + .7) * 2.5;
+  for (let k = 0; t < STORY.dur + 5; k++) { bl.push([t, .12 + E.hash(seed + k * 4.3) * .03]); if (E.hash(seed + k * 6.1) < .12) bl.push([t + .34, .12]); t += 3 + E.hash(seed + k * 3.7) * 3; }
+  return (C._lifeC = bl);
+}
+function blinkAt(C, t) { for (const [b, d] of lifeC(C, C.seed)) { if (b > t) break; const l = (t - b) / d; if (l < 1) return l < .35 ? l / .35 : l < .6 ? 1 : 1 - (l - .6) / .4; } return 0; }
 /* per-character schedules (built once): blinks every 2-6 s with some double blinks, eye darts every 1-3 s */
 function life(C, seed) {
   if (C._life) return C._life;
@@ -127,8 +165,13 @@ function computePose(C, t) {
   P.lean += noise(sd + 4, t * .3) * 1.4;
   P.head += noise(sd + 5, t * .45) * 2.6;                    // micro tilts
   P.breath = Math.sin(t * 6.283 / (3.2 + E.hash(sd) * .8) + sd) * .014;
+  if (CINE) {   // deeper breath (3-4 s, own phase), and the head nods/tilts on stressed syllables while talking
+    P.breath *= CINE.breath; P.headY = 0;
+    if (CINE.nod && P.talk > .3) { const st = loud(t + .05) * CINE.nod * P.talk;   // leads the audio a little, like the lips
+      P.headY += st * 6; P.head += st * 3.5 + noise(sd + 9, t * .35) * 2.2 * CINE.nod * P.talk; P.lookX += noise(sd + 12, t * .5) * 3 * P.talk; }
+  }
   const L = life(C, sd);
-  for (const b of L.blinks) { if (b > t) break; if (t - b < .12 && P.eyes === 'O') P.eyes = 'C'; }
+  if (!CINE || !CINE.blink) for (const b of L.blinks) { if (b > t) break; if (t - b < .12 && P.eyes === 'O') P.eyes = 'C'; }
   let dart = L.darts[0]; for (const d of L.darts) { if (d.t > t) break; dart = d; }
   P.lookX += dart.x; P.lookY += dart.y;
   return P;
@@ -151,7 +194,8 @@ function poseChar(C, t, idx, mates) {
   if (P.talk > .3 && (P.mouth < 3 || P.mouth === 4)) { const Lp = STORY.lips[Math.min(STORY.lips.length - 1, Math.floor((t + .05) * 30))] || 0; P.mouth = Lp; }
   const p = C.id;
   E.set(p, `translate(${(P.x + P.dx).toFixed(1)},${(P.y + P.dy).toFixed(1)}) scale(${(P.s * P.flip).toFixed(3)},${P.s.toFixed(3)}) rotate(${P.rot.toFixed(2)})`);
-  E.set(p + '-up', `translate(0,-120) rotate(${P.lean.toFixed(2)}) scale(1,${(1 + P.breath).toFixed(4)}) translate(0,120)`);
+  if (CINE) E.set(p + '-up', `translate(0,-120) rotate(${P.lean.toFixed(2)}) scale(${(1 + P.breath * .35).toFixed(4)},${(1 + P.breath).toFixed(4)}) translate(0,120)`);
+  else E.set(p + '-up', `translate(0,-120) rotate(${P.lean.toFixed(2)}) scale(1,${(1 + P.breath).toFixed(4)}) translate(0,120)`);
   for (const j of ['hipA', 'hipB', 'kneeA', 'kneeB', 'elA', 'elB']) E.set(p + '-' + j, `rotate(${P[j].toFixed(2)})`);
   for (const k of ['A', 'B']) E.set(p + '-sh' + k, `rotate(${P['sh' + k].toFixed(2)})${P['stretch' + k] !== 1 ? ` scale(${(1 / Math.sqrt(P['stretch' + k])).toFixed(3)},${P['stretch' + k].toFixed(3)})` : ''}`);
   for (const k of ['A', 'B']) E.set(p + '-hand' + k, `rotate(${(drag(P['el' + k] + P['sh' + k], P1['el' + k] + P1['sh' + k], P2['el' + k] + P2['sh' + k], .5, .2)).toFixed(2)})`);
@@ -159,7 +203,7 @@ function poseChar(C, t, idx, mates) {
   E.set(p + '-hairB', `rotate(${drag(body(P), body(P1), body(P2), .9, .4).toFixed(2)})`);
   E.set(p + '-beard', `rotate(${drag(P.head + P.lean, P1.head + P1.lean, P2.head + P2.lean, .7, .3).toFixed(2)})`);
   E.set(p + '-hem', `rotate(${(drag(body(P), body(P1), body(P2), .6, .25) + (P.hipA - P.hipB) * .06).toFixed(2)})`);
-  E.set(p + '-head', `translate(${P.headX.toFixed(1)},0) rotate(${P.head.toFixed(2)})`);
+  E.set(p + '-head', `translate(${P.headX.toFixed(1)},${CINE ? P.headY.toFixed(1) : 0}) rotate(${P.head.toFixed(2)})`);
   // head turn: the face slides across the head toward where the eyes look (a 3/4 view without new drawings)
   const turn = Math.max(-1, Math.min(1, P.lookX / 14));
   E.set(p + '-face', `translate(${(turn * 16).toFixed(1)},0)`); E.set(p + '-hairF', `translate(${(turn * 6).toFixed(1)},0)`);
@@ -171,7 +215,7 @@ function poseChar(C, t, idx, mates) {
   }
   // cut-out puppets: their arms are artwork in a fixed pose, so arm actions become gentle swings from that pose
   if (C.pup) for (const k of C.pup.arms) { const r = (P['sh' + k] - (k === 'A' ? 10 : -10)) * C.pup.ak;
-    E.set(p + '-pa' + k, `rotate(${Math.max(-C.pup.am, Math.min(C.pup.am, r)).toFixed(2)})`); }
+    E.set(p + '-pa' + k, (CINE ? `translate(0,${(-Math.max(0, P.breath) * 90).toFixed(2)}) ` : '') + `rotate(${Math.max(-C.pup.am, Math.min(C.pup.am, r)).toFixed(2)})`); }
   E.set(p + '-pup', `translate(${(4 + P.lookX).toFixed(1)},${P.lookY.toFixed(1)})`);
   E.set(p + '-brows', `translate(0,${P.brow.toFixed(1)})`);
   E.show(p + '-eyesO', P.eyes === 'O'); E.show(p + '-eyesC', P.eyes === 'C'); E.show(p + '-eyesX', P.eyes === 'X');
@@ -181,6 +225,32 @@ function poseChar(C, t, idx, mates) {
   E.set(p + '-sling', `rotate(${P.sling.toFixed(1)})`);
   const st = E.$(p + '-sstone'); if (st) st.setAttribute('display', P.stoneGone ? 'none' : 'inline');
   E.show(p + '-tears', P.tear > .3);
+  if (CINE) cineChar(C, p, t, P, P1, P2);
+}
+
+/* cinematic secondary motion for one character (after poseChar has set its parts):
+   eyelids squash shut and open (never while sad or already closed), and cut-out puppets' robe hem and beard tip sway
+   as a piecewise-linear mesh warp (horizontal strips, each skewed so neighbours meet: no tearing). The sway breathes on
+   its own, grows with fx wind, and lags behind the body's moves and leans (follow-through after stops and turns). */
+function cineChar(C, p, t, P, P1, P2) {
+  const S = C.pup && C.pup.st;
+  if (CINE.blink && P.eyes === 'O' && P.tear < .3) {
+    const c = blinkAt(C, t);
+    if (S) { E.show(p + '-eyesC', c > .04);   // puppet lids: squash down from the top of the eye
+      E.set(p + '-eyesC', c > .04 && c < 1 ? `translate(0,${S.lid}) scale(1,${c.toFixed(3)}) translate(0,${-S.lid})` : 'translate(0,0)'); }
+    else if (c > .5) { E.show(p + '-eyesO', false); E.show(p + '-eyesC', true); }   // drawn characters: a plain swap
+  } else if (S) E.set(p + '-eyesC', 'translate(0,0)');
+  if (!S || !CINE.sway) return;
+  const fl = P.flip, X = (Q) => Q.x + Q.dx, sd = C.seed;
+  const calm = Math.sin(t * 2.33 + sd) * .6 + Math.sin(t * 3.9 + sd * 1.7) * .4;
+  const lag = drag(X(P), X(P1), X(P2), .6, .25) * 1.6 + drag(P.lean + P.rot, P1.lean + P1.rot, P2.lean + P2.rot, .7, .3) * 1.2;
+  const A = CINE.sway * (7 * calm * (.45 + 1.4 * WIND) + (5 * WIND + lag) * fl);   // art px at the hem; wind blows to screen right
+  const D = (y) => { if (y <= S.wy) return 0; if (y <= S.hem) return A * Math.pow((y - S.wy) / (S.hem - S.wy), 1.6); return A * (1 - .85 * (y - S.hem) / Math.max(1, S.feet - S.hem)); };
+  const mat = (id, y0, y1, d0, d1) => { const k = (d1 - d0) / Math.max(1, y1 - y0); E.set(id, `matrix(1,0,${k.toFixed(5)},1,${(d0 - k * y0).toFixed(2)},0)`); };
+  if (S.ys) for (let i = 0; i + 1 < S.ys.length; i++) mat(`${p}-st${i}`, S.ys[i], S.ys[i + 1], D(S.ys[i]), D(S.ys[i + 1]));
+  if (S.hb) { const B = CINE.sway * (drag(P.head + P.lean, P1.head + P1.lean, P2.head + P2.lean, .7, .3) * 1.4 + Math.sin(t * 1.9 + sd) * 1.2) * fl;
+    const Dh = (y) => B * Math.pow(Math.max(0, (y - S.hb[0]) / (S.hb[S.hb.length - 1] - S.hb[0])), 1.3);
+    for (let i = 0; i + 1 < S.hb.length; i++) mat(`${p}-hs${i}`, S.hb[i], S.hb[i + 1], Dh(S.hb[i]), Dh(S.hb[i + 1])); }
 }
 
 /* ---------------------------------------------------------------- camera, overlays, captions */
@@ -234,14 +304,33 @@ function render(t) {
     else g.removeAttribute('transform');
     if (tr === 'flash' && pre) bloom = Math.max(bloom, Math.sin(Math.PI * Math.min(1, Math.max(0, (t - sh.t0 + pre) / (pre * 1.6)))) * .6);
     const u = camU(t, sh), lv = camLive(t, sh);
-    const z = STORY.cam && STORY.cam.log && sh.cam.z0 > 0 && sh.cam.z1 > 0 ? sh.cam.z0 * Math.pow(sh.cam.z1 / sh.cam.z0, u) : sh.cam.z0 + (sh.cam.z1 - sh.cam.z0) * u;
-    const cx = sh.cam.x0 + (sh.cam.x1 - sh.cam.x0) * u + lv[0], cy = sh.cam.y0 + (sh.cam.y1 - sh.cam.y0) * u + lv[1];
+    let z = STORY.cam && STORY.cam.log && sh.cam.z0 > 0 && sh.cam.z1 > 0 ? sh.cam.z0 * Math.pow(sh.cam.z1 / sh.cam.z0, u) : sh.cam.z0 + (sh.cam.z1 - sh.cam.z0) * u;
+    let cx = sh.cam.x0 + (sh.cam.x1 - sh.cam.x0) * u + lv[0], cy = sh.cam.y0 + (sh.cam.y1 - sh.cam.y0) * u + lv[1];
     let kx = 0, ky = 0;
     for (const s of sh.shakes) { const l = t - s.t; if (l > 0 && l < s.d) { const a = s.a * (1 - l / s.d); kx += Math.sin(l * 87) * a; ky += Math.cos(l * 71) * a * .6; } }
+    // handheld (opt-in): screen-space noise turned into camera moves, so near layers shift more than far ones (parallax);
+    // a small roll about the frame centre and an overscan so the rolled frame never shows an edge
+    const hh = camHand(t, sh);
+    if (hh) { cx += hh[0] / z; cy += hh[1] / z; z *= 1 + hh[3]; }
     for (const L of sh.layers) {   // parallax: deeper layers move and zoom less
       const zz = 1 + (z - 1) * L.d;
-      E.set(L.id, `translate(${(540 + kx * L.d).toFixed(1)},${(960 + ky * L.d).toFixed(1)}) scale(${zz.toFixed(4)}) translate(${(-(540 * (1 - L.d) + cx * L.d)).toFixed(1)},${(-(960 * (1 - L.d) + cy * L.d)).toFixed(1)})`);
+      if (hh) E.set(L.id, `translate(${(540 + kx * L.d).toFixed(1)},${(960 + ky * L.d).toFixed(1)}) rotate(${hh[2].toFixed(3)}) scale(${(zz * STORY.cam.hand.os).toFixed(4)}) translate(${(-(540 * (1 - L.d) + cx * L.d)).toFixed(2)},${(-(960 * (1 - L.d) + cy * L.d)).toFixed(2)})`);
+      else E.set(L.id, `translate(${(540 + kx * L.d).toFixed(1)},${(960 + ky * L.d).toFixed(1)}) scale(${zz.toFixed(4)}) translate(${(-(540 * (1 - L.d) + cx * L.d)).toFixed(1)},${(-(960 * (1 - L.d) + cy * L.d)).toFixed(1)})`);
+      if (sh.dof) {   // depth of field: blur by distance from the focus depth (the native renderer pre-blurs static layers once)
+        const sg = dofSigma(t, sh, L.d), el = E.$(L.id), fe = E.$(L.id + '-dofb');
+        if (el && fe) { if (sg > .05) { fe.setAttribute('stdDeviation', String(sg)); el.setAttribute('filter', `url(#${L.id}-dof)`); el.setAttribute('data-dof', String(sg)); }
+          else { el.removeAttribute('filter'); el.removeAttribute('data-dof'); } }
+      }
     }
+    if (sh.mb) {   // whip: directional (horizontal) blur by the slide speed, so the cut hides in a smear (both engines)
+      let v = 0;
+      if (tr === 'whip' && t < sh.t0 && t >= sh.t0 - pre) { const a = (t - sh.t0 + pre) / pre; v = 1080 * 3 * Math.pow(1 - Math.min(1, a), 2) / pre; }
+      if (nx && nx.tr === 'whip' && t > nx.t0 - .32) { const a = Math.min(1, (t - nx.t0 + .32) / .32); v = 1080 * 3 * a * a / .32; }
+      const sg = Math.min(60, Math.round(v / 30 * .15 * 2) / 2), el = E.$(sh.id + "-mbb");
+      if (sg >= 1 && el) { el.setAttribute('stdDeviation', `${sg} 0`); g.setAttribute('filter', `url(#${sh.id}-mb)`); g.setAttribute('data-mb', String(sg)); }
+      else { g.removeAttribute('filter'); g.removeAttribute('data-mb'); }
+    }
+    if (CINE) { WIND = 0; for (const f of sh.fx) if (f.k === 'wind' && t >= f.t0 && t <= (f.t1 ?? 1e9)) WIND = Math.max(WIND, f.s ?? 1); }
     sh.chars.forEach((c, i) => poseChar(c, t, i + sh.idx * 3, sh.chars));
     for (const f of sh.fx) FX[f.k] && FX[f.k](f, t);
   });
