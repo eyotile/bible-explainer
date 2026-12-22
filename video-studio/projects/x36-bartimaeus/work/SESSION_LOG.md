@@ -76,3 +76,15 @@ No human typed a message in this session. Inputs came from the root session:
 6. Read compiled callout times from `story.html` (`"id":"xcN","fx":…,"t0":…,"t1":…`) to catch titles under 0.8 s.
 7. Gemini TTS was down from 18:38 Dec 22 for 40+ minutes, including 200-character chunks. Go to ElevenLabs v4 after one failed round.
 8. A handy frame checker: `story.HF snapshot --at t1,t2,…` in the build dir, then xstack (script kept in this log's history; ~10 s for 10 frames).
+
+## Addendum: root engine fix 165b800 (after delivery)
+
+3. **Root message (cross-session):** "Engine fix from the root (commit 165b800). The ducked score went silent wherever the voice track ended
+   (sidechaincompress stops with its key)… In tools/svgkit/compile.py, replace the line fc.append("[v]asplit=2[v][vk]") with these 3 lines…
+   Commit it as "Apply root engine fix 165b800 (music under verse card)". Then re-ship x36 (no credits) and check that the music plays
+   through the end. Send @parent the new numbers and commit."
+   - Did: applied the 3 lines exactly (commit f419cc1), re-shipped, two-pass loudnorm, QA ALL PASS (-14.0 LUFS, TP -0.9, gap 16.6 LU),
+     parity PASS (min SSIM 0.9918), motion_check median 6.35 / still 1.1%. Tail RMS at 86.5 / 87.0 s: -28 / -30 dB (was -47 / -57);
+     the last 1 s is the engine's planned 2 s fade-out (-37 / -40). No credits.
+- The root's diagnosis also explains the −52 dB dip that remained in my run with narration.to = end − 2: the sidechain key (vo span)
+  stopped 2 s early. With the padded key, the music runs to the end.
