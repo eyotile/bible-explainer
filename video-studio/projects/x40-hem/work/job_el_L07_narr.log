@@ -1,0 +1,2 @@
+L07_narr: task 9b9e3d2d59a58ce6232968cc75c32700
+{"at": "2026-12-22T19:32:35", "name": "L07_narr", "model": "elevenlabs/text-to-speech-v4", "task": "9b9e3d2d59a58ce6232968cc75c32700", "state": "success", "credits": 0.78, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/9b9e3d2d59a58ce6232968cc75c32700.mp3", "file": "assets/gen/L07_narr.mp3"}

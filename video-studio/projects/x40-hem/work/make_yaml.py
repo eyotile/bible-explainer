@@ -176,14 +176,14 @@ shot(id="hook", scene="x40_close", mood="x40_morning", cut="hard", **{"from": 0}
      fx="[motes start end x=-220 y=1100 n=8 color=#ffffff]",
      sfx=f"[syn_impact {r(S[0] + .1)} -10, syn_hit {mid(0, .3)} -14, syn_hit {mid(0, .55)} -14, syn_taiko {mid(0, .82)} -8, x40_crowd 0 -30]")
 # ---- 1: title over the street; she stands alone at its edge
-shot(id="street", scene="x40_street", mood="x40_morning", **{"from": r(S[1] - .6)},
+shot(id="street", scene="x40_street", mood="x40_morning", cut="dip", xf=0.5, **{"from": r(S[1] - .6)},
      cam="{z: [1.0, 1.18], x: [540, 470], y: [880, 1120]}",
      chars="{back: [640, 1540, 1], midr: [860, 1720, 1], woman: [210, 1820, .9]}",
      do="[woman sad start end, woman look start end x=8 y=2]",
      fx="[motes start end x=540 y=900 n=10 color=#ffffff, rays start end x=860 y=180]",
      sfx=f"[syn_whoosh {r(S[1] - .7)} -14, syn_cymbal {t_title} -16, x40_crowd {r(S[1] - .6)} -24, syn_hit {mid(1, .58)} -14, syn_impact {mid(1, .86)} -12]")
 # ---- 2: unclean; the crowd passes by her (camera pans across the passers)
-shot(id="unclean", scene="x40_low", mood="x40_morning", cut="push", xf=0.5, **{"from": r(S[2] - .35)},
+shot(id="unclean", scene="x40_low", mood="x40_morning", cut="flash", xf=0, **{"from": r(S[2] - .35)},
      cam="{z: [1.5, 1.65], x: [420, 520], y: [1420, 1400]}",
      chars="{woman: [430, 1800, 1.0], fg: [1300, 2640, 1], fg2: [-200, 2700, 1]}",
      do=f"[woman sad start end, woman look start end x=4 y=6, fg move start end x=-900 e=lin, fg2 move start end x=700 e=lin]",
@@ -214,7 +214,7 @@ shot(id="reach", scene="x40_low", mood="x40_morning", cut="whip", **{"from": t_r
          f"motes {r(t_touch)} end x=740 y=1600 n=14 color=#fff3cf]"),
      sfx=(f"[syn_whoosh {r(t_reach - .2)} -10, syn_heartbeat {r(S[5] + .4)} -12, syn_heartbeat {r(E[5] + 1.4)} -12, x40_rustle {r(E[5] + .5)} -18, "
           f"x24_shimmer {r(t_touch - .1)} -8, syn_bell {r(t_touch + .05)} -10, syn_sparkle {mid(7, .7)} -14]"))
-shot(id="healed", scene="x40_close_warm", mood="x40_gold", cut="flash", xf=0.7, **{"from": r(S[7] - .2)},
+shot(id="healed", scene="x40_close_warm", mood="x40_gold", cut="flash", xf=0, **{"from": r(S[7] - .2)},
      cam="{z: [2.0, 2.35], y: [1180, 1150]}",
      chars="{woman: [540, 2330, 2.2]}",
      do="[woman happy start end, woman look start end x=4 y=-4]",
@@ -252,14 +252,14 @@ shot(id="feet", scene="x40_street_warm", mood="x40_gold", cut="dip", xf=0.5, **{
      fx=f"[rays {r(S[12])} end x=760 y=700, motes start end x=600 y=1200 n=12 color=#fff3cf]",
      sfx=f"[syn_swish {r(t_kneel - .1)} -18, thud {r(t_kneel + .15)} -16, syn_sparkle {mid(12, .2)} -16, syn_bell_low {r(E[12] + .2)} -14]")
 # ---- 13: her face, lifted, called Daughter
-shot(id="daughter", scene="x40_close_warm", mood="x40_gold", cut="dissolve", xf=0.7, **{"from": r(S[13] - .3)},
+shot(id="daughter", scene="x40_close_warm", mood="x40_gold", cut="dip", xf=0.5, **{"from": r(S[13] - .3)},
      cam="{z: [1.9, 2.25], y: [1200, 1150]}",
      chars="{woman: [540, 2330, 2.2]}",
      do="[woman happy start end, woman look start end x=4 y=-6]",
      fx="[rays start end x=760 y=620, motes start end x=-220 y=1100 n=10 color=#fff3cf, motes start end x=1300 y=1000 n=8 color=#ffe08a]",
      sfx=f"[syn_cymbal {mid(13, .7)} -16, syn_bell {mid(13, .86)} -10]")
 # ---- verse card over the warm street
-shot(id="verse", scene="x40_street_warm", mood="x40_gold", cut="dissolve", xf=0.8, **{"from": t_verse},
+shot(id="verse", scene="x40_street_warm", mood="x40_gold", cut="dip", xf=0.6, **{"from": t_verse},
      cam="{z: [1.2, 1.0], x: [600, 560], y: [1400, 1000]}",
      chars="{glow: [700, 1760, 1.0], jesus: [700, 1760, .95], woman: [460, 1780, .9]}",
      do="[woman happy start end, woman look start end x=8 y=-2, jesus look start end x=-8 y=2]",
