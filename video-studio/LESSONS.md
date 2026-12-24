@@ -619,3 +619,9 @@ YAMLs, PNG frames of x12/x21/x25, and an 18 s x25 mp4).
 - **ElevenLabs v4 reads about 15% faster than Gemini,** so lengthen beat pauses.
 - **The transcriber can invent a word in a pause** (p 0.002). Check low-probability words.
 - **New characters:** hagar, hagar_sit, ishmael. Voices: Eric narrator, Sarah = Hagar (add to voices.md), River angel.
+
+### TikTok auto-poster (Dec 24): tools/tiktok_post.py, our own, free
+- **How it posts:** official Content Posting API with FILE_UPLOAD (direct upload, no GitHub needed). Commands: whoami, preview, post --approved, status. Logs to video-studio/posting/tiktok_log.jsonl.
+- **Token:** TikTok access tokens last 24 h. The user saves TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET and TIKTOK_REFRESH_TOKEN (365 days) as environment variables themselves. Each run refreshes in memory and never prints or writes the token. The first sign-in is `tools/tiktok_auth.py`, run on the user's own computer.
+- **Until TikTok audits the app,** posts are SELF_ONLY (private). Setup: video-studio/posting/TIKTOK_SETUP.md.
+- **YouTube:** the user chose Composio's free plan (about 10k actions/month; we need about 500).
