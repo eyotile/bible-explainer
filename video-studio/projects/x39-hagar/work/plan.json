@@ -1,0 +1,134 @@
+{
+ "lead": 0,
+ "tail": 0.6,
+ "fix": {
+  "birsheba": "Beersheba",
+  "seeest": "seest",
+  "wence": "whence",
+  "camus": "camest",
+  "wither": "whither",
+  "never": "Never"
+ },
+ "lines": [
+  {
+   "who": "narr",
+   "w": [
+    0,
+    11
+   ],
+   "pause": 0.05
+  },
+  {
+   "who": "narr",
+   "w": [
+    12,
+    28
+   ],
+   "pause": 2.2
+  },
+  {
+   "who": "narr",
+   "w": [
+    29,
+    42
+   ],
+   "pause": 0.9
+  },
+  {
+   "who": "narr",
+   "w": [
+    43,
+    58
+   ],
+   "pause": 0.9
+  },
+  {
+   "who": "hagar",
+   "w": [
+    0,
+    8
+   ],
+   "pause": 1.2
+  },
+  {
+   "who": "angel",
+   "w": [
+    0,
+    17
+   ],
+   "pause": 6.5
+  },
+  {
+   "who": "angel",
+   "w": [
+    18,
+    36
+   ],
+   "pause": 0.9
+  },
+  {
+   "who": "narr",
+   "w": [
+    59,
+    70
+   ],
+   "pause": 3.0
+  },
+  {
+   "who": "narr",
+   "w": [
+    71,
+    81
+   ],
+   "pause": 0.9
+  },
+  {
+   "who": "narr",
+   "w": [
+    82,
+    90
+   ],
+   "pause": 1.5
+  },
+  {
+   "who": "narr",
+   "w": [
+    91,
+    107
+   ],
+   "pause": 2.0
+  },
+  {
+   "who": "angel",
+   "w": [
+    37,
+    47
+   ],
+   "pause": 0.9
+  },
+  {
+   "who": "hagar",
+   "w": [
+    9,
+    17
+   ],
+   "pause": 0.8
+  },
+  {
+   "who": "narr",
+   "w": [
+    108,
+    114
+   ],
+   "pause": 1.4
+  },
+  {
+   "who": "hagar",
+   "w": [
+    18,
+    21
+   ],
+   "pause": 2.0
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Achernar"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A woman in her early thirties. Natural, conversational and emotionally honest. Soft and close to the microphone. Low-key, warm, worn out and grieving, then quietly amazed. First line: heartbroken, barely holding together. Second line: frightened, running. Last line: hushed wonder, tears of relief.",
+   "text": "Let me not see the death of the child.\n\nI flee from the face of my mistress Sarai.\n\nThou God seest me."
+  }
+ ]
+}

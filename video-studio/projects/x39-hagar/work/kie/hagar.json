@@ -1,0 +1,9 @@
+{
+ "prompt": "Use the reference image ONLY for the art style: copy its exact flat 2D vector cartoon style, line weight, clean dark-brown outlines, soft flat colours, face style (eyes, nose), head-to-body proportions and lighting. Draw a NEW, different character (not Jesus, no sash): a woman in her early thirties from ancient Egypt, warm bronze-brown skin, large dark-brown eyes, long dark-brown hair partly covered by a soft cream linen head covering that falls to her shoulders, small gold hoop earrings, a deep turquoise-teal robe over a sand-coloured underdress, a terracotta-orange cloth belt, simple leather sandals, standing upright, arms relaxed at her sides with empty open hands, worried but strong face, eyes OPEN and looking forward, mouth closed and clearly visible. Front view, full body, standing, whole body visible with space around it. Plain white background. Biblical-era clothing, modest, respectful and reverent, family-friendly. No text, no logo, no watermark, no halo.",
+ "input_urls": [
+  "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000795c81f6adf9ac380f2e3ad0.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}

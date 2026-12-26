@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sadaltager"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land.",
+   "text": "She was thrown out with a bottle of water and a child.\n\nHer name was Hagar. Abraham sent her away with her son, Ishmael, into the wilderness of Beersheba.\n\nShe wandered under a burning sun, until the water in the bottle was gone.\n\nShe laid the boy under a bush, and walked away, as far as an arrow flies."
+  }
+ ]
+}

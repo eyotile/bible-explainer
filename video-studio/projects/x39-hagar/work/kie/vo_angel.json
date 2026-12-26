@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Alnilam"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A heavenly messenger, ageless. Calm, warm, clear and gentle, full of tenderness, never booming. A mature male voice, measured pace with gentle pauses.",
+   "text": "What aileth thee, Hagar? fear not; for God hath heard the voice of the lad where he is.\n\nArise, lift up the lad, and hold him in thine hand; for I will make him a great nation.\n\nHagar, Sarai's maid, whence camest thou? and whither wilt thou go?"
+  }
+ ]
+}
