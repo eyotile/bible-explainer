@@ -1,0 +1,167 @@
+{
+ "lead": 0.05,
+ "tail": 5.0,
+ "fix": {},
+ "lines": [
+  {
+   "who": "martha",
+   "w": [
+    0,
+    10
+   ],
+   "pause": 0
+  },
+  {
+   "who": "narrator",
+   "w": [
+    0,
+    11
+   ],
+   "pause": 2.0
+  },
+  {
+   "who": "narrator",
+   "w": [
+    12,
+    27
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "jesus",
+   "w": [
+    0,
+    4
+   ],
+   "pause": 0.7
+  },
+  {
+   "who": "martha",
+   "w": [
+    11,
+    24
+   ],
+   "pause": 0.6
+  },
+  {
+   "who": "jesus",
+   "w": [
+    5,
+    11
+   ],
+   "pause": 0.7
+  },
+  {
+   "who": "jesus",
+   "w": [
+    12,
+    14
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "martha",
+   "w": [
+    25,
+    37
+   ],
+   "pause": 0.6
+  },
+  {
+   "who": "narrator",
+   "w": [
+    28,
+    41
+   ],
+   "pause": 1.0
+  },
+  {
+   "who": "mary",
+   "w": [
+    0,
+    10
+   ],
+   "pause": 0.5
+  },
+  {
+   "who": "narrator",
+   "w": [
+    42,
+    62
+   ],
+   "pause": 1.0
+  },
+  {
+   "who": "narrator",
+   "w": [
+    63,
+    64
+   ],
+   "pause": 0.9
+  },
+  {
+   "who": "narrator",
+   "w": [
+    65,
+    80
+   ],
+   "pause": 4.2
+  },
+  {
+   "who": "jesus",
+   "w": [
+    15,
+    19
+   ],
+   "pause": 0.6
+  },
+  {
+   "who": "martha",
+   "w": [
+    38,
+    50
+   ],
+   "pause": 0.6
+  },
+  {
+   "who": "narrator",
+   "w": [
+    81,
+    84
+   ],
+   "pause": 0.7
+  },
+  {
+   "who": "jesus",
+   "w": [
+    26,
+    28
+   ],
+   "pause": 3.6
+  },
+  {
+   "who": "narrator",
+   "w": [
+    85,
+    96
+   ],
+   "pause": 2.6
+  },
+  {
+   "who": "jesus",
+   "w": [
+    20,
+    25
+   ],
+   "pause": 0.6
+  },
+  {
+   "who": "narrator",
+   "w": [
+    97,
+    112
+   ],
+   "pause": 2.4
+  }
+ ]
+}

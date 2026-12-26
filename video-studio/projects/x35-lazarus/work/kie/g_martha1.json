@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sulafat"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A young woman in her early twenties. Natural, conversational and emotionally honest. Soft and close to the microphone. She is Martha, grieving her brother: the first line raw, hurt and pleading, almost a reproach; then steady faith; then a quiet, tearful confession of belief; the last line a worried, practical protest.",
+   "text": "Lord, by this time he stinketh: for he hath been dead four days."
+  }
+ ]
+}

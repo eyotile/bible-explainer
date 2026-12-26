@@ -1,0 +1,2 @@
+el_jesus_loud: task 4a516a0e472f6fe71050ab53693edbc0
+{"at": "2026-12-22T19:14:29", "name": "el_jesus_loud", "model": "elevenlabs/text-to-speech-v4", "task": "4a516a0e472f6fe71050ab53693edbc0", "state": "success", "credits": 0.22, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/4a516a0e472f6fe71050ab53693edbc0.mp3", "file": "assets/gen/el_jesus_loud.mp3"}

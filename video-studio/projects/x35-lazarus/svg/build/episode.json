@@ -1,0 +1,29 @@
+{
+ "id": "lazarus",
+ "title": "Jesus Wept (John 11)",
+ "series": null,
+ "scenes": [
+  "x35_card",
+  "x35_door_open",
+  "x35_door_warm",
+  "x35_open_gold",
+  "x35_open_grey",
+  "x35_open_warm",
+  "x35_road_grey",
+  "x35_tomb_gold",
+  "x35_tomb_grey",
+  "x35_tomb_warm"
+ ],
+ "moods": [
+  "x35_gold",
+  "x35_grey",
+  "x35_warm"
+ ],
+ "verse": null,
+ "outcome": "Jesus weeps with grieving sisters, then calls Lazarus out of the sealed tomb",
+ "setting": "Bethany: the road into the village and a cave tomb sealed with a stone, grey-blue morning to blazing gold",
+ "hook": "Lord, if thou hadst been here, my brother had not died.",
+ "asks": 0,
+ "dur": 98.87,
+ "shots": 18
+}

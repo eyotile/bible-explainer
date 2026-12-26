@@ -1,0 +1,2 @@
+g_narrator2: task 09667dca51a54a04bfb4c5074817dd16
+{"at": "2026-12-22T19:13:14", "name": "g_narrator2", "model": "google/gemini-3-8-flash-tts", "task": "09667dca51a54a04bfb4c5074817dd16", "state": "fail", "credits": 0.0, "fail": "generate task timeout."}
