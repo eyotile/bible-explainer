@@ -1,0 +1,27 @@
+mix: {'voice': -16.7, 'voice_peak': -4.5, 'bed': -34.1, 'bed_peak': -14.7, 'gap': 17.4}
+{"out": "/home/user/bible-explainer/video-studio/projects/x32-zacchaeus/svg/build", "dur": 96.4, "shots": 21, "chars": 54, "stickers": 0, "captions": 47, "sfx": 43}
+lint: OK (0 errors)
+render: native | fastrender: 2892 frames with 4 workers: render+encode 787.0 s, join+audio 3.1 s, total 790.2 s = 3.7 fps
+render: /home/user/bible-explainer/video-studio/projects/x32-zacchaeus/svg/build/zacchaeus_post.mp4 [native] ok (790s)
+# QA: Come Down (Luke 19)
+
+- PASS duration 96.40s (story 96.4s)
+- PASS loudness -14.2 LUFS, true peak -1.4 dBFS (target -14, peak <= -0.5)
+- PASS black segments: 0
+- PASS frozen picture > 2 s before the end card: none
+- PASS flashes: 0 big brightness jumps, worst 0 in one second (max 3)
+- PASS shot changes: 13.1 per minute (6-24: calm for kids, up to the reference median of 24)
+- PASS visual change (story format): 5 scene(s), 3 moods
+- PASS safe zones (stickers inside 60..940 x 230..1480, clear of Reels/TikTok/Shorts buttons): all inside
+- PASS voice over music: 17.4 LU gap (voice -16.7 / music+fx -34.1 LUFS; need >= 15)
+- PASS complete ending: last word at 89.93s, 6.47s held after it (>= 1.8), every word captioned
+- PASS captions (story): longest phrase 39 chars = 2 line(s), bottom at y 1476 (<= 1480)
+- PASS header clear of the platform top bar: no header
+- PASS on-screen stickers: 0 (at most 1 per 12 s, nothing random)
+- PASS authoring log has human decisions
+- PASS no verse card (scripture spoken in the narration only)
+
+Keyframes to look at (2 per shot): /home/user/bible-explainer/video-studio/projects/x32-zacchaeus/svg/build/qa_keyframes.jpg
+qa: ALL PASS
+parity: PASS | 6 frames, mean SSIM 0.9959, min 0.9950 at 40.167s (threshold 0.98) | hf 51.7 s, native 25.8 s | worst frame: /home/user/bible-explainer/video-studio/projects/x32-zacchaeus/svg/build/parity_worst.jpg
+ship: 889s total

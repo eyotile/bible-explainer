@@ -1,0 +1,31 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sadaltager"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. This line: intriguing, a hook, a little hushed.",
+   "text": "The most hated man in Jericho climbed a tree… and Jesus stopped walking."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. This line: matter-of-fact, then cold.",
+   "text": "His name was Zacchaeus. Chief of the tax collectors, and he was rich. To his own people, a traitor."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. This line: building, curious.",
+   "text": "One day, Jesus came through Jericho. Zacchaeus wanted to see him. But he was a short man, and the crowd was a wall."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. This line: quick, playful.",
+   "text": "So he ran ahead… and climbed a sycamore tree."
+  }
+ ]
+}

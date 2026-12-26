@@ -1,0 +1,24 @@
+{
+ "id": "zacchaeus",
+ "title": "Come Down (Luke 19)",
+ "series": null,
+ "scenes": [
+  "x32_canopy",
+  "x32_house",
+  "x32_house_cu",
+  "x32_street",
+  "x32_street_cu"
+ ],
+ "moods": [
+  "x32_gold",
+  "x32_tree",
+  "x32_warm"
+ ],
+ "verse": null,
+ "outcome": "Jesus stops under the sycamore, calls the hated tax collector by name and eats at his house; Zacchaeus gives half to the poor and restores fourfold",
+ "setting": "Jericho street in gold afternoon light with teal shadows; a sycamore; Zacchaeus' courtyard at golden hour",
+ "hook": "The most hated man in Jericho climbed a tree\u2026 and Jesus stopped walking.",
+ "asks": 0,
+ "dur": 96.4,
+ "shots": 21
+}

@@ -1,0 +1,2 @@
+vo_crowd: task 65689766298ec677de275568c1bad704
+{"at": "2026-12-22T19:36:25", "name": "vo_crowd", "model": "elevenlabs/text-to-speech-v4", "task": "65689766298ec677de275568c1bad704", "state": "success", "credits": 0.67, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/65689766298ec677de275568c1bad704.mp3", "file": "assets/gen/vo_crowd.mp3"}
