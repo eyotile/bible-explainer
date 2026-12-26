@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Iapetus"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his late thirties, a ruler who has hidden his heart for years. Low, soft baritone, calm and steady, kind. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical.; this line: his voice breaking, holding back tears, trembling with emotion",
+   "text": "I am Joseph; doth my father yet live?\n\nCause every man to go out from me.\n\nCome near to me, I pray you. I am Joseph your brother, whom ye sold into Egypt."
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Iapetus"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his late thirties, a ruler who has hidden his heart for years. Low, soft baritone, calm and steady, kind. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical.; this line: gentle, firm, full of mercy",
+   "text": "Fear not: for am I in the place of God?\n\nye thought evil against me; but God meant it unto good."
+  }
+ ]
+}

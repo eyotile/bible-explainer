@@ -1,0 +1,28 @@
+{
+ "id": "joseph",
+ "title": "I Am Joseph (Genesis 45)",
+ "series": null,
+ "scenes": [
+  "x41_canaan",
+  "x41_hall",
+  "x41_hall_cu",
+  "x41_hall_cu_warm",
+  "x41_hall_warm",
+  "x41_nile",
+  "x41_pit",
+  "x41_verse"
+ ],
+ "moods": [
+  "dusk",
+  "glory",
+  "golden",
+  "midday"
+ ],
+ "verse": null,
+ "outcome": "Joseph reveals himself to the brothers who sold him, weeps on Benjamin, and forgives them: God meant it unto good",
+ "setting": "Joseph's palace hall in Egypt, gold and lapis under a bright sky; memories of the green hills of Canaan, the pit and the Nile",
+ "hook": "I am Joseph; doth my father yet live?",
+ "asks": 0,
+ "dur": 109.91,
+ "shots": 17
+}

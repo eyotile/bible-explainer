@@ -1,0 +1,2 @@
+L_n3: task 0b8ca3b169c3655e871cf2ebe31be415
+{"at": "2026-12-22T19:27:41", "name": "L_n3", "model": "elevenlabs/text-to-speech-v4", "task": "0b8ca3b169c3655e871cf2ebe31be415", "state": "success", "credits": 0.78, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/0b8ca3b169c3655e871cf2ebe31be415.mp3", "file": "assets/gen/L_n3.mp3"}

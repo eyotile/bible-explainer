@@ -1,0 +1,2 @@
+L_j_near: task 5f9c078cb3f659e172d30fc7d3ac7c65
+{"at": "2026-12-22T19:27:29", "name": "L_j_near", "model": "elevenlabs/text-to-speech-v4", "task": "5f9c078cb3f659e172d30fc7d3ac7c65", "state": "success", "credits": 0.9, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/5f9c078cb3f659e172d30fc7d3ac7c65.mp3", "file": "assets/gen/L_j_near.mp3"}

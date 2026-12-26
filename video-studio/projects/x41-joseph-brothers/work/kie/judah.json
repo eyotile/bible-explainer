@@ -1,0 +1,9 @@
+{
+ "prompt": "Use the reference image ONLY for the art style: copy its exact flat 2D vector cartoon style, line weight, clean dark-brown outlines, soft flat colours, face style (eyes, nose), head-to-body proportions and lighting. Draw a NEW, different character (not Jesus, no red sash): Judah, a Hebrew herdsman from Canaan in his late forties, the strong leader among eleven brothers: weathered tan face, thick dark-brown beard streaked with a little grey, dark eyes open looking forward, worried earnest closed-mouth expression (brows slightly raised, not smiling), a rust-red and ochre striped wool robe over a cream tunic, a brown leather belt, an earth-brown head wrap, a travel cloak over one shoulder, sandals, hands relaxed at his sides. Front view, full body, standing, whole body visible with space around it, plain white background. Biblical-era clothing, respectful and family-friendly. No text, no logo, no watermark, no halo, no tears.",
+ "input_urls": [
+  "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000795c81f6adf9ac380f2e3ad0.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}

@@ -1,0 +1,957 @@
+motion_preset: cinematic
+title: I Am Joseph (Genesis 45)
+out: build
+narration:
+  file: ../assets/vo.wav
+  transcript: ../work/vo_tx.json
+  from: 0
+  to: 107.91
+caption_style: story
+caption_words: 8
+grain: false
+twos: false
+gold_speakers:
+- joseph
+emph:
+- Joseph
+- coat
+- pit
+- silver
+- Egypt
+- Benjamin
+- brother
+- God
+- good
+- robe
+music:
+  file: ../assets/gen/music_a.mp3
+  volume: 0.6
+  cap: 0.6
+  duck_ratio: 4
+  gain_db: -10
+transition:
+  type: dissolve
+  d: 0.6
+motion:
+  leaks: 0.3
+tail: 0.3
+meta:
+  outcome: 'Joseph reveals himself to the brothers who sold him, weeps on Benjamin, and forgives them: God meant it unto good'
+  setting: Joseph's palace hall in Egypt, gold and lapis under a bright sky; memories of the green hills of Canaan, the pit and the Nile
+  hook: I am Joseph; doth my father yet live?
+log:
+  scripture: 'KJV word for word, checked with tools/verse.py. Joseph: Gen 45:3, 45:1b, 45:4 (two clauses, narration between them omitted), 45:5, 50:19, 50:20 (clause ''ye thought evil against me; but God
+    meant it unto good''). Judah: 44:33-34 (from ''let thy servant''). Narrator paraphrases 37:3, 37:23-24, 37:28, 37:31-33, 39-41, 41:42, 42:6-8, 44:33, 45:2, 50:15. Verse card: Gen 50:20 in full.'
+  metaphor: the torn coat vs the royal robe
+  cta: 'share line in caption: Send this to someone you need to forgive.'
+cast:
+  joseph:
+    puppet: joseph_egypt
+  judah:
+    puppet: judah
+  benj:
+    puppet: benjamin
+  b1:
+    puppet: gideon
+  b2:
+    puppet: shepherd
+  b3:
+    puppet: thomas
+  b4:
+    puppet: elijah
+  coat:
+    prop: x41_coat
+  torn:
+    prop: x41_coat_torn
+  torn2:
+    prop: x41_coat_torn
+  coins:
+    prop: x41_coins
+  sacks:
+    prop: x41_sacks
+  sacks2:
+    prop: x41_sacks
+  glow:
+    prop: x41_glow
+  glow2:
+    prop: x41_glow
+    r: 600
+callouts:
+- fx: fade
+  text: GENESIS 45:3
+  from: 0.31
+  to: 3.3699999999999997
+  y: 240
+  size: 40
+  color: '#ffffff'
+- fx: grow
+  text: I AM JOSEPH
+  from: 3.82
+  to: 6.85
+  y: 520
+  size: 96
+  color: gold
+- fx: rise
+  text: A COAT OF MANY COLOURS
+  from: 10.75
+  to: 13.15
+  y: 500
+  size: 58
+  color: '#ffffff'
+- fx: stamp
+  text: 20 PIECES OF SILVER
+  from: 17.53
+  to: 19.43
+  y: 520
+  size: 60
+  color: '#e6eef8'
+- fx: stamp
+  text: SLAVE
+  from: 24.12
+  to: 25.28
+  y: 420
+  size: 84
+  color: '#ffffff'
+- fx: stamp
+  text: PRISONER
+  from: 25.28
+  to: 26.44
+  y: 560
+  size: 84
+  color: '#ffffff'
+- fx: grow
+  text: RULER OF EGYPT
+  from: 26.73
+  to: 30.65
+  y: 500
+  size: 76
+  color: gold
+- fx: fade
+  text: GENESIS 42:6-8
+  from: 31.03
+  to: 35.53
+  y: 240
+  size: 40
+  color: '#ffffff'
+- fx: fade
+  text: GENESIS 44:33-34
+  from: 36.11
+  to: 47.01
+  y: 240
+  size: 40
+  color: '#ffffff'
+- fx: grow
+  text: BENJAMIN
+  from: 50.91
+  to: 53.15
+  y: 500
+  size: 80
+  color: gold
+- fx: fade
+  text: GENESIS 45:1-2
+  from: 54.33
+  to: 61.29
+  y: 240
+  size: 40
+  color: '#ffffff'
+- fx: fade
+  text: GENESIS 45:4
+  from: 61.77
+  to: 67.91
+  y: 240
+  size: 40
+  color: '#ffffff'
+- fx: slam
+  text: WHOM YE SOLD
+  from: 66.31
+  to: 69.21
+  y: 520
+  size: 78
+  color: '#ffffff'
+- fx: fade
+  text: GENESIS 45:5
+  from: 70.19
+  to: 79.71
+  y: 240
+  size: 40
+  color: '#ffffff'
+- fx: fade
+  text: GENESIS 45:14
+  from: 80.91
+  to: 82.89
+  y: 240
+  size: 40
+  color: '#ffffff'
+- fx: grow
+  text: TO PRESERVE LIFE
+  from: 77.41
+  to: 80.01
+  y: 500
+  size: 68
+  color: gold
+- fx: type
+  text: YEARS LATER
+  from: 83.29
+  to: 85.49
+  y: 480
+  size: 60
+  color: '#ffffff'
+- fx: fade
+  text: GENESIS 50:15
+  from: 85.69
+  to: 87.87
+  y: 240
+  size: 40
+  color: '#ffffff'
+- fx: fade
+  text: GENESIS 50:19
+  from: 88.35
+  to: 91.69
+  y: 240
+  size: 40
+  color: '#ffffff'
+- fx: fade
+  text: GENESIS 50:20
+  from: 92.17
+  to: 96.87
+  y: 240
+  size: 40
+  color: gold
+- fx: rise
+  text: THE TORN COAT
+  from: 97.75
+  to: 100.13
+  y: 480
+  size: 64
+  color: '#ffffff'
+- fx: grow
+  text: THE ROYAL ROBE
+  from: 100.78
+  to: 103.61
+  y: 480
+  size: 64
+  color: gold
+- fx: fade
+  text: But as for you, ye thought evil against me; but God meant it unto good, to bring to pass, as it is this day, to save much people alive.
+  label: GENESIS 50:20 · KJV
+  label_color: gold
+  wrap: true
+  from: 104.06
+  to: 107.71
+  y: 640
+  size: 58
+  color: '#ffffff'
+shots:
+- id: hook
+  scene: x41_hall_cu
+  mood: golden
+  cam:
+    z:
+    - 1.55
+    - 1.75
+    y:
+    - 1240
+    - 1215
+  chars:
+    joseph:
+    - 540
+    - 2080
+    - 1.85
+    glow:
+    - 540
+    - 2080
+    - 1.3
+  do:
+  - joseph talk 0.21 3.07
+  - joseph look start end x=-6 y=2
+  fx:
+  - motes start end x=-220 y=1100 n=8 color=#fff1b0
+  - motes start end x=1300 y=1100 n=8 color=#fff1b0
+  sfx:
+  - syn_impact 0.0 -8
+  - x24_hush 0.0 -20
+  from: 0
+- id: stunned
+  scene: x41_hall
+  mood: midday
+  cut: whip
+  xf: 0.35
+  from: 3.32
+  cam:
+    z:
+    - 1.1
+    - 1.24
+    x:
+    - 520
+    - 560
+    y:
+    - 1260
+    - 1290
+  dof:
+    rack:
+    - 1.0
+    - 0.55
+    at:
+    - 4.72
+    - 5.72
+  chars:
+    b1:
+    - 250
+    - 1610
+    - 0.6120000000000001
+    b2:
+    - 410
+    - 1600
+    - 0.5984
+    b3:
+    - 560
+    - 1610
+    - 0.6120000000000001
+    b4:
+    - 680
+    - 1600
+    - 0.5984
+    sacks:
+    - 170
+    - 1720
+    - 0.55
+    judah:
+    - 330
+    - 1680
+    - 0.68
+    benj:
+    - 510
+    - 1690
+    - 0.646
+    joseph:
+    - 840
+    - 1665
+    - 0.8
+    - -1
+  do:
+  - judah fear start end
+  - benj fear start end
+  - b1 lean start end deg=-5
+  - b3 lean start end deg=-5
+  - joseph sad start end
+  fx:
+  - motes start end x=-220 y=1100 n=8 color=#fff1b0
+  - motes start end x=1300 y=1100 n=8 color=#fff1b0
+  sfx:
+  - syn_swish 3.07 -12
+  - syn_taiko 4.22 -8
+- id: coat
+  scene: x41_canaan
+  mood: golden
+  cut: dip
+  xf: 0.4
+  from: 9.35
+  cam:
+    z:
+    - 1.0
+    - 1.35
+    y:
+    - 1250
+    - 1330
+  chars:
+    coat:
+    - 540
+    - 1760
+    - 0.85
+  do:
+  - coat float start end amp=6 roll=2
+  fx:
+  - wind start end s=1.0
+  - motes start end x=-220 y=1100 n=8 color=#fff1b0
+  - motes start end x=1300 y=1100 n=8 color=#fff1b0
+  sfx:
+  - syn_swish 9.15 -14
+  - x24_birds 9.35 -20
+  - syn_sparkle 11.15 -16
+- id: pit
+  scene: x41_pit
+  mood: midday
+  cut: flash
+  xf: 0.35
+  from: 12.56
+  cam:
+    z:
+    - 1.0
+    - 1.9
+    x:
+    - 540
+    - 540
+    y:
+    - 1300
+    - 1560
+  chars:
+    torn:
+    - 320
+    - 1480
+    - 0.34
+    coins:
+    - 800
+    - 1470
+    - 0.62
+  do:
+  - torn float start end amp=3 roll=1
+  fx:
+  - dust start end x=540 y=1500
+  sfx:
+  - syn_hit 12.56 -10
+  - thud 15.49 -10
+  - syn_bell_low 18.03 -14
+- id: blood
+  scene: x41_canaan
+  mood: dusk
+  cut: dip
+  xf: 0.4
+  from: 19.51
+  cam:
+    z:
+    - 1.25
+    - 1.6
+    y:
+    - 1380
+    - 1440
+  chars:
+    torn2:
+    - 540
+    - 1770
+    - 0.85
+  fx:
+  - wind start end s=.6
+  sfx:
+  - syn_drone 19.51 -16
+- id: egypt
+  scene: x41_nile
+  mood: midday
+  cut: dip
+  xf: 0.4
+  from: 22.86
+  cam:
+    z:
+    - 1.0
+    - 1.3
+    x:
+    - 460
+    - 620
+    y:
+    - 1200
+    - 1260
+  chars:
+    joseph:
+    - 780
+    - 1700
+    - 0.78
+    - -1
+    glow2:
+    - 780
+    - 1700
+    - 0.9
+  fx:
+  - motes start end x=-220 y=1100 n=8 color=#fff1b0
+  - motes start end x=1300 y=1100 n=8 color=#fff1b0
+  sfx:
+  - syn_swish 22.71 -14
+  - syn_hit 24.27 -12
+  - syn_hit 25.28 -12
+  - syn_riser 26.01 -14
+  - syn_sparkle 27.6 -12
+- id: bow
+  scene: x41_hall
+  mood: midday
+  cut: push
+  xf: 0.5
+  from: 30.83
+  cam:
+    z:
+    - 1.1
+    - 1.24
+    x:
+    - 580
+    - 540
+    y:
+    - 1250
+    - 1280
+  chars:
+    b1:
+    - 250
+    - 1610
+    - 0.6120000000000001
+    b2:
+    - 410
+    - 1600
+    - 0.5984
+    b3:
+    - 560
+    - 1610
+    - 0.6120000000000001
+    b4:
+    - 680
+    - 1600
+    - 0.5984
+    sacks:
+    - 170
+    - 1720
+    - 0.55
+    judah:
+    - 330
+    - 1680
+    - 0.68
+    benj:
+    - 510
+    - 1690
+    - 0.646
+    joseph:
+    - 840
+    - 1665
+    - 0.8
+    - -1
+  do:
+  - judah lean start end deg=14
+  - benj lean start end deg=10
+  - b1 lean start end deg=12
+  - b2 lean start end deg=12
+  - b3 lean start end deg=12
+  - b4 lean start end deg=12
+  fx:
+  - motes start end x=-220 y=1100 n=8 color=#fff1b0
+  - motes start end x=1300 y=1100 n=8 color=#fff1b0
+  sfx:
+  - x24_desert 30.83 -24
+  - syn_toll 32.43 -16
+- id: judah
+  scene: x41_hall_cu
+  mood: midday
+  cut: push
+  xf: 0.45
+  from: 35.86
+  cam:
+    z:
+    - 1.5
+    - 1.75
+    x:
+    - 520
+    - 540
+    y:
+    - 1250
+    - 1220
+  chars:
+    judah:
+    - 540
+    - 2080
+    - 1.85
+  do:
+  - judah talk 36.11 46.71
+  - judah look start end x=6 y=-2
+  fx:
+  - motes start end x=-220 y=1100 n=8 color=#fff1b0
+  - motes start end x=1300 y=1100 n=8 color=#fff1b0
+  sfx:
+  - syn_heartbeat 36.31 -16
+- id: breaks
+  scene: x41_hall_cu
+  mood: golden
+  cut: hard
+  from: 47.59
+  cam:
+    z:
+    - 1.5
+    - 1.9
+    y:
+    - 1250
+    - 1200
+  chars:
+    joseph:
+    - 540
+    - 2080
+    - 1.85
+    glow:
+    - 540
+    - 2080
+    - 1.3
+  do:
+  - joseph sad 50.29 end
+  - joseph look start end x=-5 y=3
+  fx:
+  - motes start end x=-220 y=1100 n=8 color=#fff1b0
+  - motes start end x=1300 y=1100 n=8 color=#fff1b0
+  sfx:
+  - syn_drone 47.69 -18
+- id: out
+  scene: x41_hall
+  mood: golden
+  cut: dip
+  xf: 0.35
+  from: 54.03
+  cam:
+    z:
+    - 1.12
+    - 1.3
+    x:
+    - 560
+    - 620
+    y:
+    - 1250
+    - 1300
+  chars:
+    b1:
+    - 250
+    - 1610
+    - 0.6120000000000001
+    b2:
+    - 410
+    - 1600
+    - 0.5984
+    b3:
+    - 560
+    - 1610
+    - 0.6120000000000001
+    b4:
+    - 680
+    - 1600
+    - 0.5984
+    sacks:
+    - 170
+    - 1720
+    - 0.55
+    judah:
+    - 330
+    - 1680
+    - 0.68
+    benj:
+    - 510
+    - 1690
+    - 0.646
+    joseph:
+    - 840
+    - 1665
+    - 0.8
+    - -1
+  do:
+  - joseph talk 54.33 57.01
+  - joseph sad 57.31 end
+  - judah fear start end
+  - benj fear start end
+  fx:
+  - motes start end x=-220 y=1100 n=8 color=#fff1b0
+  - motes start end x=1300 y=1100 n=8 color=#fff1b0
+  sfx:
+  - syn_impact 54.23 -10
+  - syn_swish 57.11 -16
+- id: reveal
+  scene: x41_hall
+  mood: golden
+  cut: dip
+  xf: 0.35
+  from: 61.47
+  cam:
+    z:
+    - 1.3
+    - 1.25
+    x:
+    - 660
+    - 545
+    y:
+    - 1280
+    - 1290
+  dof:
+    rack:
+    - 1.0
+    - 0.7
+    at:
+    - 67.81
+    - 68.81
+  chars:
+    b1:
+    - 250
+    - 1610
+    - 0.6120000000000001
+    b2:
+    - 410
+    - 1600
+    - 0.5984
+    b3:
+    - 560
+    - 1610
+    - 0.6120000000000001
+    b4:
+    - 680
+    - 1600
+    - 0.5984
+    sacks:
+    - 170
+    - 1720
+    - 0.55
+    judah:
+    - 330
+    - 1680
+    - 0.68
+    benj:
+    - 510
+    - 1690
+    - 0.646
+    joseph:
+    - 840
+    - 1665
+    - 0.8
+    - -1
+    glow:
+    - 840
+    - 1665
+    - 0.75
+  do:
+  - joseph talk 61.77 67.61
+  - judah fear 66.61 end
+  - benj fear 66.61 end
+  - b1 lean 67.71 end deg=-9
+  - b2 lean 67.81 end deg=-9
+  - b3 lean 67.71 end deg=-9
+  - b4 lean 67.91 end deg=-9
+  - judah lean 67.71 end deg=-8
+  fx:
+  - motes start end x=-220 y=1100 n=8 color=#fff1b0
+  - motes start end x=1300 y=1100 n=8 color=#fff1b0
+  sfx:
+  - syn_heartbeat 67.71 -10
+  - syn_taiko 67.66 -8
+- id: embrace
+  scene: x41_hall_warm
+  mood: golden
+  cut: flash
+  xf: 0.5
+  from: 69.89
+  cam:
+    z:
+    - 1.2
+    - 1.6
+    x:
+    - 640
+    - 600
+    y:
+    - 1260
+    - 1360
+  chars:
+    benj:
+    - 470
+    - 1650
+    - 0.8
+    joseph:
+    - 840
+    - 1650
+    - 0.82
+    - -1
+    glow2:
+    - 660
+    - 1650
+    - 0.9
+  do:
+  - joseph talk 70.19 79.41
+  - joseph walk 79.71 80.91 style=tired
+  - joseph move 79.71 80.91 x=610
+  - joseph lean 80.81 end deg=-10
+  - benj lean 80.91 end deg=8
+  - joseph sad 81.01 end
+  - benj sad 81.01 end
+  - benj fear start 78.91
+  fx:
+  - motes start end x=-220 y=1100 n=8 color=#fff6d0
+  - motes start end x=1300 y=1100 n=8 color=#fff6d0
+  - sparkle 81.01 end target=joseph
+  sfx:
+  - syn_sparkle 69.99 -14
+  - x24_steps 79.71 -14
+  - x24_shimmer 80.91 -10
+- id: later
+  scene: x41_hall
+  mood: dusk
+  cut: dip
+  xf: 0.45
+  from: 82.99
+  cam:
+    z:
+    - 1.1
+    - 1.24
+    x:
+    - 460
+    - 500
+    y:
+    - 1260
+    - 1290
+  chars:
+    b1:
+    - 250
+    - 1610
+    - 0.6120000000000001
+    b2:
+    - 410
+    - 1600
+    - 0.5984
+    b3:
+    - 560
+    - 1610
+    - 0.6120000000000001
+    b4:
+    - 680
+    - 1600
+    - 0.5984
+    sacks:
+    - 170
+    - 1720
+    - 0.55
+    judah:
+    - 330
+    - 1680
+    - 0.68
+    benj:
+    - 510
+    - 1690
+    - 0.646
+  do:
+  - judah fear start end
+  - benj fear start end
+  - b1 lean start end deg=10
+  - b2 lean start end deg=10
+  - b3 lean start end deg=10
+  - b4 lean start end deg=10
+  fx:
+  - motes start end x=-220 y=1100 n=8 color=#ffd8a0
+  - motes start end x=1300 y=1100 n=8 color=#ffd8a0
+  sfx:
+  - syn_toll 83.49 -14
+  - syn_heartbeat 85.79 -14
+- id: good
+  scene: x41_hall_cu_warm
+  mood: golden
+  cut: push
+  xf: 0.45
+  from: 88.05
+  cam:
+    z:
+    - 1.45
+    - 1.8
+    y:
+    - 1250
+    - 1200
+  chars:
+    joseph:
+    - 540
+    - 2080
+    - 1.85
+    glow:
+    - 540
+    - 2080
+    - 1.3
+  do:
+  - joseph talk 88.35 91.49
+  - joseph talk 92.17 96.47
+  - joseph look start end x=-4 y=0
+  - joseph happy 96.72 end
+  fx:
+  - motes start end x=-220 y=1100 n=8 color=#fff6d0
+  - motes start end x=1300 y=1100 n=8 color=#fff6d0
+  - rays 92.17 end
+  sfx:
+  - x24_shimmer 92.07 -12
+- id: torncoat
+  scene: x41_canaan
+  mood: golden
+  cut: dip
+  xf: 0.35
+  from: 97.25
+  cam:
+    z:
+    - 1.2
+    - 1.45
+    y:
+    - 1380
+    - 1420
+  chars:
+    torn2:
+    - 540
+    - 1770
+    - 0.85
+  fx:
+  - wind start end s=.6
+  sfx:
+  - syn_swish 97.15 -16
+- id: robe
+  scene: x41_hall_warm
+  mood: glory
+  from: 100.48
+  cam:
+    z:
+    - 1.05
+    - 1.3
+    x:
+    - 600
+    - 560
+    y:
+    - 1200
+    - 1260
+  chars:
+    b1:
+    - 250
+    - 1610
+    - 0.6120000000000001
+    b2:
+    - 410
+    - 1600
+    - 0.5984
+    b3:
+    - 560
+    - 1610
+    - 0.6120000000000001
+    b4:
+    - 680
+    - 1600
+    - 0.5984
+    benj:
+    - 430
+    - 1660
+    - 0.62
+    judah:
+    - 250
+    - 1660
+    - 0.64
+    joseph:
+    - 760
+    - 1650
+    - 0.8
+    - -1
+    glow2:
+    - 760
+    - 1650
+    - 1.0
+  do:
+  - joseph happy start end
+  - benj happy start end
+  - judah happy start end
+  fx:
+  - motes start end x=-220 y=1100 n=8 color=#fff6d0
+  - motes start end x=1300 y=1100 n=8 color=#fff6d0
+  - rays start end
+  - sparkle start end target=joseph
+  sfx:
+  - syn_bell 100.78 -12
+  - syn_riser 102.21 -16
+- id: verse
+  scene: x41_verse
+  mood: golden
+  cut: dip
+  xf: 0.4
+  from: 103.81
+  cam:
+    z:
+    - 1.0
+    - 1.12
+    y:
+    - 1000
+    - 980
+  fx:
+  - motes start end x=540 y=1300 n=12 color=#fff1c8
+  - rays start end
+  sfx:
+  - syn_cymbal 103.61 -14
+  - syn_bell 104.11 -12
