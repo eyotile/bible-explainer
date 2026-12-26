@@ -129,3 +129,16 @@ Every video: 75–110 s, a narrator voice-over plus characters speaking KJV line
 - x41 session_01YacuxRXJ2Mv4TVHZ3nbqr7
 
 Engine delivery while GitHub push is 403: gzip+base64 diff on a private artifact (https://claude.ai/artifact/7xvwDSJTKYuuwbEv9DEnMh), sha256 3da11df2…c96e. Credit cap 45 per video (user: "since we use our kie lets go").
+
+## Instagram schedule (approved by the user Dec 26: "Schedule all 8")
+| UTC | Ethiopia | Project | Trigger |
+|---|---|---|---|
+| Dec 26 13:00 | 16:00 | x32-zacchaeus | trig_01EKKhN637fUAH5bs6a6WDDm |
+| Dec 26 17:00 | 20:00 | x35-lazarus | trig_01TJ6a3eNfMjKZbTXe7S2nEy |
+| Dec 27 00:00 | 03:00 | x36-bartimaeus | trig_01HqXr2gWr1kGnPh5uivX9Ks |
+| Dec 27 02:00 | 05:00 | x33-hannah | trig_01UPCM6693ce57ScZEADzLkL |
+| Dec 27 13:00 | 16:00 | x41-joseph-brothers | trig_016rkaBKqcGKT1XGvUvt6nGL |
+| Dec 27 17:00 | 20:00 | x38-jacob | trig_01VjExSpEdp4mpPAjgX62G8u |
+| Dec 28 00:00 | 03:00 | x40-hem | trig_01FKu7k4sD1EXBHivSYVCeQp |
+| Dec 28 02:00 | 05:00 | x39-hagar | trig_01Ao8ibchQYEaygeyoJYt2n9 |
+Still in production: x34-well (waiting on the voice choice), x37-moses-bush.
