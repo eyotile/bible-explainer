@@ -625,3 +625,8 @@ YAMLs, PNG frames of x12/x21/x25, and an 18 s x25 mp4).
 - **Token:** TikTok access tokens last 24 h. The user saves TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET and TIKTOK_REFRESH_TOKEN (365 days) as environment variables themselves. Each run refreshes in memory and never prints or writes the token. The first sign-in is `tools/tiktok_auth.py`, run on the user's own computer.
 - **Until TikTok audits the app,** posts are SELF_ONLY (private). Setup: video-studio/posting/TIKTOK_SETUP.md.
 - **YouTube:** the user chose Composio's free plan (about 10k actions/month; we need about 500).
+
+### GitHub 403, Dec 21–26: root cause and fix
+- **Cause:** claude.ai was connected to GitHub as **Eyu-tile**, which only had read access to eyotile/bible-explainer (the repo is public). Pushes failed in every session, old and new. Installing the Claude app didn't help: the app can only do what the connected account may do.
+- **Diagnosis:** `gh api user --jq .login` shows the connected account. `gh api repos/eyotile/bible-explainer --jq .permissions.push` must be true.
+- **Fix:** connect claude.ai GitHub as **eyotile**, the owner. Pushes work right away, with no new session needed.
