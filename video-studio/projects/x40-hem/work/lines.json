@@ -1,0 +1,100 @@
+[
+ {
+  "k": 0,
+  "who": "narr",
+  "s": 0.15,
+  "e": 4.81,
+  "text": "Twelve years. Every doctor. Every coin. Gone."
+ },
+ {
+  "k": 1,
+  "who": "narr",
+  "s": 5.89,
+  "e": 12.43,
+  "text": "She had been bleeding for twelve years. Many doctors, all her money, and she only grew worse."
+ },
+ {
+  "k": 2,
+  "who": "narr",
+  "s": 13.21,
+  "e": 18.25,
+  "text": "Under the Law, she was unclean. Whoever touched her became unclean too."
+ },
+ {
+  "k": 3,
+  "who": "narr",
+  "s": 19.13,
+  "e": 23.73,
+  "text": "Then she heard about Jesus. And a great crowd was pressing in around him."
+ },
+ {
+  "k": 4,
+  "who": "woman",
+  "s": 24.65,
+  "e": 28.07,
+  "text": "If I may touch but his clothes, I shall be whole."
+ },
+ {
+  "k": 5,
+  "who": "narr",
+  "s": 29.15,
+  "e": 30.83,
+  "text": "She came up behind him."
+ },
+ {
+  "k": 6,
+  "who": "woman",
+  "s": 34.15,
+  "e": 37.57,
+  "text": "If I may touch but his clothes, I shall be whole."
+ },
+ {
+  "k": 7,
+  "who": "narr",
+  "s": 39.75,
+  "e": 44.47,
+  "text": "Straight away, the bleeding stopped. She felt it. She was healed."
+ },
+ {
+  "k": 8,
+  "who": "jesus",
+  "s": 45.69,
+  "e": 46.93,
+  "text": "Who touched my clothes?"
+ },
+ {
+  "k": 9,
+  "who": "peter",
+  "s": 47.95,
+  "e": 53.23,
+  "text": "Master, the multitude throng thee and press thee, and sayest thou, Who touched me?"
+ },
+ {
+  "k": 10,
+  "who": "jesus",
+  "s": 54.21,
+  "e": 58.85,
+  "text": "Somebody hath touched me: for I perceive that virtue is gone out of me."
+ },
+ {
+  "k": 11,
+  "who": "narr",
+  "s": 60.03,
+  "e": 65.53,
+  "text": "He kept looking around. Trembling, she fell at his feet, and told him the whole truth."
+ },
+ {
+  "k": 12,
+  "who": "jesus",
+  "s": 66.61,
+  "e": 70.59,
+  "text": "Daughter, thy faith hath made thee whole; go in peace."
+ },
+ {
+  "k": 13,
+  "who": "narr",
+  "s": 72.37,
+  "e": 78.51,
+  "text": "Twelve years unclean. She reached for the edge of his clothes, and he called her: Daughter."
+ }
+]

@@ -1,0 +1,31 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sadaltager"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. This line: hushed, heavy, each word a blow, long pauses between.",
+   "text": "Twelve years. Every doctor. Every coin. Gone."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. This line: sorrowful, matter of fact.",
+   "text": "She had been bleeding for twelve years. Many doctors, all her money, and she only grew worse."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. This line: quiet, sober.",
+   "text": "Under the Law, she was unclean. Whoever touched her became unclean too."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land. This line: a spark of hope rising.",
+   "text": "Then she heard about Jesus. And a great crowd was pressing in around him."
+  }
+ ]
+}

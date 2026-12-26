@@ -1,0 +1,9 @@
+{
+ "prompt": "Use the reference image ONLY for the art style: copy its exact flat 2D vector cartoon style, line weight, clean dark-brown outlines, soft flat colours, face style (eyes, nose), head-to-body proportions and lighting. Draw a NEW, different character (not Jesus, no sash): a woman in her late thirties from first-century Galilee, thin and weary from twelve years of illness, gentle tired face with open soft brown eyes and faint shadows under them, a long soft cream-white head veil covering her hair and falling over her shoulders, a dusty teal-blue robe over a faded sand-coloured underdress, a frayed rope belt. Standing, front view, full body, both hands clasped together against her chest, looking slightly to the right with quiet longing, mouth closed. Whole body visible with space around it. Plain white background. Biblical-era clothing, modest, respectful and reverent, family-friendly. No text, no logo, no watermark, no halo.",
+ "input_urls": [
+  "https://raw.githubusercontent.com/eyotile/bible-explainer/main/video-studio/brand/puppets/jesus/art.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}

@@ -1,0 +1,2 @@
+L11_narr: task f27a08b386ca776e87fe884317ad4183
+{"at": "2026-12-22T19:32:30", "name": "L11_narr", "model": "elevenlabs/text-to-speech-v4", "task": "f27a08b386ca776e87fe884317ad4183", "state": "success", "credits": 1.01, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/f27a08b386ca776e87fe884317ad4183.mp3", "file": "assets/gen/L11_narr.mp3"}
