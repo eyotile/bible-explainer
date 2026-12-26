@@ -1,0 +1,21 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sulafat"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A young woman in her early twenties. Natural, conversational and emotionally honest. Soft and close to the microphone. Now a woman around thirty, praying silently from a broken heart; this line: a trembling, tearful whisper, barely voiced.",
+   "text": "O LORD of hosts, if thou wilt indeed look on the affliction of thine handmaid, and remember me."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A young woman in her early twenties. Natural, conversational and emotionally honest. Soft and close to the microphone. Now a woman around thirty, wounded by a false accusation; this line: earnest and tearful, gently correcting an old priest, honest and raw.",
+   "text": "No, my lord, I am a woman of a sorrowful spirit: I have drunk neither wine nor strong drink, but have poured out my soul before the LORD."
+  }
+ ]
+}

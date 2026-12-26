@@ -1,0 +1,9 @@
+{
+ "prompt": "Use the reference image ONLY for the art style: copy its exact flat 2D vector cartoon style, line weight, clean dark-brown outlines, soft flat colours, face style (eyes, nose), head-to-body proportions and lighting. Draw a NEW, different character (not Jesus, no red sash, no beard): Hannah, a gentle Hebrew woman of about thirty from ancient Israel, soft sorrowful face, eyes open looking slightly upward, mouth closed and neutral, warm olive skin, dark hair partly visible under a long cream veil that falls over her shoulders. She wears a deep teal-blue mantle over a warm ochre-gold dress, with a terracotta-rose sash belt, simple sandals, both hands clasped together in prayer in front of her chest. Front view, full body, standing, whole body visible with space around it. Plain white background. Biblical-era clothing, respectful, family-friendly. No text, no logo, no watermark, no halo, no tears.",
+ "input_urls": [
+  "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000795c81f6adf9ac380f2e3ad0.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}

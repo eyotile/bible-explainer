@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sadaltager"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land.",
+   "text": "Her lips were moving, but no sound came out. And the old priest was sure she was drunk.\n\nHer name was Hannah. Year after year she came to Shiloh with empty arms, while the other wife taunted her.\n\nSo she poured it out to God, in her heart.\n\nThe priest who misjudged her now blessed her."
+  }
+ ]
+}
