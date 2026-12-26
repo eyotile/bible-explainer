@@ -1,0 +1,31 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Alnilam"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A heavenly messenger, ageless. Calm, deep, resonant and steady, quietly powerful and kind, unhurried, never theatrical. A warm, gentle male voice.; this line: calm and firm, a little urgent, dawn is coming.",
+   "text": "Let me go, for the day breaketh."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A heavenly messenger, ageless. Calm, deep, resonant and steady, quietly powerful and kind, unhurried, never theatrical. A warm, gentle male voice.; this line: gentle, searching, very quiet.",
+   "text": "What is thy name?"
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A heavenly messenger, ageless. Calm, deep, resonant and steady, quietly powerful and kind, unhurried, never theatrical. A warm, gentle male voice.; this line: majestic and warm, a solemn blessing, slow.",
+   "text": "Thy name shall be called no more Jacob, but Israel."
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A heavenly messenger, ageless. Calm, deep, resonant and steady, quietly powerful and kind, unhurried, never theatrical. A warm, gentle male voice.; this line: tender, gently declining, kind.",
+   "text": "Wherefore is it that thou dost ask after my name?"
+  }
+ ]
+}

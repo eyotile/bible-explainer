@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sadaltager"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land.; hushed and suspenseful at night, intense during the struggle, rising with warmth and hope at dawn at the end.",
+   "text": "Jacob spent his life running. One night, someone stopped him.\n\nHis name meant heel-grabber. He stole his brother's blessing, and ran.\n\nTwenty years later, he was coming home, and Esau was coming to meet him with four hundred men.\n\nAt the river Jabbok, he sent everyone across, and stayed behind alone. And a man wrestled with him until the breaking of the day.\n\nJacob could barely stand. But he held on.\n\nHeel-grabber. This time he could not steal the blessing. He had to say who he was.\n\nAnd he blessed him there.\n\nThe sun rose upon him, and he was limping.\n\nIf you are wrestling with God tonight, don't let go. The limp is where your new name begins."
+  }
+ ]
+}

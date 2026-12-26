@@ -1,0 +1,23 @@
+{
+ "id": "jacob",
+ "title": "I Will Not Let Thee Go (Jacob wrestles at the Jabbok)",
+ "series": null,
+ "scenes": [
+  "jabbok_dawn",
+  "jabbok_first",
+  "jabbok_night",
+  "moon_road"
+ ],
+ "moods": [
+  "x38_dawn",
+  "x38_first",
+  "x38_night"
+ ],
+ "verse": null,
+ "outcome": "Jacob, who spent his life running and grabbing, wrestles a man until dawn, is lamed, holds on, confesses his name and is renamed Israel; he limps away blessed",
+ "setting": "The ford of the Jabbok at night (blue-violet, moon, lamp-lit camp across the river), first light, then a warm bright sunrise",
+ "hook": "Jacob spent his life running. One night, someone stopped him.",
+ "asks": 0,
+ "dur": 94.95,
+ "shots": 18
+}

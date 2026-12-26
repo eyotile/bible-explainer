@@ -1,0 +1,241 @@
+title: "I Will Not Let Thee Go (Jacob wrestles at the Jabbok)"
+out: build
+motion_preset: cinematic
+grain: false
+twos: false
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 89.75}
+caption_style: story
+caption_words: 8
+emph: ["running", "stopped", "heel-grabber", "blessing", "four", "hundred", "fear", "alone", "wrestled", "held", "go", "bless", "name", "Jacob", "Israel", "blessed", "face", "limping", "let", "begins"]
+music:
+  file: ../assets/gen/music_a.mp3
+  volume: 0.6
+  cap: 0.6
+  duck_ratio: 4
+  gain_db: -12.0
+transition: {type: dissolve, d: 0.6}
+motion: {leaks: 0.3}
+tail: 5.2
+meta: {outcome: "Jacob, who spent his life running and grabbing, wrestles a man until dawn, is lamed, holds on, confesses his name and is renamed Israel; he limps away blessed", setting: "The ford of the Jabbok at night (blue-violet, moon, lamp-lit camp across the river), first light, then a warm bright sunrise", hook: "Jacob spent his life running. One night, someone stopped him."}
+log:
+  scripture: "Genesis 32 (KJV). Jacob speaks 32:11a, 32:26b, 32:27b, 32:29a, 32:30b word for word; the man (the angel puppet, Hos 12:4) speaks 32:26a, 32:27a, 32:28a and 32:29b word for word. Narrator: plain modern bridges (25:26, 27:35-36, 31:41, 32:6, 32:22-24, 32:31) and quotes 32:29c. Verse card 32:28 in full."
+  format: "narrator + lip-synced characters (user standard Dec 19), cinematic motion preset, bright night palette, warm dawn payoff, verse card end, no comment outro."
+gold_speakers: [angel]
+cast:
+  jacob: {puppet: jacob}
+  angel: {puppet: angel}
+  pair: {puppet: wrestle}
+  glow: {prop: jab_glow}
+  glowsm: {prop: jab_glow, r: 320}
+  glowd: {prop: jab_glow, r: 700, c: '#ffe0a0'}
+  reeds: {prop: jab_reeds}
+  reedsd: {prop: jab_reeds, dawn: true}
+callouts:
+  - {fx: grow, text: "I WILL NOT", from: 4.24, to: 6.27, y: 470, size: 92, color: gold}
+  - {fx: grow, text: "LET THEE GO", from: 4.49, to: 6.27, y: 580, size: 92, color: gold}
+  - {fx: rise, text: "HEEL-GRABBER", from: "@heelgrabber", to: 7.87, y: 520, size: 76, color: cream}
+  - {fx: map, from: 7.96, to: 10.09, a: "BEERSHEBA", b: "HARAN", ax: 760, ay: 640, bx: 280, by: 380}
+  - {fx: rise, text: "20 YEARS LATER", from: 10.47, to: 12.77, y: 470, size: 60, color: cream}
+  - {fx: slam, text: "400 MEN", from: "@four", to: 15.97, y: 520, size: 66, color: red}
+  - {fx: fade, text: "GENESIS 32:11", from: 16.49, to: 23.23, y: 150, size: 36, color: gold}
+  - {fx: rise, text: "THE RIVER JABBOK", from: 24.01, to: 27.2, y: 470, size: 56, color: cream}
+  - {fx: fade, text: "GENESIS 32:26", from: 44.01, to: 50.15, y: 150, size: 36, color: gold}
+  - {fx: fade, text: "GENESIS 32:27", from: 50.73, to: 52.85, y: 150, size: 36, color: gold}
+  - {fx: grey, from: 53.83, to: 56.69}
+  - {fx: rise, text: "HEEL-GRABBER", from: 53.83, to: 56.69, y: 520, size: 76, color: cream}
+  - {fx: fade, text: "GENESIS 32:28", from: 60.11, to: 63.81, y: 150, size: 36, color: gold}
+  - {fx: stamp, text: "ISRAEL", from: "@Israel", to: 64.71, y: 520, size: 100, color: gold}
+  - {fx: fade, text: "GENESIS 32:29", from: 64.49, to: 72.25, y: 150, size: 36, color: gold}
+  - {fx: fade, text: "GENESIS 32:30", from: 73.03, to: 77.09, y: 150, size: 36, color: gold}
+  - {fx: rise, text: "PENIEL", from: 74.16, to: 76.69, y: 480, size: 80, color: gold}
+  - {fx: rise, text: "\"THE FACE OF GOD\"", from: 74.53, to: 76.69, y: 580, size: 46, color: cream}
+  - {fx: grow, text: "DON'T LET GO", from: 85.52, to: 89.95, y: 520, size: 84, color: gold}
+  - {fx: fade, text: "Thy name shall be called no more Jacob, but Israel: for as a prince hast thou power with God and with men, and hast prevailed.", label: "GENESIS 32:28 · KJV", label_color: gold, wrap: true, from: 90.75, to: 94.95, y: 620, size: 56, color: cream}
+shots:
+  - id: run
+    scene: moon_road
+    mood: x38_night
+    cut: hard
+    cam: {z: [1.4, 1.0], x: [220, 760], y: [1420, 820]}
+    chars: {glowsm: [540, 1500, 1.0], jacob: [150, 1640, 0.8], reeds: [1060, 1760, 1.0]}
+    do: [jacob move 0.0 7.56 x=980 e=lin, jacob walk 0.0 7.56 speed=2.2, jacob fear 0.0 0.0, jacob look start end x=6]
+    fx: [motes start end x=540 y=1100 n=40 color=#ffe6c0, wind start end s=1.6 n=30]
+    sfx: [x38_night 0.0 -16, syn_steps 0.1 -14, syn_impact 4.19 -8, syn_whoosh 4.39 -14, syn_swish 7.87 -16]
+  - id: fear
+    cut: dip
+    xf: 0.5
+    scene: jabbok_night
+    mood: x38_night
+    from: 10.07
+    cam: {z: [1.4, 2.0], x: [700, 500], y: [980, 1170]}
+    chars: {glow: [540, 1200, 1.0], jacob: [540, 2080, 1.85], reeds: [980, 2140, 1.3]}
+    do: [jacob talk 16.39 22.93, jacob fear 10.47 16.29, jacob lean 10.47 end deg=6, jacob look start 16.39 x=8 y=-6, jacob look 16.39 end y=-12]
+    fx: [dust 13.28 x=860 y=1140 spread=160, motes start end x=540 y=1000 n=40 color=#fff0d0, wind start end s=1.0 n=22]
+    sfx: [syn_taiko 13.53 -8, syn_drone 10.47 -18, x38_night 10.47 -18]
+  - id: alone
+    cut: dip
+    xf: 0.35
+    scene: jabbok_night
+    mood: x38_night
+    from: 23.71
+    cam: {z: [1.0, 1.4], x: [400, 700], y: [1080, 1380]}
+    chars: {glowsm: [520, 1560, 1.0], jacob: [520, 1660, 0.82], angel: [-260, 1660, 0.82, -1], reeds: [1040, 1780, 1.1]}
+    do: [jacob look start 28.26 x=-6 y=-4, angel move 27.9 31.49 x=250, angel walk 27.9 31.49, jacob fear 28.97 end, jacob look 28.97 end x=-8]
+    fx: [motes start end x=540 y=1300 n=40 color=#fff0c8, wind start end s=1.2 n=26]
+    sfx: [x38_night 23.71 -14, syn_lap 26.13 -16, syn_riser 28.26 -14, syn_steps 28.26 -14]
+  - id: wrestle
+    cut: whip
+    xf: 0.3
+    scene: jabbok_night
+    mood: x38_night
+    from: 31.59
+    cam: {z: [1.05, 1.3], x: [380, 700], y: [1300, 1380]}
+    chars: {pair: [560, 1700, 0.95], reeds: [1060, 1800, 1.1]}
+    do: [pair float start end amp=6 roll=3, pair shiver start end]
+    fx: [dust 31.99 x=520 y=1720 spread=140, spray 32.99 x=640 y=1700, dust 33.99 x=600 y=1720, shake 32.19 a=8 d=.4, shake 33.79 a=10 d=.4]
+    sfx: [x38_scuffle 31.69 -8, x38_grip 32.19 -8, syn_splash 32.99 -12, x38_grip 33.79 -8]
+  - id: wrestle2
+    cut: whip
+    xf: 0.3
+    scene: jabbok_night
+    mood: x38_night
+    from: 34.89
+    cam: {z: [1.25, 1.4], x: [560, 545], y: [1440, 1420]}
+    chars: {glowsm: [560, 1400, 1.0], pair: [560, 2000, 1.45], reeds: [-40, 2140, 1.4]}
+    do: [pair float start end amp=6 roll=3, pair shiver start end]
+    fx: [dust 35.19 x=560 y=2000 spread=160, shake 35.39 a=9 d=.4, motes start end x=560 y=1500 n=30 color=#fff0c8]
+    sfx: [syn_whoosh 34.69 -10, x38_scuffle 34.99 -9, x38_grip 35.99 -8]
+  - id: touch
+    cut: flash
+    xf: 0
+    scene: jabbok_night
+    mood: x38_night
+    from: 37.27
+    cam: {z: [1.5, 1.65], x: [520, 500], y: [1520, 1560]}
+    chars: {glowsm: [560, 1400, 1.0], pair: [560, 2000, 1.45]}
+    do: [pair float start end amp=4 roll=2, pair shiver 37.72 38.37]
+    fx: [bloom 37.67 38.67 x=478 y=1837 r=360, burst 37.69 x=478 y=1837, shake 37.72 a=16 d=.5, sparkle 37.97 x=538 y=1757]
+    sfx: [syn_impact 37.67 -4, syn_taiko 37.72 -6, x24_shimmer 37.77 -14]
+  - id: holdon
+    cut: flash
+    xf: 0
+    scene: jabbok_night
+    mood: x38_night
+    from: 39.52
+    cam: {z: [1.35, 1.5], x: [560, 560], y: [1420, 1400]}
+    chars: {glowsm: [560, 1450, 1.0], jacob: [450, 1760, 1.05], angel: [690, 1760, 1.05, -1], reeds: [-80, 1900, 1.2]}
+    do: [jacob lean start end deg=14, jacob move start 40.78 y=1790, jacob fear start end, angel lean start end deg=6, jacob shiver start end]
+    fx: [motes start end x=560 y=1300 n=30 color=#fff0c8]
+    sfx: [x38_grip 39.67 -10, syn_heartbeat 39.87 -14]
+  - id: letgo
+    cut: flash
+    xf: 0
+    scene: jabbok_first
+    mood: x38_first
+    from: 43.56
+    cam: {z: [2.1, 1.98], y: [1150, 1170]}
+    chars: {glow: [760, 1200, 1.1], angel: [560, 2080, 1.85, -1]}
+    do: [angel talk 44.01 46.09, angel look start end x=-6]
+    fx: [motes start end x=760 y=1100 n=30 color=#ffe0d0, sweep 44.01]
+    sfx: [syn_riser 43.41 -14, x24_birds 44.01 -22]
+  - id: hold
+    cut: hard
+    scene: jabbok_first
+    mood: x38_first
+    from: 46.52
+    fx: [motes start end x=300 y=1100 n=30 color=#ffe0d0]
+    cam: {z: [2.0, 2.15], y: [1170, 1150]}
+    chars: {glow: [300, 1200, 1.1], jacob: [520, 2080, 1.85]}
+    do: [jacob talk 46.77 49.85, jacob yell 46.77 49.85, jacob lean start end deg=-5, jacob look start end x=8]
+    sfx: [x38_grip 46.57 -12]
+  - id: askname
+    cut: hard
+    scene: jabbok_first
+    mood: x38_first
+    from: 50.43
+    fx: [motes start end x=760 y=1100 n=30 color=#ffe0d0]
+    cam: {z: [2.2, 2.3], y: [1150, 1140]}
+    chars: {glow: [760, 1200, 1.1], angel: [560, 2080, 1.85, -1]}
+    do: [angel talk 50.73 51.51, angel look start end x=-6]
+  - id: myname
+    cut: hard
+    scene: jabbok_first
+    mood: x38_first
+    from: 51.89
+    cam: {z: [2.05, 2.6], y: [1160, 1120]}
+    chars: {glow: [300, 1200, 1.1], jacob: [520, 2080, 1.85]}
+    do: [jacob talk 52.19 52.55, jacob look start end x=8 y=-4, jacob sad 52.75 end]
+    fx: [motes 53.83 end x=300 y=1100 n=30 color=#ffe0d0]
+    sfx: [syn_bell_low 52.29 -12, syn_toll 53.83 -16]
+  - id: israel
+    cut: flash
+    xf: 0
+    scene: jabbok_dawn
+    mood: x38_dawn
+    from: 59.61
+    cam: {z: [1.5, 1.32], x: [560, 560], y: [1380, 1340]}
+    chars: {glowd: [380, 1060, 1.0], jacob: [440, 1760, 1.05], angel: [690, 1760, 1.05, -1], reedsd: [1120, 1900, 1.2]}
+    do: [angel talk 60.11 63.51, jacob look start end x=8 y=-6, jacob lean start end deg=6]
+    fx: [rays start end, motes start end x=380 y=1100 n=30 color=#fff3d0, sparkle @Israel x=690 y=1150]
+    sfx: [syn_cymbal 59.21 -12, syn_bell 62.66 -10, x24_birds 60.11 -20]
+  - id: tellme
+    cut: hard
+    scene: jabbok_dawn
+    mood: x38_dawn
+    from: 64.19
+    fx: [motes start end x=300 y=1100 n=30 color=#ffe0d0]
+    cam: {z: [2.0, 2.15], y: [1170, 1150]}
+    chars: {glow: [300, 1150, 1.1], jacob: [520, 2080, 1.85]}
+    do: [jacob talk 64.49 66.79, jacob look start end x=8 y=-4]
+  - id: wherefore
+    cut: hard
+    scene: jabbok_dawn
+    mood: x38_dawn
+    from: 67.17
+    cam: {z: [2.1, 1.98], y: [1150, 1170]}
+    chars: {glow: [600, 1250, 1.2], angel: [560, 2080, 1.85, -1]}
+    do: [angel talk 67.47 70.07, angel look start end x=-6]
+    fx: [bloom 69.29 70.47 x=560 y=1300 r=900, motes start end x=560 y=1200 n=30 color=#fff3d0]
+    sfx: [x24_shimmer 69.29 -12]
+  - id: blessed
+    cut: flash
+    xf: 0
+    scene: jabbok_dawn
+    mood: x38_dawn
+    from: 70.6
+    cam: {z: [1.45, 1.62], x: [520, 520], y: [1380, 1340]}
+    chars: {glowd: [690, 1450, 0.8], jacob: [440, 1760, 1.05], reedsd: [1120, 1900, 1.2]}
+    do: [jacob look start end x=10 y=-8, jacob lean start end deg=4]
+    fx: [rays start end, motes start end x=690 y=1300 n=30 color=#fff3d0]
+    sfx: [syn_sparkle 70.95 -12]
+  - id: face
+    cut: whip
+    xf: 0.3
+    scene: jabbok_dawn
+    mood: x38_dawn
+    from: 72.68
+    cam: {z: [2.0, 2.35], y: [1170, 1140]}
+    chars: {glow: [300, 1100, 1.3], jacob: [520, 2080, 1.85]}
+    do: [jacob talk 73.03 76.79, jacob look start end x=-4 y=-10, jacob happy 76.99 end]
+    fx: [rays start end, motes start end x=300 y=1000 n=30 color=#fff3d0]
+    sfx: [syn_bell_low 73.03 -14]
+  - id: limp
+    cut: whip
+    xf: 0.3
+    scene: jabbok_dawn
+    mood: x38_dawn
+    from: 77.47
+    cam: {z: [1.55, 1.0], x: [180, 780], y: [1500, 1000]}
+    chars: {jacob: [120, 1680, 0.85], reedsd: [1080, 1800, 1.2]}
+    do: [jacob move 77.87 88.95 x=980 e=lin, jacob walk 77.87 88.95 style=tired speed=1.4, jacob lean start end deg=7, jacob look start end x=6 y=-4]
+    fx: [rays start end, motes start end x=380 y=1100 n=40 color=#fff3d0, wind start end s=1.6 n=36]
+    sfx: [x38_limp 77.97 -12, x38_limp 81.17 -14, x24_birds 77.87 -16, syn_lap 80.25 -18]
+  - id: verse
+    cut: dissolve
+    xf: 0.8
+    scene: jabbok_dawn
+    mood: x38_dawn
+    from: 90.55
+    cam: {z: [1.45, 1.0], x: [640, 500], y: [1100, 900]}
+    fx: [rays start end, motes start end x=380 y=900 n=40 color=#fff3d0]
+    sfx: [syn_bell_low 90.65 -14]

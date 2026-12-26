@@ -1,0 +1,11 @@
+{
+ "prompt": "Image 1 is ONLY the art style: copy its exact flat 2D vector cartoon style, clean dark-brown outlines, soft flat colours, face style and proportions. Image 2 is Jacob (long dark wavy greying hair, dark beard, teal cloak, rust-orange tunic, rope belt, sandals) and image 3 is the angel (blond, white robe, gold sash, white wings folded close behind his back). Draw THESE TWO characters, exactly as designed, locked together in a wrestling hold, seen from the side in one full-body group: Jacob on the left leaning hard into the angel, both arms wrapped around the angel's waist, head down against his shoulder, straining and determined; the angel on the right standing firm and calm, one hand gripping Jacob's shoulder, the other on his back. Their feet are planted apart on the ground, knees bent, bodies pressed together, both fully visible from head to sandals with space around them. No staff. Plain white background. Respectful, family-friendly, no violence, no injury. No text, no logo, no watermark, no halo.",
+ "input_urls": [
+  "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000795c81f6adf9ac380f2e3ad0.png",
+  "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000123881fda9b102e5841a7b22.png",
+  "https://raw.githubusercontent.com/eyotile/bible-explainer/main/video-studio/brand/puppets/angel/art.png"
+ ],
+ "aspect_ratio": "3:2",
+ "resolution": "1K",
+ "background": "opaque"
+}
