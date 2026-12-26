@@ -1,0 +1,16 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Sadaltager"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A mature male storyteller in his forties. Rich, warm, mid-low voice, clear neutral accent. Emotional but restrained, like a cinematic documentary narrator. Measured pace, lets important words land.",
+   "text": "Bartimaeus throws off his cloak.\n\nFor a beggar, a cloak was his warmth at night and his bed in the dust. He leaves it on the road, and comes to Jesus."
+  }
+ ]
+}

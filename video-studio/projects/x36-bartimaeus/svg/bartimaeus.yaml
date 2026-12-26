@@ -1,0 +1,196 @@
+motion_preset: cinematic
+title: "What Wilt Thou? (Bartimaeus, Mark 10)"
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 86.17, lipsync: toon}
+caption_style: story
+caption_words: 8
+emph: ["mercy", "Bartimaeus", "cloak", "quiet", "louder", "stops", "comfort", "calleth", "warmth", "wilt", "sight", "whole", "Immediately", "see", "come", "calling"]
+gold_speakers: [jesus]
+grain: false
+twos: false
+music:
+  file: ../assets/gen/music_a.mp3
+  volume: 0.55
+  cap: 0.55
+  duck_ratio: 4
+  gain_db: -8.5
+transition: {type: dissolve, d: 0.6}
+motion: {leaks: 0.3}
+tail: 2
+meta: {outcome: "Blind Bartimaeus will not be hushed; Jesus stops, asks what he wants, and heals him; he follows Jesus", setting: "The sunny dusty road outside Jericho, palm trees, green hills, a crowd", hook: "Jesus, thou son of David, have mercy on me!"}
+log:
+  scripture: "Mark 10:46-52 KJV. Spoken word for word: 10:47b (Bartimaeus, three times; 10:48 repeats it), 10:49b (a townsman), 10:51a (Jesus), 10:51b (Bartimaeus), 10:52a (Jesus, trimmed at whole). Narrator paraphrases 10:46, 10:48a, 10:49a, 10:50, 10:52b. Verse card 10:52."
+  format: "batch 5 cinematic: narrator VO + lip-synced characters, DOF rack-focus POV payoff, ElevenLabs v4 voices (Gemini TTS outage Dec 22)."
+cast:
+  jesus: {puppet: jesus}
+  bart: {puppet: bartimaeus}
+  stand: {puppet: bartimaeus_stand}
+  seeing: {puppet: bartimaeus_seeing}
+  town: {puppet: daniel}
+  crowd: {prop: x36_crowd}
+  crowd2: {prop: x36_crowd, n: 5, seed: 7, spread: 230}
+  cloak: {prop: x36_cloak}
+  heap: {prop: x36_cloak, heap: 1}
+  bowl: {prop: x36_bowl}
+  glow: {prop: x36_glow}
+callouts:
+  - {fx: grow, text: "WHAT WILT THOU?", from: 3.57, to: 5.54, y: 560, size: 62, color: gold}
+  - {fx: fade, text: "MARK 10:47", from: 0.25, to: 3.42, y: 150, size: 36, color: gold}
+  - {fx: fade, text: "JERICHO · MARK 10:46", from: 6.34, to: 15.19, y: 150, size: 36, color: gold}
+  - {fx: stamp, text: "BE QUIET!", from: "@quiet", to: 20.32, y: 560, size: 70, color: red}
+  - {fx: slam, text: "LOUDER", from: "@louder", to: 22.86, y: 560, size: 80, color: gold}
+  - {fx: fade, text: "MARK 10:48", from: 23.14, to: 29.52, y: 150, size: 36, color: gold}
+  - {fx: slam, text: "HE STOPS", from: "@stops", to: 33.1, y: 560, size: 60, color: cream}
+  - {fx: fade, text: "MARK 10:49 · KJV", from: 36.06, to: 39.5, y: 150, size: 36, color: gold}
+  - {fx: grow, text: "THE CLOAK", from: 40.73, to: 42.88, y: 1160, size: 80, color: gold}
+  - {fx: fade, text: "MARK 10:51 · KJV", from: 53.0, to: 55.27, y: 150, size: 36, color: gold}
+  - {fx: words, text: "What wilt thou that I should do unto thee?", from: 53.1, to: 55.27, y: 470, color: "#ffffff"}
+  - {fx: grow, text: "HE ASKS", from: "@asks", to: 59.58, y: 560, size: 84, color: cream}
+  - {fx: fade, text: "MARK 10:52 · KJV", from: 62.94, to: 69.25, y: 150, size: 36, color: gold}
+  - {fx: grey, from: 62.04, to: "@whole"}
+  - {fx: grow, text: "HE CAN SEE", from: 70.2, to: 71.8, y: 520, size: 78, color: gold}
+  - {fx: stamp, text: "BE QUIET.", from: "@quiet#2", to: 78.72, y: 470, size: 70, color: red}
+  - {fx: stamp, text: "COME.", from: "@come", to: 78.72, y: 650, size: 96, color: gold}
+  - {fx: grow, text: "DON'T STOP CALLING", from: "@calling", to: 83.17, y: 560, size: 52, color: cream}
+  - {fx: fade, text: "Go thy way; thy faith hath made thee whole. And immediately he received his sight, and followed Jesus in the way.", label: "MARK 10:52 · KJV", label_color: gold, wrap: true, from: 83.77, to: 88.02, y: 640, size: 58, color: cream}
+shots:
+  - id: hook
+    cut: hard
+    scene: x36_road_cu
+    mood: x36_noon
+    from: 0
+    cam: {z: [1.5, 1.7], y: [1240, 1210], x: [540, 560]}
+    chars: {crowd: [800, 1560, .8], bart: [470, 1950, 1.9]}
+    do: [bart yell 0 3.32, bart talk 0.0 3.32, bart look start end x=6 y=-6, crowd float start end amp=3]
+    fx: [motes start end x=540 y=900 n=10 color=#fff6c8, shake 0.1 a=10 d=0.3]
+    sfx: [syn_hit 0 -10, syn_taiko 0 -12, amb_calm 0 -6, x24_desert 0.2 -10, syn_swish 5.54 -16]
+  - id: wide
+    cut: dip
+    xf: 0.45
+    scene: x36_road
+    mood: x36_noon
+    from: 5.94
+    cam: {z: [1.25, 1.12], x: [430, 600], y: [1340, 1320]}
+    chars: {crowd: [930, 1560, .6], bart: [300, 1700, .62], bowl: [420, 1735, .62], jesus: [1220, 1580, .48, -1]}
+    do: [jesus walk 12.0 end, jesus move 12.0 end x=860 e=lin, bart look start 12.6 x=0 y=-8, bart look 12.6 end x=8 y=-2, crowd float start end amp=3]
+    fx: [motes start end x=540 y=900 n=10 color=#fffbe0]
+    sfx: [x24_birds 6.34 -14, x24_steps 12.2 -18, x24_desert 11.94 -10]
+  - id: hush
+    cut: dip
+    xf: 0.45
+    scene: x36_road_cu
+    mood: x36_noon
+    from: 15.59
+    cam: {z: [1.2, 1.9], x: [600, 520], y: [1350, 1270]}
+    chars: {crowd: [840, 1600, .95], crowd2: [960, 1720, 1.0], bart: [430, 2030, 1.85]}
+    do: [bart look start 20.4 x=7 y=-3, bart shake_head 17.94 19.14, bart yell 23.14 25.88, bart talk 23.14 25.88, bart yell 26.46 29.52, bart talk 26.46 29.52, bart look 20.4 end x=4 y=-9, crowd float start end amp=4, crowd2 float start end amp=5, crowd lean @quiet-0.3 @louder deg=-5, crowd2 lean @quiet-0.3 @louder deg=-6, crowd2 shake_head @quiet @quiet+1.2, crowd shake_head @quiet+0.2 @quiet+1.3]
+    fx: [shake 23.14 a=12 d=0.3, shake 26.46 a=16 d=0.35, motes start end x=300 y=900 n=8 color=#fff6c8]
+    sfx: [x24_hush @quiet -10, syn_impact @louder -10, syn_taiko 23.14 -12, syn_hit 26.46 -10, syn_riser 27.92 -18, amb_calm 15.59 -6, x24_desert 15.79 -10]
+  - id: stops
+    cut: flash
+    xf: 0
+    scene: x36_road
+    mood: x36_noon
+    from: 30.02
+    cam: {z: [1.5, 1.68], x: [600, 560], y: [1300, 1280]}
+    chars: {crowd: [880, 1580, .62], jesus: [700, 1720, .95, -1]}
+    do: [jesus walk start 31.1, jesus move start 31.1 x=600 e=out, jesus look 31.1 end x=-8 y=1, jesus nod 33.3 34.1, crowd float start end amp=3]
+    fx: [rays start end x=820 y=600, motes start end x=540 y=900 n=10 color=#fffbe0]
+    sfx: [syn_toll @stops -14, x24_steps 30.02 -18]
+  - id: call
+    cut: flash
+    xf: 0
+    scene: x36_road_cu
+    mood: x36_noon
+    from: 35.66
+    cam: {z: [1.4, 1.55], x: [560, 580], y: [1330, 1310]}
+    chars: {bart: [380, 2050, 1.6], town: [760, 2080, 1.45, -1]}
+    do: [town talk 36.06 39.3, town lean start end deg=-6, town look start end x=-7 y=4, bart look start end x=7 y=-5, bart nod 39.1 39.9]
+    fx: [motes start end x=540 y=900 n=8 color=#fff6c8]
+    sfx: [syn_whoosh 40.33 -12, amb_calm 35.66 -6, x24_desert 35.86 -10]
+  - id: throw
+    cut: whip
+    scene: x36_ground
+    mood: x36_noon
+    from: 40.63
+    cam: {z: [1.0, 1.12], x: [540, 600], y: [1060, 1100]}
+    chars: {cloak: [-260, 900, 1.2]}
+    do: [cloak move 40.63 41.28 x=380 y=620 e=out, cloak move 41.28 41.98 x=650 y=1520 e=in, cloak float 40.63 41.98 amp=6 roll=14]
+    fx: [dust 41.98 x=650 y=1540 spread=160, shake 41.98 a=12 d=0.3, wind 40.63 41.98]
+    sfx: [whoosh2 40.68 -8, thud 41.98 -6, syn_impact 41.98 -14]
+  - id: rise
+    cut: flash
+    xf: 0
+    scene: x36_road_cu
+    mood: x36_noon
+    from: 43.33
+    cam: {z: [1.3, 1.5], x: [480, 620], y: [1330, 1300]}
+    chars: {heap: [700, 1900, 1.25], stand: [330, 1880, 1.15]}
+    do: [stand look start 45.56 x=7 y=6, stand look 45.56 end x=6 y=-4, stand lean start 49.06 deg=4, stand walk 49.36 52.48, stand move 49.36 52.48 x=900 e=lin]
+    fx: [motes start end x=540 y=900 n=10 color=#fff6c8, dust 43.43 x=700 y=1900 spread=90]
+    sfx: [x24_steps 49.36 -16, amb_calm 43.33 -6, x24_desert 43.53 -10]
+  - id: ask
+    cut: flash
+    xf: 0
+    scene: x36_road_cu
+    mood: x36_noon
+    from: 52.65
+    cam: {z: [1.55, 1.68], x: [540, 540], y: [1210, 1190]}
+    chars: {glow: [560, 1300, 1.05], jesus: [540, 2060, 1.6]}
+    do: [jesus talk 53.1 55.22, jesus look start end x=-6 y=3]
+    fx: [rays start end x=820 y=650, motes start end x=700 y=900 n=10 color=#fff3cf]
+    sfx: [syn_bell_low 52.9 -18]
+  - id: two
+    cut: dip
+    xf: 0.45
+    scene: x36_road
+    mood: x36_noon
+    from: 55.67
+    cam: {z: [1.4, 1.72], x: [560, 520], y: [1290, 1250]}
+    chars: {crowd: [900, 1560, .55], stand: [420, 1760, .98], jesus: [690, 1740, .98, -1]}
+    do: [stand talk 59.48 61.96, stand look start end x=6 y=-4, jesus look start end x=-7 y=2, jesus nod 56.4 57.2, crowd float start end amp=3]
+    fx: [motes start end x=540 y=900 n=10 color=#fffbe0]
+    sfx: [amb_calm 55.67 -6, x24_desert 55.87 -10, syn_riser 61.49 -16]
+  - id: pov
+    cut: dip
+    xf: 0.45
+    scene: x36_road_cu
+    mood: x36_glory
+    from: 62.49
+    cam: {z: [1.5, 1.64], x: [540, 540], y: [1220, 1200]}
+    dof: {strength: 1.25, rack: [3.2, 1.0], at: ["@whole", "@whole+1.3"]}
+    chars: {glow: [560, 1300, 1.15], jesus: [540, 2060, 1.6]}
+    do: [jesus talk 62.94 65.92, jesus look start end x=0 y=3, jesus happy 66.32 end]
+    fx: [rays @whole end x=820 y=650, bloom @whole+0.4 end x=540 y=900 r=520, sparkle @whole+0.6 x=300 y=760, sparkle @whole+1.1 x=820 y=900, motes @whole end x=540 y=900 n=16 color=#fff3cf]
+    sfx: [x24_shimmer @whole -6, syn_bell @whole+0.5 -10, syn_sparkle @whole+1.2 -12]
+  - id: see
+    cut: flash
+    xf: 0
+    scene: x36_road_cu
+    mood: x36_glory
+    from: 69.65
+    cam: {z: [1.8, 1.95], x: [540, 540], y: [1240, 1220]}
+    chars: {seeing: [540, 2160, 1.75]}
+    do: [seeing look start 70.8 x=-7 y=-5, seeing look 70.8 end x=7 y=-3, seeing happy 70.8 end]
+    fx: [rays start end x=820 y=650, motes start end x=540 y=900 n=14 color=#fff3cf, sparkle start+0.4 x=760 y=700]
+    sfx: [syn_sparkle 69.95 -12]
+  - id: follow
+    cut: dip
+    xf: 0.45
+    scene: x36_road
+    mood: x36_glory
+    from: 72.2
+    cam: {z: [1.12, 1.35], x: [500, 580], y: [1320, 1400]}
+    chars: {crowd: [960, 1570, .55], jesus: [380, 1640, .66, -1], seeing: [520, 1650, .68, -1], heap: [420, 1860, 1.0]}
+    do: [jesus walk start 80.9, jesus move start 80.9 x=740 e=lin, seeing walk start 80.9, seeing move start 80.9 x=870 e=lin, seeing happy start end, crowd float start end amp=3]
+    fx: [motes start end x=540 y=900 n=12 color=#fffbe0, rays start end x=820 y=600]
+    sfx: [x24_steps 72.4 -18, x24_steps 76.4 -18, syn_hit @come -14, x24_birds 73.2 -14, amb_calm 72.2 -6, x24_desert 72.4 -10]
+  - id: verse
+    cut: dip
+    xf: 0.45
+    scene: x36_road_card
+    mood: x36_glory
+    from: 83.57
+    cam: {z: [1.05, 1.0], y: [1100, 1080]}
+    fx: [motes start end x=540 y=900 n=12 color=#fff6c8, rays start end x=820 y=600]
+    sfx: [syn_bell_low 83.77 -14, x24_birds 84.07 -16]

@@ -1,0 +1,21 @@
+{
+ "temperature": 0.8,
+ "speakers": [
+  {
+   "speaker_id": "Speaker 1",
+   "voice_name": "Charon"
+  }
+ ],
+ "dialogue_turns": [
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his early thirties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical.; this line: a gentle, searching question, warm, with a soft pause.",
+   "text": "What wilt thou that I should do unto thee?\n\nWhat wilt thou that I should do unto thee?"
+  },
+  {
+   "speaker_id": "Speaker 1",
+   "style": "A warm, gentle man in his early thirties. Low, soft baritone, calm and steady, kind and reassuring. Slow, unhurried pace with gentle pauses. Intimate, close to the microphone, never preachy or theatrical.; this line: tender and joyful, a blessing.",
+   "text": "Go thy way; thy faith hath made thee whole.\n\nGo thy way; thy faith hath made thee whole."
+  }
+ ]
+}
