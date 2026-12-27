@@ -8,6 +8,8 @@ saved once as an environment secret). Nothing posts without the user's approval 
   python3 tools/ig_post.py preview <project>              show exactly what would be posted (nothing is sent)
   python3 tools/ig_post.py post <project> --approved      post now (only after the user said yes to this post/plan)
   python3 tools/ig_post.py plan [plan.json]               list the approved schedule and what is already posted
+  python3 tools/ig_post.py preview-carousel <project>     image carousel: out/slide*.jpg + work/caption.txt
+  python3 tools/ig_post.py post-carousel <project> --approved
 
 Video and cover are read by Instagram from the public GitHub repo (eyotile/bible-explainer: main, else this
 session's branch), so the post's files must be committed and pushed first. Before posting, the tool also checks the
@@ -153,9 +155,60 @@ def post(project, again=False):
     print("posted:", link)
 
 
+def carousel_files(project):
+    """Image carousel: <project>/out/slide1.jpg..slideN.jpg (JPEG, 4:5) and <project>/work/caption.txt."""
+    p = PROJ / project
+    imgs = sorted(p.glob("out/slide*.jpg"), key=lambda f: int(re.sub(r"\D", "", f.stem) or 0))
+    cap = p / "work/caption.txt"
+    if not 2 <= len(imgs) <= 10:
+        sys.exit(f"{project}: a carousel needs 2-10 out/slide*.jpg, found {len(imgs)}")
+    if not cap.exists():
+        sys.exit(f"{project}: work/caption.txt missing")
+    return imgs, cap.read_text().strip()
+
+
+def preview_carousel(project):
+    imgs, cap = carousel_files(project)
+    urls = [tracked(i) for i in imgs]
+    return {"project": project, "slides": [RAW + u for u, _ in urls], "all_on_github": all(ok for _, ok in urls),
+            "caption": cap, "caption_chars": len(cap)}
+
+
+def post_carousel(project, again=False):
+    if project in posted() and not again:
+        sys.exit(f"{project} is already posted: {posted()[project].get('permalink')} (use --again to post it twice)")
+    pv = preview_carousel(project)
+    if not pv["all_on_github"]:
+        sys.exit("some slides are not on origin yet: commit and push first")
+    ig = ig_user()
+    dup = live_duplicate(ig, pv["caption"])
+    if dup and not again:
+        sys.exit(f"{project} is already on the account: {dup} (use --again to post it twice)")
+    kids = []
+    for url in pv["slides"]:
+        kids.append(call("POST", f"{API}/{ig['ig_user_id']}/media", {"image_url": url, "is_carousel_item": "true"})["id"])
+    c = call("POST", f"{API}/{ig['ig_user_id']}/media", {"media_type": "CAROUSEL", "children": ",".join(kids), "caption": pv["caption"]})
+    cid = c["id"]
+    print("carousel container", cid, "with", len(kids), "slides")
+    for _ in range(30):
+        st = call("GET", f"{API}/{cid}?fields=status_code")
+        if st.get("status_code") == "FINISHED":
+            break
+        if st.get("status_code") in ("ERROR", "EXPIRED"):
+            sys.exit(f"instagram could not process the carousel: {st}")
+        time.sleep(5)
+    pub = call("POST", f"{API}/{ig['ig_user_id']}/media_publish", {"creation_id": cid})
+    mid = pub["id"]
+    link = call("GET", f"{API}/{mid}?fields=permalink").get("permalink", "")
+    with LOG.open("a") as f:
+        f.write(json.dumps({"project": project, "media_id": mid, "permalink": link, "account": ig.get("username"), "type": "carousel",
+                            "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}) + "\n")
+    print("posted:", link)
+
+
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument("cmd", choices=["whoami", "preview", "post", "plan"]); a.add_argument("arg", nargs="?")
+    a.add_argument("cmd", choices=["whoami", "preview", "post", "plan", "preview-carousel", "post-carousel"]); a.add_argument("arg", nargs="?")
     a.add_argument("--approved", action="store_true"); a.add_argument("--again", action="store_true")
     x = a.parse_args()
     if x.cmd == "whoami":
@@ -167,6 +220,12 @@ def main():
         if not x.approved:
             sys.exit("refusing to post without --approved (the user must say yes to this exact post or plan first)")
         post(x.arg, x.again)
+    elif x.cmd == "preview-carousel":
+        print(json.dumps(preview_carousel(x.arg), indent=1, ensure_ascii=False))
+    elif x.cmd == "post-carousel":
+        if not x.approved:
+            sys.exit("refusing to post without --approved (the user must say yes to this exact post or plan first)")
+        post_carousel(x.arg, x.again)
     elif x.cmd == "plan":
         plan = json.loads(pathlib.Path(x.arg or PLAN).read_text()); done = posted()
         for e in plan["posts"]:
