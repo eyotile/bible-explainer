@@ -1,0 +1,9 @@
+{
+ "prompt": "Keep this exact character from the reference image: same face, hair, skin tone, clothes, colours and the same flat 2D vector cartoon style with clean dark-brown outlines and soft flat colours. Place the character, full body, into a complete, beautiful, bright painted cartoon scene in the SAME flat 2D vector style (not 3D, not realistic). Warm golden key light with soft teal and blue-violet shadows, gentle glow and light rays, rich but soft saturated colours, a 3-colour gradient sky. Composition: the character stands on the RIGHT third, hands together in peaceful prayer, eyes open and hopeful. Scene: a spring hillside near Shiloh at golden hour, an olive tree in pink blossom, soft fields, warm lamplight-gold sky. The LEFT and UPPER-LEFT 55% of the image is calm sky with soft blossoms drifting, left clear for a text card. Biblical-era setting, modest, reverent, family-friendly. No text, no letters, no logo, no watermark, no halo, no extra people.",
+ "input_urls": [
+  "https://raw.githubusercontent.com/eyotile/bible-explainer/main/video-studio/brand/puppets/hannah/art.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}
