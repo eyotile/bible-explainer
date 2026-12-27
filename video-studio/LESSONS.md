@@ -630,3 +630,10 @@ YAMLs, PNG frames of x12/x21/x25, and an 18 s x25 mp4).
 - **Cause:** claude.ai was connected to GitHub as **Eyu-tile**, which only had read access to eyotile/bible-explainer (the repo is public). Pushes failed in every session, old and new. Installing the Claude app didn't help: the app can only do what the connected account may do.
 - **Diagnosis:** `gh api user --jq .login` shows the connected account. `gh api repos/eyotile/bible-explainer --jq .permissions.push` must be true.
 - **Fix:** connect claude.ai GitHub as **eyotile**, the owner. Pushes work right away, with no new session needed.
+
+### Image carousels (Dec 27): ig01-newyear-2027
+- **Recipe:** GPT Image 2 image-to-image from our puppet `art.png` (raw GitHub URL) paints a full scene in our flat cartoon style, 6 credits each, 2:3 at 1K. Then design/slideN.html adds the layout (Fraunces + Montserrat, green #2F5D50, orange #E2672A, cream verse card at the bottom), rendered to 1080×1350 JPG with Playwright.
+- **AI paints, we typeset:** verse text is never in the AI image, so the KJV stays exact.
+- **Posting:** `tools/ig_post.py preview-carousel / post-carousel <project> --approved` reads out/slide*.jpg and work/caption.txt.
+- **`out/` is gitignored:** `git add -f` the slide JPGs, or Instagram can't fetch them.
+- **The Claude GitHub connection can silently switch back to Eyu-tile:** check `gh api user --jq .login` before posting new files.
