@@ -142,3 +142,8 @@ Engine delivery while GitHub push is 403: gzip+base64 diff on a private artifact
 | Dec 28 00:00 | 03:00 | x40-hem | trig_01FKu7k4sD1EXBHivSYVCeQp |
 | Dec 28 02:00 | 05:00 | x39-hagar | trig_01Ao8ibchQYEaygeyoJYt2n9 |
 Still in production: x34-well (waiting on the voice choice), x37-moses-bush.
+
+## Batch 6 pilot (Dec 29): one video first, measure quality + speed
+- x42-neither-do-i · session_01YacuxRAbpZRubYeShNHm5g · created 2026-12-29 14:26:51 UTC
+- Script 1 from research/viral_blueprints.md (1 new puppet: woman_accused). Child logs per-stage UTC times in work/TIMING.md.
+- New-look engine patch goes to the child when the root's upgrade agent finishes.
