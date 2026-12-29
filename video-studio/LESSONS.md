@@ -637,3 +637,9 @@ YAMLs, PNG frames of x12/x21/x25, and an 18 s x25 mp4).
 - **Posting:** `tools/ig_post.py preview-carousel / post-carousel <project> --approved` reads out/slide*.jpg and work/caption.txt.
 - **`out/` is gitignored:** `git add -f` the slide JPGs, or Instagram can't fetch them.
 - **The Claude GitHub connection can silently switch back to Eyu-tile:** check `gh api user --jq .login` before posting new files.
+
+### Instagram access lost and restored (Dec 27–29)
+- **Cause:** the Biblyn Page and biblyn_story moved into the **Byfluence** portfolio, and the old "Biblyn" portfolio disappeared. Its "Biblyn Poster System User" token stayed valid but lost every asset: `/me/accounts` returned [], and the IG id gave error 100/33.
+- **What didn't work:** new system user in Byfluence (the Biblyn Poster app couldn't be connected, "unexpected technical issue"; Videoadz showed "No permissions available").
+- **What worked:** developers.facebook.com → Biblyn Poster app → Instagram use case → **API setup with Unified login → 2. Generate access tokens → Generate token** for biblyn_story. It gives an **EAA…** token, saved as the network secret for **graph.facebook.com**, and ig_post.py works unchanged. (An EAA token on graph.instagram.com fails with "Cannot parse access token".)
+- **This token is probably long-lived (~60 days),** not never-expiring. Set a renewal reminder.
