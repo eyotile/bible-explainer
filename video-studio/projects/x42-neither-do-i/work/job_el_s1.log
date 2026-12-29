@@ -1,0 +1,2 @@
+el_s1: task 906404afd2615f74c243a968231f9c70
+{"at": "2026-12-29T16:05:14", "name": "el_s1", "model": "elevenlabs/text-to-speech-v4", "task": "906404afd2615f74c243a968231f9c70", "state": "success", "credits": 0.67, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/906404afd2615f74c243a968231f9c70.mp3", "file": "assets/gen/el_s1.mp3"}

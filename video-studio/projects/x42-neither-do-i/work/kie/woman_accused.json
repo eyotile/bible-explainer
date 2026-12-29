@@ -1,7 +1,7 @@
 {
  "prompt": "Use the reference image ONLY for the art style: copy its exact flat 2D vector cartoon style, line weight, clean dark-brown outlines, soft flat colours, face style (eyes, nose), head-to-body proportions and lighting. Draw a NEW, different character (not Jesus, no sash): the SAME woman (same face, same clothes) a woman in her late twenties from first-century Judea, warm olive-brown skin, large dark-brown eyes, long dark wavy hair, a soft dusty-rose linen head veil, a modest long-sleeved ankle-length plum-violet robe fully covering her, over a cream underdress, a mustard-yellow cloth belt, simple sandals, but now on the ground: kneeling low and sitting back on her heels, three-quarter view facing right, both hands flat on the ground in front of her knees, her dusty-rose veil has slipped down off her hair onto her shoulders, frightened and ashamed, head bowed a little but eyes OPEN looking down and forward, mouth closed and clearly visible, face fully visible and not hidden by hands. Fully clothed and modest. Whole kneeling figure visible with space around it. Plain white background. Biblical-era clothing, modest, respectful and reverent, family-friendly. No text, no logo, no watermark, no halo.",
  "input_urls": [
-  "__STAND_URL__"
+  "https://tempfile.aiquickdraw.com/images/chatgpt/file_00000000d05492a7a762d9212592776f.png"
  ],
  "aspect_ratio": "2:3",
  "resolution": "1K",

@@ -1,0 +1,263 @@
+title: "Neither do I (John 8:2-11)"
+motion_preset: cinematic
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 91.29}
+caption_style: story
+caption_words: 8
+gold_speakers: [jesus]
+grain: false
+twos: false
+emph: ["adultery", "stoned", "missing", "target", "law", "finished", "dirt", "sentence", "sin", "oldest", "condemned", "Lord", "condemn", "free"]
+music:
+  file: ../assets/music_bed.wav
+  volume: 0.6
+  cap: 0.6
+  duck_ratio: 4
+  gain_db: -10.5
+transition: {type: dissolve, d: 0.6, ease: smooth}
+camera: {ease: carry, live: 3, handheld: 1.2, handheld_cu: 1.0}
+secondary: {breath: 1.6, sway: 1.5, nod: 1.3}
+motion: {leaks: 0.3}
+tail: 4.65
+meta: {outcome: "The accusers bring a woman to trap Jesus; he writes in the dust, says one sentence, they leave one by one, and he sends her away uncondemned: go, and sin no more", setting: "The temple court in Jerusalem on a bright morning: colonnades, flagstones, a crowd, then the empty court and the sunlit gate", hook: "Master, this woman was taken in adultery, in the very act."}
+log:
+  scripture: "John 8:2-11 (KJV). Scribes speak 8:4 and 8:5 word for word; Jesus speaks 8:7, 8:10 and 8:11b; the woman speaks 8:11a. Narrator paraphrases 8:2-3, 8:6, 8:8-9; Leviticus 20:10 is cited (both are named), not quoted. Verse card Psalm 103:12. The stones are staging; the text only says they went out."
+  format: "User standard (Dec 19): narrator plus lip-synced KJV characters, bright court, two wordless beats, verse card end. Cinematic motion preset with the Dec 29 reel look (wipes, strike/type callouts, beam + glow on the turn and the payoff)."
+cast:
+  jsit: {puppet: jesus_sit}
+  jwrite: {puppet: jesus_write}
+  jesus: {puppet: jesus}
+  woman: {puppet: woman_accused}
+  wstand: {puppet: woman_accused_stand}
+  simon: {puppet: simon}
+  isaiah: {puppet: isaiah}
+  nathan: {puppet: nathan}
+  daniel: {puppet: daniel}
+  judah: {puppet: judah}
+  benjamin: {puppet: benjamin}
+  crowd: {prop: x40_crowd, n: 6, w: 1500, s: .5, seed: 4, face_x: 420}
+  crowdfg: {prop: x40_crowd_fg, n: 3, w: 1500, s: 1.5, seed: 6, blur: 10}
+  ghost: {prop: x42_ghost, s: 1.0}
+  dust: {prop: x42_dust, w: 300}
+  st1: {prop: x42_stone, r: 13, seed: 1}
+  st2: {prop: x42_stone, r: 13, seed: 2}
+  st3: {prop: x42_stone, r: 13, seed: 3}
+  st4: {prop: x42_stone, r: 13, seed: 4}
+  bigst: {prop: x42_stone, r: 24, seed: 5}
+  glow: {prop: x40_glow, r: 460, cy: -520}
+  glowsm: {prop: x40_glow, r: 300, cy: -380}
+callouts:
+  - {fx: fade, text: "JOHN 8:4", from: 0.15, to: 4.69, y: 150, size: 36, color: gold}
+  - {fx: fade, text: "JOHN 8:5", from: 5.32, to: 10.74, y: 150, size: 36, color: gold}
+  - {fx: rise, text: "NEITHER DO I", from: 10.84, to: 11.92, y: 520, size: 92, color: gold}
+  - {fx: type, text: "LEVITICUS 20:10 · BOTH", key: "BOTH", key_color: gold, sub: "The law named two. They brought one.", from: 20.41, to: 23.6, y: 340, size: 50, color: white}
+  - {fx: strike, text: "LET HER GO", at: 29.19, then: "BREAKS THE LAW", then_at: 29.54, from: 27.67, to: 33.67, y: 290, size: 56, color: cream, then_size: 48}
+  - {fx: strike, text: "STONE HER", at: 33.01, then: "NO FRIEND OF SINNERS", then_at: 33.36, from: 30.63, to: 33.67, y: 520, size: 56, color: cream, then_size: 46}
+  - {fx: fade, text: "JOHN 8:6", from: 34.15, to: 39.43, y: 150, size: 36, color: gold}
+  - {fx: fade, text: "JOHN 8:7", from: 49.63, to: 54.37, y: 150, size: 36, color: gold}
+  - {fx: stamp, text: "ONE BY ONE", from: 59.53, to: 64.41, y: 420, size: 62, color: cream}
+  - {fx: fade, text: "JOHN 8:9", from: 59.53, to: 64.41, y: 150, size: 36, color: gold}
+  - {fx: fade, text: "JOHN 8:10", from: 70.49, to: 75.23, y: 150, size: 36, color: gold}
+  - {fx: fade, text: "JOHN 8:11", from: 76.19, to: 82.87, y: 150, size: 36, color: gold}
+  - {fx: rise, text: "WALKED OUT FREE", from: 90.12, to: 91.04, y: 430, size: 70, color: gold}
+  - {fx: fade, text: "As far as the east is from the west, so far hath he removed our transgressions from us.", label: "PSALM 103:12 · KJV", label_color: gold, wrap: true, from: 91.64, to: 95.94, y: 640, size: 66, color: cream}
+shots:
+  - id: hook
+    scene: x42_court
+    mood: x42_morning
+    cut: hard
+    cam: {z: [1.0, 1.65], x: [540, 780], y: [1250, 1330]}
+    chars: {crowd: [420, 2000, 1], jsit: [210, 1650, .8], nathan: [650, 1560, .64, -1], judah: [880, 1555, .64, -1], daniel: [1010, 1560, .62, -1], st1: [939, 1406, 1], woman: [515, 1730, .8], simon: [800, 1700, .86, -1], isaiah: [960, 1680, .84, -1]}
+    do: [simon talk 0.15 4.39, simon yell 0.15 4.39, woman look start end x=-6 y=6, jsit look start end x=8, isaiah look start end x=-6, nathan look start end x=-6]
+    fx: [rays start end x=820 y=260, dust 0.05 x=560 y=1740]
+    sfx: [syn_impact 0.05 -10, x40_crowd 0.0 -20, x32_murmur 0.3 -22]
+  - id: scribe2
+    cut: wipe
+    xf: 0.45
+    scene: x42_court_cu
+    mood: x42_morning
+    from: 4.82
+    cam: {z: [2.5, 1.85], x: [700, 580], y: [1720, 1280]}
+    chars: {judah: [830, 2100, 1.7, -1], isaiah: [540, 2080, 1.75, -1], bigst: [691, 1722, 1]}
+    do: [isaiah talk 5.32 10.54, judah look start end x=-6, bigst move 5.72 6.02 y=1716 e=out]
+    fx: [motes start end x=-220 y=1000 n=10 color=#fff6d0, motes start end x=1300 y=1000 n=10 color=#fff6d0]
+    sfx: [syn_swish 4.72 -16, x38_grip 5.62 -14]
+  - id: wide
+    cut: wipe
+    xf: 0.45
+    wipe_dir: -1
+    scene: x42_court
+    mood: x42_morning
+    from: 10.74
+    cam: {z: [1.45, 1.0], x: [420, 540], y: [1420, 1250]}
+    chars: {crowd: [420, 2000, 1], jsit: [210, 1650, .8], nathan: [650, 1560, .64, -1], judah: [880, 1555, .64, -1], daniel: [1010, 1560, .62, -1], st1: [939, 1406, 1], woman: [515, 1730, .8], simon: [800, 1700, .86, -1], isaiah: [960, 1680, .84, -1]}
+    do: [woman look start end x=-6 y=6, jsit look start end x=8, simon look start end x=-6, isaiah look start end x=-6]
+    fx: [rays start end x=820 y=260, motes start end x=-220 y=1000 n=10 color=#fff6d0, motes start end x=1300 y=1000 n=10 color=#fff6d0]
+    sfx: [x42_clack 10.99 -6, syn_taiko 10.99 -14, x32_murmur 12.02 -24]
+  - id: missing
+    cut: wipe
+    xf: 0.45
+    scene: x42_court_cu
+    mood: x42_morning
+    from: 18.28
+    cam: {z: [1.25, 1.45], x: [560, 600], y: [1480, 1520]}
+    chars: {ghost: [800, 1960, 1], woman: [420, 1990, 1.25]}
+    do: [woman look start end x=-6 y=8]
+    fx: [motes start end x=1300 y=1200 n=10 color=#fff6d0]
+    sfx: [syn_swish 18.18 -16, x24_shimmer 19.27 -12, syn_hit 20.51 -14]
+  - id: trap
+    cut: wipe
+    xf: 0.45
+    wipe_dir: -1
+    scene: x42_court_cu
+    mood: x42_morning
+    from: 23.63
+    cam: {z: [1.5, 1.75], x: [540, 540], y: [1430, 1390]}
+    chars: {glowsm: [540, 1700, 1], jsit: [540, 2140, 1.9]}
+    do: [jsit look start end x=-4 y=2]
+    fx: [motes start end x=-220 y=1200 n=8 color=#fff6d0]
+    sfx: [syn_swish 23.53 -16, syn_heartbeat 25.03 -16, syn_hit 29.19 -12, syn_impact 33.01 -10]
+  - id: bends
+    cut: wipe
+    xf: 0.45
+    scene: x42_court
+    mood: x42_morning
+    from: 33.8
+    cam: {z: [1.2, 1.4], x: [560, 520], y: [1420, 1500]}
+    chars: {dust: [430, 1802, 1], jwrite: [380, 1800, 1.15], simon: [770, 1760, .95, -1], isaiah: [940, 1740, .9, -1]}
+    do: [simon look start end x=-6 y=6, isaiah look start end x=-6 y=6]
+    fx: [rays start end x=820 y=260]
+    sfx: [syn_swish 33.7 -16, x40_rustle 35.97 -14]
+  - id: dust
+    cut: wipe
+    xf: 0.4
+    scene: x42_court
+    mood: x42_morning
+    from: 37.55
+    cam: {z: [2.6, 2.95], x: [440, 470], y: [1740, 1755], handheld: 0.4}
+    chars: {dust: [430, 1802, 1], jwrite: [380, 1800, 1.15]}
+    do: [jwrite move start 41.23 x=398 e=inout]
+    fx: [dust 37.95 x=440 y=1800, dust 40.03 x=470 y=1800]
+    sfx: [x40_rustle 37.85 -16, syn_wind 39.23 -14]
+  - id: glance
+    cut: wipe
+    xf: 0.45
+    wipe_dir: -1
+    scene: x42_court_cu
+    mood: x42_morning
+    from: 41.43
+    cam: {z: [1.35, 1.45], x: [500, 640], y: [1500, 1480]}
+    chars: {nathan: [560, 1800, 1.0, -1], simon: [360, 1900, 1.2], isaiah: [740, 1900, 1.2, -1], judah: [930, 2010, 1.25, -1], st2: [828, 1722, 1]}
+    do: [simon look 41.83 end x=8, isaiah look 42.33 end x=-8, nathan look 41.63 end x=-4 y=6, st2 move 43.03 43.33 y=1712 e=out, st2 move 44.03 44.33 y=1722 e=inout]
+    fx: [wind 42.03 end s=1.3, dust 42.23 x=600 y=2000]
+    sfx: [syn_wind 41.63 -14, x38_grip 43.03 -14]
+  - id: push
+    cut: wipe
+    xf: 0.45
+    scene: x42_court
+    mood: x42_morning
+    from: 44.36
+    cam: {z: [1.05, 1.25], x: [520, 470], y: [1300, 1380]}
+    chars: {dust: [350, 1762, 1], jwrite: [300, 1760, 1.0], nathan: [920, 1640, .8, -1], woman: [520, 1780, .72], simon: [700, 1740, .92, -1], isaiah: [860, 1730, .9, -1]}
+    do: [simon lean 44.81 46.59 deg=-7, isaiah lean 45.01 46.59 deg=-7, nathan lean 45.21 46.59 deg=-6, woman look start end x=-6 y=6]
+    fx: [rays start end x=820 y=260]
+    sfx: [syn_swish 44.26 -16, x32_murmur 44.81 -18, syn_riser 45.99 -14]
+  - id: turn
+    cut: flash
+    xf: 0
+    scene: x42_court_cu
+    mood: x42_glory
+    from: 47.14
+    cam: {z: [1.55, 1.75], x: [540, 540], y: [1560, 1470]}
+    chars: {glow: [540, 1750, 1], jesus: [540, 2160, 1.75]}
+    do: [jesus talk 49.63 54.07, jesus look start end y=4]
+    fx: [beam start end x=540 y=-200 len=2300 w0=240 w1=900 angle=0 op=.55 motes=14 color=#fff3c8, glow start end x=540 y=1180 r=380 color=#fff6d8, motes start end x=-220 y=1000 n=10 color=#fff6d0, motes start end x=1300 y=1000 n=10 color=#fff6d0]
+    sfx: [syn_drone 48.73 -12, syn_cymbal 48.83 -16]
+  - id: again
+    cut: wipe
+    xf: 0.45
+    scene: x42_court
+    mood: x42_morning
+    from: 54.6
+    cam: {z: [1.45, 1.6], x: [520, 480], y: [1540, 1580]}
+    chars: {dust: [430, 1802, 1], jwrite: [380, 1800, 1.15], simon: [770, 1760, .95, -1], isaiah: [940, 1740, .9, -1]}
+    do: [simon look start end x=-6 y=6, isaiah look start end x=-6 y=6]
+    fx: [dust start x=440 y=1800]
+    sfx: [syn_swish 54.5 -16, x40_rustle 55.35 -16]
+  - id: leave
+    cut: wipe
+    xf: 0.45
+    wipe_dir: -1
+    scene: x42_court
+    mood: x42_morning
+    from: 57.93
+    cam: {z: [1.1, 1.0], x: [610, 560], y: [1360, 1250]}
+    chars: {dust: [300, 1702, 1], jwrite: [255, 1700, .88], woman: [520, 1730, .8], daniel: [890, 1590, 0.68, -1], benjamin: [1010, 1600, 0.66, -1], judah: [770, 1600, 0.7, -1], nathan: [700, 1690, 0.82, -1], simon: [830, 1705, 0.82, -1], isaiah: [950, 1685, 0.8, -1], st4: [713, 1439, 1], st1: [633, 1495, 1], st3: [748, 1527, 1]}
+    do: [daniel turn 62.23 62.24, daniel walk 62.38 65.13 style=tired, daniel move 62.38 65.13 x=1460 e=lin, benjamin turn 62.73 62.74, benjamin walk 62.88 65.63 style=tired, benjamin move 62.88 65.63 x=1460 e=lin, st4 move 60.83 61.18 y=1606 e=in, judah turn 61.33 61.34, judah walk 61.48 64.23 style=tired, judah move 61.48 64.23 x=1460 e=lin, st1 move 58.33 58.68 y=1696 e=in, nathan turn 58.83 58.84, nathan walk 58.98 61.73 style=tired, nathan move 58.98 61.73 x=1460 e=lin, st3 move 59.63 59.98 y=1711 e=in, simon turn 60.13 60.14, simon walk 60.28 63.03 style=tired, simon move 60.28 63.03 x=1460 e=lin, isaiah turn 61.63 61.64, isaiah walk 61.78 64.53 style=tired, isaiah move 61.78 64.53 x=1460 e=lin, woman look start end x=-6 y=6]
+    fx: [rays start end x=820 y=260]
+    sfx: [x24_steps 62.43 -20, x24_steps 62.93 -20, thud 61.16 -6, x24_steps 61.53 -20, thud 58.66 -6, x24_steps 59.03 -20, thud 59.96 -6, x24_steps 60.33 -20, x24_steps 61.83 -20, syn_heartbeat 58.13 -18]
+  - id: empty
+    cut: wipe
+    xf: 0.45
+    scene: x42_court_warm
+    mood: x42_warm
+    from: 64.61
+    cam: {z: [1.25, 1.02], x: [460, 540], y: [1420, 1260]}
+    chars: {dust: [300, 1702, 1], jwrite: [255, 1700, .88], woman: [520, 1730, .8], st1: [640, 1712, 1], st3: [790, 1722, 1], st4: [720, 1690, 1]}
+    do: [woman look start end x=-6 y=6]
+    fx: [rays start end x=760 y=520, motes start end x=-220 y=1000 n=10 color=#fff6d0, motes start end x=1300 y=1000 n=10 color=#fff6d0]
+    sfx: [syn_swish 64.51 -16, x24_birds 65.01 -20]
+  - id: where
+    cut: wipe
+    xf: 0.45
+    wipe_dir: -1
+    scene: x42_court_warm
+    mood: x42_warm
+    from: 69.99
+    cam: {z: [1.3, 1.42], x: [520, 540], y: [1480, 1500]}
+    chars: {jesus: [320, 1920, 1.3], woman: [730, 1940, 1.05], st1: [930, 1960, 1.4]}
+    do: [jesus talk 70.49 74.93, jesus look start end x=6 y=4, woman look start end x=-6 y=4]
+    fx: [rays start end x=760 y=520, motes start end x=1300 y=1100 n=10 color=#fff6d0]
+    sfx: [syn_swish 69.94 -16]
+  - id: nomanlord
+    cut: dip
+    xf: 0.5
+    scene: x42_court_cu_warm
+    mood: x42_warm
+    from: 75.44
+    cam: {z: [1.9, 2.15], x: [590, 600], y: [1720, 1690], handheld: 0.5}
+    chars: {woman: [540, 2250, 2.0]}
+    do: [woman look start 76.09 x=-4 y=8, woman look 76.09 end x=-6 y=-6, woman talk 76.19 77.37]
+    fx: [motes start end x=1300 y=1300 n=8 color=#fff6d0]
+    sfx: [x24_hush 75.59 -18]
+  - id: neither
+    cut: flash
+    xf: 0
+    scene: x42_court_warm
+    mood: x42_glory
+    from: 78.2
+    cam: {z: [1.35, 1.55], x: [540, 560], y: [1520, 1560]}
+    chars: {glow: [420, 1880, 1], jesus: [370, 1960, 1.35], woman: [740, 1980, 1.02]}
+    do: [jesus talk 78.65 82.57, jesus look start end x=6 y=4, woman look start end x=-6 y=-4, jesus point 82.67 end arm=A]
+    fx: [beam start end x=420 y=-200 len=2300 w0=200 w1=820 angle=-4 op=.55 motes=14 color=#fff3c8, glow start end x=420 y=1300 r=360 color=#fff3c0, sparkle 79.53 x=760 y=1580, sparkle 80.79 x=620 y=1360, sparkle 82.77 x=860 y=1700, motes start end x=-220 y=1000 n=10 color=#fff6d0, motes start end x=1300 y=1000 n=10 color=#fff6d0]
+    sfx: [syn_bell 78.35 -10, syn_sparkle 79.43 -14, syn_bell_low 82.77 -12]
+  - id: free
+    cut: wipe
+    xf: 0.5
+    scene: x42_gate
+    mood: x42_warm
+    from: 83.15
+    cam: {z: [1.12, 1.2], x: [520, 600], y: [1400, 1430]}
+    chars: {jesus: [270, 1800, 1.0], st1: [640, 1832, 1], st3: [880, 1820, 1], st4: [1040, 1840, 1], wstand: [420, 1810, 1.0]}
+    do: [jesus look start end x=6, wstand look start 84.85 x=-6, wstand walk 85.05 90.79 style=normal, wstand move 85.05 90.79 x=1380 e=lin]
+    fx: [beam start end x=930 y=300 len=1500 w0=160 w1=620 angle=8 op=.5 motes=12 color=#fff3c8, glow start end x=930 y=1000 r=300 color=#fff4c8 layer=mid, motes start end x=-220 y=1000 n=10 color=#fff6d0, motes start end x=1300 y=1000 n=10 color=#fff6d0]
+    sfx: [syn_swish 83.05 -16, x24_steps 85.15 -18, x24_birds 83.65 -20, syn_riser 89.17 -14]
+  - id: verse
+    cut: wipe
+    xf: 0.5
+    scene: x42_card
+    mood: x42_glory
+    from: 91.44
+    cam: {z: [1.05, 1.15], x: [540, 560], y: [1100, 1060]}
+    fx: [rays start end x=540 y=1180, motes start end x=-220 y=900 n=14 color=#fff3d0, motes start end x=1300 y=900 n=14 color=#fff3d0]
+    sfx: [syn_sparkle 91.64 -14]

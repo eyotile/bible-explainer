@@ -1,0 +1,35 @@
+{
+ "source": "assets/vo_woman.wav",
+ "duration": 1.84,
+ "language": "en",
+ "backend": "faster-whisper",
+ "model": "small",
+ "fast": false,
+ "words": [
+  {
+   "w": "No",
+   "s": 0.044,
+   "e": 0.32,
+   "p": 0.797
+  },
+  {
+   "w": "man,",
+   "s": 0.32,
+   "e": 0.6,
+   "p": 0.832
+  },
+  {
+   "w": "Lord.",
+   "s": 0.92,
+   "e": 1.22,
+   "p": 0.707
+  }
+ ],
+ "segments": [
+  {
+   "s": 0.0,
+   "e": 1.22,
+   "text": "No man, Lord."
+  }
+ ]
+}
