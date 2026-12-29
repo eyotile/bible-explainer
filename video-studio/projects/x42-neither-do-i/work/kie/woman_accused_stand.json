@@ -1,0 +1,9 @@
+{
+ "prompt": "Use the reference image ONLY for the art style: copy its exact flat 2D vector cartoon style, line weight, clean dark-brown outlines, soft flat colours, face style (eyes, nose), head-to-body proportions and lighting. Draw a NEW, different character (not Jesus, no sash): a woman in her late twenties from first-century Judea, warm olive-brown skin, large dark-brown eyes, long dark wavy hair, a soft dusty-rose linen head veil, a modest long-sleeved ankle-length plum-violet robe fully covering her, over a cream underdress, a mustard-yellow cloth belt, simple sandals, standing upright, front view, arms relaxed at her sides, the veil back on her head, a gentle, relieved, hopeful face, eyes OPEN looking forward, mouth closed and clearly visible. Full body, whole figure visible with space around it. Plain white background. Biblical-era clothing, modest, respectful and reverent, family-friendly. No text, no logo, no watermark, no halo.",
+ "input_urls": [
+  "https://raw.githubusercontent.com/eyotile/bible-explainer/main/video-studio/brand/puppets/jesus/art.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}
