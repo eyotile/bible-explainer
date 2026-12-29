@@ -65,7 +65,7 @@ if (args[0] === '--chunk') {   // worker mode
   let nSub = 0, nBlur = 0;
   const grain = process.env.FR_GRAIN && !seg.endsWith('.png') ? process.env.FR_GRAIN : null;
   const enc = seg.endsWith('.png') ? ['-f', 'image2', '-start_number', '0']
-    : ['-c:v', 'libx264', '-preset', process.env.FR_PRESET || 'veryfast', '-crf', process.env.FR_CRF || '16', '-pix_fmt', 'yuv420p', '-threads', '1'];
+    : [...(process.env.FR_VF ? ['-vf', process.env.FR_VF] : []), '-c:v', 'libx264', '-preset', process.env.FR_PRESET || 'veryfast', '-crf', process.env.FR_CRF || '16', '-pix_fmt', 'yuv420p', '-threads', '1'];
   const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', '1080x1920', '-r', String(+fps), '-i', '-', ...enc, seg],
     { stdio: ['pipe', 'inherit', 'inherit'] });
   ras.stdout.pipe(ff.stdin);
@@ -103,7 +103,7 @@ if (args[0] === '--chunk') {   // worker mode
 
 const [build, out] = args;
 const fps = +opt('fps', 30), workers = +opt('workers', os.availableParallelism());
-// --grain <png> (composite over every frame), --crf, --preset: delivery settings, passed to the chunk workers
+// --grain <png> (composite over every frame), --crf, --preset, --vf <ffmpeg filter>: delivery settings, passed to the chunk workers
 // --samples n --shutter s [--adapt px]: opt-in motion blur (up to n sub-frame exposures over s of the frame interval, only on frames that move)
 if (opt('grain')) process.env.FR_GRAIN = path.resolve(opt('grain'));
 if (opt('samples')) process.env.FR_SAMPLES = opt('samples');
@@ -112,6 +112,7 @@ if (opt('adapt')) process.env.FR_ADAPT = opt('adapt');   // px of travel before 
 if (opt('step')) process.env.FR_STEP = opt('step');      // px of travel per extra sub-frame
 if (opt('crf')) process.env.FR_CRF = opt('crf');
 if (opt('preset')) process.env.FR_PRESET = opt('preset');
+if (opt('vf')) process.env.FR_VF = opt('vf');            // grade v2 (story `look:`): an ffmpeg filter applied in the encode
 const dur = JSON.parse(fs.readFileSync(path.join(build, 'compositions/story.html'), 'utf8').match(/const STORY = (\{.*?\});\n/s)[1]).dur;
 const start = +opt('start', 0), end = +opt('end', dur);
 const F0 = Math.round(start * fps), F1 = Math.round(end * fps);

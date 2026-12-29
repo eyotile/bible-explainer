@@ -77,12 +77,42 @@ def build(S, cue):
         col = COL.get(c.get("color", "white"), c.get("color", "#fff"))
         x, y, size = c.get("x", 540), c.get("y", 620), c.get("size", 80)
         d = {"id": cid, "fx": fx, "t0": t0, "t1": t1}
-        if fx in ("slam", "type", "grow", "fade", "stamp", "rise"):
+        stp = f'<span class="stp">{html.escape(str(c["step"]))}</span>' if c.get("step") else ""   # reel: "1/6" progress tag
+        if stp:
+            d["reel"] = 1
+        if fx == "type" and (c.get("key") or c.get("sub") or c.get("cursor", S.get("type_cursor"))):
+            # reel typewriter: a real caret (blinks on after the line is typed), one keyword in an accent colour, an
+            # optional smaller sub line typed under it (research/fb_reel_visual_tips.md)
+            lbl = f'<span class="lbl" style="color:{COL.get(c.get("label_color", "cream"))}">{html.escape(c["label"])}</span>' if c.get("label") else ""
+            sub = f'<span class="xsub" id="{cid}s"></span>' if c.get("sub") else ""
+            out.append(f'<div id="{cid}" class="xc{" wrap" if c.get("wrap") else ""}" style="left:{x}px;top:{y}px;font-size:{size}px;color:{col}">'
+                       f'{stp}<span id="{cid}t"></span><span class="xcar" id="{cid}c"></span>{sub}{lbl}</div>')
+            k = c["text"].lower().find(str(c.get("key", "")).lower()) if c.get("key") else -1
+            d.update({"fx": "typek", "n": len(c["text"]), "text": c["text"], "cur": bool(c.get("cursor", S.get("type_cursor", True))),
+                      "key": [k, k + len(c["key"])] if k >= 0 else None, "kc": COL.get(c.get("key_color", "gold"), c.get("key_color", "#ffcf5a")),
+                      "sub": c.get("sub"), "cps": float(c.get("cps", .045))})
+        elif fx in ("slam", "type", "grow", "fade", "stamp", "rise"):
             txt = html.escape(c["text"])
             lbl = f'<span class="lbl" style="color:{COL.get(c.get("label_color", "cream"))}">{html.escape(c["label"])}</span>' if c.get("label") else ""
-            body = (f'<span id="{cid}t">{txt}</span>' if fx == "type" else txt) + lbl
+            body = stp + (f'<span id="{cid}t">{txt}</span>' if fx == "type" else txt) + lbl
             out.append(f'<div id="{cid}" class="xc{" wrap" if c.get("wrap") else ""}" style="left:{x}px;top:{y}px;font-size:{size}px;color:{col}">{body}</div>')
             d.update({"n": len(c["text"]), "text": c["text"] if fx == "type" else None})
+        elif fx == "strike":
+            # reel strike-through: the wrong idea appears, a red line draws through it (0.25 s at `at`), then the
+            # corrected text rises in under it at `then_at` (e.g. "SLAVE" struck -> "SEEN BY GOD")
+            out.append(f'<div id="{cid}" class="xc" style="left:{x}px;top:{y}px;font-size:{size}px;color:{col}">{stp}'
+                       f'<span class="xst">{html.escape(c["text"])}<span class="xsl" id="{cid}l"></span></span></div>')
+            at = cue(c["at"]) if c.get("at") else round(t0 + .6, 3)
+            d.update({"at": at, "then_at": cue(c["then_at"]) if c.get("then_at") else round(at + .45, 3)})
+            if c.get("then"):
+                tcol = COL.get(c.get("then_color", "gold"), c.get("then_color", "#ffcf5a"))
+                out.append(f'<div id="{cid}b" class="xc" style="left:{c.get("then_x", x)}px;top:{c.get("then_y", y + round(size * 1.15))}px;'
+                           f'font-size:{c.get("then_size", size)}px;color:{tcol}">{html.escape(c["then"])}</div>')
+                d["b"] = 1
+        elif fx == "step":
+            # reel progress tag ("1/6") on its own: a small pill that pops on
+            tag = str(c.get("text") or f'{c.get("n", 1)}/{c.get("of", 1)}')
+            out.append(f'<div id="{cid}" class="xc xstep" style="left:{x}px;top:{y}px;font-size:{c.get("size", 40)}px;color:{col}">{html.escape(tag)}</div>')
         elif fx == "words":
             ws = c["text"].split()
             # each word lights when the narrator says it: match the transcript words inside the window
@@ -148,6 +178,52 @@ def build(S, cue):
         data.append(d)
     return "".join(out), data
 
+
+REEL_FX = ("typek", "strike", "step")
+REEL_CSS = """
+.xc .stp{display:block;font:900 .48em/1 'Montserrat',sans-serif;letter-spacing:.1em;color:#fff;-webkit-text-stroke:5px #1a1020;margin-bottom:.22em;text-shadow:0 4px 0 #1a1020}
+.xc .xcar{display:inline-block;width:.09em;height:.9em;margin-left:.07em;vertical-align:-.08em;background:#fff;border-radius:.03em;box-shadow:0 0 0 .05em #1a1020,0 .1em 0 #1a1020}
+.xc .xsub{display:block;font:800 .6em/1.25 'Montserrat',sans-serif;color:#f4efff;-webkit-text-stroke:5px #1a1020;margin-top:.3em;white-space:normal;min-height:1.25em}
+.xc .xst{position:relative;display:inline-block}
+.xc .xsl{position:absolute;left:-5%;top:50%;width:110%;height:.12em;margin-top:-.08em;background:#ef4b3c;border-radius:.06em;transform-origin:0 50%;
+  transform:scaleX(0);box-shadow:0 .05em 0 #1a1020,0 0 0 .03em #1a1020}
+.xstep{font:900 40px/1 'Montserrat',sans-serif;letter-spacing:.1em;-webkit-text-stroke:6px #1a1020;padding:.18em .5em;border:5px solid #1a1020;border-radius:999px;
+  background:rgba(26,16,32,.45);text-shadow:none}
+"""
+REEL_JS = r"""
+/* reel callouts (pure function of t): typed headline with caret + keyword + sub line, strike-through, step tag */
+function renderX2(t) {
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const cl = (u) => Math.min(1, Math.max(0, u)), ease = (u) => 1 - Math.pow(1 - cl(u), 3);
+  for (const c of XC) {
+    if (c.fx !== 'typek' && c.fx !== 'strike' && c.fx !== 'step') continue;
+    const e = document.getElementById(c.id); if (!e) continue;
+    const l = t - c.t0, live = t >= c.t0 - .01 && t <= c.t1 + .3, out = cl((c.t1 + .3 - t) / .3);
+    const b = c.b ? document.getElementById(c.id + 'b') : null;
+    if (!live) { if (b) { b.style.opacity = 0; b.style.visibility = 'hidden'; } continue; }
+    if (c.fx === 'typek') {
+      const cps = c.cps || .045, n = Math.min(c.n, Math.floor(Math.max(0, l) / cps)), s = document.getElementById(c.id + 't');
+      if (s && s.dataset.k !== String(n)) { s.dataset.k = String(n); const tx = c.text.slice(0, n), k = c.key;
+        s.innerHTML = k && n > k[0] ? esc(tx.slice(0, k[0])) + `<span style="color:${c.kc}">${esc(tx.slice(k[0], Math.min(n, k[1])))}</span>` + esc(tx.slice(k[1])) : esc(tx); }
+      const cr = document.getElementById(c.id + 'c');
+      if (cr) cr.style.opacity = n < c.n ? 1 : (c.cur && Math.floor((l - c.n * cps) * 2.2) % 2 === 0 ? 1 : 0);
+      const sb = c.sub ? document.getElementById(c.id + 's') : null;
+      if (sb) { const m = Math.max(0, Math.min(c.sub.length, Math.floor((l - c.n * cps - .25) / .03)));
+        if (sb.dataset.k !== String(m)) { sb.dataset.k = String(m); sb.textContent = c.sub.slice(0, m); } }
+      const op = out * cl(l / .1); e.style.opacity = op; e.style.visibility = op > .01 ? 'visible' : 'hidden';
+    } else if (c.fx === 'strike') {
+      const op = out * cl(l / .2); e.style.opacity = op; e.style.visibility = op > .01 ? 'visible' : 'hidden';
+      const ln = document.getElementById(c.id + 'l'); if (ln) ln.style.transform = `scaleX(${ease((t - c.at) / .25).toFixed(3)})`;
+      if (b) { const lb = t - c.then_at, x = Math.max(0, lb) * 1.6783 / .09, p = 1 - (1 + x) * Math.exp(-x), o = lb < 0 ? 0 : out * cl(lb / .1);
+        b.style.opacity = o; b.style.visibility = o > .01 ? 'visible' : 'hidden';
+        b.style.transform = `translate(-50%, calc(-50% + ${(48 * (1 - p)).toFixed(1)}px)) scale(${(.94 + .06 * p).toFixed(3)})`; }
+    } else {
+      const k = l < .12 ? .5 + .7 * (l / .12) : l < .22 ? 1.2 - .2 * ((l - .12) / .1) : 1, op = out * cl(l / .06);
+      e.style.opacity = op; e.style.visibility = op > .01 ? 'visible' : 'hidden'; e.style.transform = `translate(-50%,-50%) scale(${k.toFixed(3)})`;
+    }
+  }
+}
+"""
 
 JS = r"""
 /* explainer motion (pure function of t) */

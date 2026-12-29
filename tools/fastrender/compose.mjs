@@ -184,11 +184,17 @@ export function makePlanner(scene, cacheDir, W = 1080, H = 1920) {
       for (const p of passes) if (p.svgBody !== undefined) {
         p.svg = `<svg ${NS} viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${rootDefs}${shotDefs}${p.svgBody}</svg>`; delete p.svgBody; }
       const mb = g.getAttribute('filter') ? Number(g.getAttribute('data-mb') || 0) : 0;   // whip blur (engine.js, cinematic)
-      shots.push(mb ? { op: Number(g.getAttribute('opacity') ?? 1), passes, blur: mb } : { op: Number(g.getAttribute('opacity') ?? 1), passes });
+      const so = mb ? { op: Number(g.getAttribute('opacity') ?? 1), passes, blur: mb } : { op: Number(g.getAttribute('opacity') ?? 1), passes };
+      const clip = g.getAttribute('data-clip');   // light-seam wipe (engine.js reelPost): the incoming shot shows only [x0, x1)
+      if (clip) so.clipx = clip.split(' ').map(Number);
+      shots.push(so);
     }
     // x21 flash cut: the white #tflash rect sits on top of every shot, outside them
     const tf = scene.byId('tflash'), tfo = tf ? Number(tf.getAttribute('opacity') ?? 0) : 0;
     if (tfo > 0) shots.push({ op: 1, passes: [{ svg: `<svg ${NS} viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${ser(tf)}</svg>` }] });
+    // light-seam wipe: the glowing seam line sits on top of every shot (drawn live, only while a wipe runs)
+    const sm = scene.byId('tseam'), smo = sm ? Number(sm.getAttribute('opacity') ?? 0) : 0;
+    if (smo > 0) shots.push({ op: 1, passes: [{ svg: `<svg ${NS} viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${ser(sm)}</svg>` }] });
     // the explainer's 'grey' beat sets a CSS filter on the whole scene
     const f = (scene.svg.getAttribute('style') || '').match(/grayscale\(([\d.]+)\)\s*brightness\(([\d.]+)\)/);
     return f ? { shots, grey: [+f[1], +f[2]] } : { shots };
