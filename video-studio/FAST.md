@@ -10,6 +10,13 @@
 > words, robe-hem and beard sway). Before `ship`, render and run `python3 -I tools/motion_check.py <dir> <id>` (venv python:
 > `/root/.cache/video-studio/venv/bin/python`): median frame difference ≥ 5, < 10% near-still. Keys and numbers: "Cinematic motion" below.
 
+> **REEL LOOK RULE (Dec 29, user: "our next works or posts will be done like this"): new projects get the reel look from
+> `motion_preset: cinematic`** (grade v2, glowing scene lamps in night/lamp/storm/dusk moods, a real typing caret). On top of
+> it, every new post uses at least: one `fx: glow` or `fx: beam` payoff, one or two `cut: wipe` before/after beats, a typed
+> headline with one coloured `key:` word, and `scatter:` on sparse backgrounds. Fast start: copy
+> `video-studio/templates/reel_reveal.yaml` ("Reel look" below). Old YAMLs without the preset render byte-identical;
+> `reel: false` gives the Dec 22 cinematic look exactly.
+
 > **Before writing any script:** read playbook v2 at the top of `video-studio/research/instagram_inspiration.md`. Pick a format (defiant dialogue about 32 s, KJV confession, or wordless moment), put a voice hook at 0.0 s, and use a dipping music bed at −14 LUFS.
 
 > **QUALITY RULE FOR EVERY AD (user, Dec 19, standing):** perfect, smooth animation with no glitches, scratches or jarring cuts.
@@ -115,6 +122,40 @@ shots:
   sub-frames; falls, whips and fast camera do. HF renders skip the sub-frame blur (handheld, DOF, sway and whip blur still apply).
 - **Parity:** cinematic x25/x12/x19/e05 PASS (min SSIM 0.9946–0.9968). Whip frames were already ~0.90–0.97 before this change (HF hides the
   outgoing shot's puppets mid-whip); `ship` samples 6 even frames, so it rarely lands on one.
+
+## Reel look (Dec 29): glow, wipe, beam, grade v2, scatter, strike/type (`research/fb_reel_visual_tips.md`)
+Name the missing ingredient instead of "make it better". Before/after: `research/reel_style_before_after.jpg`.
+```yaml
+motion_preset: cinematic          # turns on look + lights: auto + type_cursor (reel: false = Dec 22 look exactly)
+look: {contrast: 1.06, saturation: 1.12, warm: 0.04, vignette: 0.18, brightness: 0.012}   # grade v2 (preset default);
+                                  #   applied in the delivery encode (native and hf), never darker; `look: false` = off
+lights: auto                      # scenes' own lamps/windows glow in night/lamp/storm/dusk moods; shot `lights: false|true`
+shots:
+  - cut: wipe                     # light-seam wipe: thin glowing line sweeps, new shot uncovered behind it (no blended frame)
+    xf: 0.5                       #   seconds, default 0.5; `wipe_dir: -1` sweeps right to left; both engines + parity
+    fx:
+      - glow start end x=780 y=1222 r=170 color=#c8f4ff layer=mid     # lamp/window/halo that really glows (core + halo)
+      - glow start end x=700 y=1548 r=110 refl=1552 rl=.55 core=.6     #   refl=<y>: streak on water/wet ground (rl = length)
+      - glow start end x=300 y=705 r=150 flicker=1                     #   flicker=1: oil lamp/fire; layer=far|mid|near|stage|front
+      - beam start end x=540 y=-160 len=2300 w0=260 w1=1000 angle=0 op=.6 motes=16 color=#fff3c8   # light shaft, sways +-2 deg
+    scatter:                      # seeded instancing, sized by depth, hazed with distance; baked into the layer (free)
+      - {kind: flower, n: 26, seed: 11, band: [1480, 1980], scale: [.7, 1.4], layer: near}   # tree pine palm bush rock flower grass star
+callouts:
+  - {fx: type, text: "YEARS BEFORE...", key: "BEFORE", key_color: gold, sub: "smaller second line", from: .., to: ..}
+  - {fx: strike, text: "THROWN OUT", at: "@people", then: "NEVER OUT OF GOD'S SIGHT", then_at: "@Never", from: "@Thrown#2", to: ..}
+  - {fx: rise, step: "1/6", text: "..."}         # `step:` puts a small n/N tag above any text callout; `fx: step, n: 1, of: 6` alone
+```
+- **Scenes declare their lights** with `scenes.light(x, y, r, color, refl=None, flicker=False)` inside the layer markup (it adds
+  nothing unless `lights` is on). Done for `tent`, `stable`, `bethlehem_night` and `house_star` (every lit `_house` window),
+  `fields_night`, `bedroom_night`, `house_inside`. Add them to new night/indoor scenes.
+- **Wipe rules:** use it between two framings of the same set or character (where a dissolve ghosts) and for before/after beats;
+  2–3 per normal story. In the reel-reveal format the wipe is the main transition. The first shot can't wipe.
+- **Cost:** glows and beams are plain alpha gradients that move only by transform/opacity, so the native renderer caches each one
+  once per shot. A wipe draws the seam live only during the wipe. Grade v2 is one ffmpeg filter in the encode.
+- **Template (fast delivery):** `video-studio/templates/reel_reveal.yaml` is a complete "flat → fully lit" reveal: payoff first
+  (1.6 s), wipe to the flat version, struck-out wrong idea, steps 1/4..4/4 that each add one ingredient (stars and scatter, lit
+  windows, the star's beam, glory grade), a loop-back wipe to the opening frame, and a 4 s KJV verse card. Copy it, record the VO,
+  swap the second cues for `@word` cues, build, ship.
 
 ## 6. Caption
 Write `work/caption.txt` for the post: the hook line, the key verse quoted exactly with "(Book c:v, KJV)" (check it with `python3 tools/verse.py "<ref>"`), one or two sentences of story, the CTA, then hashtags. No links or brand. Template: `video-studio/projects/x13-ruth-naomi/work/caption.txt`. The root uploads it to Drive with the video.

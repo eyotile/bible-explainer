@@ -24,6 +24,81 @@ def _defs(p):
 
 
 SKY = {}   # set by compile.py from the shot's mood: {"top":..,"bot":..}; empty = the scene's own sky
+MARK_LIGHTS = False   # set by compile.py while a shot with reel `lights` builds its scene
+
+
+def light(x, y, r=90, color="#ffd77a", refl=None, flicker=False):
+    """Declare a lamp / window / fire of the scene at (x, y) in the layer whose markup this is placed in. With reel
+    `lights` on (motion_preset: cinematic, night/lamp/storm/dusk moods) compile.py turns it into a real glow (halo +
+    hot core, optional reflection streak at y=refl, optional flicker); otherwise it adds nothing (old pages unchanged)."""
+    if not MARK_LIGHTS:
+        return ""
+    return f'<g data-light="{x:g},{y:g},{r:g},{color},{"" if refl is None else f"{refl:g}"},{1 if flicker else 0}"/>'
+
+
+def scatter(kind="tree", n=20, seed=1, band=(1150, 1450), x=(-500, 1580), scale=(.35, 1.0), jitter=.06, haze=None,
+            haze_amt=.55, color=None, op=1.0):
+    """Seeded instancing with depth (reel step 1): n copies of a small shape (tree, pine, palm, bush, rock, flower, grass,
+    star) spread over x and the band y0..y1. Size grows with y (perspective: scale[0] at y0, scale[1] at y1), colour is
+    jittered, and copies are blended toward the mood `haze` with distance, drawn far to near. Pure markup: baked with the
+    layer, costs nothing at render time. Example (shot key): scatter: [{kind: pine, n: 40, seed: 3, band: [1150, 1420], layer: mid}]"""
+    import random, colorsys
+    r = random.Random(seed)
+    y0, y1 = band
+    base = {"tree": "#4f9d3a", "pine": "#2f7a4a", "palm": "#3f8f4a", "bush": "#5f9a4f", "rock": "#b8a48a", "flower": None,
+            "grass": "#6aa84f", "star": "#fff6d0"}.get(kind, "#6aa84f")
+    flowers = ("#ff7aa2", "#ffd34d", "#b48cff", "#ffffff", "#ff9b5a")
+
+    def hx(c):
+        c = c.lstrip("#")
+        return tuple(int(c[i:i + 2], 16) / 255 for i in (0, 2, 4))
+
+    def tone(c, k, t):
+        h, l, sa = colorsys.rgb_to_hls(*hx(c))
+        rgb = colorsys.hls_to_rgb(h, min(1, max(0, l + k)), sa)
+        if haze:
+            hz = hx(haze); rgb = tuple(a + (b - a) * t for a, b in zip(rgb, hz))
+        return "#" + "".join(f"{int(round(v * 255)):02x}" for v in rgb)
+    items = sorted(((r.uniform(*x), r.uniform(y0, y1), r.random(), r.uniform(-jitter, jitter)) for _ in range(n)), key=lambda q: q[1])
+    out = []
+    for px, py, rr, jj in items:
+        d = (py - y0) / max(1, y1 - y0)                     # 0 = far edge of the band, 1 = near edge
+        sc = scale[0] + (scale[1] - scale[0]) * d
+        hz = haze_amt * (1 - d) if haze else 0
+        c = tone(color or base or flowers[int(rr * len(flowers))], jj, hz)
+        dk = tone(color or base or "#6aa84f", jj - .1, hz)
+        ink = tone(INK, 0, hz * .8)
+        sw = max(1.5, 5 * sc)
+        opa = f' opacity="{op}"' if op != 1 else ""
+        g = f'<g transform="translate({px:.0f},{py:.0f}) scale({sc:.3f})"{opa}>'
+        if kind == "pine":
+            g += (f'<rect x="-7" y="-26" width="14" height="28" fill="{tone("#7a4a2a", jj, hz)}"/>'
+                  + "".join(f'<path d="M0,{-170 + k * 46} L{40 + k * 16},{-82 + k * 40} L{-40 - k * 16},{-82 + k * 40} Z" fill="{c if k % 2 else dk}" stroke="{ink}" stroke-width="{sw:.1f}" stroke-linejoin="round"/>' for k in range(3)))
+        elif kind == "tree":
+            g += (f'<rect x="-8" y="-60" width="16" height="62" fill="{tone("#8a5a2b", jj, hz)}" stroke="{ink}" stroke-width="{sw:.1f}"/>'
+                  f'<circle cx="0" cy="-96" r="54" fill="{dk}" stroke="{ink}" stroke-width="{sw:.1f}"/><circle cx="-18" cy="-112" r="30" fill="{c}"/>')
+        elif kind == "palm":
+            g += (f'<path d="M0,0 Q10,-80 -6,-170" fill="none" stroke="{tone("#9a6a3a", jj, hz)}" stroke-width="14" stroke-linecap="round"/>'
+                  + "".join(f'<path d="M-6,-170 q{a * 40},-30 {a * 90},{20 + abs(a) * 10}" fill="none" stroke="{c}" stroke-width="16" stroke-linecap="round"/>' for a in (-1.2, -.6, .6, 1.2)))
+        elif kind == "bush":
+            g += "".join(f'<circle cx="{cx}" cy="{cy}" r="{rad}" fill="{dk if k == 0 else c}" stroke="{ink}" stroke-width="{sw:.1f}"/>'
+                         for k, (cx, cy, rad) in enumerate(((0, -34, 38), (-34, -22, 26), (32, -20, 28))))
+        elif kind == "rock":
+            w = 40 + rr * 40
+            g += (f'<path d="M{-w:.0f},0 Q{-w * .9:.0f},{-w * .7:.0f} {-w * .2:.0f},{-w * .8:.0f} Q{w * .7:.0f},{-w * .75:.0f} {w:.0f},0 Z" fill="{c}" stroke="{ink}" stroke-width="{sw:.1f}"/>'
+                  f'<path d="M{-w * .5:.0f},{-w * .55:.0f} Q0,{-w * .72:.0f} {w * .35:.0f},{-w * .6:.0f}" fill="none" stroke="#ffffff" stroke-width="{max(2, 6 * sc):.1f}" opacity=".35" stroke-linecap="round"/>')
+        elif kind == "flower":
+            g += (f'<path d="M0,0 q-4,-22 2,-38" fill="none" stroke="{tone("#5f9a4f", jj, hz)}" stroke-width="6" stroke-linecap="round"/>'
+                  f'<circle cx="2" cy="-42" r="11" fill="{c}" stroke="{ink}" stroke-width="{max(1.5, 3 * sc):.1f}"/><circle cx="2" cy="-42" r="4" fill="#ffd34d"/>')
+        elif kind == "grass":
+            g += f'<path d="M0,0 q-6,-26 -16,-34 M0,0 q0,-30 2,-42 M0,0 q8,-24 18,-30" fill="none" stroke="{c}" stroke-width="6" stroke-linecap="round"/>'
+        elif kind == "star":
+            rad = 2 + rr * 4
+            g += (f'<circle r="{rad:.1f}" fill="{c}" opacity="{.5 + rr * .5:.2f}"/>' if rr < .8 else
+                  f'<path d="M0,{-rad * 2.2:.1f} L{rad * .5:.1f},{-rad * .5:.1f} L{rad * 2.2:.1f},0 L{rad * .5:.1f},{rad * .5:.1f} L0,{rad * 2.2:.1f} '
+                  f'L{-rad * .5:.1f},{rad * .5:.1f} L{-rad * 2.2:.1f},0 L{-rad * .5:.1f},{-rad * .5:.1f} Z" fill="{c}"/>')
+        out.append(g + "</g>")
+    return "".join(out)
 
 
 def _sky(p, top, bot):
@@ -86,7 +161,7 @@ def bedroom_night(p):
             '<rect x="-60" y="1130" width="280" height="140" rx="50" fill="#fff6e5" stroke="#4a2c1a" stroke-width="7"/>'
             '<rect x="860" y="1200" width="160" height="260" rx="16" fill="#a0632e" stroke="#4a2c1a" stroke-width="7"/>'
             '<path d="M900,1200 L940,1090 L1000,1200 Z" fill="#ffd34d" stroke="#4a2c1a" stroke-width="6"/>'
-            '<circle cx="950" cy="1140" r="120" fill="#ffe9a8" opacity=".25"/>')
+            '<circle cx="950" cy="1140" r="120" fill="#ffe9a8" opacity=".25"/>' + light(950, 1150, 160, "#ffe9a8"))
     return [("far", .35, far), ("near", 1.0, near)]
 
 
@@ -108,7 +183,7 @@ def tent(p):
             '<rect x="700" y="1080" width="300" height="420" rx="30" fill="#8a5a2b" stroke="#4a2c1a" stroke-width="7"/>'
             '<rect x="730" y="980" width="240" height="160" rx="40" fill="#a0632e" stroke="#4a2c1a" stroke-width="7"/>'
             '<g transform="translate(300,600)"><rect x="-6" y="0" width="12" height="60" fill="#4a2c1a"/><rect x="-34" y="60" width="68" height="90" rx="12" fill="#f4c430" stroke="#4a2c1a" stroke-width="6"/>'
-            '<circle cx="0" cy="105" r="26" fill="#fff3b0"/></g>')
+            '<circle cx="0" cy="105" r="26" fill="#fff3b0"/></g>' + light(300, 705, 150, "#ffcf7a", flicker=True))
     return [("far", .4, far), ("near", 1.0, near)]
 
 
@@ -237,7 +312,8 @@ def _house(x, y, w, h, wall="#d9b98a", lit=True):
             f'<rect x="{x - 8}" y="{y - 16}" width="{w + 16}" height="20" fill="{_dark(wall)}" stroke="{INK}" stroke-width="6"/>'
             f'<rect x="{x + w * .4:.0f}" y="{y + h - 70}" width="{w * .22:.0f}" height="70" fill="#5a3a24" stroke="{INK}" stroke-width="5"/>'
             f'<rect x="{x + 16}" y="{y + 24}" width="34" height="30" fill="{win}" stroke="{INK}" stroke-width="5"/>'
-            + (f'<rect x="{x + w - 50}" y="{y + 24}" width="34" height="30" fill="{win}" stroke="{INK}" stroke-width="5"/>' if w > 160 else "") + '</g>')
+            + (f'<rect x="{x + w - 50}" y="{y + 24}" width="34" height="30" fill="{win}" stroke="{INK}" stroke-width="5"/>' if w > 160 else "")
+            + ((light(x + 33, y + 39, 95) + (light(x + w - 33, y + 39, 95) if w > 160 else "")) if lit else "") + '</g>')
 
 
 def _dark(c):
@@ -264,7 +340,7 @@ def stable(p):
            + "".join(f'<rect x="{x}" y="-200" width="44" height="1800" fill="#7a4a2e" stroke="{INK}" stroke-width="6"/>' for x in (100, 920))
            + '<rect x="-600" y="260" width="2280" height="40" fill="#7a4a2e" stroke="#4a2c1a" stroke-width="6"/>'
            + f'<circle cx="250" cy="520" r="220" fill="url(#{p}-bok)"/>'
-           + '<g transform="translate(250,380)"><rect x="-6" y="0" width="12" height="60" fill="#4a2c1a"/><rect x="-34" y="60" width="68" height="90" rx="12" fill="#f4c430" stroke="#4a2c1a" stroke-width="6"/><circle cx="0" cy="105" r="26" fill="#fff3b0"/></g>')
+           + '<g transform="translate(250,380)"><rect x="-6" y="0" width="12" height="60" fill="#4a2c1a"/><rect x="-34" y="60" width="68" height="90" rx="12" fill="#f4c430" stroke="#4a2c1a" stroke-width="6"/><circle cx="0" cy="105" r="26" fill="#fff3b0"/></g>' + light(250, 485, 150, "#ffcf7a", flicker=True))
     near = ('<path d="M-600,1440 L1700,1440 L1700,2600 L-600,2600 Z" fill="#9a6a3e"/>'
             + "".join(f'<path d="M{x},{y} l{(x * 3) % 17 - 8},-30" stroke="#e8c45a" stroke-width="7" stroke-linecap="round"/>' for x in range(-200, 1300, 23) for y in (1470, 1560, 1700))
             + '<ellipse cx="160" cy="1500" rx="200" ry="60" fill="#e8c45a" stroke="#4a2c1a" stroke-width="6"/><ellipse cx="960" cy="1520" rx="220" ry="70" fill="#e8c45a" stroke="#4a2c1a" stroke-width="6"/>')
@@ -274,11 +350,12 @@ def stable(p):
 def fields_night(p):
     """Shepherds' fields outside Bethlehem at night: dark rolling hills, tiny town lights far away, a campfire glow."""
     far = (_defs(p) + _sky(p, "#141a3e", "#2f3870") + _stars(80) + _hills("#273058", 1150, 90)
-           + "".join(f'<rect x="{x}" y="{1110 - (x % 3) * 10}" width="16" height="14" fill="#ffd77a"/>' for x in range(640, 860, 40)))
+           + "".join(f'<rect x="{x}" y="{1110 - (x % 3) * 10}" width="16" height="14" fill="#ffd77a"/>' + light(x + 8, 1117 - (x % 3) * 10, 30) for x in range(640, 860, 40)))
     mid = _hills("#2f4a3a", 1320, 60, 2)
     near = ('<path d="M-600,1440 Q100,1400 600,1450 Q1100,1480 1700,1430 L1700,2600 L-600,2600 Z" fill="#3a5a40"/>'
             f'<circle cx="540" cy="1640" r="330" fill="url(#{p}-bok)"/>'
-            + "".join(f'<ellipse cx="{x}" cy="1700" rx="40" ry="14" fill="#5a3a24" stroke="{INK}" stroke-width="5" transform="rotate({a} {x} 1700)"/>' for x, a in ((510, 20), (570, -20))))
+            + "".join(f'<ellipse cx="{x}" cy="1700" rx="40" ry="14" fill="#5a3a24" stroke="{INK}" stroke-width="5" transform="rotate({a} {x} 1700)"/>' for x, a in ((510, 20), (570, -20)))
+            + light(540, 1660, 200, "#ffb45a", flicker=True))
     return [("far", .35, far), ("mid", .65, mid), ("near", 1.0, near)]
 
 
@@ -397,7 +474,8 @@ def house_inside(p):
            + '<polygon points="790,400 802,428 832,430 808,448 816,478 790,462 764,478 772,448 748,430 778,428" fill="#ffe066" stroke="#4a2c1a" stroke-width="4"/>'
            + '<rect x="140" y="520" width="180" height="200" rx="90" fill="#8a5a3a" stroke="#4a2c1a" stroke-width="8"/>'
            + '<g transform="translate(230,660)"><path d="M-40,0 Q0,40 40,0 Z" fill="#c0703a" stroke="#4a2c1a" stroke-width="5"/><path d="M28,-4 Q34,-36 24,-46 Q16,-28 22,-6 Z" fill="#ffcf5a"/></g>'
-           + f'<circle cx="230" cy="620" r="260" fill="url(#{p}-bok)"/><circle cx="790" cy="480" r="260" fill="url(#{p}-bok)" opacity=".6"/>')
+           + f'<circle cx="230" cy="620" r="260" fill="url(#{p}-bok)"/><circle cx="790" cy="480" r="260" fill="url(#{p}-bok)" opacity=".6"/>'
+           + light(254, 610, 130, "#ffcf7a", flicker=True))
     near = ('<path d="M-600,1440 L1700,1440 L1700,2600 L-600,2600 Z" fill="#a8744a"/>'
             '<ellipse cx="560" cy="1680" rx="520" ry="110" fill="#3fa7d6" stroke="#4a2c1a" stroke-width="7" opacity=".85"/>'
             '<ellipse cx="560" cy="1680" rx="420" ry="74" fill="none" stroke="#ffd86b" stroke-width="8" opacity=".8"/>')

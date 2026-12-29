@@ -38,6 +38,7 @@ SCENE_MOOD = {"valley": "midday", "valley_gold": "golden", "glory": "glory", "be
               "mountain": "midday", "bethlehem_night": "night", "stable": "lamp", "fields_night": "night", "angel_sky": "glory",
               "desert": "golden", "desert_night": "night", "palace": "lamp", "house_star": "night", "house_inside": "lamp",
               "jerusalem": "midday", "temple": "glory", "living_xmas": "lamp", "home_newyear": "night", "city_dusk": "dusk", "city_gold": "golden", "apartment_night": "night", "apartment_warm": "lamp", "bus_stop_rain": "grey", "bus_stop_sun": "golden", "bedroom_mirror": "night", "bedroom_morning": "dawn"}
+DARK_MOODS = ("night", "lamp", "storm", "dusk")   # `lights: auto` lights the scene's own lamps in these moods
 # five rotating series slots: each has its own colour accent (badge, end card) and opening sting
 SERIES = {"story_time": ("STORY TIME", "#3fa7f0"), "brave": ("BRAVE IN THE BIBLE", "#ef4b3c"),
           "verse_song": ("MEMORY VERSE SONG", "#43c46b"), "who_am_i": ("WHO AM I?", "#9b6fd0"),
@@ -54,6 +55,18 @@ PRESETS_MOTION = {
         "motion_blur": {"samples": 5, "shutter": 0.5, "adaptive": True, "threshold": 4, "step": 4},
         "secondary": {"breath": 1.35, "blink": True, "sway": 1.0, "nod": 1.0},
         "whip_blur": True,
+    },
+}
+# reel look (research/fb_reel_visual_tips.md, Dec 29): switched on together with `motion_preset: cinematic` for new
+# projects; `reel: false` in a story keeps the Dec 22 cinematic look exactly. Each key can also be set on its own.
+#   look: {contrast, saturation, warm, vignette, brightness}   grade v2, applied in the delivery encode (both engines)
+#   lights: auto       scenes' own lamps/windows glow in night, lamp, storm and dusk moods (shot `lights: false|true`)
+#   type_cursor: true  `fx: type` callouts get a real blinking caret that stays until the line leaves
+PRESETS_REEL = {
+    "cinematic": {
+        "look": {"contrast": 1.06, "saturation": 1.12, "warm": 0.04, "vignette": 0.18, "brightness": 0.012},
+        "lights": "auto",
+        "type_cursor": True,
     },
 }
 
@@ -73,7 +86,72 @@ def apply_preset(S):
             S[k] = {**v, **(mine or {})}
         else:
             S.setdefault(k, v)
+    if S.get("reel", True) is not False:
+        for k, v in PRESETS_REEL.get(name, {}).items():
+            if isinstance(v, dict):
+                mine = S.get(k)
+                if mine is False or mine is None and k in S:
+                    continue                              # `look: false` switches the grade off
+                S[k] = {**v, **(mine or {})}
+            else:
+                S.setdefault(k, v)
     return S
+
+
+def look_vf(S):
+    """Grade v2 (story `look:`) as one ffmpeg filter chain, or "" when the story has none. Brighter and punchier, never
+    darker: contrast and saturation (eq), a small brightness lift, cool shadows with warm highlights (colorbalance) and
+    a gentle vignette (strength 0..1 is about the corner darkening; 0.18 is ~ -8% in the corners)."""
+    L = S.get("look")
+    if not L:
+        return ""
+    c, sat, b = float(L.get("contrast", 1)), float(L.get("saturation", 1)), float(L.get("brightness", 0))
+    w, v = float(L.get("warm", 0)), float(L.get("vignette", 0))
+    parts = []
+    if c != 1 or sat != 1 or b:
+        parts.append(f"eq=contrast={c:g}:saturation={sat:g}:brightness={b:g}")
+    if w:
+        parts.append(f"colorbalance=rs={-w:g}:bs={w:g}:rh={w:g}:bh={-w:g}")
+    if v > 0:
+        parts.append(f"vignette=angle={min(1.2, .9 * v):.3f}:eval=init")
+    return ",".join(parts)
+
+
+def glow_svg(fid, x, y, r=90, color="#ffd77a", refl=None, core=1.0, op=None, rl=1.8):
+    """A light source that really glows (reel step 4): a hot near-white core, a 3-stop halo in `color` and, with refl=<y>,
+    a stretched streak on the water / wet ground / polished floor below it (step 3). Plain alpha gradients, normal blend:
+    the native renderer caches it as one raster. op=None: hidden until engine FX.glow fades it in."""
+    r = float(r)
+    g = (f'<g id="{fid}" opacity="{0 if op is None else op}" pointer-events="none"><defs>'
+         f'<radialGradient id="{fid}-h"><stop offset="0" stop-color="{color}" stop-opacity=".75"/><stop offset=".22" stop-color="{color}" stop-opacity=".42"/>'
+         f'<stop offset=".55" stop-color="{color}" stop-opacity=".12"/><stop offset="1" stop-color="{color}" stop-opacity="0"/></radialGradient>'
+         f'<radialGradient id="{fid}-c"><stop offset="0" stop-color="#fffdf2" stop-opacity="1"/><stop offset=".4" stop-color="#fff8dc" stop-opacity=".8"/>'
+         f'<stop offset="1" stop-color="{color}" stop-opacity="0"/></radialGradient>')
+    if refl is not None:
+        g += (f'<linearGradient id="{fid}-r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{color}" stop-opacity=".45"/>'
+              f'<stop offset=".5" stop-color="{color}" stop-opacity=".16"/><stop offset="1" stop-color="{color}" stop-opacity="0"/></linearGradient>')
+    g += f'</defs><circle cx="{x:g}" cy="{y:g}" r="{r:g}" fill="url(#{fid}-h)"/>'
+    if core:
+        g += f'<circle cx="{x:g}" cy="{y:g}" r="{r * .28 * core:.1f}" fill="url(#{fid}-c)"/>'
+    if refl is not None:
+        ry = r * float(rl)                       # streak length (rl= x the halo radius)
+        g += (f'<ellipse cx="{x:g}" cy="{float(refl) + ry * .5:.1f}" rx="{r * .3:.1f}" ry="{ry:.1f}" fill="url(#{fid}-r)"/>'
+              f'<ellipse cx="{x:g}" cy="{float(refl) + ry * .35:.1f}" rx="{r * .06:.1f}" ry="{ry * .6:.1f}" fill="url(#{fid}-r)"/>')
+    return g + '</g>'
+
+
+def beam_svg(fid, f):
+    """A volumetric light shaft (reel step 5): two overlapping cones (narrow and wide) filled with a gradient along their
+    length, so the edge is soft without a live blur. Placed and swayed by engine FX.beam (transform/opacity only)."""
+    L, w0, w1, col, a = f["len"], f["w0"], f["w1"], f.get("color", "#fff4cc"), float(f.get("op", .5))
+    cone = lambda k0, k1, o: (f'<path d="M{-w0 * k0 / 2:.0f},0 L{w0 * k0 / 2:.0f},0 L{w1 * k1 / 2:.0f},{L:.0f} L{-w1 * k1 / 2:.0f},{L:.0f} Z" '
+                              f'fill="url(#{fid}-g)" opacity="{o:.2f}"/>')
+    g = (f'<g id="{fid}" opacity="0" pointer-events="none"><defs><linearGradient id="{fid}-g" x1="0" y1="0" x2="0" y2="{L:.0f}" gradientUnits="userSpaceOnUse">'
+         f'<stop offset="0" stop-color="{col}" stop-opacity="{a:.2f}"/><stop offset=".55" stop-color="{col}" stop-opacity="{a * .45:.2f}"/>'
+         f'<stop offset="1" stop-color="{col}" stop-opacity="0"/></linearGradient></defs>'
+         + cone(1.6, 1.0, .55) + cone(.7, .5, 1.0) + '</g>')
+    g += "".join(f'<circle id="{fid}m{j}" r="{3 + (j * 5) % 5}" fill="{f.get("mote_color", "#fffbe8")}" opacity="0"/>' for j in range(int(f.get("motes", 0))))
+    return g
 
 
 def load(spec_path):
@@ -338,6 +416,7 @@ def compile_story(spec):
     sec = S.get("secondary") or {}
     _pp.CINE = bool(sec.get("sway") or sec.get("blink"))
     cam_s = S.get("camera") or {}
+    auto_fx, wipe_defs, reel_used = [], [], False
     dof_s = S.get("dof") or None
     if _pp.RASTER:
         _pp.ensure_rasters({c["puppet"] for c in S.get("cast", {}).values() if isinstance(c, dict) and "puppet" in c})
@@ -352,7 +431,40 @@ def compile_story(spec):
         _scenes.SKY.clear()
         if sh.get("mood"):
             _scenes.SKY.update(top=M["top"], bot=M["bot"])
-        layers = SCENES[sh["scene"]](sid)
+        # reel lights: scenes mark their lamps/windows (scenes.light) only when asked, so old pages are unchanged
+        lights_on = sh.get("lights", None)
+        if lights_on is None:
+            lights_on = S.get("lights") in (True, "auto") and (S.get("lights") is True or any(k in mname for k in DARK_MOODS))
+        _scenes.MARK_LIGHTS = bool(lights_on)
+        try:
+            layers = list(SCENES[sh["scene"]](sid))
+        finally:
+            _scenes.MARK_LIGHTS = False
+        layer_extra = {}             # per-layer fx (glow / beam `layer=`, scene lights): drawn in the layer that holds the lamp
+        if lights_on:
+            for li, (lname, ldepth, lbody) in enumerate(layers):
+                marks = re.findall(r'<g data-light="([^"]+)"/>', lbody)
+                if not marks:
+                    continue
+                lbody = re.sub(r'<g data-light="[^"]+"/>', "", lbody)
+                for mk, spec_ in enumerate(marks):
+                    v = spec_.split(",")
+                    lx, ly, lr, lc = float(v[0]), float(v[1]), float(v[2]), v[3]
+                    lrefl = float(v[4]) if len(v) > 4 and v[4] else None
+                    flick = len(v) > 5 and v[5] == "1"
+                    gid = f"{sid}-lt{li}x{mk}"
+                    layer_extra.setdefault(lname, []).append(glow_svg(gid, lx, ly, lr, lc, lrefl, op=None if flick else 1))
+                    if flick:   # a steady light is baked into the layer; a flickering one is driven by FX.glow
+                        auto_fx.append({"k": "glow", "id": gid, "t0": round(t0 - 1, 3), "flicker": 1, "ph": round((mk * 1.7 + li) % 6.28, 2)})
+                layers[li] = (lname, ldepth, lbody)
+        for sc_ in sh.get("scatter") or []:
+            # seeded instancing (reel step 1): fuller, deeper backgrounds without new art; baked with the layer
+            sc_ = dict(sc_)
+            lname = sc_.pop("layer", "mid" if any(l[0] == "mid" for l in layers) else layers[-1][0])
+            sc_.setdefault("haze", M["haze"])
+            for li, (n_, d_, b_) in enumerate(layers):
+                if n_ == lname:
+                    layers[li] = (n_, d_, b_ + _scenes.scatter(**sc_))
         cam = sh.get("cam", {})
         z, cx, cy = cam.get("z", [1, 1.06]), cam.get("x", [540, 540]), cam.get("y", [960, 960])
         mm = cam.get("min_move", cam_s.get("min_move", 0))
@@ -369,6 +481,7 @@ def compile_story(spec):
                 else:
                     z[1] = round(z[0] / need, 4)
         js_chars, stage_extra, fx = [], [], []
+        fx += auto_fx; auto_fx.clear()
         for who, place in (sh.get("chars") or {}).items():
             x, y, s = place[:3]
             flip = place[3] if len(place) > 3 else 1
@@ -465,6 +578,26 @@ def compile_story(spec):
                 f["target"] = f"{sid}-{kv['target']}-up"
             elif kind == "door" or kind == "build":
                 f["target"] = f"{sid}-{kv['target']}" + ("-door" if kind == "door" else "")
+            elif kind in ("glow", "beam"):
+                # reel look: a lamp/window/halo that glows (opt. refl=<y> streak, flicker=1), or a swaying light shaft
+                if pos[0] == "start":
+                    f["t0"] = round(f["t0"] - .8, 3)    # already lit on the cut, like a held pose
+                f["ph"] = round((len(fx) * 1.37 + i * .61) % 6.28, 2)
+                where = str(kv.get("layer", "stage"))
+                if kind == "glow":
+                    f.setdefault("x", 540); f.setdefault("y", 900)
+                    el = glow_svg(fid, float(f["x"]), float(f["y"]), kv.get("r", 90), kv.get("color", "#ffd77a"), kv.get("refl"), float(kv.get("core", 1)), rl=kv.get("rl", 1.8))
+                else:
+                    f.setdefault("x", 540); f.setdefault("y", -80)
+                    f["len"] = float(kv.get("len", 1900)); f["w0"] = float(kv.get("w0", 140)); f["w1"] = float(kv.get("w1", 620))
+                    f["motes"] = int(kv.get("motes", 0)); f["angle"] = float(kv.get("angle", 0))
+                    el = beam_svg(fid, f)
+                if where in ("stage", layers[-1][0]):
+                    stage_extra.insert(0, el)          # behind the characters, over the scene art
+                elif where == "front":
+                    stage_extra.append(el)
+                else:
+                    layer_extra.setdefault(where, []).append(el)
             elif kind == "fire":
                 stage_extra += [f'<path id="{fid}f{j}" d="M0,0 C-60,-10 -70,-90 -20,-150 C-20,-100 10,-110 0,-190 C60,-130 80,-40 50,-10 C40,0 20,4 0,0 Z" '
                                 f'fill="{c}" stroke="#4a2c1a" stroke-width="{6 - j * 2}"/>' for j, c in enumerate(("#ff7a2f", "#ffb43c", "#fff0a0"))]
@@ -491,6 +624,8 @@ def compile_story(spec):
         for name, depth, body in layers:
             lid = f"{sid}-L{name}"
             extra = "".join(stage_extra) if name == layers[-1][0] else ""
+            if layer_extra.get(name):
+                extra = "".join(layer_extra[name]) + extra    # lights/beams of this layer sit under its characters
             mist = (f'<rect x="-600" y="-600" width="2280" height="3120" fill="url(#{sid}-haze)" opacity="{(1 - depth) * .75:.2f}"/>'
                     if depth < 1 else "")      # atmospheric perspective: far layers fade toward the sky (replaces live blur)
             art = body + mist
@@ -516,7 +651,8 @@ def compile_story(spec):
             if shot_dof:
                 dof_defs.append(f'<filter id="{lid}-dof" x="-10%" y="-10%" width="120%" height="120%">'
                                 f'<feGaussianBlur id="{lid}-dofb" stdDeviation="0"/></filter>')
-        grade = (f'<rect x="0" y="0" width="1080" height="1920" fill="{M["grade"]}" opacity="{M["g"]}" style="mix-blend-mode:multiply" pointer-events="none"/>'
+        g_op = round(M["g"] * .6, 3) if lights_on and M["g"] > 0 else M["g"]   # reel lights: the lit scene's grade is 40% lighter
+        grade = (f'<rect x="0" y="0" width="1080" height="1920" fill="{M["grade"]}" opacity="{g_op}" style="mix-blend-mode:multiply" pointer-events="none"/>'
                  if M["g"] > 0 else "")
         mbd = (f'<filter id="{sid}-mb" x="-15%" y="-5%" width="130%" height="110%"><feGaussianBlur id="{sid}-mbb" stdDeviation="0 0"/></filter>'
                if S.get("whip_blur") and (sh.get("cut") == "whip" or (i + 1 < len(shots) and shots[i + 1].get("cut") == "whip")) else "")
@@ -527,8 +663,10 @@ def compile_story(spec):
         #   flash with no length is x21's hard cut under a white bloom, with a length x26's warm-bloom dissolve.
         tr = S.get("transition") or {}
         xt = sh.get("cut") or tr.get("type") or "dissolve"
-        if xt not in ("dissolve", "dip", "push", "flash", "whip", "hard"):
+        if xt not in ("dissolve", "dip", "push", "flash", "whip", "hard", "wipe"):
             xt = "dissolve"                     # older YAMLs say `fade` / `soft`: those always rendered as the default dissolve
+        if xt == "wipe" and i == 0:
+            xt = "hard"
         shots_js.append({"id": sid, "idx": i, "t0": t0, "t1": t1, "hard": xt == "hard", "tr": xt, "cam": {"z0": z[0], "z1": z[1], "x0": cx[0], "x1": cx[1], "y0": cy[0], "y1": cy[1]},
                          "layers": lay_js, "chars": js_chars, "fx": fx, "shakes": shakes})
         if shot_dof:
@@ -544,6 +682,14 @@ def compile_story(spec):
             shots_js[-1]["xf"] = 0.0
         if xt == "dip":
             shots_js[-1]["dip"] = True          # dip through the stage colour instead of a cross-dissolve
+        if xt == "wipe":
+            # light-seam wipe (reel): the new shot is uncovered behind a glowing vertical line; no frame blends two shots.
+            # `xf` seconds (default 0.5) before the shot's start; `wipe_dir: -1` sweeps right to left
+            shots_js[-1]["xf"] = float(xf) if xf is not None else .5
+            shots_js[-1]["wdir"] = -1 if str(sh.get("wipe_dir", 1)) in ("-1", "rl", "left") else 1
+            wipe_defs.append(f'<clipPath id="{sid}-wc"><rect id="{sid}-wcr" x="0" y="0" width="1080" height="1920"/></clipPath>')
+        if xt == "wipe" or any(f_["k"] in ("glow", "beam") for f_ in fx):
+            reel_used = True
         for kind, at, *rest in [x.split() for x in sh.get("sfx", [])]:
             sfx_cues.append((kind, cue(at, t0, t1), float(rest[0]) if rest else 0.0))
         # overlays
@@ -760,11 +906,27 @@ def compile_story(spec):
     engine = (KIT / "engine.js").read_text()
     x_html, x_data = _xp.build(S, cue) if S.get("callouts") else ("", [])
     x_js = (f"const XC = {json.dumps(x_data, separators=(',', ':'))};" + _xp.JS) if x_data else "function renderX(t) {}"
+    # reel look (glow, beam, wipe; strike/step/typed keyword callouts): extra script only when used, so the pages of
+    # stories without them stay byte-identical
+    post_calls, reel_svg = [], ""
+    if reel_used:
+        engine += "\n" + (KIT / "reel.js").read_text()
+        post_calls.append("reelPost(t);")
+        if wipe_defs:
+            reel_svg = ("<defs>" + "".join(wipe_defs) + "</defs>"
+                        '<g id="tseam" opacity="0" pointer-events="none"><defs><linearGradient id="tseam-g" x1="-70" x2="70" y1="0" y2="0" gradientUnits="userSpaceOnUse">'
+                        '<stop offset="0" stop-color="#fff3d6" stop-opacity="0"/><stop offset=".5" stop-color="#fff8e8" stop-opacity=".7"/>'
+                        '<stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></linearGradient></defs>'
+                        '<rect x="-70" y="-20" width="140" height="1960" fill="url(#tseam-g)"/><rect x="-3.5" y="-20" width="7" height="1960" fill="#ffffff"/></g>')
+    if any(d_.get("fx") in _xp.REEL_FX for d_ in x_data):
+        x_js += _xp.REEL_JS
+        post_calls.append("renderX2(t);")
+    render_all = f"function renderAll(t) {{ _render0(t); renderX(t); {' '.join(post_calls)} }}" if post_calls else "function renderAll(t) { _render0(t); renderX(t); }"
     comp = f"""<template>
-  <style>{CSS}{_xp.CSS if x_data else ""}</style>
+  <style>{CSS}{_xp.CSS if x_data else ""}{_xp.REEL_CSS if any(d_.get("fx") in _xp.REEL_FX or d_.get("reel") for d_ in x_data) else ""}</style>
   <div id="root" data-composition-id="story" data-width="1080" data-height="1920">
     <svg viewBox="0 0 1080 1920" width="1080" height="1920"><defs><filter id="smear" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.5"/></filter>
-      <filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="boil-turb" type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed="1"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs>{"<defs>" + "".join(pup_defs.values()) + "</defs>" if pup_defs else ""}{"".join(svg)}<rect id="tflash" x="0" y="0" width="1080" height="1920" fill="#fffdf2" opacity="0" pointer-events="none"/></svg>
+      <filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="boil-turb" type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed="1"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs>{"<defs>" + "".join(pup_defs.values()) + "</defs>" if pup_defs else ""}{"".join(svg)}<rect id="tflash" x="0" y="0" width="1080" height="1920" fill="#fffdf2" opacity="0" pointer-events="none"/>{reel_svg}</svg>
     {_mg_html(S)}{"".join(ovl_html)}{x_html}
     <div id="caption" class="{S.get('caption_style', 'kids')}" data-k=""></div>
   </div>
@@ -773,7 +935,7 @@ def compile_story(spec):
     {engine}
     {x_js}
     const _render0 = render;
-    function renderAll(t) {{ _render0(t); renderX(t); }}
+    {render_all}
     const PX = {{ t: 0 }};
     const tl = gsap.timeline({{ paused: true }});
     tl.fromTo(PX, {{ t: 0 }}, {{ t: {dur}, duration: {dur}, ease: "none", onUpdate: () => renderAll(PX.t) }}, 0);

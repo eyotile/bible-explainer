@@ -1,0 +1,120 @@
+# REEL REVEAL template (Dec 29): a "flat -> fully lit" Bible explainer in the style of the FB reel study
+# (research/fb_reel_visual_tips.md): payoff first, typed headline with one coloured keyword, a struck-out wrong idea,
+# numbered steps that each add ONE visible ingredient, light-seam wipes, a glow/beam payoff, a loop-back ending and a
+# 4 s KJV verse card. Copy it, then replace every <<...>>:
+#   mkdir -p video-studio/projects/<xNN-name>/{svg,assets,work}
+#   cp video-studio/templates/reel_reveal.yaml video-studio/projects/<xNN-name>/svg/<name>.yaml
+# Times below are plain seconds so the file compiles with any narration of >= 52 s; swap them for word cues
+# ("@light", "@light.e+0.3") once work/vo_tx.json exists. Keep shot changes on a pause between words.
+# Example story: John 8:12, "the night the Light came" (Bethlehem). Script beats (narrator + one KJV line):
+#   0.0  "This is the night the Light came."           (payoff first: the fully lit town, 1.6 s)
+#   1.6  "But most people see a story like this."      (wipe to the flat, switched-off town)
+#   5.0  "'Just a nice story' misses what happened."   (strike-through -> the corrected idea)
+#   9-40 1/4 .. 4/4: one thing added per step (stars and life / every window lit / the star's beam / heaven's glory)
+#   40   "Same town. Same night. He was what was missing."  (wipe back to flat, then to the lit town: the loop)
+#   end  4 s verse card (silent; music runs under it)
+title: "<<The night the Light came>>"
+motion_preset: cinematic          # handheld camera, depth of field, character life + reel look (grade v2, lamp glows, caret)
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 48.0}   # to = last word + 0.3
+caption_style: story
+caption_words: 7
+grain: false
+twos: false
+tail: 5.0                         # the 4 s verse card + 1 s hold (music keeps playing under it)
+emph: ["light", "darkness", "world", "life"]
+transition: {type: dissolve, d: 0.6, ease: smooth}
+motion: {leaks: 0.3}
+# look: {contrast: 1.06, saturation: 1.12, warm: 0.04, vignette: 0.18}   # preset default; raise warm/saturation for glory beats
+# music: {file: ../assets/gen/music.mp3, volume: 0.6, cap: 0.6, duck_ratio: 4, gain_db: -10}   # Suno bed, gap 16-18 LU
+meta: {outcome: "<<what the viewer understands at the end>>", setting: "Bethlehem at night, the stable", hook: "This is the night the Light came."}
+log:
+  scripture: "<<John 8:12 (KJV), quoted exactly on the verse card>>"
+  format: "Reel reveal template: payoff first, flat -> lit in numbered steps, light-seam wipes, loop ending, verse card."
+cast:
+  mary: {puppet: mary}
+  baby: {prop: manger}
+callouts:
+  # payoff headline: types on with a caret; the keyword lands in gold
+  - {fx: type, text: "THE NIGHT THE LIGHT CAME", key: "LIGHT", from: 0.15, to: 1.5, y: 330, size: 60, color: white}
+  # the wrong idea, struck through in red, then the corrected idea rises in under it
+  - {fx: strike, text: "JUST A NICE STORY", at: 5.8, then: "THE LIGHT OF THE WORLD", then_at: 6.4, from: 5.0, to: 8.6, y: 380, size: 62, color: cream, then_size: 50}
+  # numbered steps: a small n/N tag above each step's line keeps people watching to the end
+  - {fx: rise, step: "1/4", text: "A SKY FULL OF STARS", from: 9.2, to: 15.6, y: 330, size: 58, color: white}
+  - {fx: rise, step: "2/4", text: "EVERY WINDOW LIT", from: 17.2, to: 23.6, y: 330, size: 58, color: gold}
+  - {fx: rise, step: "3/4", text: "THE STAR'S LIGHT", from: 25.2, to: 31.6, y: 330, size: 58, color: gold}
+  - {fx: rise, step: "4/4", text: "GLORY", from: 33.2, to: 39.6, y: 330, size: 72, color: gold}
+  - {fx: type, text: "SAME TOWN. SAME NIGHT.", key: "SAME NIGHT", sub: "He was what was missing.", from: 40.4, to: 47.6, y: 360, size: 56, color: white}
+  # 4 s KJV verse card (text must be exact; check with: python3 tools/verse.py "John 8:12")
+  - {fx: fade, text: "I am the light of the world: he that followeth me shall not walk in darkness, but shall have the light of life.", label: "JOHN 8:12 · KJV", label_color: gold, wrap: true, from: end-4.4, to: end-0.2, y: 640, size: 62, color: cream}
+shots:
+  - id: payoff                   # 1) payoff first: the finished, fully lit shot (lights: auto glows every lit window)
+    scene: bethlehem_night
+    cut: hard
+    cam: {z: [1.25, 1.35], x: [540, 560], y: [1100, 1080]}
+    scatter: [{kind: star, n: 60, seed: 2, band: [-200, 900], scale: [1, 1], layer: far}]
+    fx: [beam start end x=860 y=-200 len=1700 w0=90 w1=520 angle=-6 op=.5 motes=12 color=#fff3c8 layer=far,
+         glow start end x=860 y=300 r=260 color=#fff6d0 layer=far, motes start end x=540 y=1100 n=14]
+    sfx: [syn_sparkle 0.0 -10]
+  - id: flat                     # 2) the flat, switched-off version of the same frame (wipe = no ghosting)
+    scene: bethlehem_night
+    lights: false                # no glows, no stars, no beam: the "toy" version
+    cut: wipe
+    xf: 0.5
+    from: 1.6
+    cam: {z: [1.25, 1.32], x: [540, 540], y: [1100, 1090]}
+    sfx: [syn_swish 1.2 -14]
+  - id: step1                    # 3) 1/4 instancing: stars, and life in the fields
+    scene: bethlehem_night
+    lights: false
+    cut: wipe
+    from: 9.0
+    cam: {z: [1.0, 1.12], y: [1000, 1020]}
+    scatter: [{kind: star, n: 90, seed: 5, band: [-300, 950], scale: [1, 1], layer: far},
+              {kind: bush, n: 10, seed: 6, band: [1440, 1560], scale: [.3, .55], layer: near}]
+    fx: [motes start end x=540 y=900 n=10 color=#fff6d0]
+  - id: step2                    # 4) 2/4 emissive light: every window glows (lights: auto in night moods)
+    scene: bethlehem_night
+    cut: wipe
+    wipe_dir: -1
+    from: 17.0
+    cam: {z: [1.12, 1.3], x: [540, 600], y: [1020, 1080]}
+    scatter: [{kind: star, n: 90, seed: 5, band: [-300, 950], scale: [1, 1], layer: far}]
+  - id: step3                    # 5) 3/4 volumetric light: the star's beam with motes into the stable
+    scene: stable
+    cut: dip
+    xf: 0.5
+    from: 25.0
+    cam: {z: [1.1, 1.3], x: [540, 540], y: [1250, 1300]}
+    chars: {baby: [560, 1560, 1.0], mary: [330, 1600, 0.9]}
+    do: [mary look start end x=6 y=6]
+    fx: [beam start end x=600 y=-150 len=1900 w0=120 w1=560 angle=-4 op=.55 motes=14 color=#fff3c8,
+         glow start end x=560 y=1480 r=240 color=#fff1b8]
+    sfx: [syn_riser 24.6 -14]
+  - id: step4                    # 6) 4/4 grade: warm glory light (the mood carries the colour, never darker)
+    scene: stable
+    mood: glory
+    cut: flash
+    xf: 0
+    from: 33.0
+    cam: {z: [1.3, 1.6], x: [540, 560], y: [1300, 1340]}
+    chars: {baby: [560, 1560, 1.0], mary: [330, 1600, 0.9]}
+    do: [mary happy start end]
+    fx: [beam start end x=600 y=-150 len=1900 w0=140 w1=640 angle=-4 op=.6 motes=16 color=#fff6dc,
+         glow start end x=560 y=1480 r=320 color=#fff3c0, rays start end x=560 y=1300]
+    sfx: [syn_cymbal 32.8 -12, syn_bell 33.1 -10]
+  - id: loop_flat                # 7) loop: back to the flat frame ("same town, same night") ...
+    scene: bethlehem_night
+    lights: false
+    cut: wipe
+    from: 40.2
+    cam: {z: [1.25, 1.3], x: [540, 540], y: [1100, 1090]}
+  - id: loop_lit                 # ... and wipe into the lit frame that opened the video, so the reel loops
+    scene: bethlehem_night
+    cut: wipe
+    from: 43.6
+    cam: {z: [1.3, 1.25], x: [560, 540], y: [1080, 1100]}
+    scatter: [{kind: star, n: 60, seed: 2, band: [-200, 900], scale: [1, 1], layer: far}]
+    fx: [beam start end x=860 y=-200 len=1700 w0=90 w1=520 angle=-6 op=.5 motes=12 color=#fff3c8 layer=far,
+         glow start end x=860 y=300 r=260 color=#fff6d0 layer=far, motes start end x=540 y=1100 n=14]
+    sfx: [syn_sparkle 43.4 -12]

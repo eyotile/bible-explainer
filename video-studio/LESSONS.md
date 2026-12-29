@@ -637,3 +637,36 @@ YAMLs, PNG frames of x12/x21/x25, and an 18 s x25 mp4).
 - **Posting:** `tools/ig_post.py preview-carousel / post-carousel <project> --approved` reads out/slide*.jpg and work/caption.txt.
 - **`out/` is gitignored:** `git add -f` the slide JPGs, or Instagram can't fetch them.
 - **The Claude GitHub connection can silently switch back to Eyu-tile:** check `gh api user --jq .login` before posting new files.
+
+### Instagram access lost and restored (Dec 27–29)
+- **Cause:** the Biblyn Page and biblyn_story moved into the **Byfluence** portfolio, and the old "Biblyn" portfolio disappeared. Its "Biblyn Poster System User" token stayed valid but lost every asset: `/me/accounts` returned [], and the IG id gave error 100/33.
+- **What didn't work:** new system user in Byfluence (the Biblyn Poster app couldn't be connected, "unexpected technical issue"; Videoadz showed "No permissions available").
+- **What worked:** developers.facebook.com → Biblyn Poster app → Instagram use case → **API setup with Unified login → 2. Generate access tokens → Generate token** for biblyn_story. It gives an **EAA…** token, saved as the network secret for **graph.facebook.com**, and ig_post.py works unchanged. (An EAA token on graph.instagram.com fails with "Cannot parse access token".)
+- **This token is probably long-lived (~60 days),** not never-expiring. Set a renewal reminder.
+
+### Reel look (Dec 29): glow, wipe, beam, grade v2, scatter, strike/type (from the FB "6 prompts" reel study)
+**Rule (user: "our next works or posts will be done like this"): new projects get the reel look via `motion_preset: cinematic`.**
+Keys and examples: FAST.md, "Reel look". Template for fast delivery: `video-studio/templates/reel_reveal.yaml`.
+- **What the preset now adds:** `look` (grade v2 in the delivery encode: contrast 1.06, saturation 1.12, warm 0.04 split, vignette
+  0.18, +0.012 brightness; mean luma goes UP about 3/255, saturation +12-25%; coloured caption words still read), `lights: auto`
+  (scene lamps/windows glow in night/lamp/storm/dusk moods) and `type_cursor` (a real caret on `fx: type`).
+- **Opt-in per shot:** `fx: glow` (halo + hot core, `refl=` streak, `flicker=1`, `layer=`), `fx: beam` (two soft cones, sway, breath,
+  motes inside), `cut: wipe` (light seam, both engines), `scatter:` (seeded instancing with depth and haze), callouts `fx: strike`,
+  `type` with `key:`/`sub:`, and `step:` "n/N" tags.
+- **Old projects:** the 16 compiling YAMLs without the preset (x12, x19-x31) build byte-identical pages (sha1 of story.html) and
+  byte-identical native RGBA frames (x12, x21, x25, x36 checked, 6 frames each, old vs new compose.mjs + fastraster). Already posted
+  cinematic projects (x32-x41) pick up the grade on a re-render (x33/x38/x39/x41 also lamp glows or the caret); `reel: false`
+  restores their pages exactly (11/11 checked). Two YAMLs that were already broken (x30 alabaster cue, x33 test_scenes) still fail.
+- **Lit shots get a 40% lighter mood grade** (`lights` on): the night multiply grade was muting the new glows; lamps make a frame
+  brighter, never dimmer.
+- **Why no ghosting:** the wipe draws the incoming shot opaque and clips it to the columns the seam has passed (HF: SVG clipPath;
+  native: `clipx` per shot, column copy in fastraster). The outgoing shot stays whole underneath, so no frame blends two pictures.
+- **Cache-friendly by design:** glows/beams are plain alpha gradients that only change opacity/transform, so compose.mjs caches each
+  as a moving raster; never `mix-blend-mode` (blend nodes draw live every frame). The reel JS (`tools/svgkit/reel.js`,
+  `explainer.REEL_JS`) is appended only when a story uses it, which is what keeps old pages byte-identical.
+- **Bright stories:** on a blue/white day sky a white beam needs `op` .5-.65 to read; glows read best on night, lamp and dusk scenes,
+  which is where `lights: auto` puts them. Take the light *sources* and contrast from the reel, never its dark teal night.
+- **fastraster "Illegal instruction" (rc 132) after `cargo build`:** the target dir held dependencies compiled with
+  `target-cpu=native` on another host. A fresh `--target-dir` (or `cargo clean`) rebuilt with native flags runs fine.
+- **`@word` cues find the FIRST time a word is said:** "Thrown" at 0.4 s, not 56.2 s; use `@Thrown#2` (the strike callout sat over
+  the whole video in the first demo build).

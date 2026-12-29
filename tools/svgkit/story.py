@@ -21,7 +21,7 @@
 import datetime, json, pathlib, re, subprocess, sys, time
 KIT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(KIT))
-from compile import compile_story, load   # noqa: E402
+from compile import compile_story, load, look_vf   # noqa: E402
 
 VS = "/home/user/video-studio-claude-plugin/plugins/video-studio/bin"
 
@@ -128,6 +128,8 @@ def render(spec, S, out, draft=False, engine="hf"):
             grain = out / "assets/paper_grain.png"
             post = out / f"{name}_post.mp4"
             extra = (f" --grain {grain}" if S.get("grain", False) and grain.exists() else "") + " --crf 19 --preset faster"
+            if look_vf(S) and not draft:
+                extra += f" --vf '{look_vf(S)}'"     # grade v2 (story `look:`), in the one delivery encode
             mb = S.get("motion_blur")       # opt-in (cinetic study): {samples: 4, shutter: 0.5}; native engine only
             if mb and not draft:
                 # adaptive (motion_preset: cinematic): only frames whose camera/layers/puppet parts travel more than
@@ -152,8 +154,9 @@ def render(spec, S, out, draft=False, engine="hf"):
         post = out / f"{name}_post.mp4"
         # paper grain goes on here, in the encode: as a live overlay in the page it cost ~80 ms per frame
         grain = out / "assets/paper_grain.png"
-        gr = (f"-i {grain} -filter_complex \"[0:v][1:v]overlay=format=auto,format=yuv420p[v]\" -map [v] -map 0:a"
-              if S.get("grain", False) and grain.exists() else "-pix_fmt yuv420p")
+        lk = look_vf(S)          # grade v2 (story `look:`): contrast/saturation, warm/cool split, gentle vignette
+        gr = (f"-i {grain} -filter_complex \"[0:v][1:v]overlay=format=auto{',' + lk if lk else ''},format=yuv420p[v]\" -map [v] -map 0:a"
+              if S.get("grain", False) and grain.exists() else (f"-vf '{lk},format=yuv420p'" if lk else "-pix_fmt yuv420p"))
         sh(f"ffmpeg -v error -y -i {dst} {gr} -c:v libx264 -crf 19 -preset faster -c:a aac -b:a 192k -movflags +faststart -map_metadata -1 {post}")
         dst = post
     print("render:", dst, f"[{engine}]", "ok" if dst.exists() else r.stderr[-400:], f"({time.time() - t_start:.0f}s)")

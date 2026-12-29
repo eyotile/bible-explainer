@@ -204,6 +204,30 @@ fn grey(frame: &mut tiny_skia::Pixmap, j: &serde_json::Value) {
     }
 }
 
+/// Source-over of `src` onto `dst`, only inside the columns [x0, x1) (fractional edges get partial coverage, like the
+/// browser's anti-aliased clipPath). Both are premultiplied RGBA. Used by the light-seam wipe.
+fn clip_over(dst: &mut tiny_skia::Pixmap, src: &tiny_skia::Pixmap, x0: f32, x1: f32, op: f32) {
+    let (w, h) = (dst.width() as usize, dst.height() as usize);
+    let c0 = (x0.max(0.0).floor() as usize).min(w);
+    let c1 = (x1.min(w as f32).ceil().max(0.0) as usize).min(w);
+    if c1 <= c0 { return; }
+    let cov: Vec<f32> = (c0..c1).map(|c| ((c as f32 + 1.0).min(x1) - (c as f32).max(x0)).clamp(0.0, 1.0) * op.clamp(0.0, 1.0)).collect();
+    let s = src.data();
+    let d = dst.data_mut();
+    for y in 0..h {
+        for (k, c) in (c0..c1).enumerate() {
+            let a = cov[k];
+            if a <= 0.0 { continue; }
+            let i = (y * w + c) * 4;
+            let sa = s[i + 3] as f32 * a / 255.0;
+            if sa <= 0.0 { continue; }
+            for ch in 0..4 {
+                d[i + ch] = (s[i + ch] as f32 * a + d[i + ch] as f32 * (1.0 - sa)).round().clamp(0.0, 255.0) as u8;
+            }
+        }
+    }
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let (w, h, res_dir) = (args[1].parse::<u32>().unwrap(), args[2].parse::<u32>().unwrap(), args[3].clone());
@@ -237,8 +261,10 @@ fn main() {
             if s["overlay"].as_bool() == Some(true) && !greyed { grey(&mut frame, &j); greyed = true; }
             let op = s["op"].as_f64().unwrap_or(1.0) as f32;
             let sblur = s["blur"].as_f64().unwrap_or(0.0) as f32;
-            // a dissolving (or whip-blurred) shot is drawn on its own canvas, then blended in with its opacity
-            let own = op < 0.999 || sblur >= 0.5;
+            // light-seam wipe (engine.js reelPost): only the columns [x0, x1) of the incoming shot are drawn
+            let clip: Option<(f32, f32)> = s["clipx"].as_array().map(|a| (a[0].as_f64().unwrap_or(0.0) as f32, a[1].as_f64().unwrap_or(w as f64) as f32));
+            // a dissolving (or whip-blurred, or wiping) shot is drawn on its own canvas, then blended in with its opacity
+            let own = op < 0.999 || sblur >= 0.5 || clip.is_some();
             let target: &mut tiny_skia::Pixmap = if own {
                 shot.fill(tiny_skia::Color::TRANSPARENT);
                 &mut shot
@@ -312,8 +338,12 @@ fn main() {
             }
             if own {
                 if sblur >= 0.5 { hblur(&mut shot, sblur); }
-                let paint = tiny_skia::PixmapPaint { opacity: op, ..Default::default() };
-                frame.draw_pixmap(0, 0, shot.as_ref(), &paint, tiny_skia::Transform::identity(), None);
+                if let Some((x0, x1)) = clip {
+                    clip_over(&mut frame, &shot, x0, x1, op);
+                } else {
+                    let paint = tiny_skia::PixmapPaint { opacity: op, ..Default::default() };
+                    frame.draw_pixmap(0, 0, shot.as_ref(), &paint, tiny_skia::Transform::identity(), None);
+                }
             }
         }
         if !greyed { grey(&mut frame, &j); }
