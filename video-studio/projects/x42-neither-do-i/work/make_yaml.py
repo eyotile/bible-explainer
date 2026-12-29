@@ -126,7 +126,7 @@ MOTES = "motes start end x=-220 y=1000 n=10 color=#fff6d0, motes start end x=130
 
 # ---- 0: HOOK (the one hard cut). Wide court; Jesus seated teaching, the woman on the ground in the middle; push to scribe 1.
 wide_cast = ("{crowd: [420, 2000, 1], jsit: [210, 1650, .8], nathan: [650, 1560, .64, -1], judah: [880, 1555, .64, -1], "
-             "daniel: [1010, 1560, .62, -1], st1: [939, 1406, 1], woman: [515, 1730, .8], simon: [800, 1700, .86, -1], "
+             "daniel: [975, 1560, .62, -1], st1: [714, 1513, 1], woman: [515, 1730, .8], simon: [800, 1700, .86, -1], "
              "isaiah: [960, 1680, .84, -1]}")
 shot(id="hook", scene="x42_court", mood="x42_morning", cut="hard",
      cam="{z: [1.0, 1.65], x: [540, 780], y: [1250, 1330]}",
@@ -182,7 +182,7 @@ shot(id="dust", cut="wipe", xf=0.4, scene="x42_court", mood="x42_morning", **{"f
 t_gl = r(E[5] + 2.4)
 shot(id="glance", cut="wipe", xf=0.45, wipe_dir=-1, scene="x42_court_cu", mood="x42_morning", **{"from": t_gl},
      cam="{z: [1.35, 1.45], x: [500, 640], y: [1500, 1480]}",
-     chars="{nathan: [560, 1800, 1.0, -1], simon: [360, 1900, 1.2], isaiah: [740, 1900, 1.2, -1], judah: [930, 2010, 1.25, -1], st2: [828, 1722, 1]}",
+     chars="{nathan: [560, 1800, 1.0, -1], simon: [360, 1900, 1.2], isaiah: [740, 1900, 1.2, -1], judah: [870, 2010, 1.25, -1], st2: [768, 1722, 1]}",
      do=f"[simon look {r(t_gl + .4)} end x=8, isaiah look {r(t_gl + .9)} end x=-8, nathan look {r(t_gl + .2)} end x=-4 y=6, "
         f"st2 move {r(t_gl + 1.6)} {r(t_gl + 1.9)} y=1712 e=out, st2 move {r(t_gl + 2.6)} {r(t_gl + 2.9)} y=1722 e=inout]",
      fx=f"[wind {r(t_gl + .6)} end s=1.3, dust {r(t_gl + .8)} x=600 y=2000]",
@@ -211,7 +211,7 @@ shot(id="again", cut="wipe", xf=0.45, scene="x42_court", mood="x42_morning", **{
      fx="[dust start x=440 y=1800]",
      sfx=f"[syn_swish {r(S[8] - .45)} -16, x40_rustle {r(S[8] + .4)} -16]")
 leave = {"nathan": (700, 1690, .82, (633, 1495), 0.0), "simon": (830, 1705, .82, (748, 1527), 1.3),
-         "judah": (770, 1600, .7, (713, 1439), 2.5), "isaiah": (950, 1685, .8, None, 3.3),
+         "judah": (770, 1600, .7, None, 2.5), "isaiah": (950, 1685, .8, None, 3.3),
          "daniel": (890, 1590, .68, None, 3.9), "benjamin": (1010, 1600, .66, None, 4.4)}
 st_for = {"nathan": "st1", "simon": "st3", "judah": "st4"}
 order = ["daniel", "benjamin", "judah", "nathan", "simon", "isaiah"]       # back row first
@@ -238,7 +238,7 @@ shot(id="leave", cut="wipe", xf=0.45, wipe_dir=-1, scene="x42_court", mood="x42_
      fx=f"[{SUN}]",
      sfx="[" + ", ".join(sfx + [f"syn_heartbeat {r(t_w2 + .2)} -18"]) + "]")
 # ---- 9: the empty court, light warming; the two of them and the dropped stones
-stones_floor = "st1: [640, 1712, 1], st3: [790, 1722, 1], st4: [720, 1690, 1]"
+stones_floor = "st1: [640, 1712, 1], st3: [790, 1722, 1]"
 shot(id="empty", cut="wipe", xf=0.45, scene="x42_court_warm", mood="x42_warm", **{"from": r(S[9] - .4)},
      cam="{z: [1.25, 1.02], x: [460, 540], y: [1420, 1260]}",
      chars="{dust: [300, 1702, 1], jwrite: [255, 1700, .88], woman: [520, 1730, .8], " + stones_floor + "}",
@@ -253,7 +253,7 @@ shot(id="where", cut="wipe", xf=0.45, wipe_dir=-1, scene="x42_court_warm", mood=
      fx=f"[rays start end x=760 y=520, motes start end x=1300 y=1100 n=10 color=#fff6d0]",
      sfx=f"[syn_swish {r(S[10] - .55)} -16]")
 # ---- 11: her face, eyes lifting
-shot(id="nomanlord", cut="dip", xf=0.5, scene="x42_court_cu_warm", mood="x42_warm", **{"from": r(S[11] - .75)},
+shot(id="nomanlord", cut="wipe", xf=0.45, scene="x42_court_cu_warm", mood="x42_warm", **{"from": r(S[11] - .75)},
      cam="{z: [1.9, 2.15], x: [590, 600], y: [1720, 1690], handheld: 0.5}",
      chars="{woman: [540, 2250, 2.0]}",
      do=f"[woman look start {r(S[11] - .1)} x=-4 y=8, woman look {r(S[11] - .1)} end x=-6 y=-6, woman talk {r(S[11])} {r(E[11])}]",
@@ -265,12 +265,12 @@ shot(id="neither", cut="flash", xf=0, scene="x42_court_warm", mood="x42_glory", 
      chars="{glow: [420, 1880, 1], jesus: [370, 1960, 1.35], woman: [740, 1980, 1.02]}",
      do=f"[jesus talk {r(S[12])} {r(E[12])}, jesus look start end x=6 y=4, woman look start end x=-6 y=-4, jesus point {r(E[12] + .1)} end arm=A]",
      fx=f"[beam start end x=420 y=-200 len=2300 w0=200 w1=820 angle=-4 op=.55 motes=14 color=#fff3c8, glow start end x=420 y=1300 r=360 color=#fff3c0, "
-        f"sparkle {r(wt('condemn', k=12) + .1)} x=760 y=1580, sparkle {r(wt('go', k=12))} x=620 y=1360, sparkle {r(E[12] + .2)} x=860 y=1700, {MOTES}]",
+        f"sparkle {r(wt("condemn", k=12) + .1)} x=930 y=1420, sparkle {r(wt("go", k=12))} x=600 y=1180, sparkle {r(E[12] + .2)} x=980 y=1760, {MOTES}]",
      sfx=f"[syn_bell {r(S[12] - .3)} -10, syn_sparkle {r(wt('condemn', k=12))} -14, syn_bell_low {r(E[12] + .2)} -12]")
 # ---- 13: she stands and walks out through the sunlit gate, past the dropped stones
 shot(id="free", cut="wipe", xf=0.5, scene="x42_gate", mood="x42_warm", **{"from": r(S[13] - .5)},
      cam="{z: [1.12, 1.2], x: [520, 600], y: [1400, 1430]}",
-     chars="{jesus: [270, 1800, 1.0], st1: [640, 1832, 1], st3: [880, 1820, 1], st4: [1040, 1840, 1], wstand: [420, 1810, 1.0]}",
+     chars="{jesus: [270, 1800, 1.0], st1: [640, 1832, 1], st3: [940, 1826, 1], wstand: [420, 1810, 1.0]}",
      do=f"[jesus look start end x=6, wstand look start {r(S[13] + 1.2)} x=-6, wstand walk {r(S[13] + 1.4)} {r(E[13] - .2)} style=normal, "
         f"wstand move {r(S[13] + 1.4)} {r(E[13] - .2)} x=1380 e=lin]",
      fx=f"[beam start end x=930 y=300 len=1500 w0=160 w1=620 angle=8 op=.5 motes=12 color=#fff3c8, glow start end x=930 y=1000 r=300 color=#fff4c8 layer=mid, {MOTES}]",

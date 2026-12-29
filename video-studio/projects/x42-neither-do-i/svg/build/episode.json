@@ -1,0 +1,25 @@
+{
+ "id": "neither",
+ "title": "Neither do I (John 8:2-11)",
+ "series": null,
+ "scenes": [
+  "x42_card",
+  "x42_court",
+  "x42_court_cu",
+  "x42_court_cu_warm",
+  "x42_court_warm",
+  "x42_gate"
+ ],
+ "moods": [
+  "x42_glory",
+  "x42_morning",
+  "x42_warm"
+ ],
+ "verse": null,
+ "outcome": "The accusers bring a woman to trap Jesus; he writes in the dust, says one sentence, they leave one by one, and he sends her away uncondemned: go, and sin no more",
+ "setting": "The temple court in Jerusalem on a bright morning: colonnades, flagstones, a crowd, then the empty court and the sunlit gate",
+ "hook": "Master, this woman was taken in adultery, in the very act.",
+ "asks": 0,
+ "dur": 95.94,
+ "shots": 18
+}
