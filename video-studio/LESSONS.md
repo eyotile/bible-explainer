@@ -670,3 +670,12 @@ Keys and examples: FAST.md, "Reel look". Template for fast delivery: `video-stud
   `target-cpu=native` on another host. A fresh `--target-dir` (or `cargo clean`) rebuilt with native flags runs fine.
 - **`@word` cues find the FIRST time a word is said:** "Thrown" at 0.4 s, not 56.2 s; use `@Thrown#2` (the strike callout sat over
   the whole video in the first demo build).
+
+## x42 pilot "Neither Do I" (Dec 29): first video in the reel look, timed
+- Speed: ~49 min of active work, 2h14 wall clock (89 min of that was waiting for the user's yes in the child). Stages: kie jobs 2.5 min, voices 1.2, scenes+YAML 5.5, build loop 4.5, first ship 5.1, QA/fix loops 19.5 (slowest: 3 re-ships of ~5 min), thumbnail 3.
+- Faster next time: ask for the credit yes in the child's FIRST reply (quote before reading in), and fix single shots with segment renders instead of full re-ships.
+- Quality: QA all pass (-14.8 LUFS, gap 17.4 LU), parity SSIM 0.995, motion median 9.51 (batch 5 was ~5.7–6.2). 47.53 credits.
+- The reel patch (strike/type/wipe/beam/glow) worked first time from the artifact `git apply`.
+- A held prop must sit on a hand that is visible in that framing (a stone floated in front of another puppet).
+- Kneeling and leaning puppets reach far from rig cx: check frame edges on a 40-frame contact sheet before the first ship. Rig-preview crops must not clamp.
+- kie ElevenLabs refuses the voice "Aria"; Lily worked for the woman.
