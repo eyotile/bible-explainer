@@ -298,6 +298,38 @@ class Cues:
         return round(t + off, 3)
 
 
+def _rig2_act(act, who, byw, sh, cast):
+    """rig v2 acts. reach: `<who> reach a b to=X:Y | to=<char>[.hand|.handA|.handB|.head|.chest] | to=<prop>[.<anchor>]
+    [arm=A|B] [elbow=down|up|out|in]` (stage px, or a point of another character / a prop anchor from the cast's
+    `anchors: {name: [x, y]}` in the prop's own units). hold: `<who> hold a b what=<prop> [arm=B] [dx= dy=]` moves the
+    act to the prop, which then rides <who>'s hand."""
+    def target(v):
+        if isinstance(v, (int, float)):
+            raise SystemExit(f"{who} {act['k']}: to= needs X,Y or a name")
+        if re.match(r"^-?[\d.]+[,:/]-?[\d.]+$", v):        # X,Y (X:Y inside a [flow, list], where commas split items)
+            return [float(x) for x in re.split("[,:/]", v)]
+        name, _, part = v.partition(".")
+        if name not in byw:
+            raise SystemExit(f"{who} {act['k']}: '{name}' is not in shot {sh.get('id', '')}")
+        anc = (cast.get(name) or {}).get("anchors") or {}
+        if part in anc or (not part and "prop" in (cast.get(name) or {})):
+            return {"c": byw[name]["id"], "at": anc.get(part or "grip", [0, 0])}
+        return {"c": byw[name]["id"], "part": part or "hand"}
+    if act["k"] == "reach":
+        act["to"] = target(act.get("to", ""))
+        if "arm" in act:
+            act["arm"] = str(act["arm"])
+    else:
+        what = act.get("what")
+        if what not in byw:
+            raise SystemExit(f"{who} hold: what={what} is not in shot {sh.get('id', '')}")
+        held = {"k": "held", "t0": act["t0"], "t1": act["t1"], "by": byw[who]["id"]}
+        for k_ in ("arm", "dx", "dy", "r"):
+            if k_ in act:
+                held[k_] = act[k_]
+        byw[what]["acts"].append(held)
+
+
 def parse_act(line):
     parts = line.split()
     who, kind, a, b = parts[:4]
@@ -415,6 +447,8 @@ def compile_story(spec):
     _pp.RASTER = S.get("puppet_raster", True)
     sec = S.get("secondary") or {}
     _pp.CINE = bool(sec.get("sway") or sec.get("blink"))
+    # rig v2 (tools/svgkit/rig2.py): on with motion_preset: cinematic; `rig2: false` keeps the old puppet rig exactly
+    _pp.RIG2 = bool(S["rig2"] if "rig2" in S else S.get("motion_preset") == "cinematic") and _pp.RASTER
     cam_s = S.get("camera") or {}
     auto_fx, wipe_defs, reel_used = [], [], False
     dof_s = S.get("dof") or None
@@ -506,6 +540,10 @@ def compile_story(spec):
                 if ca == "start": act["t0"] -= .8
                 if cb == "end": act["t1"] += .8
             act.update(kv)
+            if _pp.RIG2 and kind in ("reach", "hold"):
+                _rig2_act(act, who, byw, sh, cast)
+                if kind == "hold":
+                    continue
             byw[who]["acts"].append(act)
         shakes = []
         for line in sh.get("fx", []):
@@ -904,6 +942,12 @@ def compile_story(spec):
             st_ = box([max(0.0, f_ - s_) for f_, s_ in zip(box(L, 4), box(L, 15))], 3)
             story["loud"] = [min(9, int(round(v * 18))) for v in st_]
     engine = (KIT / "engine.js").read_text()
+    # rig v2 hooks live in engine.js between /*<r2>*/ markers: kept (plus rig2.js) only when rig v2 is on, so the pages
+    # of every other story stay byte-identical
+    if _pp.RIG2:
+        engine += "\n" + (KIT / "rig2.js").read_text()
+    else:
+        engine = re.sub(r"/\*<r2>\*/.*?/\*</r2>\*/\n?", "", engine, flags=re.S)
     x_html, x_data = _xp.build(S, cue) if S.get("callouts") else ("", [])
     x_js = (f"const XC = {json.dumps(x_data, separators=(',', ':'))};" + _xp.JS) if x_data else "function renderX(t) {}"
     # reel look (glow, beam, wipe; strike/step/typed keyword callouts): extra script only when used, so the pages of

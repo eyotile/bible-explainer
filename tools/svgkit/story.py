@@ -271,6 +271,12 @@ def qa(out, name):
     item(all(int(h) >= 220 for h in hdr), f"header clear of the platform top bar: {', '.join(hdr) or 'no header'}")
     nst = len(re.findall(r'class="ov stk', page))
     item(nst <= max(1, round(ep["dur"] / 12)), f"on-screen stickers: {nst} (at most 1 per 12 s, nothing random)")
+    if "const R2 = (" in page:   # rig v2 (cinematic): every puppet in the story posed at its extremes, no holes or cracks
+        pups = sorted(set(re.findall(r'assets/pp/([a-z0-9_]+)-v2_', page)))
+        rc = sh(f"{sys.executable} {KIT.parents[1] / 'tools/rig_check.py'} {' '.join(pups)} --out {out / 'rig_check.jpg'}")
+        fails = [l.split(":")[1].strip() for l in rc.stdout.splitlines() if l.startswith("rig_check: ") and l.endswith(": FAIL")]
+        item(rc.returncode == 0, f"rig check (rig v2, {len(pups)} puppets at extreme poses): "
+             f"{'no holes or cracks' if not fails else 'FAIL ' + ', '.join(fails)} ({out / 'rig_check.jpg'})")
     log = (out / "authoring_log.md").read_text()
     item("(none recorded" not in log, "authoring log has human decisions")
     item(True, f"KJV verse card {ep.get('verse')} (checked word-for-word at compile)" if ep.get("verse")
