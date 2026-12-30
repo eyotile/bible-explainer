@@ -752,3 +752,10 @@ Before/after: `research/rig2_before_after.jpg`; all rigs at their extremes: `res
   Put the target object on the side the puppet's art already faces; flip the puppet in two-shots.
 - **OPEN BUG (native renderer):** after a `type` callout followed by `cut: wipe`, native shows the next shot ~0.3 s early
   (parity min SSIM 0.77 at 10.37 s); HyperFrames is correct. Until fixed, ship such videos with `--engine hf`.
+- **Round 2 (user saw Kai's arm break when he points and walks):** kai's rig2.json arm polygons were traced 20-40 art px off, so a
+  moving arm carried a thin sleeve strip off the shoulder and left the hand outline on the jeans. rig_check said PASS because its
+  ~260 px tiles are too small to show it. RULES now:
+  - Trace arms from 2x `rig_check.py --grid <name> x0 y0 x1 y1` crops, reading the labels.
+  - Before the first ship of a new rig, render a short rig test clip (reach, point A/B, hand_chest, walk) and LOOK at FULL-SIZE frames.
+  - Walk rig v2 puppets with `style: stroll` (arm .22): the normal ±22° in-plane arm swing makes cut-out arms flap like wings.
+  - TODO (Stage B): rig_check tiles at ≥600 px or full-size per-arm crops so a mis-traced arm fails; make stroll the rig v2 default walk.
