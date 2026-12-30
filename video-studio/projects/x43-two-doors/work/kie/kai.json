@@ -1,0 +1,9 @@
+{
+ "prompt": "Use the reference image ONLY for the art style: copy its exact flat 2D vector cartoon style, line weight, clean dark-brown outlines, soft flat colours, face style (eyes, nose), head-to-body proportions and lighting. Draw a NEW original character, not the person in the reference: Kai, a modern young man about 20, short dark tousled hair, clean-shaven, light-brown skin, wearing a mustard-yellow hoodie, dark-blue jeans and white sneakers. Standing upright, full body, three-quarter view facing slightly right, both arms hanging straight down at his sides and clearly separated from the body with a visible gap of background between each arm and the torso, open empty hands, nothing in his hands, no pockets used. Neutral, alert face, eyes OPEN looking forward, mouth closed and clearly visible. Whole figure visible with space around it. Plain white background. Family-friendly. No text, no logo, no watermark.",
+ "input_urls": [
+  "https://raw.githubusercontent.com/eyotile/bible-explainer/main/video-studio/brand/puppets/jesus/art.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}
