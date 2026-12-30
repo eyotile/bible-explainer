@@ -1,0 +1,214 @@
+title: "Two Doors"
+motion_preset: cinematic
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 32.71}
+caption_style: story
+caption_words: 12
+gold_speakers: [jesus]
+grain: false
+twos: false
+emph: ["Now", "dream", "plain", "boring", "Follow", "choice", "door", "saved", "scared", "alway"]
+music:
+  file: ../assets/music_bed.wav
+  volume: 0.6
+  cap: 0.6
+  duck_ratio: 3
+  gain_db: -14.5
+transition: {type: dissolve, d: 0.5, ease: smooth}
+camera: {ease: carry, live: 3, handheld: 1.0, handheld_cu: 0.8}
+secondary: {breath: 1.5, sway: 1.2, nod: 1.3}
+motion: {leaks: 0.3}
+tail: 8.75
+meta: {outcome: "A young man demands that Jesus open a glowing gold door (his own plan); Jesus points him to a small plain door, answers only in KJV words, and they open the plain door together onto a bright garden path", setting: "A bright open hall with tall arches onto blue sky and green hills; a glossy gold door; a small plain wooden door; a garden path", hook: "Jesus! Open this door. Now."}
+log:
+  scripture: "Jesus speaks only KJV words: John 1:38 (What seek ye?), Matthew 9:9 (Follow me.), John 10:9 (I am the door: by me if any man enter in, he shall be saved.), Matthew 28:20 (I am with you alway.). Verse card Proverbs 16:9. Kai is an original modern character speaking plain English."
+  format: "Two-voice dialogue reel, no narrator (x43 brief: flow of the most-viewed reel studied; lines, characters and art are ours). Cinematic preset, reel look, rig v2 (reach to the door handles, pointing arm, the door swings)."
+cast:
+  kai: {puppet: kai}
+  jesus: {puppet: jesus}
+  gold: {prop: x43_gold, w: 400, h: 760, anchors: {handle: [-41, -380]}}
+  crack: {prop: x43_crack, len: 260, seed: 3}
+  pframe: {prop: x43_pframe, w: 250, h: 470}
+  pleaf: {prop: x43_pleaf, w: 250, h: 470, anchors: {handle: [-214, -258], push: [-120, -300]}}
+callouts:
+  - {fx: fade, text: "JOHN 1:38", from: 3.64, to: 4.78, y: 150, size: 36, color: gold}
+  - {fx: type, text: "MY PLAN", key: "PLAN", key_color: gold, from: 8.58, to: 10.33, y: 170, size: 84, color: white}
+  - {fx: type, text: "HIS WAY", key: "WAY", key_color: gold, from: 14.26, to: 15.87, y: 330, size: 84, color: white}
+  - {fx: fade, text: "MATTHEW 9:9", from: 16.72, to: 17.66, y: 150, size: 36, color: gold}
+  - {fx: fade, text: "JOHN 10:9", from: 22.12, to: 27.44, y: 150, size: 36, color: gold}
+  - {fx: fade, text: "MATTHEW 28:20", from: 30.99, to: 32.61, y: 150, size: 36, color: gold}
+  - {fx: fade, text: "A man’s heart deviseth his way: but the LORD directeth his steps.", label: "PROVERBS 16:9 · KJV", label_color: gold, wrap: true, from: 37.46, to: 41.46, y: 640, size: 70, color: cream}
+shots:
+  - id: hook
+    scene: x43_hall
+    mood: x43_day
+    cut: hard
+    cam: {z: [1.1, 1.18], x: [580, 600], y: [1240, 1250]}
+    chars: {jesus: [345, 1680, 1.1], gold: [800, 1660, 1], kai: [530, 1720, 1.25]}
+    do: [kai reach 0 end to=gold.handle arm=B, kai lean 0.3 2.82 deg=-5, kai talk 0.2 2.82, jesus look start end x=6]
+    fx: [rays start end x=820 y=300, glow start end x=800 y=1280 r=330 color=#ffd860 layer=stage, motes start end x=-220 y=1000 n=10 color=#fff6d0, motes start end x=1300 y=1000 n=10 color=#fff6d0]
+    sfx: [syn_impact 0.05 -10, x43_rattle 0.25 -8, x43_rattle 1.7 -10]
+  - id: rev
+    cut: wipe
+    xf: 0.35
+    scene: x43_hall_cu
+    mood: x43_day
+    from: 3.09
+    cam: {z: [1.5, 1.6], x: [540, 540], y: [1500, 1480]}
+    chars: {jesus: [540, 2160, 1.75]}
+    do: [jesus talk 3.64 4.58, jesus look start end x=6 y=2]
+    fx: [motes start end x=1300 y=1200 n=8 color=#fff6d0]
+    sfx: [syn_swish 2.99 -18]
+  - id: dream
+    cut: wipe
+    xf: 0.35
+    wipe_dir: -1
+    scene: x43_hall
+    mood: x43_day
+    from: 5.01
+    cam: {z: [1.45, 1.6], x: [600, 640], y: [1300, 1280]}
+    chars: {gold: [930, 1660, 1], kai: [520, 1760, 1.3]}
+    do: [kai talk 5.46 10.38, kai happy 5.06 5.46, kai point 5.62 8.06 arm=B, kai look start end x=6]
+    fx: [glow start end x=930 y=1280 r=330 color=#ffd860 layer=stage, motes start end x=-220 y=1000 n=10 color=#fff6d0, motes start end x=1300 y=1000 n=10 color=#fff6d0]
+    sfx: [syn_swish 4.91 -18, syn_sparkle 5.82 -16]
+  - id: goldins
+    cut: whip
+    xf: 0.3
+    scene: x43_hall
+    mood: x43_glory
+    from: 8.43
+    cam: {z: [1.15, 1.25], x: [540, 540], y: [1360, 1340]}
+    chars: {gold: [540, 1560, .9]}
+    fx: [glow start end x=540 y=1180 r=380 color=#ffd860 layer=stage, sparkle 8.83 x=380 y=950, sparkle 9.83 x=700 y=1300, motes start end x=-220 y=1000 n=10 color=#fff6d0, motes start end x=1300 y=1000 n=10 color=#fff6d0]
+    sfx: [syn_whoosh 8.33 -14, syn_bell 8.63 -16]
+  - id: point
+    cut: wipe
+    xf: 0.35
+    scene: x43_hall
+    mood: x43_day
+    from: 10.68
+    cam: {z: [1.15, 1.1], x: [560, 470], y: [1260, 1300]}
+    chars: {pframe: [190, 1640, 1.0], pleaf: [315, 1640, 1.0], jesus: [700, 1700, 1.2]}
+    do: [jesus reach 10.83 end to=60:1180 arm=A, jesus look start end x=-8]
+    fx: [beam 11.08 end x=190 y=-200 len=2100 w0=180 w1=620 angle=-6 op=.55 motes=12 color=#fff3c8, motes start end x=-220 y=1000 n=10 color=#fff6d0, motes start end x=1300 y=1000 n=10 color=#fff6d0]
+    sfx: [syn_swish 10.58 -18, x24_shimmer 11.18 -12]
+  - id: scoff
+    cut: wipe
+    xf: 0.35
+    wipe_dir: -1
+    scene: x43_hall_cu
+    mood: x43_day
+    from: 11.91
+    cam: {z: [1.5, 1.55], x: [560, 560], y: [1500, 1490]}
+    chars: {kai: [580, 2180, 1.8, -1]}
+    do: [kai talk 12.26 15.74, kai shake_head 12.44 13.68, kai look start end x=6]
+    sfx: [syn_swish 11.81 -18]
+  - id: plainins
+    cut: wipe
+    xf: 0.35
+    scene: x43_hall
+    mood: x43_day
+    from: 14.11
+    cam: {z: [1.35, 1.5], x: [540, 540], y: [1440, 1400]}
+    chars: {pframe: [540, 1820, 1.3], pleaf: [702, 1820, 1.3]}
+    fx: [beam start end x=540 y=-200 len=2200 w0=200 w1=700 angle=0 op=.5 motes=12 color=#fff3c8, motes start end x=-220 y=1000 n=10 color=#fff6d0, motes start end x=1300 y=1000 n=10 color=#fff6d0]
+    sfx: [syn_swish 14.01 -18, syn_sparkle 14.41 -18]
+  - id: follow
+    cut: wipe
+    xf: 0.35
+    wipe_dir: -1
+    scene: x43_hall_cu
+    mood: x43_day
+    from: 16.22
+    cam: {z: [1.5, 1.6], x: [520, 540], y: [1500, 1480]}
+    chars: {jesus: [470, 2160, 1.75]}
+    do: [jesus reach 16.42 end to=820:1560 arm=B, jesus talk 16.72 17.36, jesus look start end x=6 y=2]
+    fx: [glow start end x=470 y=1150 r=300 color=#fff6d8, motes start end x=1300 y=1200 n=8 color=#fff6d0]
+    sfx: [syn_swish 16.12 -18, syn_bell_low 16.72 -18]
+  - id: defy
+    cut: wipe
+    xf: 0.35
+    scene: x43_hall
+    mood: x43_day
+    from: 17.79
+    cam: {z: [1.2, 1.3], x: [560, 640], y: [1260, 1250]}
+    chars: {gold: [860, 1660, 1], kai: [400, 1730, 1.22]}
+    do: [kai walk 17.99 20.04 style=normal, kai move 17.99 20.04 x=580 e=io, kai talk 18.24 19.94, kai shake_head 18.24 19.94]
+    fx: [glow start end x=860 y=1280 r=330 color=#ffd860 layer=stage]
+    sfx: [syn_swish 17.69 -18, x24_steps 18.04 -16]
+  - id: breath
+    cut: wipe
+    xf: 0.35
+    scene: x43_hall_cu_dim
+    mood: x43_cool
+    from: 20.24
+    cam: {z: [1.4, 1.6], x: [540, 520], y: [1380, 1360], handheld: 0.4}
+    chars: {gold: [540, 1880, 1.2], crack: [380, 1400, 1.2, 0.04]}
+    do: [crack swing 20.79 21.34 to=25 e=out]
+    fx: [glow start end x=540 y=1420 r=380 color=#ffd860 flicker=1 layer=stage, shake 20.79 a=8 d=.3]
+    sfx: [x43_crack 20.79 -6, syn_drone 20.24 -16, syn_heartbeat 21.29 -14]
+  - id: turn
+    cut: flash
+    xf: 0
+    scene: x43_hall_cu
+    mood: x43_glory
+    from: 21.67
+    cam: {z: [1.55, 1.75], x: [540, 540], y: [1560, 1470]}
+    chars: {jesus: [540, 2160, 1.75]}
+    do: [jesus talk 22.12 27.14, jesus look start end y=4, jesus hand_chest 1.42 2.54 arm=B]
+    fx: [beam start end x=540 y=-200 len=2300 w0=240 w1=900 angle=0 op=.55 motes=14 color=#fff3c8, glow start end x=540 y=1180 r=380 color=#fff6d8, motes start end x=-220 y=1000 n=10 color=#fff6d0, motes start end x=1300 y=1000 n=10 color=#fff6d0]
+    sfx: [syn_cymbal 21.37 -16, syn_riser 20.47 -18]
+  - id: scared
+    cut: wipe
+    xf: 0.35
+    wipe_dir: -1
+    scene: x43_hall_cu
+    mood: x43_day
+    from: 27.67
+    cam: {z: [1.6, 1.75], x: [580, 580], y: [1460, 1430], handheld: 0.5}
+    chars: {kai: [600, 2200, 1.85, -1]}
+    do: [kai talk 28.12 30.06, kai look start end x=4 y=5]
+    sfx: [x24_hush 27.67 -18]
+  - id: payoff
+    cut: wipe
+    xf: 0.35
+    scene: x43_hall
+    mood: x43_glory
+    from: 30.54
+    cam: {z: [1.35, 1.45], x: [550, 550], y: [1500, 1490]}
+    chars: {jesus: [390, 1970, 1.35], kai: [720, 1990, 1.3, -1]}
+    do: [jesus reach 30.79 end to=660:1420 arm=B, jesus talk 30.99 32.41, jesus look start end x=6, kai look start end x=6 y=-2]
+    fx: [glow start end x=390 y=1300 r=320 color=#fff3c0, sparkle 32.51 x=880 y=1250, motes start end x=-220 y=1000 n=10 color=#fff6d0, motes start end x=1300 y=1000 n=10 color=#fff6d0]
+    sfx: [syn_bell 30.79 -14, syn_sparkle 32.41 -16]
+  - id: open
+    cut: wipe
+    xf: 0.35
+    scene: x43_hall
+    mood: x43_glory
+    from: 32.86
+    cam: {z: [1.08, 1.13], x: [545, 545], y: [1360, 1350]}
+    chars: {pframe: [540, 1760, 1.3], pleaf: [703, 1760, 1.3], kai: [250, 1790, 1.2], jesus: [860, 1780, 1.2]}
+    do: [kai reach 32.96 34.16 to=pleaf.handle arm=B, jesus reach 33.11 34.16 to=pleaf.push arm=A, pleaf swing 33.86 34.86 to=.12 e=out, kai look start end x=6, jesus look start end x=-6]
+    fx: [glow 33.86 end x=540 y=1480 r=420 color=#fff6d0, beam 33.86 end x=540 y=-200 len=2300 w0=220 w1=800 angle=0 op=.55 motes=14 color=#fff3c8, motes start end x=-220 y=1000 n=10 color=#fff6d0, motes start end x=1300 y=1000 n=10 color=#fff6d0]
+    sfx: [x43_creak 33.81 -10, syn_riser 32.86 -16, syn_bell 34.46 -12]
+  - id: garden
+    cut: flash
+    xf: 0
+    scene: x43_garden
+    mood: x43_glory
+    from: 35.16
+    cam: {z: [1.15, 1.0], x: [560, 540], y: [1400, 1300]}
+    chars: {jesus: [200, 1760, .95], kai: [-60, 1780, .95]}
+    do: [jesus walk 35.26 end style=normal, jesus move 35.26 end x=600 e=lin, kai walk 35.26 end style=normal, kai move 35.26 end x=330 e=lin]
+    scatter: [{kind: flower, n: 30, seed: 11, band: [1640, 2000], scale: [.7, 1.4], layer: near}, {kind: tree, n: 7, seed: 5, band: [1120, 1240], scale: [.6, 1.0], layer: mid}]
+    fx: [rays start end x=560 y=520, motes start end x=-220 y=1000 n=10 color=#fff6d0, motes start end x=1300 y=1000 n=10 color=#fff6d0]
+    sfx: [syn_sparkle 35.16 -12, x24_birds 35.16 -16, x24_steps 35.36 -20]
+  - id: verse
+    cut: wipe
+    xf: 0.5
+    scene: x42_card
+    mood: x43_glory
+    from: 37.26
+    cam: {z: [1.05, 1.15], x: [540, 560], y: [1100, 1060]}
+    fx: [rays start end x=540 y=1180, motes start end x=-220 y=900 n=14 color=#fff3d0, motes start end x=1300 y=900 n=14 color=#fff3d0]
+    sfx: [syn_sparkle 37.46 -14]

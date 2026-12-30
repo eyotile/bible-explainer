@@ -1,0 +1,2 @@
+el_j4: task 086b638c29b79e26a5c47f649b1bc78a
+{"at": "2026-12-30T11:07:11", "name": "el_j4", "model": "elevenlabs/text-to-speech-v4", "task": "086b638c29b79e26a5c47f649b1bc78a", "state": "success", "credits": 0.22, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/086b638c29b79e26a5c47f649b1bc78a.mp3", "file": "assets/gen/el_j4.mp3"}

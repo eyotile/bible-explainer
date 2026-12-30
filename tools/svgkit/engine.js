@@ -148,6 +148,7 @@ function computePose(C, t) {
     if (m.k === 'move') { P.x += ((m.x ?? P.x) - P.x) * u; P.y += ((m.y ?? P.y) - P.y) * u; }
     if (m.k === 'fall') P.rot = (m.dir || -1) * 86 * E.ease((t - m.t0) / Math.max(.01, m.t1 - m.t0), 'in');
     if (m.k === 'turn') P.flip = -P.flip;
+/*<r2>*/    if (m.k === 'swing') P.flip *= 1 - (1 - (m.to ?? .14)) * u;   // a prop squashes toward its hinge (x=0): door opening, a crack spreading (to>1 grows)/*</r2>*/
   }
   for (const m of C.acts) {
     const f = /*<r2>*/(C.pup && C.pup.r2 && R2.ACT[m.k]) || /*</r2>*/ACT[m.k]; if (!f) continue;

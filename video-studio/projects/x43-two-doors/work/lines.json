@@ -1,0 +1,65 @@
+[
+ {
+  "k": 0,
+  "who": "kai",
+  "s": 0.2,
+  "e": 2.82,
+  "text": "Jesus! Open this door. Now."
+ },
+ {
+  "k": 1,
+  "who": "jesus",
+  "s": 3.64,
+  "e": 4.58,
+  "text": "What seek ye?"
+ },
+ {
+  "k": 2,
+  "who": "kai",
+  "s": 5.46,
+  "e": 10.38,
+  "text": "My dream. My big break. Everything I planned is behind it."
+ },
+ {
+  "k": 3,
+  "who": "kai",
+  "s": 12.26,
+  "e": 15.74,
+  "text": "That one? It's plain. It's small. It's boring."
+ },
+ {
+  "k": 4,
+  "who": "jesus",
+  "s": 16.72,
+  "e": 17.36,
+  "text": "Follow me."
+ },
+ {
+  "k": 5,
+  "who": "kai",
+  "s": 18.24,
+  "e": 19.94,
+  "text": "It's my life. My choice."
+ },
+ {
+  "k": 6,
+  "who": "jesus",
+  "s": 22.12,
+  "e": 27.14,
+  "text": "I am the door: by me if any man enter in, he shall be saved."
+ },
+ {
+  "k": 7,
+  "who": "kai",
+  "s": 28.12,
+  "e": 30.06,
+  "text": "What if I'm scared it won't work out?"
+ },
+ {
+  "k": 8,
+  "who": "jesus",
+  "s": 30.99,
+  "e": 32.41,
+  "text": "I am with you alway."
+ }
+]

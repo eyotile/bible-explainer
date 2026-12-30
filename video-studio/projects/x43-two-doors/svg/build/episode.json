@@ -1,0 +1,24 @@
+{
+ "id": "doors",
+ "title": "Two Doors",
+ "series": null,
+ "scenes": [
+  "x42_card",
+  "x43_garden",
+  "x43_hall",
+  "x43_hall_cu",
+  "x43_hall_cu_dim"
+ ],
+ "moods": [
+  "x43_cool",
+  "x43_day",
+  "x43_glory"
+ ],
+ "verse": null,
+ "outcome": "A young man demands that Jesus open a glowing gold door (his own plan); Jesus points him to a small plain door, answers only in KJV words, and they open the plain door together onto a bright garden path",
+ "setting": "A bright open hall with tall arches onto blue sky and green hills; a glossy gold door; a small plain wooden door; a garden path",
+ "hook": "Jesus! Open this door. Now.",
+ "asks": 0,
+ "dur": 41.46,
+ "shots": 16
+}

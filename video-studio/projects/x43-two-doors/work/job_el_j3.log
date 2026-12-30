@@ -1,0 +1,2 @@
+el_j3: task 06d7c82c153f67b76527c5de2b8528c0
+{"at": "2026-12-30T11:07:07", "name": "el_j3", "model": "elevenlabs/text-to-speech-v4", "task": "06d7c82c153f67b76527c5de2b8528c0", "state": "success", "credits": 0.67, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/06d7c82c153f67b76527c5de2b8528c0.mp3", "file": "assets/gen/el_j3.mp3"}
