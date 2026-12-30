@@ -147,7 +147,12 @@ def check(name, quiet=False):
                 ok = False
                 notes.append(f"{name}: rest pose differs from the art on {frac:.2%} of the figure (seam)")
                 bad |= sil & (dif > 25 / 255)
-        holes = ndi.binary_fill_holes(O) & ~O & ~src_holes            # gaps the painting itself has don't count
+        ref_h = src_holes
+        if pz.get("head"):   # ... also once they have turned with the head
+            nx_, ny_ = (v * S_ for v in rig["head"]["neck"])
+            m = Image.fromarray(src_holes.astype(np.uint8) * 255).rotate(-pz["head"], center=(nx_, ny_), resample=Image.BILINEAR)
+            ref_h = ref_h | ndi.binary_dilation(np.asarray(m) > 60, iterations=1)
+        holes = ndi.binary_fill_holes(O) & ~O & ~ref_h                # gaps the painting itself has don't count
         lab, nl = ndi.label(holes)                                    # big enclosed areas are real (an arm moved away
         if nl:                                                        # from the body); pinholes are defects
             sz = ndi.sum(holes, lab, range(1, nl + 1)) / S_ ** 2

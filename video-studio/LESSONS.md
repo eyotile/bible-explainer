@@ -716,6 +716,9 @@ Before/after: `research/rig2_before_after.jpg`; all rigs at their extremes: `res
   rig moments; motion_check median 5.96 (same as rig2: false); lip sync identical (same mouth shapes per talk window).
 - **Cost:** native render 515 s -> 537-541 s (+4-5%, 88 s video, 4 cores); ship 566 s -> 593-610 s (+~15 s of that is the rig
   check in qa). First use of a puppet bakes and cuts its v2 parts once (~5-8 s), cached after.
+- **All 78 puppets checked (auto head bend):** 73 pass at the default tilt (8 deg, 5 for long bend zones). hannah_samuel,
+  john, simeon, woman_hem_reach pass with `{"tilt": 5}`; woman_alabaster_kneel (leaning, head beside the back) has
+  `{"tilt": 0}`: the row-run head cut assumes an upright figure, so leaning/lying puppets need a low tilt or a `hair` polygon.
 - **rig_check false positives fixed on the way:** gaps the painting already has (between arm and body, between hair strands,
   also after turning with the head) don't count; big enclosed areas are real (an arm moved away); PIL's bicubic resampling
   draws a faint line at part edges in the check sheet that the real renderers don't.
