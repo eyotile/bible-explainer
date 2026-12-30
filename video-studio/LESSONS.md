@@ -729,3 +729,26 @@ Before/after: `research/rig2_before_after.jpg`; all rigs at their extremes: `res
   use `man reach a b to=door.handle arm=B`; two hands opening together = `man reach ... to=door.handle` plus
   `jesus reach ... to=door.handle` (or to two anchors) in the same window, then swing the door leaf (e.g. `fx: door` style
   scale, or a new act). A point in a scene layer can be reached with `to=X:Y` (stage px). Jesus has both arms rigged.
+
+## x43 Two Doors: first video on rig v2 (2026-12-30, harvested by the root)
+- **Result:** 41.5 s, QA ALL PASS (-15.4 LUFS, TP -1.4, gap 17.2 LU), 16 shots / 23.2 cuts per min, motion median 7.67, near-still 9.4%,
+  rig check PASS (kai, jesus). 21.35 credits (new puppet `kai` 6, Suno 12, ElevenLabs Liam/George 3.35), all first try.
+- **Speed:** ~39 min active work, but 3 h 54 min wall clock, 3 h 14 min of it waiting for the credit yes. After the yes:
+  kie jobs 0.6 min, new puppet + rig2.json + rig_check 2.0 min, voices 1.0, scenes/YAML 4.4, build loop 3.7, 3 ships of 4.5-7.5 min.
+  The bottleneck is the approval wait, not the engine: quote credits in the FIRST reply and tell the root, so the root can remind the user.
+- **Flow remake rule held:** copy the viral flow (shouted hook, two choices, pushback, a pause, shortest line = payoff, wordless reveal,
+  verse card) and write our own lines + KJV; no other creator's characters or words.
+- **New puppet for rig v2:** ask for arms hanging at the sides, clear of the body, empty hands. Even after rig_check PASS, LOOK at the
+  hand-to-chest sheet: sleeve slivers stayed on the torso until the outer arm poly was moved 16 px out.
+- **Rig v2 action notes:**
+  - `point`/`welcome` barely read on puppets whose rest pose is already open-armed (Jesus). Use `reach to=<far stage point> arm=A`:
+    an out-of-reach target gives a straight pointing arm.
+  - `yell`/`shout` swing BOTH arms on rig v2 puppets (shA/shB 40°): a free arm can cross another character. Don't use them in two-shots.
+  - Keep arm moves short and mid-height; big raises on arm B open a shoulder gap (known Stage A limit, Stage B fixes).
+  - Two hands on one object: `reach to=leaf.handle` + `reach to=leaf.push` in the same window, then the new `swing` act.
+- **New act `swing` (engine.js, inside /*<r2>*/):** `<prop> swing a b to=.12` squashes a prop toward its x=0 hinge (door opening);
+  `to>1` grows it from thin (a crack spreading). Props with handle anchors: tools/svgkit/scenes_x43.py (gold door, crack, plain door frame + leaf).
+- **Staging:** puppets can't scale with depth while walking, so walks are lateral (no top-down or walking-into-the-distance shots).
+  Put the target object on the side the puppet's art already faces; flip the puppet in two-shots.
+- **OPEN BUG (native renderer):** after a `type` callout followed by `cut: wipe`, native shows the next shot ~0.3 s early
+  (parity min SSIM 0.77 at 10.37 s); HyperFrames is correct. Until fixed, ship such videos with `--engine hf`.

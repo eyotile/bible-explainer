@@ -148,3 +148,4 @@ Still in production: x34-well (waiting on the voice choice), x37-moses-bush.
 - Script 1 from research/viral_blueprints.md (1 new puppet: woman_accused). Child logs per-stage UTC times in work/TIMING.md.
 - New-look engine patch goes to the child when the root's upgrade agent finishes.
 - x43-two-doors · session_01YacuxSuCAvRKKHSY9ddrb6 · created 2026-12-30 07:45:42 UTC · flow remake of CT1 DfxJZButRKz (3.82M), own lines + KJV; waits for rig v2 (Stage A: head/hair bend, arm joints, reach IK, rig_check) built in the root.
+  - DONE 2026-12-30 11:37 UTC · merged 7ceca39 · 41.5 s QA pass · 21.35 cr · not posted (awaits the user's yes).
