@@ -1,19 +1,19 @@
 title: "kai rig test"
 motion_preset: cinematic
 out: build
-narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 12}
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 8}
 caption_style: story
 grain: false
 twos: false
 music: {file: ../assets/music_bed.wav, gain_db: -20}
 cast:
   kai: {puppet: kai}
-  gold: {prop: x43_gold, w: 400, h: 760, anchors: {handle: [-41, -380]}}
+  gold: {prop: x43_gold, w: 400, h: 760, anchors: {handle: [-41, -274]}}
 shots:
   - id: a
     scene: x43_hall
     mood: x43_day
     cut: hard
     cam: {z: [1.6, 1.6], x: [600, 600], y: [1300, 1300], handheld: 0}
-    chars: {gold: [900, 1660, 1], kai: [560, 1760, 1.3]}
-    do: [kai reach 1 3 to=gold.handle arm=B, kai point 3.5 5 arm=B, kai point 5.5 7 arm=A, kai hand_chest 7.5 9 arm=B, kai walk 9.5 12 style=stroll, kai move 9.5 12 x=700]
+    chars: {gold: [770, 1660, 1], kai: [530, 1720, 1.25]}
+    do: [kai reach 0.5 3.5 to=gold.handle arm=B, kai lean 0.8 3.3 deg=-5, kai reach 4.5 7 to=680:1380 arm=B]

@@ -65,3 +65,13 @@ Jesus offers a plain one). All lines, characters and drawings are ours, and Jesu
 - **Lesson:** rig_check PASS is not enough. Its sheet is 260 px wide, so a broken arm still "passes". After writing rig2.json, render a 12 s test clip with reach, point, hand_chest and walk, and look at full-size frames before using the puppet in a story.
 - **Lesson:** measure rig2.json points on `--grid <name> x0 y0 x1 y1` crops (2x, labelled), never by estimating from the full-body grid.
 - **Lesson:** for rig v2 puppets, walk with `style=stroll` (or tired/sneak); `normal` flaps the arms.
+
+## Round 3 (user feedback)
+4. "Still bad when it stats have u looked uis hand"
+   → At the start, Kai's arm was lifted almost horizontal to reach a handle at chest height. A rig v2 cut-out arm raised about 70° shows a torn sleeve edge at the shoulder, a thin pointed upper arm and an elbow bump.
+   → Fixes:
+     - Moved the gold door's handles down to waist height (`-h*.36`, anchor `[-41, -274]`).
+     - Moved Kai next to the door (x 595), so his hand reaches the handle with about a 25° swing.
+     - Replaced the "dream" point (an 82° raise) with a low open-hand `reach to=705:1425`.
+   → Checked a rigtest clip at full size, re-shipped (hf, QA ALL PASS), then checked 5 fps strips of the hook and the dream gesture plus full frames across the post.
+- **Lesson:** on rig v2 cut-out puppets, keep any arm within about 30° of its painted pose. Design props so they meet the hand there: handles at hip height, gestures low and forward. Never use `point`/`raise` on a hanging-arm puppet. Look at the FIRST seconds at full size, because that's what the user sees first.
