@@ -1,0 +1,641 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden;background:#000;font-family:'Nunito',sans-serif}
+svg{position:absolute;inset:0}
+.ov{position:absolute;left:0;top:0;opacity:0;transform-origin:50% 50%;white-space:nowrap}
+.stk span{display:inline-block;padding:.12em .55em .16em;border:7px solid #4a2c1a;border-radius:26px;font-weight:900;
+  box-shadow:0 10px 0 rgba(74,44,26,.9),0 18px 30px rgba(0,0,0,.3)}
+.stk.cream span{background:#fff6e5;color:#4a2c1a}.stk.red span{background:#ef4b3c;color:#fff}
+.stk.gold span{background:#ffc93c;color:#4a2c1a}.stk.blue span{background:#3fa7f0;color:#fff}.stk.green span{background:#43c46b;color:#fff}
+.label span{display:inline-block;background:#fff;color:#4a2c1a;border:5px solid #4a2c1a;border-radius:18px;padding:8px 22px;
+  font-weight:900;font-size:34px;letter-spacing:.05em}
+.verse{white-space:normal;width:840px;background:#fffaf0;border:8px solid #4a2c1a;border-radius:34px;padding:54px 48px 40px;
+  box-shadow:0 14px 0 rgba(74,44,26,.9),0 24px 40px rgba(0,0,0,.35)}
+.verse .ref{position:absolute;top:-34px;left:40px;background:#ef4b3c;color:#fff;border:6px solid #4a2c1a;border-radius:16px;
+  padding:6px 20px;font:900 32px 'Nunito',sans-serif;letter-spacing:.05em}
+.verse p{margin:0;font-family:'EB Garamond',serif;font-size:52px;line-height:1.22;color:#4a2c1a}
+.verse p span{display:inline-block;margin-right:.22em}.verse p .r{color:#e03b2c;font-weight:700}
+.end{white-space:normal;width:900px;text-align:center}
+.end .big{font:900 100px/1.02 'Nunito',sans-serif;color:#fff;-webkit-text-stroke:8px #4a2c1a;paint-order:stroke fill;text-shadow:0 10px 0 #4a2c1a}
+.end .pill{display:inline-block;margin-top:40px;background:#ffc93c;color:#4a2c1a;border:8px solid #4a2c1a;border-radius:30px;padding:18px 30px;
+  font:900 46px/1.15 'Nunito',sans-serif;box-shadow:0 12px 0 rgba(74,44,26,.9)}
+@font-face{font-family:'Lilita One';src:url('assets/fonts/LilitaOne.woff2') format('woff2');font-weight:400}
+#caption{position:absolute;left:110px;right:170px;top:1320px;text-align:center;font:400 68px/1.12 'Lilita One',sans-serif;letter-spacing:.01em;
+  text-transform:uppercase;color:#fff;-webkit-text-stroke:10px #1e1230;paint-order:stroke fill;text-shadow:0 7px 0 #1e1230,0 12px 18px rgba(0,0,0,.35);opacity:0}
+#caption span{display:inline-block;transform-origin:50% 70%;margin:0 .04em}
+#caption .em.c0{color:#ffd23f}#caption .em.c1{color:#ff6fb5}#caption .em.c2{color:#4fd8ff}#caption .em.c3{color:#8dff6a}
+.grain{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:.9;pointer-events:none}
+.guide svg{position:static;width:100%;height:100%}
+.bubble{white-space:normal;width:560px;text-align:center;background:#fff;border:8px solid #4a2c1a;border-radius:44px;padding:26px 30px 22px;
+  box-shadow:0 12px 0 rgba(74,44,26,.9)}
+.bubble .q{font:900 56px/1.08 'Nunito',sans-serif;color:#4a2c1a}
+.bubble .dots{margin-top:14px;font:900 64px/1 'Nunito',sans-serif;letter-spacing:.3em;color:#ffc93c;-webkit-text-stroke:4px #4a2c1a}
+.bubble:after{content:'';position:absolute;left:90px;bottom:-31px;width:44px;height:44px;background:#fff;border-right:8px solid #4a2c1a;
+  border-bottom:8px solid #4a2c1a;transform:rotate(45deg)}
+.series span{display:inline-block;color:#fff;border:6px solid #4a2c1a;border-radius:999px;padding:8px 24px 10px;font:900 34px 'Nunito',sans-serif;
+  letter-spacing:.06em;box-shadow:0 8px 0 rgba(74,44,26,.9)}
+.hdr{white-space:normal;width:900px;text-align:center;font:900 40px/1.15 'Nunito',sans-serif;color:#fff;-webkit-text-stroke:6px #2a1a10;
+  paint-order:stroke fill;letter-spacing:.02em}.hdr i{font-style:normal;color:#ffd23f;border-bottom:6px solid #ffd23f}
+.share{width:470px;height:470px;border-radius:50%;background:#fffaf0;border:8px solid #4a2c1a;box-shadow:0 12px 0 rgba(74,44,26,.9);text-align:center}
+.share .t{margin-top:58px;font:900 46px 'Nunito',sans-serif;color:#4a2c1a}
+.share .g{display:grid;grid-template-columns:1fr 1fr;gap:18px 30px;width:300px;margin:26px auto 0}
+.share .g span{display:block;font:800 26px 'Nunito',sans-serif;color:#4a2c1a}
+.share .g b{display:block;width:96px;height:96px;margin:0 auto 4px;border-radius:50%;border:6px solid #4a2c1a;color:#fff;font:900 50px/84px 'Nunito',sans-serif}
+.sendbox{white-space:normal;width:820px;text-align:center;background:#fffaf0;border:8px solid #4a2c1a;border-radius:30px;padding:18px 26px 22px;
+  box-shadow:0 12px 0 rgba(74,44,26,.9)}.sendbox .a{font:900 70px/1 'Nunito',sans-serif;color:#ef4b3c}.sendbox .b{margin-top:8px;font:900 40px/1.15 'Nunito',sans-serif;color:#4a2c1a}
+#caption.story{top:1340px;font:800 56px/1.22 'Montserrat',sans-serif;letter-spacing:0;text-transform:none;-webkit-text-stroke:7px rgba(20,12,24,.92);text-shadow:0 2px 3px rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.55)}#caption.story .hot,#caption.story .said,#caption.story .tbd{color:#fff}#caption.story .tbd{opacity:.6}#caption.story .em.hot,#caption.story .em.said{color:#ffcf7a}#caption.story span{margin:0 .02em}#caption.story.gold .hot,#caption.story.gold .said,#caption.story.gold .tbd{color:#ffcf5a}
+.outro{white-space:normal;width:860px;text-align:center;background:rgba(20,12,8,.62);border-radius:44px;padding:54px 30px 58px}.outro .logo{font:900 120px/1 'Nunito',sans-serif;color:#fff;letter-spacing:.01em;text-shadow:0 6px 24px rgba(0,0,0,.45)}.outro .logo b{color:#ffd23f}.outro .line{margin-top:26px;font:800 48px/1.2 'Nunito',sans-serif;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}.outro.comment .ic{margin-bottom:18px}.outro.comment .q{font:800 54px/1.25 'Montserrat',sans-serif;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}.outro.comment .hint{margin-top:30px;display:inline-block;border:4px solid #ffd23f;color:#ffd23f;border-radius:999px;padding:10px 30px;font:800 32px/1 'Montserrat',sans-serif;letter-spacing:.12em}
+.outro .cta{display:inline-block;margin-top:34px;background:#ffd23f;color:#2a1a10;border-radius:999px;padding:18px 40px;font:900 44px/1.1 'Nunito',sans-serif}
+#caption .tbd{opacity:.0}
+</style>
+  <div id="root" data-composition-id="story" data-width="1080" data-height="1920">
+    <svg viewBox="0 0 1080 1920" width="1080" height="1920"><defs><filter id="smear" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.5"/></filter>
+      <filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence id="boil-turb" type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed="1"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs><defs></defs><g id="a" display="none"><defs><linearGradient id="a-haze" x1="0" x2="0" y1="600" y2="1500" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e2f2fa" stop-opacity="0"/><stop offset=".55" stop-color="#e2f2fa" stop-opacity=".85"/><stop offset="1" stop-color="#e2f2fa" stop-opacity=".4"/></linearGradient><filter id="a-Lfar-dof" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="a-Lfar-dofb" stdDeviation="0"/></filter><filter id="a-Lmid-dof" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="a-Lmid-dofb" stdDeviation="0"/></filter><filter id="a-Lnear-dof" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="a-Lnear-dofb" stdDeviation="0"/></filter></defs><g id="a-Lfar"><defs><linearGradient id="a-gsky" gradientUnits="userSpaceOnUse" x1="0" y1="-600" x2="0" y2="1400"><stop offset="0" stop-color="#2f8fe6"/><stop offset=".4" stop-color="#7cc4f2"/><stop offset=".78" stop-color="#d8f0fa"/><stop offset="1" stop-color="#fff0c8"/></linearGradient><radialGradient id="a-gsun"><stop offset="0" stop-color="#fffdf0" stop-opacity="1"/><stop offset=".35" stop-color="#fff2c0" stop-opacity=".55"/><stop offset="1" stop-color="#fff2c0" stop-opacity="0"/></radialGradient></defs><rect x="-700" y="-600" width="2480" height="3120" fill="url(#a-gsky)"/><circle cx="820" cy="300" r="520" fill="url(#a-gsun)"/><circle cx="820" cy="300" r="70" fill="#fffef4"/><g opacity=".92"><ellipse cx="120" cy="260" rx="230" ry="78" fill="#ffffff"/><ellipse cx="40" cy="223" rx="104" ry="69" fill="#ffffff"/><ellipse cx="178" cy="205" rx="92" ry="74" fill="#ffffff"/></g><g opacity=".92"><ellipse cx="760" cy="170" rx="250" ry="85" fill="#ffffff"/><ellipse cx="672" cy="130" rx="112" ry="75" fill="#ffffff"/><ellipse cx="822" cy="110" rx="100" ry="80" fill="#ffffff"/></g><g opacity=".92"><ellipse cx="420" cy="520" rx="160" ry="54" fill="#ffffff"/><ellipse cx="364" cy="494" rx="72" ry="48" fill="#ffffff"/><ellipse cx="460" cy="482" rx="64" ry="51" fill="#ffffff"/></g><g opacity=".92"><ellipse cx="1060" cy="470" rx="180" ry="61" fill="#ffffff"/><ellipse cx="997" cy="441" rx="81" ry="54" fill="#ffffff"/><ellipse cx="1105" cy="427" rx="72" ry="58" fill="#ffffff"/></g><path d="M-700,1190 Q-200,1010 200,1120 Q560,980 900,1100 Q1300,1000 1780,1130 L1780,1700 L-700,1700 Z" fill="#5aa85a" opacity=".8"/><path d="M-700,1250 Q-100,1120 300,1190 Q700,1080 1100,1180 Q1400,1130 1780,1210 L1780,1700 L-700,1700 Z" fill="#7cc46a"/><rect x="-600" y="-600" width="2280" height="3120" fill="url(#a-haze)" opacity="0.52"/></g><g id="a-Lmid"><path d="M-700,100 L1780,100 L1780,1420 L-700,1420 Z M-420,1420 L-420,700 A150.0,150.0 0 0 1 -120,700 L-120,1420 Z M120,1420 L120,700 A150.0,150.0 0 0 1 420,700 L420,1420 Z M660,1420 L660,700 A150.0,150.0 0 0 1 960,700 L960,1420 Z M1200,1420 L1200,700 A150.0,150.0 0 0 1 1500,700 L1500,1420 Z" fill="#fff2dc" fill-rule="evenodd" stroke="#3e2416" stroke-width="7"/><path d="M-438,1420 L-438,700 A168.0,168.0 0 0 1 -102,700 L-102,1420" fill="none" stroke="#f2c040" stroke-width="16"/><rect x="-454" y="1360" width="368" height="60" fill="#f2dcb8" stroke="#3e2416" stroke-width="5"/><path d="M102,1420 L102,700 A168.0,168.0 0 0 1 438,700 L438,1420" fill="none" stroke="#f2c040" stroke-width="16"/><rect x="86" y="1360" width="368" height="60" fill="#f2dcb8" stroke="#3e2416" stroke-width="5"/><path d="M642,1420 L642,700 A168.0,168.0 0 0 1 978,700 L978,1420" fill="none" stroke="#f2c040" stroke-width="16"/><rect x="626" y="1360" width="368" height="60" fill="#f2dcb8" stroke="#3e2416" stroke-width="5"/><path d="M1182,1420 L1182,700 A168.0,168.0 0 0 1 1518,700 L1518,1420" fill="none" stroke="#f2c040" stroke-width="16"/><rect x="1166" y="1360" width="368" height="60" fill="#f2dcb8" stroke="#3e2416" stroke-width="5"/><rect x="-700" y="180" width="2480" height="40" fill="#f2c040" stroke="#3e2416" stroke-width="5"/><rect x="-60" y="220" width="120" height="1140" fill="#f2dcb8" opacity=".55"/><rect x="480" y="220" width="120" height="1140" fill="#f2dcb8" opacity=".55"/><rect x="1020" y="220" width="120" height="1140" fill="#f2dcb8" opacity=".55"/><rect x="-600" y="-600" width="2280" height="3120" fill="url(#a-haze)" opacity="0.26"/></g><g id="a-Lnear"><defs><linearGradient id="a-gfl" gradientUnits="userSpaceOnUse" x1="0" y1="1420" x2="0" y2="2500"><stop offset="0" stop-color="#e9c48c"/><stop offset=".35" stop-color="#f6dcb0"/><stop offset="1" stop-color="#e9c48c"/></linearGradient><radialGradient id="a-gpool"><stop offset="0" stop-color="#fff6d8" stop-opacity=".5"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient></defs><rect x="-700" y="1420" width="2480" height="1300" fill="url(#a-gfl)"/><path d="M-700,1420 L1780,1420" stroke="#d6aa74" stroke-width="4.0" opacity=".55"/><path d="M-585,1420 L-585,1460" stroke="#d6aa74" stroke-width="3.3" opacity=".45"/><path d="M-435,1420 L-435,1460" stroke="#d6aa74" stroke-width="3.3" opacity=".45"/><path d="M-285,1420 L-285,1460" stroke="#d6aa74" stroke-width="3.3" opacity=".45"/><path d="M-135,1420 L-135,1460" stroke="#d6aa74" stroke-width="3.3" opacity=".45"/><path d="M15,1420 L15,1460" stroke="#d6aa74" stroke-width="3.3" opacity=".45"/><path d="M165,1420 L165,1460" stroke="#d6aa74" stroke-width="3.3" opacity=".45"/><path d="M315,1420 L315,1460" stroke="#d6aa74" stroke-width="3.3" opacity=".45"/><path d="M465,1420 L465,1460" stroke="#d6aa74" stroke-width="3.3" opacity=".45"/><path d="M615,1420 L615,1460" stroke="#d6aa74" stroke-width="3.3" opacity=".45"/><path d="M765,1420 L765,1460" stroke="#d6aa74" stroke-width="3.3" opacity=".45"/><path d="M915,1420 L915,1460" stroke="#d6aa74" stroke-width="3.3" opacity=".45"/><path d="M1065,1420 L1065,1460" stroke="#d6aa74" stroke-width="3.3" opacity=".45"/><path d="M1215,1420 L1215,1460" stroke="#d6aa74" stroke-width="3.3" opacity=".45"/><path d="M1365,1420 L1365,1460" stroke="#d6aa74" stroke-width="3.3" opacity=".45"/><path d="M1515,1420 L1515,1460" stroke="#d6aa74" stroke-width="3.3" opacity=".45"/><path d="M1665,1420 L1665,1460" stroke="#d6aa74" stroke-width="3.3" opacity=".45"/><path d="M-700,1460 L1780,1460" stroke="#d6aa74" stroke-width="4.3" opacity=".55"/><path d="M-664,1460 L-664,1513" stroke="#d6aa74" stroke-width="3.6" opacity=".45"/><path d="M-492,1460 L-492,1513" stroke="#d6aa74" stroke-width="3.6" opacity=".45"/><path d="M-320,1460 L-320,1513" stroke="#d6aa74" stroke-width="3.6" opacity=".45"/><path d="M-148,1460 L-148,1513" stroke="#d6aa74" stroke-width="3.6" opacity=".45"/><path d="M24,1460 L24,1513" stroke="#d6aa74" stroke-width="3.6" opacity=".45"/><path d="M196,1460 L196,1513" stroke="#d6aa74" stroke-width="3.6" opacity=".45"/><path d="M368,1460 L368,1513" stroke="#d6aa74" stroke-width="3.6" opacity=".45"/><path d="M540,1460 L540,1513" stroke="#d6aa74" stroke-width="3.6" opacity=".45"/><path d="M712,1460 L712,1513" stroke="#d6aa74" stroke-width="3.6" opacity=".45"/><path d="M884,1460 L884,1513" stroke="#d6aa74" stroke-width="3.6" opacity=".45"/><path d="M1056,1460 L1056,1513" stroke="#d6aa74" stroke-width="3.6" opacity=".45"/><path d="M1228,1460 L1228,1513" stroke="#d6aa74" stroke-width="3.6" opacity=".45"/><path d="M1400,1460 L1400,1513" stroke="#d6aa74" stroke-width="3.6" opacity=".45"/><path d="M1572,1460 L1572,1513" stroke="#d6aa74" stroke-width="3.6" opacity=".45"/><path d="M1744,1460 L1744,1513" stroke="#d6aa74" stroke-width="3.6" opacity=".45"/><path d="M1916,1460 L1916,1513" stroke="#d6aa74" stroke-width="3.6" opacity=".45"/><path d="M-700,1513 L1780,1513" stroke="#d6aa74" stroke-width="4.7" opacity=".55"/><path d="M-968,1513 L-968,1582" stroke="#d6aa74" stroke-width="3.9" opacity=".45"/><path d="M-767,1513 L-767,1582" stroke="#d6aa74" stroke-width="3.9" opacity=".45"/><path d="M-566,1513 L-566,1582" stroke="#d6aa74" stroke-width="3.9" opacity=".45"/><path d="M-365,1513 L-365,1582" stroke="#d6aa74" stroke-width="3.9" opacity=".45"/><path d="M-164,1513 L-164,1582" stroke="#d6aa74" stroke-width="3.9" opacity=".45"/><path d="M37,1513 L37,1582" stroke="#d6aa74" stroke-width="3.9" opacity=".45"/><path d="M238,1513 L238,1582" stroke="#d6aa74" stroke-width="3.9" opacity=".45"/><path d="M439,1513 L439,1582" stroke="#d6aa74" stroke-width="3.9" opacity=".45"/><path d="M641,1513 L641,1582" stroke="#d6aa74" stroke-width="3.9" opacity=".45"/><path d="M842,1513 L842,1582" stroke="#d6aa74" stroke-width="3.9" opacity=".45"/><path d="M1043,1513 L1043,1582" stroke="#d6aa74" stroke-width="3.9" opacity=".45"/><path d="M1244,1513 L1244,1582" stroke="#d6aa74" stroke-width="3.9" opacity=".45"/><path d="M1445,1513 L1445,1582" stroke="#d6aa74" stroke-width="3.9" opacity=".45"/><path d="M1646,1513 L1646,1582" stroke="#d6aa74" stroke-width="3.9" opacity=".45"/><path d="M1847,1513 L1847,1582" stroke="#d6aa74" stroke-width="3.9" opacity=".45"/><path d="M2048,1513 L2048,1582" stroke="#d6aa74" stroke-width="3.9" opacity=".45"/><path d="M-700,1582 L1780,1582" stroke="#d6aa74" stroke-width="5.3" opacity=".55"/><path d="M-1136,1582 L-1136,1674" stroke="#d6aa74" stroke-width="4.3" opacity=".45"/><path d="M-896,1582 L-896,1674" stroke="#d6aa74" stroke-width="4.3" opacity=".45"/><path d="M-657,1582 L-657,1674" stroke="#d6aa74" stroke-width="4.3" opacity=".45"/><path d="M-417,1582 L-417,1674" stroke="#d6aa74" stroke-width="4.3" opacity=".45"/><path d="M-178,1582 L-178,1674" stroke="#d6aa74" stroke-width="4.3" opacity=".45"/><path d="M61,1582 L61,1674" stroke="#d6aa74" stroke-width="4.3" opacity=".45"/><path d="M301,1582 L301,1674" stroke="#d6aa74" stroke-width="4.3" opacity=".45"/><path d="M540,1582 L540,1674" stroke="#d6aa74" stroke-width="4.3" opacity=".45"/><path d="M779,1582 L779,1674" stroke="#d6aa74" stroke-width="4.3" opacity=".45"/><path d="M1019,1582 L1019,1674" stroke="#d6aa74" stroke-width="4.3" opacity=".45"/><path d="M1258,1582 L1258,1674" stroke="#d6aa74" stroke-width="4.3" opacity=".45"/><path d="M1497,1582 L1497,1674" stroke="#d6aa74" stroke-width="4.3" opacity=".45"/><path d="M1737,1582 L1737,1674" stroke="#d6aa74" stroke-width="4.3" opacity=".45"/><path d="M1976,1582 L1976,1674" stroke="#d6aa74" stroke-width="4.3" opacity=".45"/><path d="M2216,1582 L2216,1674" stroke="#d6aa74" stroke-width="4.3" opacity=".45"/><path d="M2455,1582 L2455,1674" stroke="#d6aa74" stroke-width="4.3" opacity=".45"/><path d="M-700,1674 L1780,1674" stroke="#d6aa74" stroke-width="6.0" opacity=".55"/><path d="M-1635,1674 L-1635,1796" stroke="#d6aa74" stroke-width="4.9" opacity=".45"/><path d="M-1345,1674 L-1345,1796" stroke="#d6aa74" stroke-width="4.9" opacity=".45"/><path d="M-1055,1674 L-1055,1796" stroke="#d6aa74" stroke-width="4.9" opacity=".45"/><path d="M-765,1674 L-765,1796" stroke="#d6aa74" stroke-width="4.9" opacity=".45"/><path d="M-475,1674 L-475,1796" stroke="#d6aa74" stroke-width="4.9" opacity=".45"/><path d="M-185,1674 L-185,1796" stroke="#d6aa74" stroke-width="4.9" opacity=".45"/><path d="M105,1674 L105,1796" stroke="#d6aa74" stroke-width="4.9" opacity=".45"/><path d="M395,1674 L395,1796" stroke="#d6aa74" stroke-width="4.9" opacity=".45"/><path d="M685,1674 L685,1796" stroke="#d6aa74" stroke-width="4.9" opacity=".45"/><path d="M975,1674 L975,1796" stroke="#d6aa74" stroke-width="4.9" opacity=".45"/><path d="M1265,1674 L1265,1796" stroke="#d6aa74" stroke-width="4.9" opacity=".45"/><path d="M1555,1674 L1555,1796" stroke="#d6aa74" stroke-width="4.9" opacity=".45"/><path d="M1845,1674 L1845,1796" stroke="#d6aa74" stroke-width="4.9" opacity=".45"/><path d="M2135,1674 L2135,1796" stroke="#d6aa74" stroke-width="4.9" opacity=".45"/><path d="M2425,1674 L2425,1796" stroke="#d6aa74" stroke-width="4.9" opacity=".45"/><path d="M2715,1674 L2715,1796" stroke="#d6aa74" stroke-width="4.9" opacity=".45"/><path d="M-700,1796 L1780,1796" stroke="#d6aa74" stroke-width="7.0" opacity=".55"/><path d="M-1957,1796 L-1957,1956" stroke="#d6aa74" stroke-width="5.7" opacity=".45"/><path d="M-1601,1796 L-1601,1956" stroke="#d6aa74" stroke-width="5.7" opacity=".45"/><path d="M-1244,1796 L-1244,1956" stroke="#d6aa74" stroke-width="5.7" opacity=".45"/><path d="M-887,1796 L-887,1956" stroke="#d6aa74" stroke-width="5.7" opacity=".45"/><path d="M-530,1796 L-530,1956" stroke="#d6aa74" stroke-width="5.7" opacity=".45"/><path d="M-174,1796 L-174,1956" stroke="#d6aa74" stroke-width="5.7" opacity=".45"/><path d="M183,1796 L183,1956" stroke="#d6aa74" stroke-width="5.7" opacity=".45"/><path d="M540,1796 L540,1956" stroke="#d6aa74" stroke-width="5.7" opacity=".45"/><path d="M897,1796 L897,1956" stroke="#d6aa74" stroke-width="5.7" opacity=".45"/><path d="M1254,1796 L1254,1956" stroke="#d6aa74" stroke-width="5.7" opacity=".45"/><path d="M1610,1796 L1610,1956" stroke="#d6aa74" stroke-width="5.7" opacity=".45"/><path d="M1967,1796 L1967,1956" stroke="#d6aa74" stroke-width="5.7" opacity=".45"/><path d="M2324,1796 L2324,1956" stroke="#d6aa74" stroke-width="5.7" opacity=".45"/><path d="M2681,1796 L2681,1956" stroke="#d6aa74" stroke-width="5.7" opacity=".45"/><path d="M3037,1796 L3037,1956" stroke="#d6aa74" stroke-width="5.7" opacity=".45"/><path d="M3394,1796 L3394,1956" stroke="#d6aa74" stroke-width="5.7" opacity=".45"/><path d="M-700,1956 L1780,1956" stroke="#d6aa74" stroke-width="8.3" opacity=".55"/><path d="M-2797,1956 L-2797,2168" stroke="#d6aa74" stroke-width="6.7" opacity=".45"/><path d="M-2352,1956 L-2352,2168" stroke="#d6aa74" stroke-width="6.7" opacity=".45"/><path d="M-1907,1956 L-1907,2168" stroke="#d6aa74" stroke-width="6.7" opacity=".45"/><path d="M-1462,1956 L-1462,2168" stroke="#d6aa74" stroke-width="6.7" opacity=".45"/><path d="M-1017,1956 L-1017,2168" stroke="#d6aa74" stroke-width="6.7" opacity=".45"/><path d="M-572,1956 L-572,2168" stroke="#d6aa74" stroke-width="6.7" opacity=".45"/><path d="M-127,1956 L-127,2168" stroke="#d6aa74" stroke-width="6.7" opacity=".45"/><path d="M318,1956 L318,2168" stroke="#d6aa74" stroke-width="6.7" opacity=".45"/><path d="M762,1956 L762,2168" stroke="#d6aa74" stroke-width="6.7" opacity=".45"/><path d="M1207,1956 L1207,2168" stroke="#d6aa74" stroke-width="6.7" opacity=".45"/><path d="M1652,1956 L1652,2168" stroke="#d6aa74" stroke-width="6.7" opacity=".45"/><path d="M2097,1956 L2097,2168" stroke="#d6aa74" stroke-width="6.7" opacity=".45"/><path d="M2542,1956 L2542,2168" stroke="#d6aa74" stroke-width="6.7" opacity=".45"/><path d="M2987,1956 L2987,2168" stroke="#d6aa74" stroke-width="6.7" opacity=".45"/><path d="M3432,1956 L3432,2168" stroke="#d6aa74" stroke-width="6.7" opacity=".45"/><path d="M3877,1956 L3877,2168" stroke="#d6aa74" stroke-width="6.7" opacity=".45"/><path d="M-700,2168 L1780,2168" stroke="#d6aa74" stroke-width="10.0" opacity=".55"/><path d="M-3389,2168 L-3389,2447" stroke="#d6aa74" stroke-width="8.1" opacity=".45"/><path d="M-2828,2168 L-2828,2447" stroke="#d6aa74" stroke-width="8.1" opacity=".45"/><path d="M-2267,2168 L-2267,2447" stroke="#d6aa74" stroke-width="8.1" opacity=".45"/><path d="M-1705,2168 L-1705,2447" stroke="#d6aa74" stroke-width="8.1" opacity=".45"/><path d="M-1144,2168 L-1144,2447" stroke="#d6aa74" stroke-width="8.1" opacity=".45"/><path d="M-583,2168 L-583,2447" stroke="#d6aa74" stroke-width="8.1" opacity=".45"/><path d="M-21,2168 L-21,2447" stroke="#d6aa74" stroke-width="8.1" opacity=".45"/><path d="M540,2168 L540,2447" stroke="#d6aa74" stroke-width="8.1" opacity=".45"/><path d="M1101,2168 L1101,2447" stroke="#d6aa74" stroke-width="8.1" opacity=".45"/><path d="M1663,2168 L1663,2447" stroke="#d6aa74" stroke-width="8.1" opacity=".45"/><path d="M2224,2168 L2224,2447" stroke="#d6aa74" stroke-width="8.1" opacity=".45"/><path d="M2785,2168 L2785,2447" stroke="#d6aa74" stroke-width="8.1" opacity=".45"/><path d="M3347,2168 L3347,2447" stroke="#d6aa74" stroke-width="8.1" opacity=".45"/><path d="M3908,2168 L3908,2447" stroke="#d6aa74" stroke-width="8.1" opacity=".45"/><path d="M4469,2168 L4469,2447" stroke="#d6aa74" stroke-width="8.1" opacity=".45"/><path d="M5030,2168 L5030,2447" stroke="#d6aa74" stroke-width="8.1" opacity=".45"/><path d="M-700,2447 L1780,2447" stroke="#d6aa74" stroke-width="12.2" opacity=".55"/><path d="M-4822,2447 L-4822,2816" stroke="#d6aa74" stroke-width="9.9" opacity=".45"/><path d="M-4107,2447 L-4107,2816" stroke="#d6aa74" stroke-width="9.9" opacity=".45"/><path d="M-3392,2447 L-3392,2816" stroke="#d6aa74" stroke-width="9.9" opacity=".45"/><path d="M-2677,2447 L-2677,2816" stroke="#d6aa74" stroke-width="9.9" opacity=".45"/><path d="M-1962,2447 L-1962,2816" stroke="#d6aa74" stroke-width="9.9" opacity=".45"/><path d="M-1247,2447 L-1247,2816" stroke="#d6aa74" stroke-width="9.9" opacity=".45"/><path d="M-532,2447 L-532,2816" stroke="#d6aa74" stroke-width="9.9" opacity=".45"/><path d="M183,2447 L183,2816" stroke="#d6aa74" stroke-width="9.9" opacity=".45"/><path d="M897,2447 L897,2816" stroke="#d6aa74" stroke-width="9.9" opacity=".45"/><path d="M1612,2447 L1612,2816" stroke="#d6aa74" stroke-width="9.9" opacity=".45"/><path d="M2327,2447 L2327,2816" stroke="#d6aa74" stroke-width="9.9" opacity=".45"/><path d="M3042,2447 L3042,2816" stroke="#d6aa74" stroke-width="9.9" opacity=".45"/><path d="M3757,2447 L3757,2816" stroke="#d6aa74" stroke-width="9.9" opacity=".45"/><path d="M4472,2447 L4472,2816" stroke="#d6aa74" stroke-width="9.9" opacity=".45"/><path d="M5187,2447 L5187,2816" stroke="#d6aa74" stroke-width="9.9" opacity=".45"/><path d="M5902,2447 L5902,2816" stroke="#d6aa74" stroke-width="9.9" opacity=".45"/><ellipse cx="540" cy="1700" rx="700" ry="170" fill="url(#a-gpool)"/><g id="a-gold"><g id="a-gold-up"><defs><linearGradient id="a-gold-gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4b0"/><stop offset=".35" stop-color="#ffd23a"/><stop offset=".7" stop-color="#f0a818"/><stop offset="1" stop-color="#ffe680"/></linearGradient></defs><path d="M-246.0,0 L-246.0,-780.0 Q0,-910.0 246.0,-780.0 L246.0,0 Z" fill="#fbd65a" stroke="#3e2416" stroke-width="8"/><path d="M-220.0,0 L-220.0,-766.0 Q0,-872.0 220.0,-766.0 L220.0,0 Z" fill="none" stroke="#fff2a8" stroke-width="6"/><circle cx="0" cy="-830.0" r="26" fill="#fff4b0" stroke="#3e2416" stroke-width="6"/><rect x="-200.0" y="-760.0" width="400.0" height="760.0" rx="6" fill="url(#a-gold-gg)" stroke="#3e2416" stroke-width="8"/><rect x="-154" y="-690" width="134" height="319" rx="10" fill="#f6c43a" stroke="#a8741a" stroke-width="6"/><rect x="-140" y="-676" width="106" height="291" rx="6" fill="none" stroke="#fff0a8" stroke-width="4" opacity=".8"/><rect x="20" y="-690" width="134" height="319" rx="10" fill="#f6c43a" stroke="#a8741a" stroke-width="6"/><rect x="34" y="-676" width="106" height="291" rx="6" fill="none" stroke="#fff0a8" stroke-width="4" opacity=".8"/><rect x="-154" y="-350" width="134" height="319" rx="10" fill="#f6c43a" stroke="#a8741a" stroke-width="6"/><rect x="-140" y="-336" width="106" height="291" rx="6" fill="none" stroke="#fff0a8" stroke-width="4" opacity=".8"/><rect x="20" y="-350" width="134" height="319" rx="10" fill="#f6c43a" stroke="#a8741a" stroke-width="6"/><rect x="34" y="-336" width="106" height="291" rx="6" fill="none" stroke="#fff0a8" stroke-width="4" opacity=".8"/><path d="M0,-760.0 L0,0" stroke="#a8741a" stroke-width="6"/><path d="M-170.0,-720.0 L-90.0,-720.0 L-170.0,-342.0" fill="#ffffff" opacity=".35"/><path d="M110.0,-532.0 L160.0,-532.0 L80.0,-152.0" fill="#ffffff" opacity=".22"/><rect x="-52" y="-450.0" width="22" height="140" rx="11" fill="#fff4c0" stroke="#3e2416" stroke-width="6"/><rect x="30" y="-450.0" width="22" height="140" rx="11" fill="#fff4c0" stroke="#3e2416" stroke-width="6"/><circle cx="-176.0" cy="-736" r="12" fill="#e8405a" stroke="#3e2416" stroke-width="4"/><circle cx="176.0" cy="-736" r="12" fill="#3a9ae8" stroke="#3e2416" stroke-width="4"/><circle cx="-176.0" cy="-24" r="12" fill="#3a9ae8" stroke="#3e2416" stroke-width="4"/><circle cx="176.0" cy="-24" r="12" fill="#e8405a" stroke="#3e2416" stroke-width="4"/><ellipse cx="0" cy="4" rx="270.0" ry="18" fill="#8a5a20" opacity=".22"/></g></g><g id="a-kai"><ellipse cx="0" cy="4" rx="108" ry="16" fill="#000" opacity=".16"/><g id="a-kai-up"><g transform="translate(-187.67,-568.01) scale(0.5004)"><image href="assets/pp/kai-v2_body_top.png" x="221.3" y="23.0" width="339.0" height="558.7" preserveAspectRatio="none"/><g id="a-kai-st0"><image href="assets/pp/kai-v2_body_s0.png" x="221.3" y="581.0" width="339.0" height="70.7" preserveAspectRatio="none"/></g><g id="a-kai-st1"><image href="assets/pp/kai-v2_body_s1.png" x="221.3" y="651.0" width="339.0" height="70.3" preserveAspectRatio="none"/></g><g id="a-kai-st2"><image href="assets/pp/kai-v2_body_s2.png" x="221.3" y="720.7" width="339.0" height="70.7" preserveAspectRatio="none"/></g><g id="a-kai-st3"><image href="assets/pp/kai-v2_body_s3.png" x="221.3" y="790.7" width="339.0" height="70.7" preserveAspectRatio="none"/></g><g id="a-kai-st4"><image href="assets/pp/kai-v2_body_s4.png" x="221.3" y="860.7" width="339.0" height="70.7" preserveAspectRatio="none"/></g><g id="a-kai-st5"><image href="assets/pp/kai-v2_body_s5.png" x="221.3" y="930.7" width="339.0" height="70.7" preserveAspectRatio="none"/></g><g id="a-kai-st6"><image href="assets/pp/kai-v2_body_s6.png" x="221.3" y="1000.7" width="339.0" height="70.7" preserveAspectRatio="none"/></g><g id="a-kai-st7"><image href="assets/pp/kai-v2_body_s7.png" x="221.3" y="1070.7" width="339.0" height="66.3" preserveAspectRatio="none"/></g></g><g transform="translate(-51.5,-423.9)"><g id="a-kai-paA"><g transform="translate(51.5,423.9)"><g transform="translate(-187.67,-568.01) scale(0.5004)"><image href="assets/pp/kai-v2_armA_upper.png" x="215.3" y="241.3" width="85.7" height="213.0" preserveAspectRatio="none"/></g><g transform="translate(-65.1,-352.8)"><g id="a-kai-pfA"><g transform="translate(65.1,352.8)"><g transform="translate(-187.67,-568.01) scale(0.5004)"><image href="assets/pp/kai-v2_armA_fore.png" x="205.3" y="406.0" width="85.3" height="259.3" preserveAspectRatio="none"/></g></g></g></g></g></g></g><g transform="translate(52.5,-423.9)"><g id="a-kai-paB"><g transform="translate(-52.5,423.9)"><g transform="translate(-187.67,-568.01) scale(0.5004)"><image href="assets/pp/kai-v2_armB_upper.png" x="457.0" y="248.7" width="70.3" height="205.7" preserveAspectRatio="none"/></g><g transform="translate(68.6,-352.8)"><g id="a-kai-pfB"><g transform="translate(-68.6,352.8)"><g transform="translate(-187.67,-568.01) scale(0.5004)"><image href="assets/pp/kai-v2_armB_fore.png" x="476.0" y="406.0" width="76.3" height="258.0" preserveAspectRatio="none"/></g></g></g></g></g></g></g><g transform="translate(0.0,-461.9)"><g id="a-kai-hb9"><g transform="translate(-0.0,461.9)"><g transform="translate(-187.67,-568.01) scale(0.5004)"><image href="assets/pp/kai-v2_band9.png" x="276.3" y="244.0" width="188.7" height="8.0" preserveAspectRatio="none"/></g></g></g></g><g transform="translate(0.0,-461.9)"><g id="a-kai-hb8"><g transform="translate(-0.0,461.9)"><g transform="translate(-187.67,-568.01) scale(0.5004)"><image href="assets/pp/kai-v2_band8.png" x="273.0" y="237.7" width="185.3" height="9.3" preserveAspectRatio="none"/></g></g></g></g><g transform="translate(0.0,-461.9)"><g id="a-kai-hb7"><g transform="translate(-0.0,461.9)"><g transform="translate(-187.67,-568.01) scale(0.5004)"><image href="assets/pp/kai-v2_band7.png" x="273.3" y="232.7" width="182.0" height="9.0" preserveAspectRatio="none"/></g></g></g></g><g transform="translate(0.0,-461.9)"><g id="a-kai-hb6"><g transform="translate(-0.0,461.9)"><g transform="translate(-187.67,-568.01) scale(0.5004)"><image href="assets/pp/kai-v2_band6.png" x="275.0" y="226.3" width="179.3" height="10.3" preserveAspectRatio="none"/></g></g></g></g><g transform="translate(0.0,-461.9)"><g id="a-kai-hb5"><g transform="translate(-0.0,461.9)"><g transform="translate(-187.67,-568.01) scale(0.5004)"><image href="assets/pp/kai-v2_band5.png" x="278.3" y="221.0" width="173.7" height="10.3" preserveAspectRatio="none"/></g></g></g></g><g transform="translate(0.0,-461.9)"><g id="a-kai-hb4"><g transform="translate(-0.0,461.9)"><g transform="translate(-187.67,-568.01) scale(0.5004)"><image href="assets/pp/kai-v2_band4.png" x="282.0" y="217.0" width="166.3" height="9.0" preserveAspectRatio="none"/></g></g></g></g><g transform="translate(0.0,-461.9)"><g id="a-kai-hb3"><g transform="translate(-0.0,461.9)"><g transform="translate(-187.67,-568.01) scale(0.5004)"><image href="assets/pp/kai-v2_band3.png" x="283.7" y="211.7" width="162.7" height="9.3" preserveAspectRatio="none"/></g></g></g></g><g transform="translate(0.0,-461.9)"><g id="a-kai-hb2"><g transform="translate(-0.0,461.9)"><g transform="translate(-187.67,-568.01) scale(0.5004)"><image href="assets/pp/kai-v2_band2.png" x="284.0" y="206.7" width="160.3" height="9.0" preserveAspectRatio="none"/></g></g></g></g><g transform="translate(0.0,-461.9)"><g id="a-kai-hb1"><g transform="translate(-0.0,461.9)"><g transform="translate(-187.67,-568.01) scale(0.5004)"><image href="assets/pp/kai-v2_band1.png" x="285.3" y="202.3" width="156.0" height="8.3" preserveAspectRatio="none"/></g></g></g></g><g transform="translate(0.0,-461.9)"><g id="a-kai-hb0"><g transform="translate(-0.0,461.9)"><g transform="translate(-187.67,-568.01) scale(0.5004)"><image href="assets/pp/kai-v2_band0.png" x="288.7" y="197.0" width="145.7" height="8.3" preserveAspectRatio="none"/></g></g></g></g><g transform="translate(0.0,-461.9)"><g id="a-kai-head"><g transform="translate(-0.0,461.9)"><g transform="translate(-187.67,-568.01) scale(0.5004)"><image href="assets/pp/kai-v2_head.png" x="295.0" y="15.3" width="162.0" height="184.7" preserveAspectRatio="none"/><g id="a-kai-eyesC" display="none"><ellipse cx="367" cy="126" rx="15.5" ry="16.0" fill="#f8b57a"/><path d="M354.5,127.0 Q367,135.0 379.5,127.0" fill="none" stroke="#3a1e10" stroke-width="3" stroke-linecap="round"/><ellipse cx="412" cy="126" rx="15.5" ry="16.0" fill="#f8b57a"/><path d="M399.5,127.0 Q412,135.0 424.5,127.0" fill="none" stroke="#3a1e10" stroke-width="3" stroke-linecap="round"/></g><g id="a-kai-m1" display="none"><ellipse cx="391" cy="168" rx="21.2" ry="14.0" fill="#f8b57a"/><ellipse cx="391" cy="168" rx="11.2" ry="4.4" fill="#5a1f18" stroke="#3a1e10" stroke-width="3" stroke-linejoin="round"/><path d="M382.1,165.6 Q391,163.8 399.9,165.6 L398.8,167.1 Q391,166.2 383.2,167.1 Z" fill="#fffaf2"/></g><g id="a-kai-m2" display="none"><ellipse cx="391" cy="168" rx="21.2" ry="14.0" fill="#f8b57a"/><ellipse cx="391" cy="168" rx="13.0" ry="6.8" fill="#5a1f18" stroke="#3a1e10" stroke-width="3" stroke-linejoin="round"/><path d="M380.6,164.3 Q391,161.5 401.4,164.3 L400.1,166.6 Q391,165.3 381.9,166.6 Z" fill="#fffaf2"/><ellipse cx="391" cy="171.4" rx="6.5" ry="2.4" fill="#d9706a"/></g><g id="a-kai-m3" display="none"><ellipse cx="391" cy="168" rx="21.2" ry="14.0" fill="#f8b57a"/><ellipse cx="391" cy="168" rx="14.8" ry="10.0" fill="#5a1f18" stroke="#3a1e10" stroke-width="3" stroke-linejoin="round"/><path d="M379.2,162.5 Q391,158.5 402.8,162.5 L401.3,166.0 Q391,164.0 380.7,166.0 Z" fill="#fffaf2"/><ellipse cx="391" cy="173.0" rx="7.4" ry="3.5" fill="#d9706a"/></g><g id="a-kai-m4" display="none"><ellipse cx="391" cy="168" rx="21.2" ry="14.0" fill="#f8b57a"/><path d="M380.2,172.0 Q391,162.0 401.8,172.0" fill="none" stroke="#3a1e10" stroke-width="3" stroke-linejoin="round"/></g><g id="a-kai-m5" display="none"><ellipse cx="391" cy="168" rx="21.2" ry="14.0" fill="#f8b57a"/><ellipse cx="391" cy="168" rx="8.3" ry="7.6" fill="#5a1f18" stroke="#3a1e10" stroke-width="3" stroke-linejoin="round"/><ellipse cx="391" cy="171.8" rx="4.1" ry="2.7" fill="#d9706a"/></g><g id="a-kai-m6" display="none"><ellipse cx="391" cy="168" rx="21.2" ry="14.0" fill="#f8b57a"/><path d="M378.4,168.0 Q391,172.0 403.6,168.0" fill="none" stroke="#3a1e10" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g><g id="a-kai-m7" display="none"><ellipse cx="391" cy="168" rx="21.2" ry="14.0" fill="#f8b57a"/><ellipse cx="391" cy="168" rx="5.4" ry="4.8" fill="#5a1f18" stroke="#3a1e10" stroke-width="3" stroke-linejoin="round"/></g><g id="a-kai-m8" display="none"><ellipse cx="391" cy="168" rx="21.2" ry="14.0" fill="#f8b57a"/><ellipse cx="391" cy="168" rx="10.8" ry="3.6" fill="#5a1f18" stroke="#3a1e10" stroke-width="3" stroke-linejoin="round"/><path d="M382.4,166.0 Q391,164.6 399.6,166.0 L398.6,167.3 Q391,166.6 383.4,167.3 Z" fill="#fffaf2"/></g></g></g></g></g></g></g></g><rect x="0" y="0" width="1080" height="1920" fill="url(#a-vig)" pointer-events="none"/></g><rect id="tflash" x="0" y="0" width="1080" height="1920" fill="#fffdf2" opacity="0" pointer-events="none"/></svg>
+    <div id="xflash" style="position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 45%,#fffaf0 0%,#ffe2b0 35%,rgba(255,200,140,0) 75%)"></div>
+    <div id="caption" class="story" data-k=""></div>
+  </div>
+  <script>
+    const STORY = {"mg":{},"dur":14.0,"shots":[{"id":"a","idx":0,"t0":0.0,"t1":14.0,"hard":true,"tr":"hard","cam":{"z0":1.6,"z1":1.92,"x0":600,"x1":600,"y0":1300,"y1":1300},"layers":[{"id":"a-Lfar","d":0.3},{"id":"a-Lmid","d":0.65},{"id":"a-Lnear","d":1.0}],"chars":[{"id":"a-gold","who":"gold","x":900,"y":1660,"s":1,"flip":1,"acts":[]},{"id":"a-kai","who":"kai","x":560,"y":1760,"s":1.3,"flip":1,"acts":[{"k":"reach","t0":1.0,"t1":3.0,"to":{"c":"a-gold","at":[-41,-380]},"arm":"B"},{"k":"point","t0":3.5,"t1":5.0,"arm":"B"},{"k":"point","t0":5.5,"t1":7.0,"arm":"A"},{"k":"hand_chest","t0":7.5,"t1":9.0,"arm":"B"},{"k":"walk","t0":9.5,"t1":12.0,"style":"stroll"},{"k":"move","t0":9.5,"t1":12.0,"x":700.0}],"pup":{"ak":0.35,"am":28,"arms":[],"r2":{"n":[0.0,-461.91],"hc":[1.5,-508.95],"tilt":8.0,"bands":[[0,0.9928],[1,0.9392],[2,0.8438],[3,0.7183],[4,0.5747],[5,0.4253],[6,0.2817],[7,0.1562],[8,0.0608],[9,0.0072]],"arms":{"A":{"s":[-51.55,-423.88],"e":[-65.06,-352.82],"h":[-65.06,-262.73],"u0":10.77,"f0":-10.77,"L1":72.34,"L2":90.08,"side":"out","emax":150},"B":{"s":[52.55,-423.88],"e":[68.56,-352.82],"h":[76.57,-262.73],"u0":-12.7,"f0":7.62,"L1":72.85,"L2":90.44,"side":"out","emax":150}}},"st":{"lid":110.0,"ys":[581.2,651.18,721.15,791.12,861.1,931.08,1001.05,1071.03,1141.0],"wy":581.2,"hem":1114.67,"feet":1135}}}],"fx":[],"shakes":[],"dof":{"k":4.5,"f0":1.0,"f1":1.0,"r0":0.0,"r1":0.0},"hand":0.0}],"lips":[0,0,0,0,0,0,0,0,2,2,2,7,7,7,0,0,0,0,0,0,0,5,5,6,2,2,2,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,7,7,1,0,0,0,0,0,0,0,1,5,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,7,7,7,7,3,3,3,3,3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,2,2,2,0,0,0,0,0,0,0,0,0,0,0,6,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,2,2,3,3,6,6,0,0,0,0,0,0,0,0,6,1,1,6,6,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,6,6,0,0,0,0,0,0,0,0,0,2,2,2,8,8,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,6,6,2,2,3,3,1,1,1,2,2,2,1,1,1,1,1,1,1,6,6,2,2,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"caps":[{"t0":0.15000000000000002,"t1":1.01,"w":[{"w":"Jesus!","s":0.2,"e":0.66,"c":0}]},{"t0":1.1099999999999999,"t1":2.39,"w":[{"w":"Open","s":1.16,"e":1.46,"c":-1},{"w":"this","s":1.46,"e":1.72,"c":-1},{"w":"door","s":1.72,"e":2.04,"c":-1}]},{"t0":2.39,"t1":3.17,"w":[{"w":"Now","s":2.44,"e":2.82,"c":-1}]},{"t0":3.5900000000000003,"t1":4.93,"w":[{"w":"What","s":3.64,"e":3.96,"c":-1},{"w":"seek","s":3.96,"e":4.28,"c":-1},{"w":"ye?","s":4.28,"e":4.58,"c":-1}]},{"t0":5.41,"t1":6.63,"w":[{"w":"My","s":5.46,"e":5.82,"c":-1},{"w":"dream","s":5.82,"e":6.28,"c":-1}]},{"t0":6.8500000000000005,"t1":8.21,"w":[{"w":"My","s":6.9,"e":7.08,"c":-1},{"w":"big","s":7.08,"e":7.48,"c":-1},{"w":"break","s":7.48,"e":7.86,"c":-1}]},{"t0":8.53,"t1":10.73,"w":[{"w":"Everything","s":8.58,"e":8.96,"c":1},{"w":"I","s":8.96,"e":9.2,"c":-1},{"w":"planned","s":9.2,"e":9.56,"c":-1},{"w":"is","s":9.56,"e":9.74,"c":-1},{"w":"behind","s":9.74,"e":10.08,"c":-1},{"w":"it","s":10.08,"e":10.38,"c":-1}]}],"ovl":[],"guide":[],"twos":false,"flashA":0.85,"cam":{"ease":"carry","live":3.0,"log":true,"hand":{"a":0.8,"px":28.0,"rot":0.25,"zb":0.007,"f":0.72,"cu":0.7,"cu_z":1.7,"seed":1.0,"os":1.02}},"cine":{"breath":1.35,"blink":true,"sway":1.0,"nod":1.0},"loud":[0,0,0,0,0,0,0,1,2,3,4,5,6,6,7,6,5,4,3,2,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,2,2,3,3,3,2,2,1,1,0,0,0,0,0,0,1,1,2,3,3,4,4,4,3,2,2,1,0,0,0,0,0,0,0,0,0,0,1,2,2,4,5,6,7,7,7,6,5,4,3,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,2,2,2,3,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,1,1,1,1,2,2,2,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,2,2,2,2,2,1,1,1,0,0,0,0,1,1,1,1,0,1,1,1,2,2,3,3,4,3,3,3,2,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2,2,2,3,3,3,3,3,3,2,2,2,1,1,0,0,0,0,0,0,0,0,1,1,2,2,2,2,2,2,1,1,0,0,0,0,0,0,1,1,1,2,2,2,2,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]};
+    /* svgkit engine: poses every character, camera, caption and overlay as a pure function of time t.
+   STORY is injected by compile.py: {dur, shots:[...], chars:{...}, lips:[...], words:[...], caps:[...], ovl:[...]} */
+const E = {
+  ease(u, e) { u = Math.min(1, Math.max(0, u));
+    return e === 'lin' ? u : e === 'in' ? u * u * u : e === 'out' ? 1 - Math.pow(1 - u, 3)
+      : e === 'back' ? 1 + 2.7 * Math.pow(u - 1, 3) + 1.7 * Math.pow(u - 1, 2)
+      : (u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2); },
+  win(t, a, b, r = .18) { if (t < a || t > b) return 0;
+    const i = Math.min(1, (t - a) / (r * 1.6)), o = Math.min(1, (b - t) / r);
+    const up = i >= 1 ? 1 : 1 + 2.2 * Math.pow(i - 1, 3) + 1.2 * Math.pow(i - 1, 2);   // back-out: ~8% overshoot, then settles
+    return Math.min(up, o < 1 ? o * o * (3 - 2 * o) : up); },
+  $: (id) => document.getElementById(id),
+  set(id, tr) { const e = this.$(id); if (e) e.setAttribute('transform', tr); },
+  show(id, on) { const e = this.$(id); if (e) e.setAttribute('display', on ? 'inline' : 'none'); },
+  hash(i) { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); },
+};
+
+/* ---------------------------------------------------------------- actions
+   each returns nothing and mutates the pose P using weight w (0..1), local time lt, progress u, params a */
+const WALK = {   // personality walks (after animeStudio's idea): frequency, leg/arm swing, knee lift, bounce, lean, crouch
+  normal: { f: 1, leg: 1, arm: 1, knee: 1, bounce: 1, lean: 3, crouch: 0 },
+  happy: { f: 1.15, leg: 1.1, arm: 1.5, knee: 1.2, bounce: 2.2, lean: 2, crouch: 0, happy: true },
+  march: { f: 1.05, leg: 1.2, arm: 2.0, knee: 1.6, bounce: .6, lean: 0, crouch: 0 },
+  sneak: { f: .6, leg: 1.3, arm: .5, knee: 2.2, bounce: .4, lean: 10, crouch: 14 },
+  tired: { f: .65, leg: .6, arm: .3, knee: .5, bounce: .5, lean: 8, crouch: 6 },
+  scared: { f: 1.6, leg: .9, arm: .6, knee: 1.0, bounce: 1.2, lean: -6, crouch: 8, shake: true },
+};
+/*<r2>*/WALK.stroll = { f: 1, leg: 1, arm: .22, knee: 1, bounce: .8, lean: 2, crouch: 0 };   // rig v2 puppets: arms swing front-back in life, so keep the in-plane swing small/*</r2>*/
+const ACT = {
+  walk(P, w, lt, u, a) { const st = WALK[a.style] || WALK.normal; w *= 1; const f = (a.speed || 1.8) * st.f, s = Math.sin(lt * 6.283 * f), c = Math.cos(lt * 6.283 * f);
+    P.hipA += 26 * st.leg * s * w; P.hipB -= 26 * st.leg * s * w; P.kneeA += (Math.max(0, -30 * c) * st.knee + st.crouch) * w; P.kneeB += (Math.max(0, 30 * c) * st.knee + st.crouch) * w;
+    P.shA -= 22 * st.arm * s * w; P.shB += 22 * st.arm * s * w; P.dy -= (Math.abs(c) * 8 * st.bounce - st.crouch * .6) * w; P.lean += st.lean * w * (a.dir || 1);
+    if (st.shake) P.dx += Math.sin(lt * 60) * 2 * w; if (st.happy && w > .5) P.mouth = 2; },
+  run(P, w, lt, u, a) { const f = a.speed || 2.7, s = Math.sin(lt * 6.283 * f), c = Math.cos(lt * 6.283 * f);
+    P.hipA += 40 * s * w; P.hipB -= 40 * s * w; P.kneeA += (Math.max(0, -55 * c) + 12) * w; P.kneeB += (Math.max(0, 55 * c) + 12) * w;
+    P.shA -= 45 * s * w; P.shB += 45 * s * w; P.elA -= 55 * w; P.elB -= 55 * w; P.dy -= Math.abs(c) * 16 * w; P.lean += 9 * w * (a.dir || 1); },
+  talk(P, w, lt) { P.talk = Math.max(P.talk, w); P.head += Math.sin(lt * 5.3) * 2.5 * w; P.brow -= 2 * w; },
+  point(P, w, lt, u, a) { const k = a.arm || 'B', sg = k === 'A' ? 1 : -1; P['sh' + k] = P['sh' + k] * (1 - w) + sg * 82 * w; P['el' + k] *= (1 - w); },
+  raise(P, w, lt, u, a) { const k = a.arm || 'A', sg = k === 'A' ? 1 : -1; P['sh' + k] = P['sh' + k] * (1 - w) + sg * 165 * w + Math.sin(lt * 4) * 4 * w; P['el' + k] *= (1 - w); },
+  wave(P, w, lt, u, a) { const k = a.arm || 'B', sg = k === 'A' ? 1 : -1; P['sh' + k] = P['sh' + k] * (1 - w) + sg * 150 * w; P['el' + k] = P['el' + k] * (1 - w) + sg * (25 + 25 * Math.sin(lt * 12)) * w; P.mouth = Math.max(P.mouth, 3 * w > 1.5 ? 3 : 0); },
+  cheer(P, w, lt) { P.shA = P.shA * (1 - w) + 160 * w + Math.sin(lt * 10) * 8 * w; P.shB = P.shB * (1 - w) - 160 * w - Math.sin(lt * 10) * 8 * w;
+    P.elA *= (1 - w); P.elB *= (1 - w); P.dy -= Math.abs(Math.sin(lt * 6)) * 28 * w; if (w > .5) P.mouth = 3; },
+  hop(P, w, lt, u) { P.dy -= Math.sin(Math.min(1, u) * Math.PI) * 50 * w; },
+  hand_chest(P, w, lt, u, a) { const k = a.arm || 'B', sg = k === 'A' ? 1 : -1; P['sh' + k] = P['sh' + k] * (1 - w) + sg * 18 * w; P['el' + k] = P['el' + k] * (1 - w) + sg * 128 * w; },
+  pray(P, w) { P.shA = P.shA * (1 - w) + 22 * w; P.elA = P.elA * (1 - w) + 118 * w; P.shB = P.shB * (1 - w) - 22 * w; P.elB = P.elB * (1 - w) - 118 * w; P.head += 8 * w; if (w > .5) P.eyes = 'C'; },
+  shout(P, w, lt) { P.mouth = w > .3 ? 3 : P.mouth; P.head += Math.sin(lt * 26) * 2 * w; P.shA = P.shA * (1 - w) + 40 * w; P.shB = P.shB * (1 - w) - 40 * w; P.brow += 4 * w; },
+  laugh(P, w, lt) { P.mouth = w > .3 ? 3 : P.mouth; P.head -= (6 + Math.sin(lt * 18) * 4) * w; P.dy -= Math.abs(Math.sin(lt * 9)) * 8 * w; P.eyes = w > .5 ? 'C' : P.eyes; },
+  /* fear / yell keep lip sync: they never set P.mouth (shout does, which freezes the mouth open). */
+  fear(P, w, lt) { P.brow += 7 * w; P.head += Math.sin(lt * 21) * 1.6 * w; if (w > .3 && P.talk < .3) P.mouth = 4; },
+  yell(P, w, lt) { P.head += Math.sin(lt * 26) * 2 * w; P.shA = P.shA * (1 - w) + 40 * w; P.shB = P.shB * (1 - w) - 40 * w; P.brow += 6 * w; },
+  sad(P, w) { P.mouth = w > .3 ? 4 : P.mouth; P.head += 6 * w; P.brow += 3 * w; P.tear = w; },
+  happy(P, w) { if (w > .3) P.mouth = 2; P.brow -= 3 * w; },
+  nod(P, w, lt) { P.head += Math.sin(lt * 9) * 6 * w; },
+  shake_head(P, w, lt) { P.headX = Math.sin(lt * 11) * 10 * w; },
+  look(P, w, lt, u, a) { P.lookX += (a.x || 0) * w; P.lookY += (a.y || 0) * w; },
+  dizzy(P, w, lt) { P.eyes = w > .3 ? 'X' : P.eyes; P.stars = w > .3; P.rot += Math.sin(lt * 9) * 4 * w; },
+  whirl(P, w, lt, u, a) { const k = a.arm || 'A', sg = k === 'A' ? 1 : -1; P['sh' + k] = P['sh' + k] * (1 - w) + sg * 172 * w; P['el' + k] *= (1 - w); P.sling = lt * 900 * w; },
+  throw(P, w, lt, u, a) { const k = a.arm || 'A', sg = k === 'A' ? 1 : -1; P['sh' + k] = P['sh' + k] * (1 - w) + sg * (172 - 130 * E.ease(u * 2, 'out')) * w; P.stoneGone = true; },
+  lean(P, w, lt, u, a) { P.lean += (a.deg || 8) * w; },
+  shiver(P, w, lt) { P.dx += Math.sin(lt * 70) * 3 * w; },
+  welcome(P, w, lt) { P.shA = P.shA * (1 - w) + 116 * w + Math.sin(lt * 2) * 3 * w; P.shB = P.shB * (1 - w) - 116 * w - Math.sin(lt * 2) * 3 * w;
+    P.elA *= (1 - w * .8); P.elB *= (1 - w * .8); if (w > .3) { P.handA = 'open'; P.handB = 'open'; P.mouth = Math.max(P.mouth, 2); } },
+  phone(P, w, lt) { P.shB = P.shB * (1 - w) - 30 * w; P.elB = P.elB * (1 - w) - 115 * w; P.lookY += 7 * w; P.head += 4 * w; P.handB = 'rest'; },
+  float(P, w, lt, u, a) { const dy = Math.sin(lt * 1.7) * (a.amp || 12) * w, rd = Math.sin(lt * 1.2 + .6) * (a.roll || 2.5) * w;
+    P.dy += dy; P.rot += rd;
+    if (a.px !== undefined) {   // ride: rotate this element's anchor about the boat's pivot so feet stay on the deck
+      const r = rd * Math.PI / 180, vx = P.x - a.px, vy = P.y - (a.py ?? P.y);
+      P.dx += vx * Math.cos(r) - vy * Math.sin(r) - vx; P.dy += vx * Math.sin(r) + vy * Math.cos(r) - vy; } },
+  flap(P, w, lt) { const f = Math.sin(lt * 17); P.shA = P.shA * (1 - w) + (f * 38 - 8) * w; P.shB = P.shB * (1 - w) + (f * 34 - 4) * w; P.dy += Math.sin(lt * 4) * 8 * w; },
+  hammer(P, w, lt, u, a) { const k = a.arm || 'A', sg = k === 'A' ? 1 : -1, h = Math.abs(Math.sin(lt * 7));
+    P['sh' + k] = P['sh' + k] * (1 - w) + sg * (60 + 70 * h) * w; P['el' + k] = P['el' + k] * (1 - w) + sg * (40 - 30 * h) * w; P.head += 3 * w; },
+};
+const SMEAR = { throw: 'A', whirl: 'A', point: 'B', raise: 'A', wave: 'B', cheer: 'A' };
+const MOUTH_N = 9;
+/* pose-swap hands: which drawing each action uses (arm: the action's arm, or both) */
+const HANDK = { point: ['point'], wave: ['open'], raise: ['open'], cheer: ['open', 'AB'], pray: ['open', 'AB'], hand_chest: ['open'],
+  throw: ['fist'], whirl: ['fist'], run: ['fist', 'AB'], shout: ['fist', 'AB'] };
+const HANDS = ['rest', 'fist', 'point', 'open'];
+const DEFARM = { point: 'B', wave: 'B', raise: 'A', hand_chest: 'B', throw: 'A', whirl: 'A' };
+/* rubber-hose limb: one curved stroke from the shoulder (hip) through the bent joint to the hand (ankle) */
+function hoseD(a1, a2, L1, L2) { const r = Math.PI / 180, ex = -L1 * Math.sin(a1 * r), ey = L1 * Math.cos(a1 * r);
+  const hx = ex - L2 * Math.sin((a1 + a2) * r), hy = ey + L2 * Math.cos((a1 + a2) * r);
+  return `M0,0 Q${ex.toFixed(1)},${ey.toFixed(1)} ${hx.toFixed(1)},${hy.toFixed(1)}`; }
+function setHose(id, d) { const g = E.$(id); if (!g) return; for (const c of g.children) c.setAttribute('d', d); }
+/* persistent actions (their end state holds after the window): move, fall, turn */
+
+/* seeded smooth noise (value noise, cosine-eased): one seed per character so a crowd never moves in sync */
+function noise(seed, x) { const i = Math.floor(x), f = x - i, u = (1 - Math.cos(f * Math.PI)) / 2;
+  const a = E.hash(seed * 131.7 + i), b = E.hash(seed * 131.7 + i + 1); return (a + (b - a) * u) * 2 - 1; }
+/* ---------------------------------------------------------------- cinematic motion (opt-in: STORY.cine, motion_preset: cinematic)
+   Every path below runs only when its STORY key is present, so stories without the preset pose exactly as before. */
+const CINE = STORY.cine || null;
+/* 1D gradient (Perlin) noise with a quintic fade: C2-smooth, so the handheld camera never jerks; about -1..1 */
+function perlin(seed, x) { const i = Math.floor(x), f = x - i, u = f * f * f * (f * (f * 6 - 15) + 10);
+  const g0 = E.hash(seed * 57.31 + i) * 2 - 1, g1 = E.hash(seed * 57.31 + i + 1) * 2 - 1;
+  return 2 * (g0 * f + (g1 * (f - 1) - g0 * f) * u); }
+/* two octaves (a slow sway and a light wobble), like a person holding a camera. No fast tremor: at 10 fps it reads
+   as jitter (tools/motion_check.py), and the sway alone carries the motion */
+function fbm(seed, x) { return .9 * perlin(seed, x) + .1 * perlin(seed + 11, x * 2.13); }
+/* handheld camera: [dx px, dy px, roll deg, zoom breath] in screen units, seeded per shot (reproducible renders).
+   At intensity 1 the drift has a std of H.px (about 4x that at its rare peaks), so `handheld: 0.6` sways ~10 px at ~0.5 Hz.
+   Calmer on close-ups (a held dialogue face); per-shot `cam: {handheld: x}` overrides the story intensity. */
+function camHand(t, sh) {
+  const H = STORY.cam && STORY.cam.hand; if (!H) return null;
+  let a = sh.hand ?? H.a; if (!(a > 0)) return null;
+  if ((sh.cam.z0 + sh.cam.z1) / 2 >= H.cu_z) a *= H.cu;
+  const s = H.seed + sh.idx * 7.77, f = H.f, n = a * 3.9;   // fbm has a std of about 0.256: px/rot/zb are standard deviations
+  return [n * H.px * fbm(s, t * f), n * H.px * .8 * fbm(s + 101, t * f * 1.13), n * H.rot * fbm(s + 202, t * f * .9), n * H.zb * fbm(s + 303, t * f * .6)];
+}
+/* depth of field: blur (layer px) for a layer at depth d; focus can rack between two depths over a window */
+function dofSigma(t, sh, d) {
+  const D = sh.dof; const u = D.r1 > D.r0 ? E.ease((t - D.r0) / (D.r1 - D.r0), 'io') : (t >= D.r0 ? 1 : 0);
+  const fo = D.f0 + (D.f1 - D.f0) * u;
+  return Math.round(D.k * Math.abs(d - fo) * 20) / 20;
+}
+/* speech loudness (0..1) from the narration, 30 per second: drives nods and tilts while a character talks */
+function loud(t) { const L = STORY.loud; if (!L) return 0; const x = Math.max(0, Math.min(L.length - 1.001, t * 30)), i = Math.floor(x), f = x - i;
+  return ((L[i] || 0) * (1 - f) + (L[i + 1] || 0) * f) / 9; }   // speech stress 0..1, smoothed at compile time
+let WIND = 0;   // wind strength of the shot being posed (fx wind), set by render()
+/* cinematic blinks: every 3-6 s, 120-150 ms, closing faster than they open (eyelid squash, not a pop) */
+function lifeC(C, seed) {
+  if (C._lifeC) return C._lifeC;
+  const bl = []; let t = .8 + E.hash(seed + .7) * 2.5;
+  for (let k = 0; t < STORY.dur + 5; k++) { bl.push([t, .12 + E.hash(seed + k * 4.3) * .03]); if (E.hash(seed + k * 6.1) < .12) bl.push([t + .34, .12]); t += 3 + E.hash(seed + k * 3.7) * 3; }
+  return (C._lifeC = bl);
+}
+function blinkAt(C, t) { for (const [b, d] of lifeC(C, C.seed)) { if (b > t) break; const l = (t - b) / d; if (l < 1) return l < .35 ? l / .35 : l < .6 ? 1 : 1 - (l - .6) / .4; } return 0; }
+/* per-character schedules (built once): blinks every 2-6 s with some double blinks, eye darts every 1-3 s */
+function life(C, seed) {
+  if (C._life) return C._life;
+  const blinks = [], darts = []; let t = .6 + E.hash(seed) * 2;
+  for (let k = 0; t < STORY.dur + 5; k++) { blinks.push(t); if (E.hash(seed + k * 7.1) < .22) blinks.push(t + .28); t += 2 + E.hash(seed + k * 3.3) * 4; }
+  t = .3; for (let k = 0; t < STORY.dur + 5; k++) { darts.push({ t, x: (E.hash(seed + k * 5.7) - .5) * 9, y: (E.hash(seed + k * 9.1) - .5) * 4 }); t += 1 + E.hash(seed + k * 2.9) * 2; }
+  return (C._life = { blinks, darts });
+}
+
+/* the pose as a pure function of time (no DOM): used at t and at slightly earlier times for follow-through */
+function computePose(C, t) {
+  const P = { x: C.x, y: C.y, s: C.s, flip: C.flip || 1, rot: 0, lean: 0, dx: 0, dy: 0, head: 0, headX: 0,
+    hipA: 0, hipB: 0, kneeA: 4, kneeB: 4, shA: 10, shB: -10, elA: 6, elB: -6, stretchA: 1, stretchB: 1,
+    eyes: 'O', mouth: 0, talk: 0, brow: 0, lookX: 0, lookY: 0, tear: 0, stars: false, sling: 0, stoneGone: false };
+/*<r2>*/  if (C.pup && C.pup.r2) R2.rest(P, C);/*</r2>*/
+  // anticipation: a little crouch and lean back just before any move starts
+  for (const m of C.acts) { if (m.k === 'move' && t > m.t0 - .2 && t < m.t0) { const a = 1 - (m.t0 - t) / .2; P.lean -= 6 * a * Math.sign((m.x ?? P.x) - P.x || 1); P.dy += 10 * a; } }
+  // persistent: moves, falls, turns
+  for (const m of C.acts) {
+    if (t < m.t0) continue;
+    const u = E.ease((t - m.t0) / Math.max(.01, m.t1 - m.t0), m.e || 'io');
+    if (m.k === 'move') { P.x += ((m.x ?? P.x) - P.x) * u; P.y += ((m.y ?? P.y) - P.y) * u; }
+    if (m.k === 'fall') P.rot = (m.dir || -1) * 86 * E.ease((t - m.t0) / Math.max(.01, m.t1 - m.t0), 'in');
+    if (m.k === 'turn') P.flip = -P.flip;
+/*<r2>*/    if (m.k === 'swing') P.flip *= 1 - (1 - (m.to ?? .14)) * u;   // a prop squashes toward its hinge (x=0): door opening, a crack spreading (to>1 grows)/*</r2>*/
+  }
+  for (const m of C.acts) {
+    const f = /*<r2>*/(C.pup && C.pup.r2 && R2.ACT[m.k]) || /*</r2>*/ACT[m.k]; if (!f) continue;
+    const w = E.win(t, m.t0, m.t1, m.r ?? .2); if (w <= 0) continue;
+    f(P, w, t - m.t0, (t - m.t0) / Math.max(.01, m.t1 - m.t0), m);
+  }
+  P.handA = 'rest'; P.handB = 'rest';
+  for (const m of C.acts) { const h = HANDK[m.k]; if (!h || E.win(t, m.t0, m.t1, m.r ?? .2) < .5) continue;
+    for (const k of (h[1] || m.arm || DEFARM[m.k] || 'B')) P['hand' + k] = h[0]; }
+  // smear frames: a fast arm stretches for a moment (drawn, no blur filter)
+  for (const m of C.acts) if (SMEAR[m.k] && t >= m.t0 && t < m.t0 + .2) { const k = m.arm || SMEAR[m.k]; P['stretch' + k] = 1 + .22 * Math.sin((t - m.t0) / .2 * Math.PI); }
+  // idle life: seeded noise, so a held pose is never frozen and no two characters move alike
+  const sd = C.seed;
+  P.shA += noise(sd + 1, t * .55) * 3; P.shB -= noise(sd + 2, t * .5) * 3;
+  P.dx += noise(sd + 3, t * .35) * 3.5;                      // weight shift
+  P.lean += noise(sd + 4, t * .3) * 1.4;
+  P.head += noise(sd + 5, t * .45) * 2.6;                    // micro tilts
+  P.breath = Math.sin(t * 6.283 / (3.2 + E.hash(sd) * .8) + sd) * .014;
+  if (CINE) {   // deeper breath (3-4 s, own phase), and the head nods/tilts on stressed syllables while talking
+    P.breath *= CINE.breath; P.headY = 0;
+    if (CINE.nod && P.talk > .3) { const st = loud(t + .05) * CINE.nod * P.talk;   // leads the audio a little, like the lips
+      P.headY += st * 6; P.head += st * 3.5 + noise(sd + 9, t * .35) * 2.2 * CINE.nod * P.talk; P.lookX += noise(sd + 12, t * .5) * 3 * P.talk; }
+  }
+  const L = life(C, sd);
+  if (!CINE || !CINE.blink) for (const b of L.blinks) { if (b > t) break; if (t - b < .12 && P.eyes === 'O') P.eyes = 'C'; }
+  let dart = L.darts[0]; for (const d of L.darts) { if (d.t > t) break; dart = d; }
+  P.lookX += dart.x; P.lookY += dart.y;
+/*<r2>*/  R2.post(P, C, t);/*</r2>*/
+  return P;
+}
+
+/* follow-through: a child part trails its parent like a damped spring (from the pose a few frames earlier) */
+function drag(a, b, c, k = 1.1, d = .45) { const v = Math.max(-30, Math.min(30, -(k * (a - b) - d * (b - c)))); return v; }
+
+function poseChar(C, t, idx, mates) {
+  C.seed = C.seed ?? (idx * 7.3 + 1.7);
+  if (STORY.twos) t = Math.floor(t * 15 + 1e-6) / 15;       // characters on twos: hand-drawn rhythm
+  const P = computePose(C, t), P1 = computePose(C, t - .067), P2 = computePose(C, t - .133);
+  // look at whoever is talking in this shot
+  // (pure function of t: a mate is "talking" if one of its talk/shout/laugh windows is open now)
+  for (const o of mates || []) { if (o === C || P.talk > .3) continue;
+    if (!o.acts.some(m => (m.k === 'talk' || m.k === 'shout' || m.k === 'laugh') && E.win(t, m.t0, m.t1) > .3)) continue;
+    const dir = Math.sign((o.x - P.x) * P.flip) || 1; P.lookX += 6 * dir; P.head += 2 * dir; }
+  // lip sync from the narration visemes while talking (leads the audio by ~1.5 frames)
+  // speech wins over a sad frown (4); shouts and laughs (3) keep their own mouth
+  if (P.talk > .3 && (P.mouth < 3 || P.mouth === 4)) { const Lp = STORY.lips[Math.min(STORY.lips.length - 1, Math.floor((t + .05) * 30))] || 0; P.mouth = Lp; }
+  const p = C.id;
+  E.set(p, `translate(${(P.x + P.dx).toFixed(1)},${(P.y + P.dy).toFixed(1)}) scale(${(P.s * P.flip).toFixed(3)},${P.s.toFixed(3)}) rotate(${P.rot.toFixed(2)})`);
+  if (CINE) E.set(p + '-up', `translate(0,-120) rotate(${P.lean.toFixed(2)}) scale(${(1 + P.breath * .35).toFixed(4)},${(1 + P.breath).toFixed(4)}) translate(0,120)`);
+  else E.set(p + '-up', `translate(0,-120) rotate(${P.lean.toFixed(2)}) scale(1,${(1 + P.breath).toFixed(4)}) translate(0,120)`);
+  for (const j of ['hipA', 'hipB', 'kneeA', 'kneeB', 'elA', 'elB']) E.set(p + '-' + j, `rotate(${P[j].toFixed(2)})`);
+  for (const k of ['A', 'B']) E.set(p + '-sh' + k, `rotate(${P['sh' + k].toFixed(2)})${P['stretch' + k] !== 1 ? ` scale(${(1 / Math.sqrt(P['stretch' + k])).toFixed(3)},${P['stretch' + k].toFixed(3)})` : ''}`);
+  for (const k of ['A', 'B']) E.set(p + '-hand' + k, `rotate(${(drag(P['el' + k] + P['sh' + k], P1['el' + k] + P1['sh' + k], P2['el' + k] + P2['sh' + k], .5, .2)).toFixed(2)})`);
+  const body = (Q) => Q.lean + Q.head + Q.rot + (Q.x + Q.dx) * .05 * Q.flip - Q.dy * .04;
+  E.set(p + '-hairB', `rotate(${drag(body(P), body(P1), body(P2), .9, .4).toFixed(2)})`);
+  E.set(p + '-beard', `rotate(${drag(P.head + P.lean, P1.head + P1.lean, P2.head + P2.lean, .7, .3).toFixed(2)})`);
+  E.set(p + '-hem', `rotate(${(drag(body(P), body(P1), body(P2), .6, .25) + (P.hipA - P.hipB) * .06).toFixed(2)})`);
+  E.set(p + '-head', `translate(${P.headX.toFixed(1)},${CINE ? P.headY.toFixed(1) : 0}) rotate(${P.head.toFixed(2)})`);
+/*<r2>*/  if (C.pup && C.pup.r2) R2.pose(C, p, P, t);/*</r2>*/
+  // head turn: the face slides across the head toward where the eyes look (a 3/4 view without new drawings)
+  const turn = Math.max(-1, Math.min(1, P.lookX / 14));
+  E.set(p + '-face', `translate(${(turn * 16).toFixed(1)},0)`); E.set(p + '-hairF', `translate(${(turn * 6).toFixed(1)},0)`);
+  for (const k of ['A', 'B']) {
+    const st = P['stretch' + k];
+    setHose(p + '-hoseA' + k, hoseD(P['sh' + k], P['el' + k], 56 * st, 54 * st));
+    setHose(p + '-hoseL' + k, hoseD(P['hip' + k], P['knee' + k], 62, 50));
+    for (const h of HANDS) E.show(`${p}-hand${k}-${h}`, P['hand' + k] === h);
+  }
+  // cut-out puppets: their arms are artwork in a fixed pose, so arm actions become gentle swings from that pose
+  if (C.pup) for (const k of C.pup.arms) { const r = (P['sh' + k] - (k === 'A' ? 10 : -10)) * C.pup.ak;
+    E.set(p + '-pa' + k, (CINE ? `translate(0,${(-Math.max(0, P.breath) * 90).toFixed(2)}) ` : '') + `rotate(${Math.max(-C.pup.am, Math.min(C.pup.am, r)).toFixed(2)})`); }
+  E.set(p + '-pup', `translate(${(4 + P.lookX).toFixed(1)},${P.lookY.toFixed(1)})`);
+  E.set(p + '-brows', `translate(0,${P.brow.toFixed(1)})`);
+  E.show(p + '-eyesO', P.eyes === 'O'); E.show(p + '-eyesC', P.eyes === 'C'); E.show(p + '-eyesX', P.eyes === 'X');
+  for (let i = 0; i < 9; i++) E.show(p + '-m' + i, P.mouth === i);
+  E.show(p + '-stars', P.stars);
+  if (P.stars) for (let i = 0; i < 3; i++) { const a = t * 5 + i * 2.09; E.set(`${p}-star${i}`, `translate(${(Math.cos(a) * 80).toFixed(1)},${(-200 + Math.sin(a) * 20).toFixed(1)})`); }
+  E.set(p + '-sling', `rotate(${P.sling.toFixed(1)})`);
+  const st = E.$(p + '-sstone'); if (st) st.setAttribute('display', P.stoneGone ? 'none' : 'inline');
+  E.show(p + '-tears', P.tear > .3);
+  if (CINE) cineChar(C, p, t, P, P1, P2);
+}
+
+/* cinematic secondary motion for one character (after poseChar has set its parts):
+   eyelids squash shut and open (never while sad or already closed), and cut-out puppets' robe hem and beard tip sway
+   as a piecewise-linear mesh warp (horizontal strips, each skewed so neighbours meet: no tearing). The sway breathes on
+   its own, grows with fx wind, and lags behind the body's moves and leans (follow-through after stops and turns). */
+function cineChar(C, p, t, P, P1, P2) {
+  const S = C.pup && C.pup.st;
+  if (CINE.blink && P.eyes === 'O' && P.tear < .3) {
+    const c = blinkAt(C, t);
+    if (S) { E.show(p + '-eyesC', c > .04);   // puppet lids: squash down from the top of the eye
+      E.set(p + '-eyesC', c > .04 && c < 1 ? `translate(0,${S.lid}) scale(1,${c.toFixed(3)}) translate(0,${-S.lid})` : 'translate(0,0)'); }
+    else if (c > .5) { E.show(p + '-eyesO', false); E.show(p + '-eyesC', true); }   // drawn characters: a plain swap
+  } else if (S) E.set(p + '-eyesC', 'translate(0,0)');
+  if (!S || !CINE.sway) return;
+  const fl = P.flip, X = (Q) => Q.x + Q.dx, sd = C.seed;
+  const calm = Math.sin(t * 2.33 + sd) * .6 + Math.sin(t * 3.9 + sd * 1.7) * .4;
+  const lag = drag(X(P), X(P1), X(P2), .6, .25) * 1.6 + drag(P.lean + P.rot, P1.lean + P1.rot, P2.lean + P2.rot, .7, .3) * 1.2;
+  const A = CINE.sway * (7 * calm * (.45 + 1.4 * WIND) + (5 * WIND + lag) * fl);   // art px at the hem; wind blows to screen right
+  const D = (y) => { if (y <= S.wy) return 0; if (y <= S.hem) return A * Math.pow((y - S.wy) / (S.hem - S.wy), 1.6); return A * (1 - .85 * (y - S.hem) / Math.max(1, S.feet - S.hem)); };
+  const mat = (id, y0, y1, d0, d1) => { const k = (d1 - d0) / Math.max(1, y1 - y0); E.set(id, `matrix(1,0,${k.toFixed(5)},1,${(d0 - k * y0).toFixed(2)},0)`); };
+  if (S.ys) for (let i = 0; i + 1 < S.ys.length; i++) mat(`${p}-st${i}`, S.ys[i], S.ys[i + 1], D(S.ys[i]), D(S.ys[i + 1]));
+  if (S.hb) { const B = CINE.sway * (drag(P.head + P.lean, P1.head + P1.lean, P2.head + P2.lean, .7, .3) * 1.4 + Math.sin(t * 1.9 + sd) * 1.2) * fl;
+    const Dh = (y) => B * Math.pow(Math.max(0, (y - S.hb[0]) / (S.hb[S.hb.length - 1] - S.hb[0])), 1.3);
+    for (let i = 0; i + 1 < S.hb.length; i++) mat(`${p}-hs${i}`, S.hb[i], S.hb[i + 1], Dh(S.hb[i]), Dh(S.hb[i + 1])); }
+}
+
+/* ---------------------------------------------------------------- camera, overlays, captions */
+/* opt-in camera curve (STORY.cam, see research/cinetic_study.md). Default: one cubic in-out over the shot, clamped, so the
+   camera parks at both ends and an incoming shot is frozen during its dissolve. 'carry' blends the in-out with a
+   constant-speed floor (k) and extends it past the shot at that speed: the camera never stops, and both shots of a
+   dissolve are moving (cinetic's "enter already moving"). */
+function camU(t, sh) {
+  const raw = (t - sh.t0) / (sh.t1 - sh.t0), C = STORY.cam;
+  if (!C || C.ease !== 'carry') return E.ease(raw, 'io');
+  const k = .35;
+  if (raw < 0) return k * raw;
+  if (raw > 1) return 1 + k * (raw - 1);
+  return (1 - k) * E.ease(raw, 'io') + k * raw;
+}
+/* slow idle drift (sum of slow sines, periods 5-11 s): a held frame is never dead still. px in world units. */
+function camLive(t, sh) {
+  const a = STORY.cam && STORY.cam.live; if (!a) return [0, 0];
+  const ph = E.hash(sh.idx + 1.3) * 6.283, ph2 = E.hash(sh.idx + 8.3) * 6.283, w = (p, q) => Math.sin(6.283 * t / p + q);
+  return [a * (.7 * w(9.3, ph) + .3 * w(5.1, ph2)), a * .6 * (.7 * w(10.7, ph2) + .3 * w(6.3, ph))];
+}
+function xfade(sh) {   // dissolve length in seconds and its 0..1 curve
+  const d = sh.hard ? 0 : (sh.xf ?? (STORY.xf ? STORY.xf.d : .25));
+  const ez = STORY.xf && STORY.xf.ease;   // lin (default) | smooth (smootherstep) | io (x21's cubic in-out) | step (smoothstep)
+  return [d, (a) => (ez === 'smooth' ? a * a * a * (a * (a * 6 - 15) + 10) : ez === 'io' ? E.ease(a, 'io') : ez === 'step' ? a * a * (3 - 2 * a) : a)];
+}
+function render(t) {
+  const tb = E.$('boil-turb'); if (tb) tb.setAttribute('seed', String(1 + (Math.floor(t * 8) % 4)));
+  let bloom = 0;                                       // x26 warm bloom (#xflash) for flash cuts that have a dissolve length
+  STORY.shots.forEach((sh, k) => {
+    // transitions (sh.tr): hard | dissolve | dip | push | flash | whip. Dissolve length from xfade (0.25 s unless sh.xf / STORY.xf).
+    const tr = sh.tr || (sh.hard ? 'hard' : 'dissolve');
+    const [xd, fcurve] = xfade(sh);
+    const pre = tr === 'whip' ? .32 : xd;
+    const nx = STORY.shots[k + 1], post = nx && nx.tr === 'whip' ? .32 : .05;
+    const on = t >= sh.t0 - pre && t < sh.t1 + post;
+    const g = E.$(sh.id); if (!g) return;
+    g.setAttribute('display', on ? 'inline' : 'none'); if (!on) return;
+    // dip (sh.dip): the old shot fades to the stage colour over the first half, the new one rises from it over the
+    // second half. No frame holds two pictures, so two framings of one character never ghost (LESSONS: x24, x26).
+    let op = pre && tr !== 'whip' ? fcurve(Math.min(1, Math.max(0, (t - sh.t0 + pre) / pre))) : 1;
+    if (pre && sh.dip) op = fcurve(Math.min(1, Math.max(0, 2 * (t - sh.t0 + pre) / pre - 1)));
+    if (nx && nx.dip) { const [pn, fn] = xfade(nx); if (pn && t > nx.t0 - pn) op *= fn(Math.min(1, Math.max(0, 1 - 2 * (t - nx.t0 + pn) / pn))); }
+    g.setAttribute('opacity', (pre && tr !== 'whip') || (nx && nx.dip) ? op.toFixed(3) : '1');
+    // whip (x21): pushed in from the right while the outgoing shot is pushed off to the left; push (x26): settles from a 7% zoom
+    let gx = 0, ps = 1;
+    if (tr === 'whip' && t < sh.t0) gx = 1080 * (1 - E.ease((t - sh.t0 + pre) / pre, 'out'));
+    if (nx && nx.tr === 'whip' && t > nx.t0 - .32) gx = -1080 * E.ease((t - nx.t0 + .32) / .32, 'in');
+    if (tr === 'push' && pre && t < sh.t0) ps = 1 + .07 * (1 - op);
+    if (gx || ps !== 1) g.setAttribute('transform', (gx ? `translate(${gx.toFixed(1)},0) ` : '') + (ps !== 1 ? `translate(540,960) scale(${ps.toFixed(4)}) translate(-540,-960)` : ''));
+    else g.removeAttribute('transform');
+    if (tr === 'flash' && pre) bloom = Math.max(bloom, Math.sin(Math.PI * Math.min(1, Math.max(0, (t - sh.t0 + pre) / (pre * 1.6)))) * .6);
+    const u = camU(t, sh), lv = camLive(t, sh);
+    let z = STORY.cam && STORY.cam.log && sh.cam.z0 > 0 && sh.cam.z1 > 0 ? sh.cam.z0 * Math.pow(sh.cam.z1 / sh.cam.z0, u) : sh.cam.z0 + (sh.cam.z1 - sh.cam.z0) * u;
+    let cx = sh.cam.x0 + (sh.cam.x1 - sh.cam.x0) * u + lv[0], cy = sh.cam.y0 + (sh.cam.y1 - sh.cam.y0) * u + lv[1];
+    let kx = 0, ky = 0;
+    for (const s of sh.shakes) { const l = t - s.t; if (l > 0 && l < s.d) { const a = s.a * (1 - l / s.d); kx += Math.sin(l * 87) * a; ky += Math.cos(l * 71) * a * .6; } }
+    // handheld (opt-in): screen-space noise turned into camera moves, so near layers shift more than far ones (parallax);
+    // a small roll about the frame centre and an overscan so the rolled frame never shows an edge
+    const hh = camHand(t, sh);
+    if (hh) { cx += hh[0] / z; cy += hh[1] / z; z *= 1 + hh[3]; }
+    for (const L of sh.layers) {   // parallax: deeper layers move and zoom less
+      const zz = 1 + (z - 1) * L.d;
+      if (hh) E.set(L.id, `translate(${(540 + kx * L.d).toFixed(1)},${(960 + ky * L.d).toFixed(1)}) rotate(${hh[2].toFixed(3)}) scale(${(zz * STORY.cam.hand.os).toFixed(4)}) translate(${(-(540 * (1 - L.d) + cx * L.d)).toFixed(2)},${(-(960 * (1 - L.d) + cy * L.d)).toFixed(2)})`);
+      else E.set(L.id, `translate(${(540 + kx * L.d).toFixed(1)},${(960 + ky * L.d).toFixed(1)}) scale(${zz.toFixed(4)}) translate(${(-(540 * (1 - L.d) + cx * L.d)).toFixed(1)},${(-(960 * (1 - L.d) + cy * L.d)).toFixed(1)})`);
+      if (sh.dof) {   // depth of field: blur by distance from the focus depth (the native renderer pre-blurs static layers once)
+        const sg = dofSigma(t, sh, L.d), el = E.$(L.id), fe = E.$(L.id + '-dofb');
+        if (el && fe) { if (sg > .05) { fe.setAttribute('stdDeviation', String(sg)); el.setAttribute('filter', `url(#${L.id}-dof)`); el.setAttribute('data-dof', String(sg)); }
+          else { el.removeAttribute('filter'); el.removeAttribute('data-dof'); } }
+      }
+    }
+    if (sh.mb) {   // whip: directional (horizontal) blur by the slide speed, so the cut hides in a smear (both engines)
+      let v = 0;
+      if (tr === 'whip' && t < sh.t0 && t >= sh.t0 - pre) { const a = (t - sh.t0 + pre) / pre; v = 1080 * 3 * Math.pow(1 - Math.min(1, a), 2) / pre; }
+      if (nx && nx.tr === 'whip' && t > nx.t0 - .32) { const a = Math.min(1, (t - nx.t0 + .32) / .32); v = 1080 * 3 * a * a / .32; }
+      const sg = Math.min(60, Math.round(v / 30 * .15 * 2) / 2), el = E.$(sh.id + "-mbb");
+      if (sg >= 1 && el) { el.setAttribute('stdDeviation', `${sg} 0`); g.setAttribute('filter', `url(#${sh.id}-mb)`); g.setAttribute('data-mb', String(sg)); }
+      else { g.removeAttribute('filter'); g.removeAttribute('data-mb'); }
+    }
+    if (CINE) { WIND = 0; for (const f of sh.fx) if (f.k === 'wind' && t >= f.t0 && t <= (f.t1 ?? 1e9)) WIND = Math.max(WIND, f.s ?? 1); }
+    sh.chars.forEach((c, i) => poseChar(c, t, i + sh.idx * 3, sh.chars));
+    for (const f of sh.fx) FX[f.k] && FX[f.k](f, t);
+  });
+  // flash cuts with no dissolve length (x21): a white bloom peaking on the cut (lightning, "Peace, be still")
+  const fl = E.$('tflash');
+  if (fl) { let a = 0; for (const sh of STORY.shots) if (sh.tr === 'flash' && !xfade(sh)[0]) { const l = t - sh.t0;
+      if (l > -.1 && l < .5) a = Math.max(a, l < 0 ? (l + .1) / .1 : Math.pow(1 - l / .5, 2)); }
+    fl.setAttribute('opacity', (a * (STORY.flashA || .85)).toFixed(3)); }
+  // motion graphics (x26): warm bloom on flash dissolves; slow drifting light leaks (story `motion: {leaks: 0-1}`)
+  const xfl = E.$('xflash'); if (xfl) xfl.style.opacity = bloom.toFixed(3);
+  const lk = (STORY.mg || {}).leaks || 0;
+  for (let i = 0; i < 2 && lk; i++) {
+    const el = E.$('leak' + i); if (!el) continue;
+    const a = t * (.11 + i * .05) + i * 2.4;
+    const x = 540 + Math.cos(a) * 520 - 450, y = 960 + Math.sin(a * 1.3) * 820 - 450;
+    el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${(1 + .25 * Math.sin(a * .7)).toFixed(3)})`;
+    el.style.opacity = (lk * (.55 + .45 * Math.sin(a * 1.7))).toFixed(3);
+  }
+  // overlays (stickers, verse card, labels, end card)
+  for (const o of STORY.ovl) {
+    const el = E.$(o.id); if (!el) continue;
+    const w = E.win(t, o.t0, o.t1, .22);
+    el.style.opacity = w.toFixed(3);
+    el.style.transform = `translate(-50%,-50%) scale(${(.55 + .45 * E.ease(Math.min(1, (t - o.t0) / .3), 'back')).toFixed(3)}) rotate(${o.rot || 0}deg)`;
+    if (o.words) o.words.forEach((ws, i) => { const s = E.$(o.id + '-w' + i); if (s) s.style.opacity = t >= ws ? 1 : .14; });
+  }
+  // the guide (Pip) lives in its own overlay so it can appear over any shot
+  for (const g of STORY.guide || []) if (t >= g.t0 - .3 && t <= g.t1 + .3) poseChar(g, t, 40 + g.n, []);
+  // kinetic captions v2: one phrase at a time; words pop in as they are spoken, key words jump out in colour (pure function of t)
+  const cap = E.$('caption');
+  if (cap) { const ph = STORY.caps.find(c => t >= c.t0 && t < c.t1);
+    if (!ph) cap.style.opacity = 0;
+    else { const story = cap.classList.contains('story'), age = t - ph.t0;
+      cap.style.opacity = story ? Math.min(1, age / .22) : 1; cap.classList.toggle('gold', !!ph.g);
+      cap.style.transform = story ? `translateY(${(14 * Math.max(0, 1 - age / .22)).toFixed(1)}px)` : '';
+      if (cap.dataset.k !== String(ph.t0)) { cap.dataset.k = String(ph.t0);
+        cap.innerHTML = ph.w.map((w, i) => `<span id="cw${i}"${w.c >= 0 ? ` class="em c${w.c}"` : ''}>${w.w}</span>`).join(' '); }
+      ph.w.forEach((w, i) => { const s = E.$('cw' + i); if (!s) return;
+        const on = t >= w.s, em = w.c >= 0, l = t - w.s;
+        s.classList.toggle('tbd', !on); s.classList.toggle('hot', on && t < w.e + .08); s.classList.toggle('said', on && t >= w.e + .08);
+        let sc = 1, rot = 0, y = 0;
+        if (story) { if (em && on) sc = 1 + .06 * Math.min(1, l / .2); }
+        else if (on) {   // kids: pop with a little overshoot; key words land bigger and keep a gentle wiggle
+          const k = l < .14 ? .55 + .6 * (l / .14) : l < .28 ? 1.15 - .15 * ((l - .14) / .14) : 1;
+          sc = k * (em ? 1.22 : 1); y = l < .14 ? 18 * (1 - l / .14) : 0;
+          if (em) rot = (w.c % 2 ? 1 : -1) * (4 + 2 * Math.sin(t * 7 + i));
+        } else sc = .9;
+        s.style.transform = `translateY(${y.toFixed(1)}px) scale(${sc.toFixed(3)}) rotate(${rot.toFixed(1)}deg)`; }); } }
+}
+
+/* ---------------------------------------------------------------- effects */
+const FX = {
+  twinkle(f, t) { const e = E.$(f.target); if (!e) return; const k = 1 + .08 * Math.sin(t * 5) + .04 * Math.sin(t * 13);
+    e.setAttribute('transform', `scale(${k.toFixed(3)}) rotate(${(Math.sin(t * .8) * 6).toFixed(2)})`); },
+  waves(f, t) { for (let i = 0; i < 2; i++) { const e = E.$(f.id + 'w' + i); if (!e) continue;   // foreground swell over the hull
+    e.setAttribute('transform', `translate(${(Math.sin(t * (.8 + i * .3) + i) * 60 - (t * (40 + i * 30)) % 240).toFixed(1)},${(f.y + Math.sin(t * 1.6 + i * 2) * (f.amp || 14) + i * 40).toFixed(1)})`); } },
+  rainbow(f, t) { const e = E.$(f.id); if (!e) return; const u = Math.max(0, Math.min(1, (t - f.t0) / (f.d || 1.6)));
+    e.setAttribute('opacity', u > 0 ? .9 : 0);
+    for (const a of e.children) a.setAttribute('stroke-dashoffset', (1 - E.ease(u, 'out')).toFixed(3)); },
+  door(f, t) { const e = E.$(f.target); if (!e) return; const u = E.ease((t - f.t0) / Math.max(.01, (f.t1 ?? f.t0 + .6) - f.t0), 'in');
+    e.setAttribute('transform', `scale(${(.06 + .94 * Math.max(0, Math.min(1, u))).toFixed(3)},1)`); },
+  build(f, t) { const n = f.n || 9;   // planks appear one by one with a little pop
+    for (let i = 0; i < n; i++) { const e = E.$(`${f.target}-pl${i}`); if (!e) continue; const ti = f.t0 + (f.t1 - f.t0) * i / n, l = t - ti;
+      e.setAttribute('opacity', l > 0 ? 1 : 0); e.setAttribute('transform', l > 0 && l < .25 ? `translate(0,${(-30 * (1 - l / .25)).toFixed(1)})` : ''); } },
+  motes(f, t) { for (let i = 0; i < (f.n || 14); i++) { const e = E.$(f.id + 'm' + i); if (!e) continue;   // floating glowing specks
+    const h = E.hash(i + 3.1), y = ((t * (14 + h * 18) + h * 900) % 1100), on = t >= f.t0 && t <= (f.t1 ?? 1e9);
+    e.setAttribute('opacity', on ? (.35 + .5 * Math.abs(Math.sin(t * (1 + h) + i))).toFixed(2) : 0);
+    e.setAttribute('transform', `translate(${(f.x - 500 + E.hash(i + 9.7) * 1000 + Math.sin(t * .7 + i) * 30).toFixed(1)},${(f.y + 400 - y).toFixed(1)})`); } },
+  rain(f, t) { const e = E.$(f.id); if (!e) return; const on = t >= f.t0 && t <= (f.t1 ?? 1e9);   // two pre-drawn sheets slide down
+    e.setAttribute('opacity', on ? .75 : 0); e.setAttribute('transform', `translate(${(-(t * 300) % 120).toFixed(1)},${((t * 1500) % 480).toFixed(1)})`); },
+  fire(f, t) { for (let i = 0; i < 3; i++) { const e = E.$(f.id + 'f' + i); if (!e) continue;   // flicker: scale + sway only
+    const k = 1 + .14 * Math.sin(t * (11 + i * 3) + i) + .08 * Math.sin(t * 23 + i * 2);
+    e.setAttribute('transform', `translate(${f.x},${f.y}) skewX(${(Math.sin(t * 6 + i) * 6).toFixed(1)}) scale(${(1 - i * .22).toFixed(2)},${(k * (1 - i * .2)).toFixed(3)})`); } },
+  stone(f, t) { const e = E.$(f.id); if (!e) return; const u = (t - f.t0) / (f.t1 - f.t0);
+    if (u < 0 || u > 1) { e.setAttribute('display', 'none'); return; }
+    e.setAttribute('display', 'inline'); e.setAttribute('cx', f.x0 + (f.x1 - f.x0) * u); e.setAttribute('cy', f.y0 + (f.y1 - f.y0) * u - Math.sin(u * Math.PI) * f.arc); },
+  burst(f, t) { const e = E.$(f.id); if (!e) return; const l = t - f.t0; const on = l >= 0 && l < .4;
+    e.setAttribute('display', on ? 'inline' : 'none'); if (on) e.setAttribute('transform', `translate(${f.x},${f.y}) scale(${(.2 + Math.min(1, l / .15) * 1.1).toFixed(3)}) rotate(${l * 60})`); },
+  dust(f, t) { for (let i = 0; i < 6; i++) { const e = E.$(f.id + i); if (!e) continue; const l = t - f.t0;
+    if (l > 0 && l < 1.2) { e.setAttribute('opacity', ((1 - l / 1.2) * .9).toFixed(3)); e.setAttribute('transform', `translate(${f.x + (i - 2.5) * f.spread},${f.y - (i % 2) * 24}) scale(${(.4 + l * 1.5).toFixed(3)})`); }
+    else e.setAttribute('opacity', 0); } },
+  rays(f, t) { const e = E.$(f.id); if (!e) return; e.setAttribute('opacity', Math.min(1, Math.max(0, (t - f.t0) / .6)).toFixed(3)); e.setAttribute('transform', `translate(${f.x},${f.y}) rotate(${(t * 7).toFixed(2)})`); },
+  /* motion graphics: all pure functions of t */
+  wind(f, t) { for (let i = 0; i < f.n; i++) { const e = E.$(f.id + 'w' + i); if (!e) continue;
+      const sp = 1.1 + (i * 37 % 9) / 10, ph = (t * sp + i * .173) % 1, y = 120 + (i * 211 % 1500), on = t >= f.t0 && t <= (f.t1 ?? 1e9);
+      e.setAttribute('opacity', on ? (Math.sin(ph * Math.PI) * .55).toFixed(3) : 0);
+      e.setAttribute('transform', `translate(${(-500 + ph * 2200).toFixed(1)},${y + Math.sin(t * 2 + i) * 10}) rotate(${f.tilt || 8})`); } },
+  spray(f, t) { const l = t - f.t0; for (let i = 0; i < 12; i++) { const e = E.$(f.id + 's' + i); if (!e) continue;
+      if (l < 0 || l > 1.1) { e.setAttribute('opacity', 0); continue; }
+      const a = (-160 + i * 12) * Math.PI / 180, v = 700 + (i * 53 % 300), x = f.x + Math.cos(a) * v * l * (f.spread || 1), y = f.y + Math.sin(a) * v * l + 1300 * l * l;
+      e.setAttribute('opacity', (1 - l / 1.1).toFixed(3)); e.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)})`); } },
+  ripples(f, t) { for (let i = 0; i < 3; i++) { const e = E.$(f.id + 'r' + i); if (!e) continue; const l = t - f.t0 - i * (f.gap || 1.1);
+      if (l < 0 || (f.t1 && t > f.t1 + 3)) { e.setAttribute('opacity', 0); continue; }
+      const p = (l % 3.3) / 3.3; e.setAttribute('opacity', ((1 - p) * .8).toFixed(3));
+      e.setAttribute('transform', `translate(${f.x},${f.y}) scale(${(.2 + p * 1.8).toFixed(3)},${((.2 + p * 1.8) * .28).toFixed(3)})`); } },
+  sweep(f, t) { const e = E.$(f.id); if (!e) return; const l = (t - f.t0) / (f.d || 1.2);
+    if (l < 0 || l > 1) { e.setAttribute('opacity', 0); return; }
+    e.setAttribute('opacity', (Math.sin(l * Math.PI) * (f.a || .5)).toFixed(3)); e.setAttribute('transform', `translate(${(-900 + l * 2900).toFixed(1)},0) rotate(18 540 960)`); },
+  bloom(f, t) { const e = E.$(f.id); if (!e) return; const l = t - f.t0, d = (f.t1 ?? f.t0 + 2) - f.t0;
+    if (l < 0 || l > d + .8) { e.setAttribute('opacity', 0); return; }
+    const a = Math.min(1, l / .5) * Math.min(1, (d + .8 - l) / .8) * (.75 + .25 * Math.sin(t * 3)) * (f.a ?? 1);   // a= intensity
+    e.setAttribute('opacity', a.toFixed(3)); e.setAttribute('transform', `translate(${f.x},${f.y}) scale(${(1 + .08 * Math.sin(t * 2)).toFixed(3)})`); },
+  sparkle(f, t) { const e = E.$(f.id); if (!e) return; const l = t - f.t0; const on = l >= 0 && l < .7;
+    e.setAttribute('display', on ? 'inline' : 'none'); if (on) e.setAttribute('transform', `translate(${f.x},${f.y}) scale(${Math.sin(l / .7 * Math.PI).toFixed(3)}) rotate(${l * 200})`); },
+};
+
+/* rig v2 runtime (compile.py appends this, and keeps engine.js's r2 hooks, only when rig v2 is on: motion_preset
+   cinematic without `rig2: false`). Puppets cut by tools/svgkit/rig2.py: the head bends into the shoulders (bands turn by
+   head x w_i about the neck), arms have a shoulder and an elbow, `reach` solves the arm with 2-bone IK, `held` props ride
+   a hand. Angles use the code-drawn rig's convention: 0 = hanging down, + = toward screen-left (arm A's outside). */
+const R2 = (() => {
+  const wrap = (a) => ((((a + 180) % 360) + 360) % 360) - 180;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const mul = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3],
+    m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
+  const inv = (m) => { const d = m[0] * m[3] - m[1] * m[2];
+    return [m[3] / d, -m[1] / d, -m[2] / d, m[0] / d, (m[2] * m[5] - m[3] * m[4]) / d, (m[1] * m[4] - m[0] * m[5]) / d]; };
+  const ap = (m, p) => [m[0] * p[0] + m[2] * p[1] + m[4], m[1] * p[0] + m[3] * p[1] + m[5]];
+  const rotm = (deg) => { const r = deg * Math.PI / 180, c = Math.cos(r), s = Math.sin(r); return [c, s, -s, c, 0, 0]; };
+  const rotp = (p, o, deg) => { const r = deg * Math.PI / 180, c = Math.cos(r), s = Math.sin(r), dx = p[0] - o[0], dy = p[1] - o[1];
+    return [o[0] + c * dx - s * dy, o[1] + s * dx + c * dy]; };
+  let byId = null, depth = 0;
+  const find = (id) => { if (!byId) { byId = {}; for (const sh of STORY.shots) for (const c of sh.chars) byId[c.id] = c; } return byId[id]; };
+  /* a character's local units (inside <p>-up, before its flip) -> stage coordinates, exactly as poseChar draws it */
+  function M(P) {
+    let m = [P.s * P.flip, 0, 0, P.s, P.x + P.dx, P.y + P.dy];
+    m = mul(m, rotm(P.rot));
+    const by = 1 + (P.breath || 0), bx = CINE ? 1 + (P.breath || 0) * .35 : 1;
+    return mul(mul(mul(mul(m, [1, 0, 0, 1, 0, -120]), rotm(P.lean)), [bx, 0, 0, by, 0, 0]), [1, 0, 0, 1, 0, 120]);
+  }
+  /* forward kinematics of a rig v2 arm: [elbow, hand] in local units for the pose's (shK, elK) */
+  function fk(a, sh, el) {
+    const du = wrap(sh - a.u0), de = wrap(clamp(el, -a.emax, a.emax) - a.f0);
+    const e = rotp(a.e, a.s, du);
+    const h0 = rotp(a.h, a.s, du);
+    return [e, rotp(h0, e, de)];
+  }
+  /* 2-bone IK (same as tools/rig_check.py ik): absolute engine angles [upper, elbow] that put the hand on T */
+  function ik(a, T, pref) {
+    const S = a.s, L1 = a.L1, L2 = a.L2, dx = T[0] - S[0], dy = T[1] - S[1];
+    const dmin = Math.sqrt(Math.max(1e-6, L1 * L1 + L2 * L2 - 2 * L1 * L2 * Math.cos((180 - a.emax) * Math.PI / 180)));
+    const d = Math.min(L1 + L2 - 1e-3, Math.max(dmin, Math.hypot(dx, dy), Math.abs(L1 - L2) + 1e-3));
+    const phi = Math.atan2(-dx, dy) * 180 / Math.PI;
+    const al = Math.acos(clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1)) * 180 / Math.PI;
+    const be = Math.acos(clamp((L1 * L1 + L2 * L2 - d * d) / (2 * L1 * L2), -1, 1)) * 180 / Math.PI;
+    let best = null;
+    for (const sg of [1, -1]) {
+      const up = phi + sg * al, el = -sg * (180 - be), r = up * Math.PI / 180;
+      const ex = S[0] - L1 * Math.sin(r), ey = S[1] + L1 * Math.cos(r);
+      const score = pref === 'up' ? -ey : pref === 'out' ? Math.abs(ex - S[0]) : pref === 'in' ? -Math.abs(ex - S[0]) : ey;
+      if (!best || score > best[0]) best = [score, up, el];
+    }
+    return [best[1], best[2]];
+  }
+  /* a point of another character (stage coords): hand / handA / handB / head / chest, or `at` in its local units */
+  function point(spec, t, me) {
+    if (Array.isArray(spec)) return spec;
+    const O = find(spec.c); if (!O) return null;
+    let Q;
+    if (depth >= 2) Q = { x: O.x, y: O.y, s: O.s, flip: O.flip || 1, rot: 0, lean: 0, dx: 0, dy: 0, breath: 0, shA: 10, shB: -10, elA: 6, elB: -6 };
+    else { depth++; try { Q = computePose(O, t); } finally { depth--; } }
+    const m = M(Q), R = O.pup && O.pup.r2;
+    if (spec.at) return ap(m, spec.at);
+    const part = spec.part || 'hand';
+    if (R) {
+      if (part === 'head') return ap(m, R.hc);
+      if (part === 'chest') return ap(m, [R.n[0], R.n[1] + 60]);
+      let K = part === 'handA' ? 'A' : part === 'handB' ? 'B' : null;
+      const ks = Object.keys(R.arms);
+      if (!K && ks.length) {   // the hand nearer the one reaching
+        let bd = 1e9; for (const k of ks) { const h = ap(m, fk(R.arms[k], Q['sh' + k], Q['el' + k])[1]); const dd = Math.abs(h[0] - me.x); if (dd < bd) { bd = dd; K = k; } } }
+      if (K && R.arms[K]) return ap(m, fk(R.arms[K], Q['sh' + K], Q['el' + K])[1]);
+      return ap(m, [R.hc[0], R.n[1] + 140]);
+    }
+    const tall = O.pup ? 470 : 330;   // code-drawn characters and old puppets: their head / a hand in front of the chest
+    if (part === 'head') return ap(m, [0, -tall]);
+    if (part === 'chest') return ap(m, [0, -tall * .62]);
+    return ap(m, [60, -tall * .45]);
+  }
+  /* actions that point a hand at the body use IK on puppets (the code rig's angles are for its own drawn arms) */
+  const want = (P, K, T, w, side) => { (P._ik || (P._ik = [])).push({ K, T, w, side }); };
+  const ACT = {
+    hand_chest(P, w, lt, u, a) { const K = a.arm || 'B'; want(P, K, 'chest' + K, w); },
+    pray(P, w) { want(P, 'A', 'prayA', w); want(P, 'B', 'prayB', w); P.head += 8 * w; if (w > .5) P.eyes = 'C'; },
+    phone(P, w) { want(P, 'B', 'face', w, 'down'); P.lookY += 7 * w; P.head += 4 * w; },
+  };
+  return {
+    ACT,
+    rest(P, C) { for (const [K, a] of Object.entries(C.pup.r2.arms)) { P['sh' + K] = a.u0; P['el' + K] = a.f0; } },
+    post(P, C, t) {
+      const R = C.pup && C.pup.r2;
+      if (R) {
+        const sd = C.seed;   // idle arm noise: a third of the code rig's (the painted rest pose stays put)
+        if (R.arms.A) P.shA -= noise(sd + 1, t * .55) * 2; if (R.arms.B) P.shB += noise(sd + 2, t * .5) * 2;
+        const goals = (P._ik || []).slice();
+        for (const m of C.acts) {
+          if (m.k !== 'reach' || !m.to) continue;
+          const w = E.win(t, m.t0, m.t1, m.r ?? .35); if (w <= 0) continue;
+          goals.push({ K: m.arm || (Object.keys(R.arms).length === 1 ? Object.keys(R.arms)[0] : 'B'), T: m.to, w, side: m.elbow, stage: true });
+        }
+        for (const gl of goals) {
+          const a = R.arms[gl.K]; if (!a) continue;
+          let T;
+          if (gl.stage) { const pt = point(gl.T, t, P); if (!pt) continue; T = ap(inv(M(P)), pt); }
+          else {   // body-relative goals, local units
+            const L = a.L1 + a.L2, sg = gl.K === 'A' ? -1 : 1;
+            if (gl.T.startsWith('chest')) T = [R.n[0] + sg * .12 * L, a.s[1] + .42 * a.L1];
+            else if (gl.T.startsWith('pray')) T = [R.n[0] + sg * .03 * L, a.s[1] + .3 * a.L1];
+            else T = [R.hc[0] + sg * .25 * L, R.hc[1] + .25 * L];
+          }
+          const [up, el] = ik(a, T, gl.side || a.side);
+          P['sh' + gl.K] += wrap(up - P['sh' + gl.K]) * gl.w;
+          P['el' + gl.K] += wrap(el - P['el' + gl.K]) * gl.w;
+        }
+        delete P._ik;
+      }
+      for (const m of C.acts) {   // a prop held in a hand rides the hand (`<who> hold a b what=<prop> arm=B`)
+        if (m.k !== 'held') continue;
+        const w = E.win(t, m.t0, m.t1, m.r ?? .25); if (w <= 0) continue;
+        const pt = point({ c: m.by, part: m.arm ? 'hand' + m.arm : 'hand' }, t, P); if (!pt) continue;
+        P.dx += (pt[0] + (m.dx || 0) - (P.x + P.dx)) * w; P.dy += (pt[1] + (m.dy || 0) - (P.y + P.dy)) * w;
+      }
+    },
+    pose(C, p, P) {
+      const R = C.pup.r2, th = clamp(P.head, -R.tilt, R.tilt), hx = P.headX, hy = CINE ? P.headY : 0;
+      E.set(p + '-head', `translate(${hx.toFixed(1)},${hy.toFixed(1)}) rotate(${th.toFixed(2)})`);
+      for (const [i, w] of R.bands) E.set(`${p}-hb${i}`, `translate(${(hx * w).toFixed(2)},${(hy * w).toFixed(2)}) rotate(${(th * w).toFixed(3)})`);
+      for (const [K, a] of Object.entries(R.arms)) {
+        E.set(`${p}-pa${K}`, `rotate(${wrap(P['sh' + K] - a.u0).toFixed(2)})`);
+        E.set(`${p}-pf${K}`, `rotate(${wrap(clamp(P['el' + K], -a.emax, a.emax) - a.f0).toFixed(2)})`);
+      }
+    },
+  };
+})();
+
+    function renderX(t) {}
+    const _render0 = render;
+    function renderAll(t) { _render0(t); renderX(t); }
+    const PX = { t: 0 };
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(PX, { t: 0 }, { t: 14.0, duration: 14.0, ease: "none", onUpdate: () => renderAll(PX.t) }, 0);
+    renderAll(0);
+    window.__timelines["story"] = tl;
+  </script>
+</template>

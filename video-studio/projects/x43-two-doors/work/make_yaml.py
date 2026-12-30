@@ -181,7 +181,7 @@ shot(id="follow", cut="wipe", xf=0.35, wipe_dir=-1, scene="x43_hall_cu", mood="x
 shot(id="defy", cut="wipe", xf=0.35, scene="x43_hall", mood="x43_day", **{"from": c_defy},
      cam="{z: [1.2, 1.3], x: [560, 640], y: [1260, 1250]}",
      chars="{gold: [860, 1660, 1], kai: [400, 1730, 1.22]}",
-     do=f"[kai walk {r(c_defy + .2)} {r(E[5] + .1)} style=normal, kai move {r(c_defy + .2)} {r(E[5] + .1)} x=580 e=io, kai talk {r(S[5])} {r(E[5])}, "
+     do=f"[kai walk {r(c_defy + .2)} {r(E[5] + .1)} style=stroll, kai move {r(c_defy + .2)} {r(E[5] + .1)} x=580 e=io, kai talk {r(S[5])} {r(E[5])}, "
         f"kai shake_head {r(S[5])} {r(E[5])}]",
      fx=f"[{GOLDGLOW.format(x=860, y=1280, rr=330)}]",
      sfx=f"[syn_swish {r(c_defy - .1)} -18, x24_steps {r(c_defy + .25)} -16]")
@@ -225,8 +225,8 @@ shot(id="open", cut="wipe", xf=0.35, scene="x43_hall", mood="x43_glory", **{"fro
 shot(id="garden", cut="flash", xf=0, scene="x43_garden", mood="x43_glory", **{"from": t_garden},
      cam="{z: [1.15, 1.0], x: [560, 540], y: [1400, 1300]}",
      chars="{jesus: [200, 1760, .95], kai: [-60, 1780, .95]}",
-     do=f"[jesus walk {r(t_garden + .1)} end style=normal, jesus move {r(t_garden + .1)} end x=600 e=lin, "
-        f"kai walk {r(t_garden + .1)} end style=normal, kai move {r(t_garden + .1)} end x=330 e=lin]",
+     do=f"[jesus walk {r(t_garden + .1)} end style=stroll, jesus move {r(t_garden + .1)} end x=600 e=lin, "
+        f"kai walk {r(t_garden + .1)} end style=stroll, kai move {r(t_garden + .1)} end x=330 e=lin]",
      scatter="[{kind: flower, n: 30, seed: 11, band: [1640, 2000], scale: [.7, 1.4], layer: near}, {kind: tree, n: 7, seed: 5, band: [1120, 1240], scale: [.6, 1.0], layer: mid}]",
      fx=f"[rays start end x=560 y=520, {MOTES}]",
      sfx=f"[syn_sparkle {r(t_garden)} -12, x24_birds {r(t_garden)} -16, x24_steps {r(t_garden + .2)} -20]")
