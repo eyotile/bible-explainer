@@ -55,3 +55,13 @@ Jesus offers a plain one). All lines, characters and drawings are ours, and Jesu
 - **New engine act `swing`** (inside the r2 markers, so old pages stay byte-identical): `<prop> swing a b to=.12` squashes a prop toward its x=0 hinge (door opening). `to>1` from a thin start flip grows it (crack spreading).
 - **Native renderer:** it showed the next shot about 0.3 s early in one place (wipe after a `type` callout). When `ship` falls back to HF once, use `--engine hf` for the re-ships: it saves about 3 minutes each.
 - **Thumbnail:** look at it early. It caught an arm glitch that the 12-frame sheet hid.
+
+## Round 2 (user feedback)
+3. "No the result seems awfull the boy visuals got broken when points and all over the post check any broken visuals of the charactwr when they move or do some action"
+   → **Cause:** my rig2.json arm polygons for `kai` were traced 20-40 art px off. A moving arm took only a thin strip of sleeve, it floated away from the shoulder, and the hand outline stayed painted on the jeans.
+   → **Arms:** I re-traced both arms from zoomed `--grid` crops (x 150-370 and 400-620, y 150-700): shoulder, elbow, wrist and hand, a poly that follows the real sleeve and hand outline, and torso_edge on the inner sleeve line.
+   → **Walk:** the walk's in-plane arm swing (±22°) made cut-out puppets flap like wings. I added `WALK.stroll` (arm .22) inside the r2 markers and used it for every walk.
+   → **Checks:** a test clip of Kai's actions (rigtest/rig.yaml), checked at full size, then a full re-ship (hf). QA ALL PASS. I checked the full-size frames of every action plus 10 fps strips (the point, the door opening).
+- **Lesson:** rig_check PASS is not enough. Its sheet is 260 px wide, so a broken arm still "passes". After writing rig2.json, render a 12 s test clip with reach, point, hand_chest and walk, and look at full-size frames before using the puppet in a story.
+- **Lesson:** measure rig2.json points on `--grid <name> x0 y0 x1 y1` crops (2x, labelled), never by estimating from the full-body grid.
+- **Lesson:** for rig v2 puppets, walk with `style=stroll` (or tired/sneak); `normal` flaps the arms.

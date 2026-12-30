@@ -25,6 +25,7 @@ const WALK = {   // personality walks (after animeStudio's idea): frequency, leg
   tired: { f: .65, leg: .6, arm: .3, knee: .5, bounce: .5, lean: 8, crouch: 6 },
   scared: { f: 1.6, leg: .9, arm: .6, knee: 1.0, bounce: 1.2, lean: -6, crouch: 8, shake: true },
 };
+/*<r2>*/WALK.stroll = { f: 1, leg: 1, arm: .22, knee: 1, bounce: .8, lean: 2, crouch: 0 };   // rig v2 puppets: arms swing front-back in life, so keep the in-plane swing small/*</r2>*/
 const ACT = {
   walk(P, w, lt, u, a) { const st = WALK[a.style] || WALK.normal; w *= 1; const f = (a.speed || 1.8) * st.f, s = Math.sin(lt * 6.283 * f), c = Math.cos(lt * 6.283 * f);
     P.hipA += 26 * st.leg * s * w; P.hipB -= 26 * st.leg * s * w; P.kneeA += (Math.max(0, -30 * c) * st.knee + st.crouch) * w; P.kneeB += (Math.max(0, 30 * c) * st.knee + st.crouch) * w;

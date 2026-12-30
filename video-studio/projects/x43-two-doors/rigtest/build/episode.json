@@ -1,0 +1,18 @@
+{
+ "id": "rig",
+ "title": "kai rig test",
+ "series": null,
+ "scenes": [
+  "x43_hall"
+ ],
+ "moods": [
+  "x43_day"
+ ],
+ "verse": null,
+ "outcome": null,
+ "setting": null,
+ "hook": null,
+ "asks": 0,
+ "dur": 14.0,
+ "shots": 1
+}

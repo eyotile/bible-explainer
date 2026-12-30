@@ -1,0 +1,22 @@
+{
+"ovl": [],
+"shots": [
+{
+"id": "a",
+"t0": 0.0,
+"t1": 14.0
+}
+],
+"caption_top": 1340,
+"caption_style": "story",
+"mix": {
+"voice": -17.5,
+"voice_peak": -4.5,
+"bed": -58.2,
+"bed_peak": -44.7,
+"gap": 40.7
+},
+"last_word": 10.38,
+"outro": false,
+"dur": 14.0
+}
