@@ -137,8 +137,8 @@ def gold(p, o):
             f'<path d="M{-hw + 30},{-h + 40} L{-hw + 110},{-h + 40} L{-hw + 30},{-h * .45}" fill="#ffffff" opacity=".35"/>'
             f'<path d="M{hw - 90},{-h * .7} L{hw - 40},{-h * .7} L{hw - 120},{-h * .2}" fill="#ffffff" opacity=".22"/>'
             # handles (the one he pulls: left of centre) and gems
-            f'<rect x="-52" y="{-h * .5 - 70}" width="22" height="140" rx="11" fill="#fff4c0" stroke="{INK}" stroke-width="6"/>'
-            f'<rect x="30" y="{-h * .5 - 70}" width="22" height="140" rx="11" fill="#fff4c0" stroke="{INK}" stroke-width="6"/>'
+            f'<rect x="-52" y="{-h * .36 - 60}" width="22" height="120" rx="11" fill="#fff4c0" stroke="{INK}" stroke-width="6"/>'
+            f'<rect x="30" y="{-h * .36 - 60}" width="22" height="120" rx="11" fill="#fff4c0" stroke="{INK}" stroke-width="6"/>'
             + "".join(f'<circle cx="{x}" cy="{y:.0f}" r="12" fill="{c}" stroke="{INK}" stroke-width="4"/>'
                       for x, y, c in ((-hw + 24, -h + 24, "#e8405a"), (hw - 24, -h + 24, "#3a9ae8"), (-hw + 24, -24, "#3a9ae8"), (hw - 24, -24, "#e8405a")))
             + f'<ellipse cx="0" cy="4" rx="{hw + 70}" ry="18" fill="#8a5a20" opacity=".22"/>'

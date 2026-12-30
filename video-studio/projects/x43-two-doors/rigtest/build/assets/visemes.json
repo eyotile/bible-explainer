@@ -42,131 +42,101 @@
     },
     {
       "start": 1.24,
-      "end": 1.437,
+      "end": 1.567,
       "value": "B"
     },
     {
-      "start": 1.437,
-      "end": 1.507,
+      "start": 1.567,
+      "end": 1.681,
       "value": "F"
     },
     {
-      "start": 1.507,
-      "end": 1.541,
+      "start": 1.681,
+      "end": 1.739,
       "value": "B"
     },
     {
-      "start": 1.541,
-      "end": 1.794,
-      "value": "X"
-    },
-    {
-      "start": 1.794,
-      "end": 1.828,
-      "value": "B"
-    },
-    {
-      "start": 1.828,
-      "end": 1.898,
-      "value": "E"
-    },
-    {
-      "start": 1.898,
+      "start": 1.739,
       "end": 2.5,
       "value": "X"
     },
     {
       "start": 2.5,
-      "end": 2.668,
-      "value": "F"
-    },
-    {
-      "start": 2.668,
-      "end": 2.836,
-      "value": "D"
-    },
-    {
-      "start": 2.836,
-      "end": 2.92,
+      "end": 2.542,
       "value": "B"
     },
     {
-      "start": 2.92,
+      "start": 2.542,
+      "end": 2.626,
+      "value": "E"
+    },
+    {
+      "start": 2.626,
       "end": 3.76,
       "value": "X"
     },
     {
       "start": 3.76,
-      "end": 4.042,
+      "end": 3.85,
+      "value": "F"
+    },
+    {
+      "start": 3.85,
+      "end": 3.94,
+      "value": "D"
+    },
+    {
+      "start": 3.94,
+      "end": 4.255,
       "value": "B"
     },
     {
-      "start": 4.042,
-      "end": 4.141,
+      "start": 4.255,
+      "end": 4.345,
       "value": "C"
     },
     {
-      "start": 4.141,
-      "end": 4.502,
-      "value": "X"
-    },
-    {
-      "start": 4.502,
-      "end": 4.561,
-      "value": "A"
-    },
-    {
-      "start": 4.561,
-      "end": 4.66,
-      "value": "B"
-    },
-    {
-      "start": 4.66,
+      "start": 4.345,
       "end": 5.68,
       "value": "X"
     },
     {
       "start": 5.68,
-      "end": 5.752,
+      "end": 5.725,
+      "value": "A"
+    },
+    {
+      "start": 5.725,
+      "end": 5.888,
       "value": "B"
     },
     {
-      "start": 5.752,
-      "end": 5.824,
+      "start": 5.888,
+      "end": 5.963,
       "value": "C"
     },
     {
-      "start": 5.824,
-      "end": 5.896,
+      "start": 5.963,
+      "end": 6.038,
       "value": "D"
     },
     {
-      "start": 5.896,
-      "end": 5.939,
+      "start": 6.038,
+      "end": 6.084,
       "value": "A"
     },
     {
-      "start": 5.939,
-      "end": 6.203,
+      "start": 6.084,
+      "end": 6.359,
       "value": "X"
     },
     {
-      "start": 6.203,
-      "end": 6.246,
+      "start": 6.359,
+      "end": 6.405,
       "value": "A"
     },
     {
-      "start": 6.246,
-      "end": 6.329,
-      "value": "B"
-    },
-    {
-      "start": 6.329,
-      "end": 6.372,
-      "value": "A"
-    },
-    {
-      "start": 6.372,
+      "start": 6.405,
       "end": 6.48,
       "value": "B"
     },
@@ -177,92 +147,42 @@
     },
     {
       "start": 6.96,
-      "end": 7.061,
-      "value": "A"
+      "end": 7.16,
+      "value": "B"
     },
     {
-      "start": 7.061,
+      "start": 7.16,
       "end": 7.34,
       "value": "X"
     },
     {
       "start": 7.34,
-      "end": 7.449,
-      "value": "C"
-    },
-    {
-      "start": 7.449,
-      "end": 7.514,
-      "value": "G"
-    },
-    {
-      "start": 7.514,
-      "end": 7.623,
-      "value": "C"
-    },
-    {
-      "start": 7.623,
-      "end": 8.08,
-      "value": "B"
-    },
-    {
-      "start": 8.08,
-      "end": 8.68,
-      "value": "X"
-    },
-    {
-      "start": 8.68,
-      "end": 8.791,
-      "value": "B"
-    },
-    {
-      "start": 8.791,
-      "end": 8.848,
+      "end": 7.379,
       "value": "A"
     },
     {
-      "start": 8.848,
-      "end": 8.901,
-      "value": "H"
+      "start": 7.379,
+      "end": 7.484,
+      "value": "B"
     },
     {
-      "start": 8.901,
-      "end": 8.997,
+      "start": 7.484,
+      "end": 7.555,
+      "value": "A"
+    },
+    {
+      "start": 7.555,
+      "end": 7.619,
+      "value": "C"
+    },
+    {
+      "start": 7.619,
+      "end": 7.715,
       "value": "D"
     },
     {
-      "start": 8.997,
-      "end": 9.093,
-      "value": "B"
-    },
-    {
-      "start": 9.093,
-      "end": 9.19,
-      "value": "C"
-    },
-    {
-      "start": 9.19,
-      "end": 9.411,
-      "value": "B"
-    },
-    {
-      "start": 9.411,
-      "end": 9.468,
-      "value": "A"
-    },
-    {
-      "start": 9.468,
-      "end": 9.565,
-      "value": "C"
-    },
-    {
-      "start": 9.565,
-      "end": 9.964,
-      "value": "B"
-    },
-    {
-      "start": 9.964,
-      "end": 12,
+      "start": 7.715,
+      "end": 8.04,
       "value": "X"
     }
   ]

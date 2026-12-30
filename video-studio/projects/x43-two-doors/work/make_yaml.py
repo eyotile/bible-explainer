@@ -72,7 +72,7 @@ w('  format: "Two-voice dialogue reel, no narrator (x43 brief: flow of the most-
 
 cast = {
     "kai": "{puppet: kai}", "jesus": "{puppet: jesus}",
-    "gold": "{prop: x43_gold, w: 400, h: 760, anchors: {handle: [-41, -380]}}",
+    "gold": "{prop: x43_gold, w: 400, h: 760, anchors: {handle: [-41, -274]}}",
     "crack": "{prop: x43_crack, len: 260, seed: 3}",
     "pframe": "{prop: x43_pframe, w: 250, h: 470}",
     "pleaf": "{prop: x43_pleaf, w: 250, h: 470, anchors: {handle: [-214, -258], push: [-120, -300]}}",
@@ -126,10 +126,10 @@ GOLDGLOW = "glow start end x={x} y={y} r={rr} color=#ffd860 layer=stage"
 # ---- 0 HOOK (hard cut in): Kai yanks the gold door handle, Jesus beside him
 shot(id="hook", scene="x43_hall", mood="x43_day", cut="hard",
      cam="{z: [1.1, 1.18], x: [580, 600], y: [1240, 1250]}",
-     chars="{jesus: [345, 1680, 1.1], gold: [800, 1660, 1], kai: [530, 1720, 1.25]}",
+     chars="{jesus: [345, 1680, 1.1], gold: [770, 1660, 1], kai: [595, 1720, 1.25]}",
      do=f"[kai reach 0 end to=gold.handle arm=B, kai lean 0.3 {r(E[0])} deg=-5, kai talk {r(S[0])} {r(E[0])}, "
         f"jesus look start end x=6]",
-     fx=f"[{SUN}, {GOLDGLOW.format(x=800, y=1280, rr=330)}, {MOTES}]",
+     fx=f"[{SUN}, {GOLDGLOW.format(x=770, y=1280, rr=330)}, {MOTES}]",
      sfx=f"[syn_impact 0.05 -10, x43_rattle 0.25 -8, x43_rattle 1.7 -10]")
 # ---- 1 reverse: Jesus, calm
 shot(id="rev", cut="wipe", xf=0.35, scene="x43_hall_cu", mood="x43_day", **{"from": c_rev},
@@ -142,7 +142,7 @@ shot(id="rev", cut="wipe", xf=0.35, scene="x43_hall_cu", mood="x43_day", **{"fro
 shot(id="dream", cut="wipe", xf=0.35, wipe_dir=-1, scene="x43_hall", mood="x43_day", **{"from": c_dream},
      cam="{z: [1.45, 1.6], x: [600, 640], y: [1300, 1280]}",
      chars="{gold: [930, 1660, 1], kai: [520, 1760, 1.3]}",
-     do=f"[kai talk {r(S[2])} {r(E[2])}, kai happy {r(S[2] - .4)} {r(S[2])}, kai point {r(wt('dream') - .2)} {r(wt('break', end=True) + .2)} arm=B, kai look start end x=6]",
+     do=f"[kai talk {r(S[2])} {r(E[2])}, kai happy {r(S[2] - .4)} {r(S[2])}, kai reach {r(wt('dream') - .2)} {r(wt('break', end=True) + .2)} to=705:1425 arm=B, kai look start end x=6]",
      fx=f"[{GOLDGLOW.format(x=930, y=1280, rr=330)}, {MOTES}]",
      sfx=f"[syn_swish {r(c_dream - .1)} -18, syn_sparkle {r(wt('dream'))} -16]")
 # ---- 2b insert: the gold door, glossy and glowing; MY PLAN
