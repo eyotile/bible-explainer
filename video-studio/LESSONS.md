@@ -759,3 +759,9 @@ Before/after: `research/rig2_before_after.jpg`; all rigs at their extremes: `res
   - Before the first ship of a new rig, render a short rig test clip (reach, point A/B, hand_chest, walk) and LOOK at FULL-SIZE frames.
   - Walk rig v2 puppets with `style: stroll` (arm .22): the normal ±22° in-plane arm swing makes cut-out arms flap like wings.
   - TODO (Stage B): rig_check tiles at ≥600 px or full-size per-arm crops so a mis-traced arm fails; make stroll the rig v2 default walk.
+- **Round 3 (user still saw a broken hand/arm at the start):** a rig v2 cut-out arm raised ~70° (reach to a chest-high handle,
+  `point`) tears at the shoulder: a jagged sleeve edge, a thin pointed upper arm, an elbow bump. Fix: put handles at waist height
+  and stand the puppet close, so the arm moves ≤ ~25-35° from its painted pose; a point becomes a low open-hand reach.
+  HARD RULE until Stage B (mesh skin): rig v2 arms stay within ~35° of the painted pose. TODO: make the linter/rig_check warn
+  when a reach/point drives an arm past 35°. The user caught this problem twice before we did, so the full-size frame check must
+  cover the FIRST 3 SECONDS and every arm action.
