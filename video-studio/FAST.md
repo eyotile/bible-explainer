@@ -17,6 +17,11 @@
 > `video-studio/templates/reel_reveal.yaml` ("Reel look" below). Old YAMLs without the preset render byte-identical;
 > `reel: false` gives the Dec 22 cinematic look exactly.
 
+> **RIG V2 (Dec 30): puppets bend their head into the shoulders (no hair/veil seam) and rigged puppets move their arms**
+> with `motion_preset: cinematic`. Use `point/raise/wave/welcome/hand_chest/pray` on puppets, `reach ... to=` for a hand on
+> a target and `hold ... what=<prop>` for a prop in a hand; `rig2: false` = the old rig. `story.py qa` runs `tools/rig_check.py`
+> on the cast. Keys and which puppets have arms: "Puppet rig v2" below.
+
 > **Before writing any script:** read playbook v2 at the top of `video-studio/research/instagram_inspiration.md`. Pick a format (defiant dialogue about 32 s, KJV confession, or wordless moment), put a voice hook at 0.0 s, and use a dipping music bed at −14 LUFS.
 
 > **QUALITY RULE FOR EVERY AD (user, Dec 19, standing):** perfect, smooth animation with no glitches, scratches or jarring cuts.
@@ -156,6 +161,36 @@ callouts:
   (1.6 s), wipe to the flat version, struck-out wrong idea, steps 1/4..4/4 that each add one ingredient (stars and scatter, lit
   windows, the star's beam, glory grade), a loop-back wipe to the opening frame, and a 4 s KJV verse card. Copy it, record the VO,
   swap the second cues for `@word` cues, build, ship.
+
+## Puppet rig v2 (Dec 30): bending head, jointed arms, `reach`, `hold` (`motion_preset: cinematic`)
+On by default with `motion_preset: cinematic`; `rig2: false` gives the old rigid-ellipse head and stiff art arms exactly.
+Before/after: `research/rig2_before_after.jpg`. Code: `tools/svgkit/rig2.py` (cutter), `rig2.js` (runtime), `tools/rig_check.py`.
+- **Head:** every puppet's head and ALL its hair/veil/headwear turn together; below the chin the neck, hanging hair and
+  shoulders bend in 10 bands (full turn at `bend[0]`, none at `bend[1]`). Holes behind every cut are filled, so tilts never
+  show the background. Tilt is clamped to the rig's `tilt` (5 deg for long hair/veils, else 8). Lip sync and blinks unchanged.
+- **Arms (rigs with `arms` in rig2.json):** jesus, hagar, zacchaeus, ishmael (A+B); joseph, nathan, peter (B only: their
+  other hand holds a pouch/staff/net). Head-only rig2.json (tuned bend/tilt): mary, woman_hem, mary_magdalene, simon, angel,
+  elijah. Every other puppet gets the automatic head bend. A = the arm on the screen-left of the art, B = screen-right
+  (a flipped puppet mirrors both). No modern young man puppet exists yet (`leah` is the only modern puppet, a woman).
+- **Arm actions drive puppet arms:** `point raise wave welcome cheer throw whirl shout yell walk run hammer flap` use the
+  code rig's angles; `hand_chest`, `pray`, `phone` aim the hand with IK. At rest the arm is the painted pose.
+```yaml
+do:
+  - man reach 2.0 4.5 to=640:1180 arm=B            # stage px (X:Y; X,Y works outside a [flow, list]); eases in/out, holds
+  - man reach 6.0 8.0 to=jesus.hand                # another character: .hand (nearer one) .handA .handB .head .chest
+  - man reach 9.0 12 to=skin.grip elbow=out        # a prop anchor: cast `skin: {prop: waterskin, anchors: {grip: [0, -70]}}`
+  - man hold 11.8 end what=skin arm=B dy=40        # the prop rides the hand (then reach somewhere to lift/carry it)
+```
+- `elbow=down|up|out|in` picks which way the elbow bends (rig default in rig2.json `elbow_side`); the elbow bends at most
+  `emax` (150) degrees; a target out of reach is met with a straight arm.
+- **New puppet (e.g. a modern young man):** `python3 tools/rig_check.py --grid <name> [x0 y0 x1 y1]` writes a gridded crop of
+  art.png (labels are art px; at scale 2 one grid square = 25 art px). Write `brand/puppets/<name>/rig2.json` (format in
+  `tools/svgkit/rig2.py`): per arm `shoulder`, `elbow`, `wrist`, `hand` (palm centre), `poly` (loose outside, exact against
+  the torso), `torso_edge` (the torso's side line under the arm: filled solid), optional `bend`, `tilt`. Arms in front
+  of the body, hands in pockets or holding a prop are hard: rig only arms whose outline you can trace.
+- **Check:** `python3 tools/rig_check.py <puppet...> | --all-rigged | --cast story.yaml` poses every puppet at its extremes
+  over magenta, fails on holes/cracks/rest seams and writes `research/rig_check_<date>.jpg`. `story.py qa`/`ship` run it for
+  the cast automatically (qa_report line "rig check").
 
 ## 6. Caption
 Write `work/caption.txt` for the post: the hook line, the key verse quoted exactly with "(Book c:v, KJV)" (check it with `python3 tools/verse.py "<ref>"`), one or two sentences of story, the CTA, then hashtags. No links or brand. Template: `video-studio/projects/x13-ruth-naomi/work/caption.txt`. The root uploads it to Drive with the video.
