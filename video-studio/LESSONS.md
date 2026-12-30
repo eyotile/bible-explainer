@@ -679,3 +679,53 @@ Keys and examples: FAST.md, "Reel look". Template for fast delivery: `video-stud
 - A held prop must sit on a hand that is visible in that framing (a stone floated in front of another puppet).
 - Kneeling and leaning puppets reach far from rig cx: check frame edges on a 40-frame contact sheet before the first ship. Rig-preview crops must not clamp.
 - kie ElevenLabs refuses the voice "Aria"; Lily worked for the woman.
+
+## Puppet rig v2 (Dec 30): bending head, jointed arms, reach/hold, rig check
+**On with `motion_preset: cinematic`; `rig2: false` restores the old rig exactly.** Keys: FAST.md, "Puppet rig v2".
+Before/after: `research/rig2_before_after.jpg`; all rigs at their extremes: `research/rig_check_2026-12-30.jpg`.
+- **Why the old head broke:** the rig cut a rigid ELLIPSE out of the body (hole at 0.96) and turned it; hair/veil outside the
+  ellipse stayed behind, so every nod opened a background crescent and a broken hair edge (`research/head_seam_proof.jpg`).
+- **The fix is geometric, not per-colour:** per row, the run of opaque pixels through the neck column (small gaps joined, so
+  curls and strands come along) is the head down to `bend[0]`; from there to `bend[1]` the rows bend in 10 bands that turn by
+  tilt x w (smoothstep). No hair segmentation needed, so it works on all 78 puppets without hand data. Colour flood-fill
+  was tried first and leaked into robes of the same colour (cream veil vs cream tunic).
+- **Bands must overlap:** neighbouring bands turn by different angles, so their ends drift apart by about dw x tilt x width.
+  Each band tucks under the one above by exactly that (3-14 art px), including the first band under the rigid head (a 1 px
+  background line across the chin otherwise).
+- **Fill behind every cut:** push-pull colour diffusion from the kept body pixels (bilinear upsampling: nearest gave blocks;
+  the pyramid must go to 1x1 or far pixels come out black). Head holes: solid within 6 art px of the body, fading by 14 (the
+  top of the head stays open: background is right there). Arm holes: solid on the torso side of `torso_edge`, plus a shoulder
+  cap (0.7 x upper-arm length) so a raised arm leaves a shoulder, not a notch under the veil.
+- **Arms:** only arms with a traceable outline. Good: arms hanging at the side or held out against the background (jesus,
+  hagar, zacchaeus, ishmael, joseph B, nathan B, peter B). Bad: clasped hands (mary, woman_hem, daniel, simeon), a hand in a
+  pouch (joseph A), an arm on a staff (nathan A), an arm in front of a mantle (elijah: the poly must be exact everywhere and
+  the fill behind becomes a brown smear). The `poly` is loose only where it borders background.
+- **Measuring landmarks:** `rig_check.py --grid` crops are scaled (2x) and labelled in art px every 50; read the LABELS, not
+  the pixel position (my first joseph/nathan landmarks were 80 px off and the cut took only a sliver of the arm).
+- **IK convention:** engine angles are the code rig's (0 = hanging down, + = toward screen-left). Puppets start every pose
+  from the painted angles, so `point`/`raise`/`welcome` blend from the art to the code targets; `hand_chest`/`pray`/`phone`
+  use IK to a body point (the code rig's elbow numbers point outward on a frontal puppet).
+- **Flow lists split on commas:** `do: [a reach 1 2 to=640,900]` breaks the YAML item; write `to=640:900`.
+- **Byte-identical guarantee:** rig v2 hooks in engine.js sit between `/*<r2>*/ ... /*</r2>*/` markers that compile.py strips
+  when rig v2 is off (rig2.js appended only when on); v2 rasters live in `raster/v2/` with their own stamp, landmarks in
+  `rig2.json`, so the old raster stamp never changes. Checked: 51/51 compiling non-cinematic YAMLs + 13/13 cinematic YAMLs
+  with `rig2: false` give the same story.html sha1; 36/36 native RGBA frames identical (x12, x21, x25, x31, x36, x39).
+- **Demo (x39 copy):** head tilts, `reach` to a brow point, to a prop anchor (`waterskin.grip`) and to another character's
+  hand (ishmael -> hagar.handB), `hold` (skin rides the hand), `hand_chest` in two shots, walking with swinging arms.
+  QA ALL PASS incl. the new rig-check line; parity mean 0.9951 (6 even frames) and 0.9942, min 0.9909, on 8 frames at the
+  rig moments; motion_check median 5.96 (same as rig2: false); lip sync identical (same mouth shapes per talk window).
+- **Cost:** native render 515 s -> 537-541 s (+4-5%, 88 s video, 4 cores); ship 566 s -> 593-610 s (+~15 s of that is the rig
+  check in qa). First use of a puppet bakes and cuts its v2 parts once (~5-8 s), cached after.
+- **All 78 puppets checked (auto head bend):** 73 pass at the default tilt (8 deg, 5 for long bend zones). hannah_samuel,
+  john, simeon, woman_hem_reach pass with `{"tilt": 5}`; woman_alabaster_kneel (leaning, head beside the back) has
+  `{"tilt": 0}`: the row-run head cut assumes an upright figure, so leaning/lying puppets need a low tilt or a `hair` polygon.
+- **rig_check false positives fixed on the way:** gaps the painting already has (between arm and body, between hair strands,
+  also after turning with the head) don't count; big enclosed areas are real (an arm moved away); PIL's bicubic resampling
+  draws a faint line at part edges in the check sheet that the real renderers don't.
+- **Next video (modern young man vs Jesus, two doors):** there is NO modern young man puppet (only `leah`, a modern woman).
+  Make one with make_puppet.py (paid art: arms hanging at the sides, clear of the body, no props in hand), then write his
+  rig2.json from a `--grid` crop and run `rig_check.py <name>`. There is no door PROP yet (only scene-drawn doors, e.g. scenes_x35.door):
+  draw the doors as a cast prop in props.py (so it has x/y and acts), give it `anchors: {handle: [x, y]}` (prop units) and
+  use `man reach a b to=door.handle arm=B`; two hands opening together = `man reach ... to=door.handle` plus
+  `jesus reach ... to=door.handle` (or to two anchors) in the same window, then swing the door leaf (e.g. `fx: door` style
+  scale, or a new act). A point in a scene layer can be reached with `to=X:Y` (stage px). Jesus has both arms rigged.

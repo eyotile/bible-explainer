@@ -138,6 +138,7 @@ function computePose(C, t) {
   const P = { x: C.x, y: C.y, s: C.s, flip: C.flip || 1, rot: 0, lean: 0, dx: 0, dy: 0, head: 0, headX: 0,
     hipA: 0, hipB: 0, kneeA: 4, kneeB: 4, shA: 10, shB: -10, elA: 6, elB: -6, stretchA: 1, stretchB: 1,
     eyes: 'O', mouth: 0, talk: 0, brow: 0, lookX: 0, lookY: 0, tear: 0, stars: false, sling: 0, stoneGone: false };
+/*<r2>*/  if (C.pup && C.pup.r2) R2.rest(P, C);/*</r2>*/
   // anticipation: a little crouch and lean back just before any move starts
   for (const m of C.acts) { if (m.k === 'move' && t > m.t0 - .2 && t < m.t0) { const a = 1 - (m.t0 - t) / .2; P.lean -= 6 * a * Math.sign((m.x ?? P.x) - P.x || 1); P.dy += 10 * a; } }
   // persistent: moves, falls, turns
@@ -149,7 +150,7 @@ function computePose(C, t) {
     if (m.k === 'turn') P.flip = -P.flip;
   }
   for (const m of C.acts) {
-    const f = ACT[m.k]; if (!f) continue;
+    const f = /*<r2>*/(C.pup && C.pup.r2 && R2.ACT[m.k]) || /*</r2>*/ACT[m.k]; if (!f) continue;
     const w = E.win(t, m.t0, m.t1, m.r ?? .2); if (w <= 0) continue;
     f(P, w, t - m.t0, (t - m.t0) / Math.max(.01, m.t1 - m.t0), m);
   }
@@ -174,6 +175,7 @@ function computePose(C, t) {
   if (!CINE || !CINE.blink) for (const b of L.blinks) { if (b > t) break; if (t - b < .12 && P.eyes === 'O') P.eyes = 'C'; }
   let dart = L.darts[0]; for (const d of L.darts) { if (d.t > t) break; dart = d; }
   P.lookX += dart.x; P.lookY += dart.y;
+/*<r2>*/  R2.post(P, C, t);/*</r2>*/
   return P;
 }
 
@@ -204,6 +206,7 @@ function poseChar(C, t, idx, mates) {
   E.set(p + '-beard', `rotate(${drag(P.head + P.lean, P1.head + P1.lean, P2.head + P2.lean, .7, .3).toFixed(2)})`);
   E.set(p + '-hem', `rotate(${(drag(body(P), body(P1), body(P2), .6, .25) + (P.hipA - P.hipB) * .06).toFixed(2)})`);
   E.set(p + '-head', `translate(${P.headX.toFixed(1)},${CINE ? P.headY.toFixed(1) : 0}) rotate(${P.head.toFixed(2)})`);
+/*<r2>*/  if (C.pup && C.pup.r2) R2.pose(C, p, P, t);/*</r2>*/
   // head turn: the face slides across the head toward where the eyes look (a 3/4 view without new drawings)
   const turn = Math.max(-1, Math.min(1, P.lookX / 14));
   E.set(p + '-face', `translate(${(turn * 16).toFixed(1)},0)`); E.set(p + '-hairF', `translate(${(turn * 6).toFixed(1)},0)`);
