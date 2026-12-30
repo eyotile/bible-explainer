@@ -1,0 +1,9 @@
+{
+ "prompt": "Use the reference image ONLY for the art style: copy its exact flat 2D vector cartoon style, line weight, clean dark-brown outlines, soft flat colours, face style (eyes, nose), head-to-body proportions and lighting. Draw the SAME character as the reference, same face, same clothes: Jesus exactly as in the reference (same face, long wavy brown hair, beard, cream-white robe, red-terracotta sash), now kneeling on one knee and stooping down, three-quarter view facing right, his right arm reaching down with the index finger touching the ground as if writing in the dust, left hand resting on his raised knee, calm, quiet face, eyes OPEN looking down at his finger, mouth closed and clearly visible. Nothing written on the ground. Whole kneeling figure visible with space around it. Plain white background. Biblical-era clothing, modest, respectful and reverent, family-friendly. No text, no logo, no watermark, no halo.",
+ "input_urls": [
+  "https://raw.githubusercontent.com/eyotile/bible-explainer/main/video-studio/brand/puppets/jesus/art.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}
