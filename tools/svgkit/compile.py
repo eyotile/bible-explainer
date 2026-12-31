@@ -449,6 +449,10 @@ def compile_story(spec):
     _pp.CINE = bool(sec.get("sway") or sec.get("blink"))
     # rig v2 (tools/svgkit/rig2.py): on with motion_preset: cinematic; `rig2: false` keeps the old puppet rig exactly
     _pp.RIG2 = bool(S["rig2"] if "rig2" in S else S.get("motion_preset") == "cinematic") and _pp.RASTER
+    # vector arms (tools/svgkit/arms3.py): cast `arms: vector` on a rig v2 puppet that has a rig3.json
+    import arms3 as _a3
+    _pp.ARMS3 = {c["puppet"] for c in S.get("cast", {}).values() if isinstance(c, dict) and c.get("arms") == "vector"
+                 and "puppet" in c and _a3.has(_pp.ROOT / c["puppet"])} if _pp.RIG2 else set()
     cam_s = S.get("camera") or {}
     auto_fx, wipe_defs, reel_used = [], [], False
     dof_s = S.get("dof") or None
@@ -946,6 +950,11 @@ def compile_story(spec):
     # of every other story stay byte-identical
     if _pp.RIG2:
         engine += "\n" + (KIT / "rig2.js").read_text()
+        # vector arms hooks (rig2.js /*<r3>*/ markers) and arms3.js: only when a cast member uses them
+        if _pp.ARMS3:
+            engine += "\n" + (KIT / "arms3.js").read_text()
+        else:
+            engine = re.sub(r"/\*<r3>\*/.*?/\*</r3>\*/\n?", "", engine, flags=re.S)
     else:
         engine = re.sub(r"/\*<r2>\*/.*?/\*</r2>\*/\n?", "", engine, flags=re.S)
     x_html, x_data = _xp.build(S, cue) if S.get("callouts") else ("", [])

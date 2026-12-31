@@ -59,6 +59,9 @@ const R2 = (() => {
     if (R) {
       if (part === 'head') return ap(m, R.hc);
       if (part === 'chest') return ap(m, [R.n[0], R.n[1] + 60]);
+/*<r3>*/      if (/^shoulder/.test(part)) { let K = part.slice(8) || null, bd = 1e9;   // the top of a shoulder (the one nearer the reacher)
+        if (!K) for (const k of Object.keys(R.arms)) { const q = ap(m, R.arms[k].s), dd = Math.abs(q[0] - me.x); if (dd < bd) { bd = dd; K = k; } }
+        return K && R.arms[K] ? ap(m, R3.shoulder(R, O.pup.r3, K)) : ap(m, [R.n[0], R.n[1] + 30]); }/*</r3>*/
       let K = part === 'handA' ? 'A' : part === 'handB' ? 'B' : null;
       const ks = Object.keys(R.arms);
       if (!K && ks.length) {   // the hand nearer the one reaching
@@ -115,7 +118,7 @@ const R2 = (() => {
         P.dx += (pt[0] + (m.dx || 0) - (P.x + P.dx)) * w; P.dy += (pt[1] + (m.dy || 0) - (P.y + P.dy)) * w;
       }
     },
-    pose(C, p, P) {
+    pose(C, p, P/*<r3>*/, t/*</r3>*/) {
       const R = C.pup.r2, th = clamp(P.head, -R.tilt, R.tilt), hx = P.headX, hy = CINE ? P.headY : 0;
       E.set(p + '-head', `translate(${hx.toFixed(1)},${hy.toFixed(1)}) rotate(${th.toFixed(2)})`);
       for (const [i, w] of R.bands) E.set(`${p}-hb${i}`, `translate(${(hx * w).toFixed(2)},${(hy * w).toFixed(2)}) rotate(${(th * w).toFixed(3)})`);
@@ -123,6 +126,7 @@ const R2 = (() => {
         E.set(`${p}-pa${K}`, `rotate(${wrap(P['sh' + K] - a.u0).toFixed(2)})`);
         E.set(`${p}-pf${K}`, `rotate(${wrap(clamp(P['el' + K], -a.emax, a.emax) - a.f0).toFixed(2)})`);
       }
+/*<r3>*/      if (C.pup.r3) R3.draw(C, p, P, t);/*</r3>*/
     },
   };
 })();

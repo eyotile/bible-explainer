@@ -1,0 +1,28 @@
+title: "vector arms test"
+# Test clip for code-drawn vector arms (tools/svgkit/arms3.py + arms3.js). `arms: vector` on a cast member swaps the
+# puppet's painted arms for code-drawn sleeves + hands; delete it to render the same beats with rig v2 cut-out arms.
+motion_preset: cinematic
+out: /tmp/claude-0/s/931813688050/scratchpad/vecarms/build
+narration: {file: ../../x43-two-doors/assets/vo.wav, transcript: ../../x43-two-doors/work/vo_tx.json, from: 0, to: 12}
+caption_style: story
+grain: false
+twos: false
+music: {file: ../../x43-two-doors/assets/music_bed.wav, gain_db: -20}
+cast:
+  kai: {puppet: kai, arms: vector}
+  jesus: {puppet: jesus, arms: vector}
+  pframe: {prop: x43_pframe, w: 320, h: 860}
+  pleaf: {prop: x43_pleaf, w: 320, h: 860, anchors: {handle: [-284, -430]}}
+shots:
+  - id: a
+    scene: x43_hall
+    mood: x43_day
+    cut: hard
+    cam: {z: [1.3, 1.34], x: [640, 600], y: [1250, 1250], handheld: 0}
+    chars: {pframe: [170, 1660, 1], pleaf: [10, 1660, 1, -1], kai: [680, 1720, 1.25], jesus: [880, 1700, 1.2]}
+    do: [kai talk 0.2 2.8, kai point 0.8 3.0 arm=A, jesus talk 3.6 4.6, jesus wave 2.8 4.6 arm=B,
+         kai walk 3.3 4.7 style=stroll, kai move 3.3 4.7 x=523,
+         kai reach 4.8 7.8 to=pleaf.handle arm=A elbow=down, kai talk 5.4 7.9,
+         jesus walk 5.0 6.9 style=stroll, jesus move 5.0 6.9 x=770,
+         jesus reach 7.0 9.6 to=kai.shoulder arm=A, kai talk 8.5 10.4,
+         jesus raise 9.8 12 arm=A hand=palm, jesus raise 9.8 12 arm=B hand=palm]

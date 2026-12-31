@@ -765,3 +765,26 @@ Before/after: `research/rig2_before_after.jpg`; all rigs at their extremes: `res
   HARD RULE until Stage B (mesh skin): rig v2 arms stay within ~35° of the painted pose. TODO: make the linter/rig_check warn
   when a reach/point drives an arm past 35°. The user caught this problem twice before we did, so the full-size frame check must
   cover the FIRST 3 SECONDS and every arm action.
+
+## Vector arms (2026-12-31): code-drawn arms + hands end the torn-shoulder glitch, free
+- **Why:** a painted puppet is one flat picture; a cut-out arm rotated past ~35 degrees tears at the shoulder and stretches
+  (x43 rounds 1-3, `research/hands_audit_arms.jpg`). `arms: vector` erases the painted arms once and draws sleeves + hands
+  in code every frame, on rig v2's bones, so point/wave/raise/reach/hold/hand on a shoulder work at any angle, 0 credits.
+  Before/after on the same YAML: `research/vector_arms_before_after.jpg`. How to use and limits: FAST.md "Vector arms".
+- **What made it look painted and not pasted on:** colours sampled from the art (base, shade, fold, skin, lining) and the
+  art's ink colour/width; ONE outline per part (draw every shape grown by the line width in ink, then fill on top: the
+  shoulder disc, upper arm, elbow disc and forearm merge with no seams); a fixed shoulder cap over the joint (outline only on
+  its top arc); and a SOCKET: the torso around the shoulder (with its redrawn side line) drawn again over the arm's root, so a
+  raised arm comes out from behind the torso instead of showing a ball joint on the chest. Snap the torso `edge` to the
+  painted line (scan dark pixels per row): a few px off gives a double line or a stray tail at the hem.
+- **Bell sleeves:** let each lip of the opening drop by how much it faces down, with a fixed per-arm "armpit side"; choosing
+  the "upper" lip by the forearm's angle flips the drape when the forearm passes vertical (a pop). A raised forearm slides
+  the sleeve back to the elbow and shows the bare forearm (drawn UNDER the sleeve so it comes out of the opening).
+- **Hand on a shoulder:** clamp the flat hand's angle so the fingers never point higher than ~60 degrees from down,
+  otherwise the hand sticks up into the air above the shoulder.
+- **Check at full size or it lies:** `rig_check.py --vector <puppet>` renders 18 poses at 1.5 px per art px with the native
+  rasterizer and fails on background at a shoulder; proven by shrinking Kai's shoulder radius (FAIL on 4 poses).
+- **Still open:** arms are flatter/cleaner than the painted body; seam arc at a raised shoulder; robe sleeves on arms hanging
+  down or folded across the chest are narrow with a small drape sliver; hands are simpler than the art. Only kai and jesus
+  have rig3.json; every other puppet needs its rig3.json (~15 min with the dark-pixel scan) before `arms: vector` works.
+

@@ -12,6 +12,8 @@ VS="$HOME_DIR/video-studio-claude-plugin/plugins/video-studio/bin/vs"
 if [ ! -x "$HOME/.cache/video-studio/venv/bin/python" ]; then bash "$VS" setup --ai >/dev/null; fi
 ln -sf "$VS" /usr/local/bin/vs 2>/dev/null || true
 python3 -c "import vtracer, scipy, yaml, PIL, numpy" 2>/dev/null || python3 -m pip install -q vtracer scipy pyyaml pillow numpy
+# vector arms (cast `arms: vector`): OpenCV inpaints the torso behind the erased painted arms (push-pull fill without it)
+python3 -c "import cv2" 2>/dev/null || python3 -m pip install -q opencv-python-headless || echo "WARN: opencv not installed"
 # warm the HyperFrames CLI and cut every puppet into PNG parts once (renders use these, not the vector art)
 (cd "$REPO/video-studio" && npx --yes hyperframes --version >/dev/null 2>&1 || true)
 # lip sync (word-aligned mouth shapes); without it puppets fall back to loudness flapping

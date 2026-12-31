@@ -3,6 +3,8 @@
 
   python3 tools/rig_check.py <puppet ...> | --all-rigged | --cast <story.yaml>   [--out sheet.jpg] [--quiet]
   python3 tools/rig_check.py --grid <puppet> [x0 y0 x1 y1]     gridded crop of art.png to measure landmarks for rig2.json
+  python3 tools/rig_check.py --vector <puppet ...>              vector arms (rig3.json, cast `arms: vector`): the code-drawn
+                                                                arms at extreme poses at FULL size (--cast checks them too)
 
 Poses (same math as engine.js rig v2): rest, head -tilt / +tilt (the rig's limit), and for every rigged arm: raise,
 point, reach far up and out (2-bone IK), hand to chest (IK) and swung in. Each pose is composited over magenta.
@@ -180,20 +182,121 @@ def check(name, quiet=False):
     return ok, tiles, notes
 
 
+def vector_poses(R):
+    """Extreme poses for vector arms: (label, {shA, elA, shB, elB, hand}) in engine angles (0 = down, + = screen-left)."""
+    out = [("rest", {})]
+    for K, a in sorted(R["arms"].items()):
+        sg = 1 if K == "A" else -1
+        L = a["L1"] + a["L2"]
+        S = a["s"]
+        far = ik(S, a["L1"], a["L2"], (S[0] - sg * .9 * L * .77, S[1] - .9 * L * .64), a["side"], a["emax"])
+        chest = ik(S, a["L1"], a["L2"], (R["n"][0] - sg * 12, S[1] + .42 * a["L1"]), "down", a["emax"])
+        grip = ik(S, a["L1"], a["L2"], (S[0] - sg * .75 * L, S[1] + .1 * L), "down", a["emax"])
+        for lab, (u, e), h in [("point", (sg * 82, 0), "point"), ("raise", (sg * 165, 0), "open"), ("wave", (sg * 150, sg * 40), "open"),
+                               ("reach far", far, "open"), ("grip chest-high", grip, "grip"), ("hand to chest", chest, "flat"),
+                               ("across body", (-sg * 20, -sg * 100), "point"), ("in + down", (-sg * 12, -sg * 25), "rest")]:
+            out.append((f"{K} {lab}", {f"sh{K}": u, f"el{K}": e, "hand": {K: h}, "arm": K}))
+    out.append(("both up (bless)", {"shA": 135, "elA": -50, "shB": -135, "elB": 50, "hand": {"A": "palm", "B": "palm"}}))
+    return out
+
+
+def check_vector(name, quiet=False):
+    """Vector arms: pose the code-drawn arms (tools/svgkit/arms3.js, run by tools/fastrender/arms3_pose.mjs and drawn by
+    the native renderer's rasterizer) at extreme poses over magenta at FULL size (1.5 px per art px) and FAIL when
+    background shows at a shoulder: a pinhole or a crack between the arm, its socket and the torso that the rest pose
+    doesn't have. Tiles: a 600 px crop around the moving arm's shoulder for every pose."""
+    import subprocess
+    import tempfile
+    import numpy as np
+    from PIL import Image
+    from scipy import ndimage as ndi
+    import puppets as pp
+    pp.RIG2, pp.ARMS3 = True, pp.ARMS3 | {name}
+    pp.ensure_rasters([name])
+    if name not in pp._parts3:
+        return False, [], [f"{name}: no vector arms (rig3.json missing or rig v2 parts missing)"]
+    o = {"puppet": name, "arms": "vector"}
+    markup, pup = pp.instance("c", o), pp.js(o)
+    rig = pp.load(name)
+    R = pup["r2"]
+    k = rig.get("height", 560) / (rig["feet"] - rig["top"])
+    W, H = rig["size"]
+    m = 220                                                       # art px of margin: raised arms leave the art's box
+    view = [(-m - rig["cx"]) * k, (-m - rig["feet"]) * k, (W + 2 * m) * k, (H + 2 * m) * k]
+    Wp, Hp = int((W + 2 * m) * S_), int((H + 2 * m) * S_)
+    to_px = lambda p: ((p[0] / k + rig["cx"] + m) * S_, (p[1] / k + rig["feet"] + m) * S_)
+    poses = vector_poses(R)
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="vcheck-"))
+    pp.copy_rasters(tmp)
+    plist = []
+    for lab, pz in poses:
+        P = {f"sh{K}": a["u0"] for K, a in R["arms"].items()} | {f"el{K}": a["f0"] for K, a in R["arms"].items()}
+        P.update({kk: v for kk, v in pz.items() if kk not in ("arm",)})
+        plist.append(P)
+    job = {"dir": str(tmp), "W": Wp, "H": Hp, "markup": markup, "pup": pup, "view": view, "poses": plist}
+    (tmp / "job.json").write_text(json.dumps(job))
+    r = subprocess.run(["node", str(ROOT / "tools/fastrender/arms3_pose.mjs"), str(tmp / "job.json"), str(tmp / "p_%03d.png")],
+                       capture_output=True, text=True)
+    if r.returncode:
+        return False, [], [f"{name}: vector pose render failed: {r.stderr[-300:]}"]
+    disk = np.hypot(*np.mgrid[-3:4, -3:4]) <= 3.2
+    Y, X = np.mgrid[0:Hp, 0:Wp]
+    zone = np.zeros((Hp, Wp), bool)
+    for K, a in R["arms"].items():
+        sx, sy = to_px(a["s"])
+        zone |= np.hypot(X - sx, Y - sy) < 1.7 * max(pup["r3"]["arms"][K]["r"]) / k * S_
+    ok, tiles, notes, base = True, [], [], None
+    for i, (lab, pz) in enumerate(poses):
+        im = np.asarray(Image.open(tmp / f"p_{i:03d}.png").convert("RGB")).astype(np.int16)
+        O = np.abs(im - np.array([255, 0, 255])).sum(-1) > 60
+        holes = ndi.binary_fill_holes(O) & ~O
+        lab_, nl = ndi.label(holes)
+        if nl:                                                    # big enclosed areas are real (an arm away from the body)
+            sz = ndi.sum(holes, lab_, range(1, nl + 1)) / S_ ** 2
+            holes = np.isin(lab_, 1 + np.flatnonzero(sz < 40))
+        cracks = ndi.binary_closing(O, structure=disk) & ~O & ~holes
+        bad = ndi.binary_opening((holes | cracks) & zone, iterations=1)
+        if base is None:
+            base = ndi.binary_dilation(bad, iterations=3)         # gaps the painting has at rest don't count
+        bad &= ~base
+        n = int(bad.sum() / S_ ** 2)
+        if n > 6:
+            ok = False
+            notes.append(f"{name} vector {lab}: {n} art px of background at a shoulder (gap/crack)")
+        if not quiet:
+            out = im.astype(np.uint8).copy()
+            out[bad] = [0, 255, 0]
+            K = pz.get("arm", "A" if "A" in R["arms"] else "B")
+            sx, sy = to_px(R["arms"][K]["s"])
+            x0, y0 = int(max(0, min(Wp - 600, sx - 300))), int(max(0, min(Hp - 600, sy - 330)))
+            if lab.startswith("both") or lab == "rest":
+                x0 = int(max(0, min(Wp - 600, to_px(R["n"])[0] - 300)))
+            t = Image.fromarray(out[y0:y0 + 600, x0:x0 + 600])
+            tiles.append((f"{lab}{' !' if n > 6 else ''}", t))
+    return ok, tiles, notes
+
+
 def sheet(rows, out):
     from PIL import Image, ImageDraw
     if not rows:
         return
-    cols = max(len(t) for _, t in rows)
-    th = max(t.height for _, ts in rows for _, t in ts)
-    sh = Image.new("RGB", (260 * cols + 120, (th + 20) * len(rows)), (24, 24, 28))
+    # rows of 260 px tiles (rig v2 parts) or 600 px full-size tiles (vector arms), wrapped at 6 tiles per line
+    lines = []
+    for name, ts in rows:
+        for i in range(0, max(1, len(ts)), 6 if ts and ts[0][1].width > 300 else 99):
+            lines.append((name if i == 0 else "", ts[i:i + (6 if ts and ts[0][1].width > 300 else 99)]))
+    hs = [max([t.height for _, t in ts] or [0]) + 20 for _, ts in lines]
+    sh = Image.new("RGB", (max(sum(t.width for _, t in ts) for _, ts in lines) + 120, sum(hs)), (24, 24, 28))
     d = ImageDraw.Draw(sh)
-    for r, (name, ts) in enumerate(rows):
-        y = r * (th + 20)
+    y = 0
+    for (name, ts), h in zip(lines, hs):
         d.text((6, y + 20), name, fill=(255, 230, 120))
-        for c, (lab, t) in enumerate(ts):
-            sh.paste(t, (120 + c * 260, y + 18))
-            d.text((124 + c * 260, y + 3), lab, fill=(255, 120, 120) if lab.endswith("!") else (220, 220, 220))
+        x = 120
+        for lab, t in ts:
+            sh.paste(t, (x, y + 18))
+            d.text((x + 4, y + 3), lab, fill=(255, 120, 120) if lab.endswith("!") else (220, 220, 220))
+            x += t.width
+        y += h
     out.parent.mkdir(parents=True, exist_ok=True)
     sh.save(out, quality=86)
 
@@ -222,6 +325,12 @@ def grid(name, box=None):
     print(out)
 
 
+def vector_cast_of(spec):
+    import yaml
+    S = yaml.safe_load(open(spec))
+    return sorted({c["puppet"] for c in (S.get("cast") or {}).values() if isinstance(c, dict) and c.get("arms") == "vector"})
+
+
 def cast_of(spec):
     import yaml
     S = yaml.safe_load(open(spec))
@@ -235,12 +344,21 @@ def main(argv):
         return 0
     opt = lambda k: argv[argv.index(k) + 1] if k in argv else None
     quiet = "--quiet" in argv
+    vec = set()
+    if "--vector" in argv:   # every name after --vector gets the vector-arms check as well
+        for a in argv[argv.index("--vector") + 1:]:
+            if a.startswith("--"):
+                break
+            vec.add(a)
     if "--all-rigged" in argv:
         names = sorted(p.parent.name for p in pp.ROOT.glob("*/rig2.json"))
     elif "--cast" in argv:
         names = [n for n in cast_of(opt("--cast")) if not pp.load(n).get("static")]
+        vec |= set(vector_cast_of(opt("--cast")))
     else:
         names = [a for a in argv if not a.startswith("--") and a not in (opt("--out"), opt("--cast"))]
+        if "--vector" in argv:
+            names = [a for a in argv[:argv.index("--vector")] if not a.startswith("--") and a not in (opt("--out"),)] or sorted(vec)
     rows, all_ok, notes = [], True, []
     for n in names:
         ok, tiles, nt = check(n, quiet)
@@ -248,6 +366,12 @@ def main(argv):
         notes += nt
         rows.append((n, tiles))
         print(f"rig_check: {n}: {'PASS' if ok else 'FAIL'}")
+    for n in sorted(vec):
+        ok, tiles, nt = check_vector(n, quiet)
+        all_ok &= ok
+        notes += nt
+        rows.append((f"{n}\nvector", tiles))
+        print(f"rig_check: {n} (vector arms): {'PASS' if ok else 'FAIL'}")
     for x in notes:
         print("  " + x)
     if not quiet:

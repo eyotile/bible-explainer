@@ -22,6 +22,10 @@
 > a target and `hold ... what=<prop>` for a prop in a hand; `rig2: false` = the old rig. `story.py qa` runs `tools/rig_check.py`
 > on the cast. Keys and which puppets have arms: "Puppet rig v2" below.
 
+> **VECTOR ARMS (Dec 31): `arms: vector` on a cast member (kai, jesus) replaces the painted arms with code-drawn sleeves
+> and hands that bend at ANY angle (no 35-degree limit, no torn shoulder). Use it for every point/wave/reach/raise/hand on
+> a shoulder. Details: "Vector arms" below. Proof: `research/vector_arms_before_after.jpg`.
+
 > **Before writing any script:** read playbook v2 at the top of `video-studio/research/instagram_inspiration.md`. Pick a format (defiant dialogue about 32 s, KJV confession, or wordless moment), put a voice hook at 0.0 s, and use a dipping music bed at −14 LUFS.
 
 > **QUALITY RULE FOR EVERY AD (user, Dec 19, standing):** perfect, smooth animation with no glitches, scratches or jarring cuts.
@@ -191,6 +195,43 @@ do:
 - **Check:** `python3 tools/rig_check.py <puppet...> | --all-rigged | --cast story.yaml` poses every puppet at its extremes
   over magenta, fails on holes/cracks/rest seams and writes `research/rig_check_<date>.jpg`. `story.py qa`/`ship` run it for
   the cast automatically (qa_report line "rig check").
+
+## Vector arms (Dec 31): code-drawn arms + hands for painted puppets (`arms: vector`, needs rig v2)
+Painted arms can only be cut out and rotated; past ~35 degrees they tear at the shoulder. With `arms: vector` the puppet's
+painted arms are erased once (torso inpainted behind them, its outline redrawn; cached in `raster/v3/`) and the engine
+draws the arms every frame: a sleeve tube with a round elbow (hoodie: fitted + ribbed cuff; robe: bell sleeve whose cloth
+hangs with gravity and falls back to the elbow on a raised arm), the torso's shoulder "socket" drawn over the arm's root,
+a fixed shoulder cap, and a hand from 8 drawings. Colours are sampled from the painting, outline = the art's ink and width.
+Rig v2's bones, angles and IK are reused, so every arm action works at any angle. Free (no generation). Code:
+`tools/svgkit/arms3.py` (removal pass, colours, markup), `arms3.js` (runtime), `tools/fastrender/arms3_pose.mjs` (check).
+```yaml
+cast:
+  kai: {puppet: kai, arms: vector}           # without `arms: vector` the same YAML renders the rig v2 cut-out arms
+  jesus: {puppet: jesus, arms: vector}
+do:
+  - kai point 0.8 3.0 arm=A                  # full 82-degree point, pointing hand
+  - jesus wave 2.8 4.6 arm=B                 # arm up, open hand
+  - kai reach 4.8 7.8 to=door.handle arm=A elbow=down   # prop anchor -> gripping hand
+  - jesus reach 7 9.6 to=kai.shoulder arm=A  # NEW target .shoulder (.shoulderA/.shoulderB): flat hand laid on it
+  - jesus raise 9.8 12 arm=A hand=palm       # hand=rest|open|palm|point|fist|grip|flat|pray overrides the automatic one
+```
+- **Hands, chosen automatically:** point -> point; wave/raise/cheer -> open; welcome -> palm (up); reach to a prop anchor or a
+  hand -> grip; reach to .shoulder/.head/.chest -> flat (draped down); hand_chest -> flat; pray -> pray; throw/whirl/hammer/
+  run/shout/yell -> fist; `hold` -> grip; else the rig3 `rest_hand` (Jesus: palm, as painted). `hand=` on the act wins.
+- **New puppet:** write `brand/puppets/<name>/rig3.json` beside rig2.json (format in `arms3.py`): per arm `style`
+  (fitted|bell), sleeve half-widths `r` [shoulder, elbow, wrist], sleeve `end` point, `cuff`, `hand` [length, width], the torso
+  `edge` polyline under the arm (snap it to the painted line: read dark pixels or a 2x `rig_check.py --grid` crop), and colour
+  sample boxes. Bell sleeves add `hang/flare/sag/lip`, `stroke` (outline only the lower part of the edge), `pin`, `rest_hand`.
+  Then `python3 tools/rig_check.py --vector <name>`: poses both arms at 18 extreme poses at FULL size (600 px tiles) and fails on
+  background at a shoulder. `story.py qa` runs it for every vector-armed puppet in the cast.
+- **Cost:** removal pass once per puppet (~10 s, cached). Render: about the same as rig v2 cut-out arms (14 s test clip,
+  4 cores: native 32.5-33.4 s vs 34.4-39.2 s, HyperFrames 58 s vs 55 s). Parity HF vs native mean SSIM 0.997 (min 0.9965).
+  Stories without `arms: vector` compile to a byte-identical story.html (13/13 checked, 7 cinematic).
+- **Test clip:** `projects/_tests/vector_arms/vecarms.yaml` (+ `vecarms_post.mp4`): point, wave, walk + grip a handle,
+  hand on a shoulder, blessing. Builds into the scratchpad (`out:`); delete `, arms: vector` for the before version.
+- **Limits:** the arms are cleaner and flatter than the painted body (no brush texture); a seam arc shows at the shoulder
+  on raised arms (reads as a sleeve seam); robe sleeves on arms hanging down or folded across the chest are narrow and can
+  show a small drape sliver; hands are simple cartoon hands (thicker fingers than the art). Only kai and jesus have rig3.json.
 
 ## 6. Caption
 Write `work/caption.txt` for the post: the hook line, the key verse quoted exactly with "(Book c:v, KJV)" (check it with `python3 tools/verse.py "<ref>"`), one or two sentences of story, the CTA, then hashtags. No links or brand. Template: `video-studio/projects/x13-ruth-naomi/work/caption.txt`. The root uploads it to Drive with the video.

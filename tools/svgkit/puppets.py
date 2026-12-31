@@ -32,6 +32,10 @@ _strips = {}
 # the shoulders with its hair, filled holes behind every cut, and jointed arms where rig2.json has them (tools/svgkit/rig2.py).
 RIG2 = False
 _parts2 = {}
+# vector arms (cast `arms: vector`, tools/svgkit/arms3.py): compile.py lists the puppets that use them in ARMS3; their
+# painted arms are erased from the rig v2 body (raster/v3/) and the engine draws code arms and hands instead.
+ARMS3 = set()
+_parts3 = {}
 
 
 def _stamp(name):
@@ -68,6 +72,9 @@ def ensure_rasters(names):
     if RIG2:
         import rig2
         _parts2.update(rig2.ensure(names, ROOT, KIT, load, RASTER_SCALE))
+        if ARMS3 & set(names):
+            import arms3
+            _parts3.update(arms3.ensure(ARMS3 & set(names), ROOT, RASTER_SCALE, _parts2))
     return {n: _parts[n] for n in names}
 
 
@@ -120,15 +127,18 @@ def _cut(name):
     (rd / "stamp").write_text(_stamp(name))
 
 
-def ensure_strips(name, v2=False):
+def ensure_strips(name, v2=False, v3=False):
     """Cut (or reuse) the sway strips of one puppet: N bands from the waist to the feet of body.png, and (bearded rigs
     only) 3 bands from under the mouth to the chin of head.png. Detects the robe hem from the row widths of the cut-out.
-    v2: the same body strips cut from rig v2's filled body (raster/v2/), no head strips (the beard bends with the bands)."""
+    v2: the same body strips cut from rig v2's filled body (raster/v2/), no head strips (the beard bends with the bands).
+    v3: the same from the arm-less body of vector arms (raster/v3/)."""
+    if v3:
+        v2 = "v3"
     if (name, v2) in _strips if v2 else name in _strips:
         return _strips[(name, v2) if v2 else name]
     import numpy as np
     from PIL import Image
-    rd = ROOT / name / ("raster/v2" if v2 else "raster")
+    rd = ROOT / name / ("raster/v3" if v2 == "v3" else "raster/v2" if v2 else "raster")
     f = rd / "strips.json"
     if v2:
         stamp = (rd / "stamp").read_text() + "-" + STRIP_VERSION
@@ -139,9 +149,9 @@ def ensure_strips(name, v2=False):
         if j.get("stamp") == stamp:
             _strips[(name, v2) if v2 else name] = j
             return j
-    r, parts, k = load(name), (_parts2 if v2 else _parts)[name], RASTER_SCALE
+    r, parts, k = load(name), (_parts3 if v2 == "v3" else _parts2 if v2 else _parts)[name], RASTER_SCALE
     j = {"stamp": stamp}
-    pre = "v2_" if v2 else ""
+    pre = "v3_" if v2 == "v3" else "v2_" if v2 else ""
     if not r.get("static") and "body" in parts:
         b = parts["body"]
         im = Image.open(rd / b.get("src", b["file"]))
@@ -214,8 +224,13 @@ def copy_rasters(out):
             src, tgt = ROOT / n / "raster/v2" / pt["src"], dst / f'{n}-{pt["file"]}'
             if not tgt.exists() or tgt.stat().st_mtime < src.stat().st_mtime:
                 shutil.copy2(src, tgt)
+    for n, parts in _parts3.items():
+        for pt in [parts["body"], *parts.get("socket", {}).values()]:
+            src, tgt = ROOT / n / "raster/v3" / pt["src"], dst / f'{n}-{pt["file"]}'
+            if not tgt.exists() or tgt.stat().st_mtime < src.stat().st_mtime:
+                shutil.copy2(src, tgt)
     for n, st in _strips.items():
-        n, sub = (n[0], "raster/v2") if isinstance(n, tuple) else (n, "raster")
+        n, sub = (n[0], "raster/v3" if n[1] == "v3" else "raster/v2") if isinstance(n, tuple) else (n, "raster")
         for grp in ("body", "head"):
             for pt in (st.get(grp) or {}).get("parts", []):
                 src, tgt = ROOT / n / sub / pt["file"], dst / f'{n}-{pt["file"]}'
@@ -312,7 +327,7 @@ def instance(p, o):
     if RASTER and RIG2 and not r.get("static"):
         ensure_rasters([name])
         if name in _parts2:
-            return _instance2(p, name, r, k, to, art)
+            return _instance2(p, name, r, k, to, art, v3=o.get("arms") == "vector" and name in _parts3)
     if RASTER:
         ensure_rasters([name])
         body, head = _img(name, "full" if r.get("static") else "body"), (_img(name, "head") if not r.get("static") else "")
@@ -345,19 +360,23 @@ def instance(p, o):
     return f'<g id="{p}">{shadow}<g id="{p}-up">{"".join(parts)}</g></g>'
 
 
-def _instance2(p, name, r, k, to, art):
+def _instance2(p, name, r, k, to, art, v3=False):
     """Rig v2 markup: filled body (or its sway strips), jointed arms (<p>-pa<K> at the shoulder, <p>-pf<K> at the elbow),
-    the bend bands (<p>-hb<i>, bottom first) and the rigid head on top, all turning about the neck pivot."""
+    the bend bands (<p>-hb<i>, bottom first) and the rigid head on top, all turning about the neck pivot.
+    v3 (vector arms): the arm-less body and the code-drawn arm elements (arms3.markup) instead of the cut-out arms."""
     import rig2
     P2, g = _parts2[name], rig2.load2(ROOT / name)
-    st = ensure_strips(name, v2=True) if CINE else {}
+    st = ensure_strips(name, v2=True, v3=v3) if CINE else {}
     if st.get("body"):
         body = "".join(_img(name, None, pt) if "band" not in pt else f'<g id="{p}-st{pt["band"]}">{_img(name, None, pt)}</g>'
                        for pt in st["body"]["parts"])
     else:
-        body = _img(name, None, P2["body"])
+        body = _img(name, None, (_parts3[name] if v3 else P2)["body"])
     out = [f'<g transform="{art}">{body}</g>']
-    for K, ap in sorted(P2.get("arms", {}).items()):
+    if v3:
+        import arms3
+        out.append(arms3.markup(p, name, r, ROOT / name, _parts3[name]["col"], _parts3[name].get("socket"), art))
+    for K, ap in ([] if v3 else sorted(P2.get("arms", {}).items())):
         a = g["arms"][K]
         sx, sy = to(*a["shoulder"])
         ex, ey = to(*a["elbow"])
@@ -396,8 +415,12 @@ def js(o):
     r = load(o["puppet"])
     if RIG2 and RASTER and not r.get("static") and o["puppet"] in _parts2:
         out = {"ak": r.get("arm_k", .35), "am": r.get("arm_max", 28), "arms": [], "r2": _js2(r, o["puppet"])}
+        v3 = o.get("arms") == "vector" and o["puppet"] in _parts3
+        if v3:
+            import arms3
+            out["r3"] = arms3.js3(r, o["puppet"], ROOT / o["puppet"])
         if CINE:
-            st = ensure_strips(o["puppet"], v2=True)
+            st = ensure_strips(o["puppet"], v2=True, v3=v3)
             (ay_, by_), ery = [e[1] for e in r["eyes"]], r.get("eye_r", [11, 10])[1]
             out["st"] = {"lid": round(min(ay_, by_) - ery * 1.6, 1)}
             if st.get("body"):
