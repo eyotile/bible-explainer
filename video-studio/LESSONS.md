@@ -787,4 +787,14 @@ Before/after: `research/rig2_before_after.jpg`; all rigs at their extremes: `res
 - **Still open:** arms are flatter/cleaner than the painted body; seam arc at a raised shoulder; robe sleeves on arms hanging
   down or folded across the chest are narrow with a small drape sliver; hands are simpler than the art. Only kai and jesus
   have rig3.json; every other puppet needs its rig3.json (~15 min with the dark-pixel scan) before `arms: vector` works.
+- **Polish round (Dec 31, same day):** (1) robe sleeves: keep cloth VOLUME on the armpit side of both bones and hang a
+  curtain from the forearm's lower edge (depth ~ how level the forearm is); cap a lip's drop at that curtain depth, else a
+  lone vertical flap shows on a forearm across the chest; a raised forearm bunches and hangs the cloth from the elbow, a
+  hanging arm flares the opening. A full rewrite as a swept polyline curtain looked worse at rest (straight hem, no lining):
+  keep the shape that matches the painting at rest and ADD volume pieces for the poses where it collapsed. (2) Fingers as
+  tapered offset outlines zig-zag when they curl: build each finger as a chain of tapered capsules (union) instead.
+  (3) Hide the shoulder-cap line wherever it lies over the upper arm: the raised arm then flows into the shoulder line.
+  (4) `.shoulder` = 60% of the way from the neck to the shoulder joint, raised a little, with a `lay` hand (fingers within
+  20 degrees of straight down): the hand sits on top of the shoulder, not on the upper arm.
+  Proof: `research/vector_arms_before_after.jpg` (old | v1 | polished), `research/vector_arms_polish_closeups.jpg`.
 

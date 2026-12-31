@@ -4,8 +4,8 @@ A painted puppet is ONE flat picture: its arms can only be cut out and rotated, 
 and stretches once it moves more than ~35 degrees from the painted pose (research/hands_fix_plan.md). Here the painted
 arms are erased from the body once and the engine draws the arms as code every frame (tools/svgkit/arms3.js): a sleeve
 tube that bends smoothly at the elbow (or a robe's bell sleeve that hangs with gravity), a cuff, and a hand from a small
-library of hand drawings (rest, open, palm up, point, fist, grip, flat), in colours sampled from the painting and with
-the art's own outline width. Rig v2's bones, angles and IK are reused, so `point`, `wave`, `raise`, `welcome`, `reach`,
+library of hand drawings (rest, open, palm up, point, fist, grip, flat, pray, lay), colours sampled from the painting
+(skin from the face) and the art's own outline width. Rig v2's bones, angles and IK are reused, so `point`, `wave`, `raise`, `welcome`, `reach`,
 `hold`, `hand_chest`, `pray`, walks... work at any angle.
 
 Arm removal (once per puppet, cached in <puppet>/raster/v3/ next to rig v2's parts):
@@ -36,7 +36,7 @@ import json
 import math
 import pathlib
 
-VERSION = "a3b"
+VERSION = "a3c"
 
 
 def load3(d):
@@ -76,6 +76,9 @@ def colours(d, g):
         return s.mean(0) if len(s) else c.mean(0)
     out = {"arms": {}}
     inks = []
+    import puppets
+    h = puppets.load(pathlib.Path(d).name)["head"]
+    face = g.get("face_at") or [h["cx"] - .5 * h["rx"], h["cy"] - .1 * h["ry"], h["cx"] + .5 * h["rx"], h["cy"] + .55 * h["ry"]]
     for K, a in g["arms"].items():
         c, l = px(a["sleeve_at"])
         base = mode(c, l, 45, 90)
@@ -85,10 +88,17 @@ def colours(d, g):
         sh = mode(c[cloth], l[cloth], 3, 14)
         sh = base + (sh - base) * 1.15 if np.abs(sh - base).sum() > 18 else base * np.array([.9, .86, .8])
         fold = base + (sh - base) * 1.6
-        sc, sl = px(a["skin_at"])
-        skin = mode(sc, sl, 40, 85)
+        # skin: the painted FACE's tones (light and its cel shadow), so hands match the face, not a small hand crop
+        fc, fl = px(face)
+        sk = (fc[:, 0] > 170) & (fc[:, 0] > fc[:, 1] + 25) & (fc[:, 1] > fc[:, 2] + 15)
+        if sk.sum() > 200:
+            fc, fl = fc[sk], fl[sk]
+        else:
+            fc, fl = px(a["skin_at"])
+        skin = mode(fc, fl, 40, 85)
+        dark = mode(fc, fl, 4, 12)
         o = {"base": _hex(base), "shade": _hex(sh), "fold": _hex(fold), "skin": _hex(skin),
-             "skin_line": _hex(skin * np.array([.72, .58, .5]))}
+             "skin_shade": _hex(skin + (dark - skin) * .85), "skin_line": _hex(skin * np.array([.72, .58, .5]))}
         if a.get("lining_at"):
             lc, ll = px(a["lining_at"])
             o["lining"] = _hex(mode(lc, ll, 20, 60))
@@ -284,14 +294,15 @@ def markup(p, name, r, d, col, sock=None, art=""):
             s.append(f'<g transform="{art}"><image href="assets/pp/{name}-{pt["file"]}" x="{pt["x"]:.1f}" y="{pt["y"]:.1f}" '
                      f'width="{pt["w"]:.1f}" height="{pt["h"]:.1f}" preserveAspectRatio="none"/></g>')
         s.append(f'<path id="{q}k" fill="{c["base"]}"/><path id="{q}K" fill="none" stroke="{ink}" stroke-width="{iw:.2f}" {lj}/>')
-        fing = lambda gid: (f'<g id="{gid}" {lj}>' + "".join(f'<path fill="none" stroke="{ink}"/><path fill="none" stroke="{c["skin"]}"/>' for _ in range(4)) + '</g>')
-        s.append(f'<g id="{q}hx" fill="none" stroke="{ink}" {lj}><path fill="{ink}" stroke-width="{2 * iw:.2f}"/>'
-                 + "".join('<path/>' for _ in range(5)) + '</g>')
-        s.append(fing(f"{q}hb"))
-        s.append(f'<path id="{q}hp" fill="{c["skin"]}"/>')
-        s.append(fing(f"{q}hF"))
-        s.append(f'<g id="{q}ht" {lj}><path fill="none" stroke="{ink}"/><path fill="none" stroke="{c["skin"]}"/></g>')
-        s.append(f'<path id="{q}hd" fill="none" stroke="{c["skin_line"]}" stroke-width="{1.8 * k:.2f}" {lj}/>')
+        # a digit = its thin outline (separates touching fingers), its skin, its cel shadow strip
+        dig = (f'<path fill="{ink}" stroke="{ink}" stroke-width="{1.1 * iw:.2f}" {lj}/><path fill="{c["skin"]}"/>'
+               f'<path fill="{c["skin_shade"]}"/>')
+        s.append(f'<path id="{q}hx" fill="{ink}" stroke="{ink}" stroke-width="{2 * iw:.2f}" {lj}/>')
+        s.append(f'<g id="{q}hb">{dig * 4}</g>')
+        s.append(f'<path id="{q}hp" fill="{c["skin"]}"/><path id="{q}hs" fill="{c["skin_shade"]}"/>')
+        s.append(f'<g id="{q}hF">{dig * 4}</g>')
+        s.append(f'<g id="{q}ht">{dig}</g>')
+        s.append(f'<path id="{q}hd" fill="none" stroke="{ink}" stroke-width="{.55 * iw:.2f}" {lj} opacity=".8"/>')
         if a3.get("style") == "bell":
             s.append(f'<path id="{q}r" fill="none" stroke="{ink}" stroke-width="{iw:.2f}" {lj}/>')
         else:

@@ -199,9 +199,14 @@ do:
 ## Vector arms (Dec 31): code-drawn arms + hands for painted puppets (`arms: vector`, needs rig v2)
 Painted arms can only be cut out and rotated; past ~35 degrees they tear at the shoulder. With `arms: vector` the puppet's
 painted arms are erased once (torso inpainted behind them, its outline redrawn; cached in `raster/v3/`) and the engine
-draws the arms every frame: a sleeve tube with a round elbow (hoodie: fitted + ribbed cuff; robe: bell sleeve whose cloth
-hangs with gravity and falls back to the elbow on a raised arm), the torso's shoulder "socket" drawn over the arm's root,
-a fixed shoulder cap, and a hand from 8 drawings. Colours are sampled from the painting, outline = the art's ink and width.
+draws the arms every frame: a sleeve tube with a round elbow (hoodie: fitted + ribbed cuff; robe: WIDE bell sleeve with
+cloth volume on the armpit side, a curtain hanging with gravity under a level forearm, a bell flare on a hanging arm, and
+on a raised forearm the sleeve falls back to the elbow and hangs from it, bare forearm with a fold line), the torso's
+shoulder "socket" drawn over the arm's root, a fixed shoulder cap whose line hides where the arm passes under it (a raised
+arm flows into the shoulder line, no seam arc), and a hand from 8 drawings (+ `lay`, a flat hand draped over a shoulder).
+Hands: tapered fingers built as capsule chains, cel shading on the side away from the light (face shadow tone), knuckle and
+separation lines in thin ink, skin sampled from the painted FACE. Sleeve colours sampled from the painting, outline = the
+art's ink and width.
 Rig v2's bones, angles and IK are reused, so every arm action works at any angle. Free (no generation). Code:
 `tools/svgkit/arms3.py` (removal pass, colours, markup), `arms3.js` (runtime), `tools/fastrender/arms3_pose.mjs` (check).
 ```yaml
@@ -212,11 +217,12 @@ do:
   - kai point 0.8 3.0 arm=A                  # full 82-degree point, pointing hand
   - jesus wave 2.8 4.6 arm=B                 # arm up, open hand
   - kai reach 4.8 7.8 to=door.handle arm=A elbow=down   # prop anchor -> gripping hand
-  - jesus reach 7 9.6 to=kai.shoulder arm=A  # NEW target .shoulder (.shoulderA/.shoulderB): flat hand laid on it
+  - jesus reach 7 9.6 to=kai.shoulder arm=A  # NEW target .shoulder (.shoulderA/.shoulderB): top of the shoulder line
+                                             # (60% from neck to shoulder joint), `lay` hand draped over, fingers down the front
   - jesus raise 9.8 12 arm=A hand=palm       # hand=rest|open|palm|point|fist|grip|flat|pray overrides the automatic one
 ```
 - **Hands, chosen automatically:** point -> point; wave/raise/cheer -> open; welcome -> palm (up); reach to a prop anchor or a
-  hand -> grip; reach to .shoulder/.head/.chest -> flat (draped down); hand_chest -> flat; pray -> pray; throw/whirl/hammer/
+  hand -> grip; reach to .shoulder -> lay; .head/.chest -> flat; hand_chest -> flat; pray -> pray; throw/whirl/hammer/
   run/shout/yell -> fist; `hold` -> grip; else the rig3 `rest_hand` (Jesus: palm, as painted). `hand=` on the act wins.
 - **New puppet:** write `brand/puppets/<name>/rig3.json` beside rig2.json (format in `arms3.py`): per arm `style`
   (fitted|bell), sleeve half-widths `r` [shoulder, elbow, wrist], sleeve `end` point, `cuff`, `hand` [length, width], the torso
@@ -229,9 +235,12 @@ do:
   Stories without `arms: vector` compile to a byte-identical story.html (13/13 checked, 7 cinematic).
 - **Test clip:** `projects/_tests/vector_arms/vecarms.yaml` (+ `vecarms_post.mp4`): point, wave, walk + grip a handle,
   hand on a shoulder, blessing. Builds into the scratchpad (`out:`); delete `, arms: vector` for the before version.
-- **Limits:** the arms are cleaner and flatter than the painted body (no brush texture); a seam arc shows at the shoulder
-  on raised arms (reads as a sleeve seam); robe sleeves on arms hanging down or folded across the chest are narrow and can
-  show a small drape sliver; hands are simple cartoon hands (thicker fingers than the art). Only kai and jesus have rig3.json.
+- **Close-ups:** `research/vector_arms_polish_closeups.jpg` (every hand and every Jesus sleeve pose at ~2x).
+- **Limits (after the Dec 31 polish):** arms are flatter/cleaner than the painted body (no brush texture); the robe's
+  curtain under a forearm folded across the chest is a straight-edged panel (reads as cloth, but boxy); with both arms
+  straight up the robe sleeves become long panels down the torso sides (plausible, not elegant); a few short broken line
+  bits on Jesus's torso side when an arm crosses the chest; hands are cleaner than the painted ones. Only kai and jesus
+  have rig3.json.
 
 ## 6. Caption
 Write `work/caption.txt` for the post: the hook line, the key verse quoted exactly with "(Book c:v, KJV)" (check it with `python3 tools/verse.py "<ref>"`), one or two sentences of story, the CTA, then hashtags. No links or brand. Template: `video-studio/projects/x13-ruth-naomi/work/caption.txt`. The root uploads it to Drive with the video.
