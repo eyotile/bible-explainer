@@ -149,3 +149,18 @@ Still in production: x34-well (waiting on the voice choice), x37-moses-bush.
 - New-look engine patch goes to the child when the root's upgrade agent finishes.
 - x43-two-doors · session_01YacuxSuCAvRKKHSY9ddrb6 · created 2026-12-30 07:45:42 UTC · flow remake of CT1 DfxJZButRKz (3.82M), own lines + KJV; waits for rig v2 (Stage A: head/hair bend, arm joints, reach IK, rig_check) built in the root.
   - DONE 2026-12-30 11:37 UTC · merged 7ceca39 · 41.5 s QA pass · 21.35 cr · not posted (awaits the user's yes).
+
+## Batch 7 (2027-01-01): 10 viral-flow remakes, built the x42 way (NO moving arms: rig2: false, drawn poses only)
+User decision Jan 1: rig v2 cut-out arms and vector arms rejected ("this ain't doing great"); go back to the x42 method.
+Sources: 8 unused blueprints in research/viral_blueprints.md + 2 fresh @christthroughai reels found Jan 1.
+AJ1 (same-sex attraction) skipped: Jesus speaks KJV only, and on that topic it risks sounding harsh; offer to the user.
+- x44-too-busy · session_01YacuxReapGBk8bdMFWZr8u · CT2 DgK1VmuN3ro (1.83M) · Matt 11:28
+- x45-thank-you-day · session_01YacuxSpMiXDLYZoDFmB4QA · CT3 DhTJ6_zN5-Y (1.46M) · 1 Thess 5:18
+- x46-again · session_01YacuxQpY5gnLz7Co8ukcbW · AN1 DeRHHN4JE2v (1.24M) · 1 John 1:9
+- x47-what-it-cost · session_01YacuxTsew2EjHSMP6ZyYuj · AN2 Dd6sloMKw0b (525K) · Isa 53:5 (wordless)
+- x48-morning-comes · session_01YacuxQ4F45t6SuPw6gAZrB · AN3 Ddo6ihHq13q (323K) · Ps 30:5
+- x49-unequally-yoked · session_01YacuxSHiUtLu699XNVoDyT · AJ2 DhF7KDNh6kS (738K) · 2 Cor 6:14
+- x50-everyone-else · session_01YacuxShPWqX65bAazD5rFJ · AJ3 DgxUm4QNBTw (334K) · 1 Thess 4:3
+- x51-new-year · session_01YacuxPo2mJ14DCpgG5Z37T · fresh Dhns8qHOY_T (157K in 1 day) · Deut 31:8
+- x52-chose-you-first · session_01YacuxRJbYAxXCfAZsZSPHR · fresh DgC-EqaN3HP (453K) · 1 John 4:19
+- x53-lost-sheep · session_01YacuxTS4oWukb328WVtH24 · DgAVfust4Ko (129K) · Luke 15 / Luke 19:10
