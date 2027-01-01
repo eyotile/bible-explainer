@@ -1,0 +1,26 @@
+mix: {'voice': -16.4, 'voice_peak': -4.5, 'bed': -33.4, 'bed_peak': -19.3, 'gap': 17.0} (cached)
+{"out": "/home/user/bible-explainer/video-studio/projects/x52-chose-you-first/svg/build", "dur": 33.66, "shots": 10, "chars": 30, "stickers": 0, "captions": 10, "sfx": 23}
+lint: OK (0 errors)
+render: motion_blur is native-only; the hf render has no sub-frame blur (whip blur, depth of field, handheld still apply)
+render: /home/user/bible-explainer/video-studio/projects/x52-chose-you-first/svg/build/chose_post.mp4 [hf] ok (202s)
+# QA: Chose You First
+
+- PASS duration 33.69s (story 33.66s)
+- PASS loudness -15.7 LUFS, true peak -1.9 dBFS (target -14, peak <= -0.5)
+- PASS black segments: 0
+- PASS frozen picture > 2 s before the end card: none
+- PASS flashes: 0 big brightness jumps, worst 0 in one second (max 3)
+- PASS shot changes: 17.8 per minute (6-24: calm for kids, up to the reference median of 24)
+- PASS visual change (story format): 6 scene(s), 3 moods
+- PASS safe zones (stickers inside 60..940 x 230..1480, clear of Reels/TikTok/Shorts buttons): all inside
+- PASS voice over music: 17.0 LU gap (voice -16.4 / music+fx -33.4 LUFS; need >= 15)
+- PASS complete ending: last word at 25.41s, 8.28s held after it (>= 1.8), every word captioned
+- PASS captions (story): longest phrase 43 chars = 2 line(s), bottom at y 1476 (<= 1480)
+- PASS header clear of the platform top bar: no header
+- PASS on-screen stickers: 0 (at most 1 per 12 s, nothing random)
+- PASS authoring log has human decisions
+- PASS no verse card (scripture spoken in the narration only)
+
+Keyframes to look at (2 per shot): /home/user/bible-explainer/video-studio/projects/x52-chose-you-first/svg/build/qa_keyframes.jpg
+qa: ALL PASS
+ship: 233s total

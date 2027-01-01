@@ -1,0 +1,2 @@
+el_l4: task 824f26e50e934f6d50a0bb172bb2a5d9
+{"at": "2027-01-01T14:02:37", "name": "el_l4", "model": "elevenlabs/text-to-speech-v4", "task": "824f26e50e934f6d50a0bb172bb2a5d9", "state": "success", "credits": 0.34, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/824f26e50e934f6d50a0bb172bb2a5d9.mp3", "file": "assets/gen/el_l4.mp3"}

@@ -1,0 +1,26 @@
+{
+ "id": "morning",
+ "title": "Morning Comes (Psalm 30:5)",
+ "series": null,
+ "scenes": [
+  "x48_card",
+  "x48_room_morning",
+  "x48_room_night",
+  "x48_room_sunrise",
+  "x48_sky_dawn",
+  "x48_sky_night"
+ ],
+ "moods": [
+  "x48_dawn",
+  "x48_morning",
+  "x48_night",
+  "x48_sunrise"
+ ],
+ "verse": null,
+ "outcome": "A young woman tells Jesus the night will never end; he answers only in KJV words, the window turns from starry night to sunrise, and she asks if she just holds on till morning; he is with her",
+ "setting": "A small bedroom with one big window: deep-blue starry night and a lamp, then gold sunrise over green hills, then bright morning",
+ "hook": "Jesus... this night won't end.",
+ "asks": 0,
+ "dur": 37.76,
+ "shots": 12
+}

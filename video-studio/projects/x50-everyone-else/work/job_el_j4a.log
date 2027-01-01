@@ -1,0 +1,2 @@
+el_j4a: task db4b36bf3795c599d2ff9399e6801ff1
+{"at": "2027-01-01T15:06:18", "name": "el_j4a", "model": "elevenlabs/text-to-speech-v4", "task": "db4b36bf3795c599d2ff9399e6801ff1", "state": "success", "credits": 0.45, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/db4b36bf3795c599d2ff9399e6801ff1.mp3", "file": "assets/gen/el_j4a.mp3"}

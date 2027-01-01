@@ -2,6 +2,8 @@
 
 > **USER DECISION (Jan 1 2027): NO MOVING ARMS.** Build the x42 way: `rig2: false`, no `arms: vector`, no arm acts on puppets (point/wave/reach/hold/raise/welcome/pray/phone/shout…), gestures = drawn pose puppets only, gentle head motion (`secondary: {nod: 0.4}`), full-size frame check of the first 3 s and every character shot. Rig v2 and vector arms stay in the code but are OFF for posts.
 
+> **SHARED POSES (Jan 1):** kai_sit, kai_bed, kai_wake, kai_dumbbell, kai_collapse, kai_back, kai_tear, kai_jesus_embrace, leah_sit, leah_still, jesus_still / jesus_still2 / jesus_still_fill (armless, head-filled: use for no-arm posts), jesus_sit_bed. Check these before paying for a new pose.
+
 > **USER RULE (Dec 19):** posts run 60–120 s with a narrator VO plus characters who speak with real lip sync, in a bright, colourful, pleasant palette (no dim cozy grade). See LESSONS.md, "USER STANDING DIRECTION".
 
 > **USER RULE #2 (Dec 19):** perfect animation. No glitches or scratches, accurate movement, smooth camera moves and soft transitions instead of hard cuts (about 8–14 a minute), music that follows the story, SFX only at story moments, and stunning motion graphics (animated verse cards, light rays, particles, parallax). Details are in LESSONS.md, "USER STANDING RULE #2". Recipe: `grain: false`, `twos: false`, no `cut: hard`, planted puppets with camera moves, callouts and fx on every beat, Suno-composed music (12 credits), SFX on every hit.

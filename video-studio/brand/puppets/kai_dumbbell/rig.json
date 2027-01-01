@@ -1,0 +1,47 @@
+{
+ "name": "kai_dumbbell",
+ "size": [
+  768,
+  1152
+ ],
+ "feet": 1135,
+ "top": 16,
+ "cx": 377,
+ "head": {
+  "cx": 378,
+  "cy": 110,
+  "rx": 98,
+  "ry": 99,
+  "neck": [
+   385,
+   214
+  ]
+ },
+ "eyes": [
+  [
+   365,
+   122
+  ],
+  [
+   413,
+   122
+  ]
+ ],
+ "eye_r": [
+  10,
+  10
+ ],
+ "mouth": {
+  "cx": 391,
+  "cy": 170,
+  "rx": 17,
+  "ry": 7,
+  "beard": false
+ },
+ "skin_at": [
+  350,
+  150
+ ],
+ "height": 560,
+ "note": "x45 pose: Kai mid bicep curl, dumbbell painted in his screen-left hand (old rig, no arms)"
+}

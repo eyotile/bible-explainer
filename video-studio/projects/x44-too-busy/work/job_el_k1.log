@@ -1,0 +1,2 @@
+el_k1: task f73ed3f1dfb31f054e258bd953d847f8
+{"at": "2027-01-01T15:00:20", "name": "el_k1", "model": "elevenlabs/text-to-speech-v4", "task": "f73ed3f1dfb31f054e258bd953d847f8", "state": "success", "credits": 0.34, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/f73ed3f1dfb31f054e258bd953d847f8.mp3", "file": "assets/gen/el_k1.mp3"}

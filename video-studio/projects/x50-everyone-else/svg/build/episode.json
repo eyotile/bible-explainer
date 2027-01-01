@@ -1,0 +1,29 @@
+{
+ "id": "everyone",
+ "title": "Everyone Else",
+ "series": null,
+ "scenes": [
+  "x50_hill",
+  "x50_hill_cu",
+  "x50_hill_gold",
+  "x50_park",
+  "x50_park_cu",
+  "x50_park_cur",
+  "x50_park_gold",
+  "x50_park_gold_cu",
+  "x50_park_soft"
+ ],
+ "moods": [
+  "x50_day",
+  "x50_glory",
+  "x50_soft",
+  "x50_sunrise"
+ ],
+ "verse": null,
+ "outcome": "A young man tells Jesus everyone else is doing it, so why wait until marriage; Jesus answers only in KJV words (follow me; what profit to lose your soul; He made them male and female, one flesh; if ye love me keep my commandments; the pure in heart shall see God); when he admits he already failed, Jesus says Neither do I condemn thee: go, and sin no more",
+ "setting": "A bright park on a hill path with a bench under blue sky and green hills; a sunrise hilltop",
+ "hook": "Everyone else is doing it. So why should I wait until I'm married?",
+ "asks": 0,
+ "dur": 75.11,
+ "shots": 15
+}

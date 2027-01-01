@@ -1,0 +1,48 @@
+{
+ "name": "kai_tear",
+ "size": [
+  1024,
+  1536
+ ],
+ "feet": 1535,
+ "top": 20,
+ "cx": 499,
+ "head": {
+  "cx": 499,
+  "cy": 140,
+  "rx": 110,
+  "ry": 120,
+  "neck": [
+   499,
+   240
+  ]
+ },
+ "eyes": [
+  [
+   469,
+   140
+  ],
+  [
+   529,
+   140
+  ]
+ ],
+ "eye_r": [
+  12,
+  11
+ ],
+ "mouth": {
+  "cx": 499,
+  "cy": 190,
+  "rx": 20,
+  "ry": 8,
+  "beard": true
+ },
+ "skin_at": [
+  499,
+  100
+ ],
+ "height": 1000,
+ "static": true,
+ "note": "x47 pose: static (drawn pose, no rig: breathes and bobs only, no face parts animated)"
+}

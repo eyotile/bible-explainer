@@ -1,0 +1,2 @@
+el_k1: task c8ab9b1e46610c6dd1c78550b93e512e
+{"at": "2027-01-01T15:05:43", "name": "el_k1", "model": "elevenlabs/text-to-speech-v4", "task": "c8ab9b1e46610c6dd1c78550b93e512e", "state": "success", "credits": 0.67, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/c8ab9b1e46610c6dd1c78550b93e512e.mp3", "file": "assets/gen/el_k1.mp3"}

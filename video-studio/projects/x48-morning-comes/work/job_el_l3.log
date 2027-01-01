@@ -1,0 +1,2 @@
+el_l3: task f663880e510ded700d85cc5dcba7497a
+{"at": "2027-01-01T14:01:35", "name": "el_l3", "model": "elevenlabs/text-to-speech-v4", "task": "f663880e510ded700d85cc5dcba7497a", "state": "success", "credits": 0.22, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/f663880e510ded700d85cc5dcba7497a.mp3", "file": "assets/gen/el_l3.mp3"}

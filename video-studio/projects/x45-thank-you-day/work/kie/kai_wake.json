@@ -1,0 +1,10 @@
+{
+ "prompt": "The FIRST reference image is the exact scene to keep: the same single bed (same honey-wood frame, same low rounded headboard on the LEFT, same footboard, same legs, same pale-blue pillow, same cream sheet, same sage-green blanket), drawn from the SAME camera angle, same size and same position in the image, same flat 2D vector cartoon style and outlines. The SECOND reference image is Kai (young man, short dark tousled hair, clean-shaven, mustard-yellow hoodie). Change ONLY Kai's pose: he has just woken up and is now SITTING UP in the bed, his back upright against the pillow at the headboard end, facing the viewer in three-quarter view, eyes open and bright, a warm grateful smile. His head and all of his hair are fully ABOVE the headboard, clear against the plain white background with space around the head. The blanket covers his legs and lap; his hands rest together on the blanket in his lap, drawn clearly and correctly with five fingers. Plain white background. No pure-white areas on the character or furniture. Family-friendly. No text, no logo, no watermark, no other people.",
+ "input_urls": [
+  "https://tempfile.aiquickdraw.com/images/chatgpt/file_000000005a449212bf0651bfde187dc5.png",
+  "https://raw.githubusercontent.com/eyotile/bible-explainer/main/video-studio/brand/puppets/kai/art.png"
+ ],
+ "aspect_ratio": "3:2",
+ "resolution": "1K",
+ "background": "opaque"
+}

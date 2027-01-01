@@ -1,0 +1,2 @@
+el_4: task 164d41a8f47492467277989e73faa8db
+{"at": "2027-01-01T14:09:32", "name": "el_4", "model": "elevenlabs/text-to-speech-v4", "task": "164d41a8f47492467277989e73faa8db", "state": "success", "credits": 0.22, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/164d41a8f47492467277989e73faa8db.mp3", "file": "assets/gen/el_4.mp3"}

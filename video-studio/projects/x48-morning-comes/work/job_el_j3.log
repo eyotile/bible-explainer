@@ -1,0 +1,2 @@
+el_j3: task 3d1c72662b435aca60fe1de719d130ad
+{"at": "2027-01-01T14:01:51", "name": "el_j3", "model": "elevenlabs/text-to-speech-v4", "task": "3d1c72662b435aca60fe1de719d130ad", "state": "success", "credits": 0.67, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/3d1c72662b435aca60fe1de719d130ad.mp3", "file": "assets/gen/el_j3.mp3"}

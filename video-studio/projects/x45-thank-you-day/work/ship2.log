@@ -1,0 +1,26 @@
+mix: {'voice': -17.0, 'voice_peak': -8.3, 'bed': -33.9, 'bed_peak': -19.9, 'gap': 16.9} (cached)
+{"out": "/home/user/bible-explainer/video-studio/projects/x45-thank-you-day/svg/build", "dur": 21.81, "shots": 8, "chars": 20, "stickers": 0, "captions": 9, "sfx": 18}
+lint: OK (0 errors)
+render: motion_blur is native-only; the hf render has no sub-frame blur (whip blur, depth of field, handheld still apply)
+render: /home/user/bible-explainer/video-studio/projects/x45-thank-you-day/svg/build/thanks_post.mp4 [hf] ok (234s)
+# QA: Thank You Day
+
+- PASS duration 21.84s (story 21.81s)
+- PASS loudness -15.3 LUFS, true peak -5.3 dBFS (target -14, peak <= -0.5)
+- PASS black segments: 0
+- PASS frozen picture > 2 s before the end card: none
+- PASS flashes: 0 big brightness jumps, worst 0 in one second (max 3)
+- PASS shot changes: 22.0 per minute (6-24: calm for kids, up to the reference median of 24)
+- PASS visual change (story format): 6 scene(s), 5 moods
+- PASS safe zones (stickers inside 60..940 x 230..1480, clear of Reels/TikTok/Shorts buttons): all inside
+- PASS voice over music: 16.9 LU gap (voice -17.0 / music+fx -33.9 LUFS; need >= 15)
+- PASS complete ending: last word at 15.29s, 6.55s held after it (>= 1.8), every word captioned
+- PASS captions (story): longest phrase 25 chars = 1 line(s), bottom at y 1408 (<= 1480)
+- PASS header clear of the platform top bar: no header
+- PASS on-screen stickers: 0 (at most 1 per 12 s, nothing random)
+- PASS authoring log has human decisions
+- PASS no verse card (scripture spoken in the narration only)
+
+Keyframes to look at (2 per shot): /home/user/bible-explainer/video-studio/projects/x45-thank-you-day/svg/build/qa_keyframes.jpg
+qa: ALL PASS
+ship: 266s total

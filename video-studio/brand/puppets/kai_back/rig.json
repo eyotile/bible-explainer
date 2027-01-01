@@ -1,0 +1,48 @@
+{
+ "name": "kai_back",
+ "size": [
+  768,
+  1152
+ ],
+ "feet": 1119,
+ "top": 18,
+ "cx": 381,
+ "head": {
+  "cx": 381,
+  "cy": 138,
+  "rx": 110,
+  "ry": 120,
+  "neck": [
+   381,
+   238
+  ]
+ },
+ "eyes": [
+  [
+   351,
+   138
+  ],
+  [
+   411,
+   138
+  ]
+ ],
+ "eye_r": [
+  12,
+  11
+ ],
+ "mouth": {
+  "cx": 381,
+  "cy": 188,
+  "rx": 20,
+  "ry": 8,
+  "beard": true
+ },
+ "skin_at": [
+  381,
+  98
+ ],
+ "height": 560,
+ "static": true,
+ "note": "x47 pose: static (drawn pose, no rig: breathes and bobs only, no face parts animated)"
+}

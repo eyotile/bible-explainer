@@ -1,0 +1,27 @@
+{
+ "id": "thanks",
+ "title": "Thank You Day",
+ "series": null,
+ "scenes": [
+  "x45_bed_dusk",
+  "x45_bed_morn",
+  "x45_dine",
+  "x45_kitchen",
+  "x45_study",
+  "x52_park"
+ ],
+ "moods": [
+  "x45_day",
+  "x45_dusk",
+  "x45_morn",
+  "x45_soft",
+  "x45_warm"
+ ],
+ "verse": null,
+ "outcome": "A young man thanks God all through one ordinary day (waking, washing at the sink, a stressful moment at the laptop, a workout, dinner, bedtime); Jesus is quietly present in the ordinary places; the day ends where it began, asleep in bed, under 1 Thessalonians 5:18",
+ "setting": "A sunny bedroom, a bright kitchen, a small study, a park under blue sky, a warm dining room at evening, the bedroom at dusk",
+ "hook": "Kai asleep in bed wakes up smiling",
+ "asks": 0,
+ "dur": 21.81,
+ "shots": 8
+}

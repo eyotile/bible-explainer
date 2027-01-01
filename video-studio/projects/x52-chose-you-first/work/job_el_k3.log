@@ -1,0 +1,2 @@
+el_k3: task 38baf406e86d7e356f9130c544916172
+{"at": "2027-01-01T13:29:17", "name": "el_k3", "model": "elevenlabs/text-to-speech-v4", "task": "38baf406e86d7e356f9130c544916172", "state": "success", "credits": 0.22, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/38baf406e86d7e356f9130c544916172.mp3", "file": "assets/gen/el_k3.mp3"}

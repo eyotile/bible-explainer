@@ -1,0 +1,2 @@
+el_k1: task bda03ed56d9255612aec593f0d877bbf
+{"at": "2027-01-01T14:22:20", "name": "el_k1", "model": "elevenlabs/text-to-speech-v4", "task": "bda03ed56d9255612aec593f0d877bbf", "state": "success", "credits": 0.34, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/bda03ed56d9255612aec593f0d877bbf.mp3", "file": "assets/gen/el_k1.mp3"}

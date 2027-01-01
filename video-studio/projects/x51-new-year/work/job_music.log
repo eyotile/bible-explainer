@@ -1,0 +1,2 @@
+music: task 27ee3aabb88da1a4836b935766ea9851
+{"at": "2027-01-01T13:31:05", "name": "music", "model": "ai-music-api/generate", "task": "27ee3aabb88da1a4836b935766ea9851", "state": "success", "credits": 12.0, "fail": null, "url": ["https://tempfile.aiquickdraw.com/r/aec7214c-b449-466d-ab7b-d98b37ecabf4.mp3", "https://tempfile.aiquickdraw.com/r/99420278-cb93-4ba5-a4d4-bc90cfab140f.mp3"], "file": ["assets/gen/music_a.mp3", "assets/gen/music_b.mp3"]}

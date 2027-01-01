@@ -1,0 +1,2 @@
+el_5: task 9a7c1b4da1e5e8d70d95b1c727b333b8
+{"at": "2027-01-01T14:09:40", "name": "el_5", "model": "elevenlabs/text-to-speech-v4", "task": "9a7c1b4da1e5e8d70d95b1c727b333b8", "state": "success", "credits": 0.56, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/9a7c1b4da1e5e8d70d95b1c727b333b8.mp3", "file": "assets/gen/el_5.mp3"}

@@ -1,0 +1,51 @@
+[
+ {
+  "k": 0,
+  "who": "kai",
+  "s": 0.2,
+  "e": 4.1,
+  "text": "I've gone too far. God stopped looking for me a long time ago."
+ },
+ {
+  "k": 1,
+  "who": "narr",
+  "s": 5.12,
+  "e": 9.82,
+  "text": "Jesus once told a story about a hundred sheep... and the one that wandered off."
+ },
+ {
+  "k": 2,
+  "who": "jesus",
+  "s": 10.94,
+  "e": 21.74,
+  "text": "What man of you, having an hundred sheep, if he lose one of them, doth not leave the ninety and nine in the wilderness, and go after that which is lost, until he find it?"
+ },
+ {
+  "k": 3,
+  "who": "kai",
+  "s": 22.82,
+  "e": 24.76,
+  "text": "Nobody goes after the one who ran."
+ },
+ {
+  "k": 4,
+  "who": "narr",
+  "s": 25.74,
+  "e": 30.74,
+  "text": "He does. Into the thorns. Into the dark. Until he finds it."
+ },
+ {
+  "k": 5,
+  "who": "jesus",
+  "s": 32.82,
+  "e": 36.88,
+  "text": "Rejoice with me; for I have found my sheep which was lost."
+ },
+ {
+  "k": 6,
+  "who": "kai",
+  "s": 38.26,
+  "e": 38.54,
+  "text": "...Me?"
+ }
+]

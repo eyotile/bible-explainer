@@ -1,0 +1,165 @@
+title: "Chose You First"
+motion_preset: cinematic
+rig2: false
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 25.71}
+caption_style: story
+caption_words: 12
+gold_speakers: [jesus]
+grain: false
+twos: false
+emph: ["granted", "chasing", "never", "chosen", "chose", "everlasting"]
+music:
+  file: ../assets/music_bed.wav
+  volume: 0.6
+  cap: 0.6
+  duck_ratio: 3
+  gain_db: -12.0
+transition: {type: dissolve, d: 0.5, ease: smooth}
+camera: {ease: carry, live: 3, handheld: 0.9, handheld_cu: 0.7}
+secondary: {breath: 1.0, sway: 1.0, nod: 0.4}
+motion: {leaks: 0.3}
+tail: 7.95
+meta: {outcome: "A young man who always shows up for everyone feels taken for granted (a birthday text left on Seen, his own cake with empty chairs, a group chat of excuses); Jesus answers only in KJV words that He chose him first, and embraces him", setting: "A sunny park with a bench under blue sky and green hills; a bright little dining room; a phone screen", hook: "Jesus... everybody takes me for granted."}
+log:
+  scripture: "Jesus speaks only KJV words: John 15:16 (Ye have not chosen me, but I have chosen you.), Jeremiah 31:3 (Yea, I have loved thee with an everlasting love.). Verse card 1 John 4:19. Kai is an original modern character speaking plain English."
+  format: "Two-voice dialogue reel, no narrator (flow of @christthroughai DgC-EqaN3HP: one-sided relationships; lines, characters and art are ours). Cinematic preset, reel look, rig2 false (no moving arms), the embrace is one drawn pose."
+cast:
+  kai: {puppet: kai}
+  kais: {puppet: kai_sit}
+  jesus: {puppet: jesus_still}
+  hug: {puppet: kai_jesus_embrace}
+  bench: {prop: x52_bench}
+  phone: {prop: x52_phone_flat}
+  phonelit: {prop: x52_phone_flat, lit: 1}
+  table: {prop: x52_table, w: 900, h: 330}
+  cake: {prop: cake, lit: true}
+  ch1: {prop: x52_chair, color: '#d98f55'}
+  ch2: {prop: x52_chair, color: '#5fb0d8'}
+  ch3: {prop: x52_chair, color: '#8cc860'}
+  hd1: {prop: x52_header, name: Maya, sub: online, color: '#ff8fa8'}
+  b1: {prop: x52_bubble, side: out, text: 'Happy birthday Maya!!'}
+  b2: {prop: x52_bubble, side: out, text: 'Have the best day!'}
+  seen: {prop: x52_bubble, kind: seen, text: 'Seen 9:41'}
+  hd2: {prop: x52_header, name: Weekend crew, sub: 5 members, color: '#5fc46a'}
+  g0: {prop: x52_bubble, side: out, text: "Who's free Friday?"}
+  g1: {prop: x52_bubble, side: in, text: "can't", name: Jay}
+  g2: {prop: x52_bubble, side: in, text: 'next time', name: Sam}
+  g3: {prop: x52_bubble, side: in, text: 'sorry bro', name: Leo}
+  cov: {prop: x52_cover}
+callouts:
+  - {fx: fade, text: "JOHN 15:16", from: 14.34, to: 18.35, y: 150, size: 36, color: gold}
+  - {fx: strike, text: "NEVER CHOSEN", at: 17.23, then: "CHOSEN BY HIM", then_at: 17.78, from: 14.54, to: 18.23, y: 250, size: 78, color: white}
+  - {fx: fade, text: "JEREMIAH 31:3", from: 21.75, to: 25.66, y: 150, size: 36, color: gold}
+  - {fx: type, text: "LOVED FIRST", key: "FIRST", key_color: gold, from: 26.36, to: 29.11, y: 230, size: 96, color: white}
+  - {fx: fade, text: "We love him, because he first loved us.", label: "1 JOHN 4:19 · KJV", label_color: gold, wrap: true, from: 29.66, to: 33.66, y: 640, size: 78, color: cream}
+shots:
+  - id: hook
+    scene: x52_park
+    mood: x52_day
+    cut: hard
+    cam: {z: [1.34, 1.5], x: [470, 480], y: [1420, 1410]}
+    chars: {bench: [430, 1760, 1], phone: [280, 1594, 1.1], kais: [520, 1800, 1.25]}
+    do: [kais talk 0.2 4.84, kais look start end x=-2 y=3]
+    scatter: [{kind: tree, n: 6, seed: 7, band: [1330, 1400], scale: [.7, 1.0], layer: mid}, {kind: flower, n: 22, seed: 11, band: [1700, 2000], scale: [.7, 1.3], layer: near}]
+    fx: [rays start end x=860 y=320, motes start end x=-220 y=1000 n=10 color=#fff6d0, motes start end x=1300 y=1000 n=10 color=#fff6d0]
+    sfx: [x24_birds 0 -22, syn_swish 0.05 -18]
+  - id: bday
+    cut: whip
+    xf: 0.3
+    scene: x52_phone
+    mood: x52_day
+    from: 4.96
+    cam: {z: [1.02, 1.1], x: [540, 540], y: [1080, 1060], handheld: 0.3}
+    chars: {hd1: [540, 425, 1.3], b1: [840, 1365, 1.15], b2: [840, 1710, 1.15], seen: [834, 1610, 1.15], cov: [540, 1800, 1]}
+    do: [b2 move 5.26 5.51 y=1500 e=out, seen move 5.96 6.16 y=1545 e=out]
+    sfx: [syn_whoosh 4.86 -16, x52_send 5.26 -12]
+  - id: cake
+    cut: wipe
+    xf: 0.35
+    scene: x52_room
+    mood: x52_soft
+    from: 6.46
+    cam: {z: [1.36, 1.54], x: [540, 530], y: [1190, 1180], handheld: 0.4}
+    chars: {ch1: [540, 1640, 1], ch2: [690, 1640, 1], ch3: [840, 1640, 1], kai: [330, 1640, 1.2], table: [540, 1700, 1], cake: [410, 1352, 1.1]}
+    do: [kai look start end x=6 y=4]
+    fx: [glow start end x=410 y=1187 r=90 color=#ffd88a flicker=1 layer=stage]
+    sfx: [syn_swish 6.36 -20, x52_tick 6.56 -20]
+  - id: group
+    cut: wipe
+    xf: 0.35
+    scene: x52_phone
+    mood: x52_day
+    from: 7.91
+    cam: {z: [1.02, 1.1], x: [540, 540], y: [1080, 1060], handheld: 0.3}
+    chars: {hd2: [540, 425, 1.3], g0: [840, 975, 1.15], g1: [240, 1710, 1.15], g2: [240, 1710, 1.15], g3: [240, 1710, 1.15], cov: [540, 1800, 1]}
+    do: [g1 move 8.21 8.51 y=1150 e=out, g2 move 8.56 8.86 y=1325 e=out, g3 move 8.91 9.21 y=1500 e=out]
+    sfx: [syn_swish 7.81 -20, x52_ping 8.21 -12, x52_ping 8.56 -13, x52_ping 8.91 -12]
+  - id: close
+    cut: wipe
+    xf: 0.35
+    wipe_dir: -1
+    scene: x52_park_cu
+    mood: x52_soft
+    from: 9.47
+    cam: {z: [1.86, 2.0], x: [560, 565], y: [1530, 1510], handheld: 0.5}
+    chars: {kais: [560, 2150, 1.9]}
+    do: [kais talk 9.92 12.72, kais look start end x=-2 y=4]
+    sfx: [syn_swish 9.37 -20, x24_hush 9.47 -20]
+  - id: arrive
+    cut: wipe
+    xf: 0.35
+    scene: x52_park
+    mood: x52_glory
+    from: 13.12
+    cam: {z: [1.14, 1.2], x: [560, 580], y: [1290, 1280]}
+    chars: {bench: [330, 1760, 1], phone: [180, 1594, 1.1], kais: [420, 1800, 1.25], jesus: [1130, 1780, 1.2]}
+    do: [jesus walk 13.22 14.39 style=stroll, jesus move 13.22 14.39 x=800 e=io, jesus talk 14.34 18.1, jesus look start end x=-6, kais look start end x=7 y=-2]
+    scatter: [{kind: tree, n: 6, seed: 7, band: [1330, 1400], scale: [.7, 1.0], layer: mid}, {kind: flower, n: 22, seed: 11, band: [1700, 2000], scale: [.7, 1.3], layer: near}]
+    fx: [beam 13.72 end x=800 y=-200 len=2200 w0=200 w1=700 angle=-4 op=.5 motes=12 color=#fff3c8, rays start end x=860 y=320, motes start end x=-220 y=1000 n=10 color=#fff6d0, motes start end x=1300 y=1000 n=10 color=#fff6d0]
+    sfx: [syn_swish 13.02 -20, x24_steps 13.27 -18, x24_shimmer 13.72 -14, syn_bell_low 17.28 -18]
+  - id: kcu
+    cut: wipe
+    xf: 0.35
+    wipe_dir: -1
+    scene: x52_park_cu
+    mood: x52_day
+    from: 18.58
+    cam: {z: [2.1, 2.24], x: [570, 570], y: [1390, 1375], handheld: 0.5}
+    chars: {kai: [580, 2200, 1.85]}
+    do: [kai talk 19.08 20.82, kai look start end x=5 y=-4]
+    fx: [motes start end x=1300 y=1200 n=8 color=#fff6d0]
+    sfx: [syn_swish 18.48 -20]
+  - id: jcu
+    cut: wipe
+    xf: 0.35
+    scene: x52_park_gold_cu
+    mood: x52_glory
+    from: 21.3
+    cam: {z: [1.52, 1.7], x: [540, 540], y: [1520, 1470]}
+    chars: {jesus: [540, 2160, 1.75]}
+    do: [jesus talk 21.75 25.41, jesus look start end x=-5 y=2]
+    fx: [glow start end x=540 y=1160 r=360 color=#fff6d8, beam start end x=540 y=-200 len=2300 w0=240 w1=900 angle=0 op=.45 motes=12 color=#fff3c8, motes start end x=-220 y=1000 n=10 color=#fff6d0, motes start end x=1300 y=1000 n=10 color=#fff6d0]
+    sfx: [syn_swish 21.2 -20, syn_bell 24.05 -18]
+  - id: embrace
+    cut: flash
+    xf: 0
+    scene: x52_park_gold
+    mood: x52_glory
+    from: 25.86
+    cam: {z: [1.4, 1.56], x: [555, 575], y: [1410, 1390], handheld: 0.5}
+    chars: {bench: [290, 1760, 1], phonelit: [400, 1594, 1.1], hug: [720, 1800, 1.28]}
+    do: [phonelit shiver 27.16 27.61, phonelit shiver 27.76 28.16]
+    scatter: [{kind: tree, n: 6, seed: 7, band: [1330, 1400], scale: [.7, 1.0], layer: mid}, {kind: flower, n: 22, seed: 11, band: [1700, 2000], scale: [.7, 1.3], layer: near}]
+    fx: [glow 26.06 end x=720 y=1150 r=420 color=#fff2c8, beam 26.26 end x=720 y=-200 len=2300 w0=260 w1=1000 angle=0 op=.55 motes=16 color=#fff3c8, glow 27.16 28.16 x=400 y=1580 r=70 color=#bfe6ff, rays start end x=860 y=320, motes start end x=-220 y=1000 n=10 color=#fff6d0, motes start end x=1300 y=1000 n=10 color=#fff6d0]
+    sfx: [syn_cymbal 25.56 -18, syn_sparkle 26.06 -16, x52_buzz 27.16 -14]
+  - id: verse
+    cut: wipe
+    xf: 0.5
+    scene: x52_park_gold
+    mood: x52_glory
+    from: 29.46
+    cam: {z: [1.0, 1.22], x: [510, 580], y: [1180, 1080], handheld: 0.9}
+    scatter: [{kind: tree, n: 6, seed: 7, band: [1330, 1400], scale: [.7, 1.0], layer: mid}, {kind: flower, n: 22, seed: 11, band: [1700, 2000], scale: [.7, 1.3], layer: near}]
+    fx: [rays start end x=540 y=1180, beam start end x=540 y=-200 len=2300 w0=240 w1=900 angle=0 op=.4 motes=18 color=#fff3c8, motes start end x=-220 y=900 n=20 color=#fff3d0, motes start end x=1300 y=900 n=20 color=#fff3d0]
+    sfx: [syn_sparkle 29.66 -14]

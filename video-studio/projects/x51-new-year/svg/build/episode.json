@@ -1,0 +1,28 @@
+{
+ "id": "newyear",
+ "title": "Afraid of the New Year",
+ "series": null,
+ "scenes": [
+  "x51_eve",
+  "x51_eve_cu",
+  "x51_eve_low",
+  "x51_rain",
+  "x51_room",
+  "x51_storm",
+  "x51_sunrise"
+ ],
+ "moods": [
+  "x51_eve",
+  "x51_night",
+  "x51_room",
+  "x51_storm",
+  "x51_sun"
+ ],
+ "verse": null,
+ "outcome": "On New Year's Eve a young man tells Jesus he is scared of the new year; three hard days of last year show Jesus was beside him each time; Jesus answers in KJV that he will never leave him, and the new year dawns bright",
+ "setting": "A hilltop at dusk on Dec 31 with far fireworks; a rainy park in March; an emptied room in July; a stormy road in October; a green-hill sunrise on Jan 1",
+ "hook": "Jesus... I'm scared of this new year.",
+ "asks": 0,
+ "dur": 25.35,
+ "shots": 10
+}

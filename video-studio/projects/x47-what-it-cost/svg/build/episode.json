@@ -1,0 +1,23 @@
+{
+ "id": "cost",
+ "title": "What It Cost (Isaiah 53:5)",
+ "series": null,
+ "scenes": [
+  "x47_card",
+  "x47_cross",
+  "x47_cu",
+  "x47_sky"
+ ],
+ "moods": [
+  "x42_glory",
+  "x42_morning",
+  "x42_warm"
+ ],
+ "verse": null,
+ "outcome": "A young man comes to ask God for something small, looks up, sees the empty cross on the hill, and a tear falls: he sees what it cost",
+ "setting": "A bright green hill country under a big blue sky; an empty wooden cross with a linen cloth on a low summit",
+ "hook": "a lone small figure on a hill, back to camera, looking up at the sky (wordless; the caption's first line carries the hook)",
+ "asks": 0,
+ "dur": 21.0,
+ "shots": 4
+}

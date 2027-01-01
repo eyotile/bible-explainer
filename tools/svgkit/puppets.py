@@ -345,7 +345,11 @@ def instance(p, o):
                        for pt in st["head"]["parts"])
     if r.get("static"):     # a prop drawn as artwork (manger, donkey): breathes and bobs, no face
         W = (r["size"][0] * .3) * k
-        return (f'<g id="{p}"><ellipse cx="0" cy="4" rx="{W:.0f}" ry="14" fill="#000" opacity=".16"/>'
+        sh = f'<ellipse cx="0" cy="4" rx="{W:.0f}" ry="14" fill="#000" opacity=".16"/>'
+        if isinstance(r.get("shadow"), list):    # rig "shadow": [cx, cy, rx, ry, opacity] in art px (e.g. under a bed in perspective)
+            scx, scy = to(*r["shadow"][:2])
+            sh = f'<ellipse cx="{scx:.0f}" cy="{scy:.0f}" rx="{r["shadow"][2] * k:.0f}" ry="{r["shadow"][3] * k:.0f}" fill="#000" opacity="{r["shadow"][4]}"/>'
+        return (f'<g id="{p}">{sh}'
                 f'<g id="{p}-up"><g transform="{art}">{body if RASTER else use}</g></g></g>')
     parts = [f'<g transform="{art}">{body}</g>']
     for key, a in r.get("arms", {}).items():
@@ -357,6 +361,9 @@ def instance(p, o):
                  f'<g transform="{art}">{head}{_lids(p, r)}{_mouths(p, r)}</g></g></g></g>')
     W = (r["size"][0] * .28) * k
     shadow = f'<ellipse cx="0" cy="4" rx="{W:.0f}" ry="16" fill="#000" opacity=".16"/>'
+    if isinstance(r.get("shadow"), list):    # rig "shadow": [cx, cy, rx, ry, opacity] in art px
+        scx, scy = to(*r["shadow"][:2])
+        shadow = f'<ellipse cx="{scx:.0f}" cy="{scy:.0f}" rx="{r["shadow"][2] * k:.0f}" ry="{r["shadow"][3] * k:.0f}" fill="#000" opacity="{r["shadow"][4]}"/>'
     return f'<g id="{p}">{shadow}<g id="{p}-up">{"".join(parts)}</g></g>'
 
 

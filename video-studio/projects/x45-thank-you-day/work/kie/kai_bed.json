@@ -1,0 +1,9 @@
+{
+ "prompt": "Use the reference image (Kai) for the art style AND as the exact look of Kai. Copy his exact flat 2D vector cartoon style, line weight, clean dark-brown outlines, soft flat colours, face style, head-to-body proportions and lighting. Same character: young man, short dark tousled hair, clean-shaven, warm brown eyes, mustard-yellow hoodie, dark-blue jeans, white sneakers. Draw Kai ASLEEP IN A SINGLE BED, seen from the side at a slight three-quarter angle, the whole bed visible with space around it: a light honey-wood bed frame with a LOW rounded headboard on the LEFT and a low footboard on the right, four short wooden legs standing on the ground, a pale-blue pillow, a cream sheet and a soft sage-green blanket. Kai lies on his back with his head on the pillow at the left end, face turned a little toward the viewer, eyes gently closed, a small peaceful smile, his hair fully visible on the pillow. The blanket covers him up to the chest and covers both arms and hands completely (no hands visible). The bed fills most of the width of the image. Plain white background. No pure-white areas on the character or furniture (use cream and pale colours). Family-friendly. No text, no logo, no watermark, no other people.",
+ "input_urls": [
+  "https://raw.githubusercontent.com/eyotile/bible-explainer/main/video-studio/brand/puppets/kai/art.png"
+ ],
+ "aspect_ratio": "3:2",
+ "resolution": "1K",
+ "background": "opaque"
+}

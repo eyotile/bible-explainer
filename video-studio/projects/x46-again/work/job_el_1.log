@@ -1,0 +1,2 @@
+el_1: task 73f081a6527bf3a8dd0201c44624c0b8
+{"at": "2027-01-01T14:09:41", "name": "el_1", "model": "elevenlabs/text-to-speech-v4", "task": "73f081a6527bf3a8dd0201c44624c0b8", "state": "success", "credits": 0.78, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/73f081a6527bf3a8dd0201c44624c0b8.mp3", "file": "assets/gen/el_1.mp3"}

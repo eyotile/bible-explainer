@@ -1,0 +1,2 @@
+el_n2: task 05c73a02a40b3c85ef1e552c1d79c8e1
+{"at": "2027-01-01T15:05:31", "name": "el_n2", "model": "elevenlabs/text-to-speech-v4", "task": "05c73a02a40b3c85ef1e552c1d79c8e1", "state": "success", "credits": 0.67, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/05c73a02a40b3c85ef1e552c1d79c8e1.mp3", "file": "assets/gen/el_n2.mp3"}

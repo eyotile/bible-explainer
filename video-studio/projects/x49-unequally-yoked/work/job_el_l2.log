@@ -1,0 +1,2 @@
+el_l2: task 0cf8db7046843aa8c8fdba336ff063fe
+{"at": "2027-01-01T13:31:16", "name": "el_l2", "model": "elevenlabs/text-to-speech-v4", "task": "0cf8db7046843aa8c8fdba336ff063fe", "state": "success", "credits": 1.12, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/0cf8db7046843aa8c8fdba336ff063fe.mp3", "file": "assets/gen/el_l2.mp3"}

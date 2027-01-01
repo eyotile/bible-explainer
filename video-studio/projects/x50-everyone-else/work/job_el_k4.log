@@ -1,0 +1,2 @@
+el_k4: task 26c15d41fc92f37b2ec58dc87e3347c0
+{"at": "2027-01-01T15:06:03", "name": "el_k4", "model": "elevenlabs/text-to-speech-v4", "task": "26c15d41fc92f37b2ec58dc87e3347c0", "state": "success", "credits": 0.34, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/26c15d41fc92f37b2ec58dc87e3347c0.mp3", "file": "assets/gen/el_k4.mp3"}

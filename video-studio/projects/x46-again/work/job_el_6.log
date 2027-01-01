@@ -1,0 +1,2 @@
+el_6: task ea3369e1941730ac27b90962387d3a88
+{"at": "2027-01-01T14:09:36", "name": "el_6", "model": "elevenlabs/text-to-speech-v4", "task": "ea3369e1941730ac27b90962387d3a88", "state": "success", "credits": 0.9, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/ea3369e1941730ac27b90962387d3a88.mp3", "file": "assets/gen/el_6.mp3"}

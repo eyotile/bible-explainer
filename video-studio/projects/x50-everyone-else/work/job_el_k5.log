@@ -1,0 +1,2 @@
+el_k5: task 5c272aea9286deac2c17d745e1c361fa
+{"at": "2027-01-01T15:06:02", "name": "el_k5", "model": "elevenlabs/text-to-speech-v4", "task": "5c272aea9286deac2c17d745e1c361fa", "state": "success", "credits": 0.34, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/5c272aea9286deac2c17d745e1c361fa.mp3", "file": "assets/gen/el_k5.mp3"}

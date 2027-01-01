@@ -1,0 +1,44 @@
+[
+ {
+  "k": 0,
+  "who": "kai",
+  "s": 0.15,
+  "e": 2.21,
+  "text": "Not now, Jesus. I'm busy."
+ },
+ {
+  "k": 1,
+  "who": "kai",
+  "s": 3.2,
+  "e": 5.2,
+  "text": "Not now, Jesus. I'm late!"
+ },
+ {
+  "k": 2,
+  "who": "kai",
+  "s": 8.3,
+  "e": 9.68,
+  "text": "Not now. I'm busy."
+ },
+ {
+  "k": 3,
+  "who": "kai",
+  "s": 10.5,
+  "e": 12.86,
+  "text": "Later, Jesus. I'm tired."
+ },
+ {
+  "k": 4,
+  "who": "kai",
+  "s": 19.04,
+  "e": 21.62,
+  "text": "I can't do this anymore."
+ },
+ {
+  "k": 5,
+  "who": "jesus",
+  "s": 22.64,
+  "e": 29.14,
+  "text": "Come unto me, all ye that labour and are heavy laden, and I will give you rest."
+ }
+]

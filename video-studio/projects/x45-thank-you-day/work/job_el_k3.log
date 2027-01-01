@@ -1,0 +1,2 @@
+el_k3: task 7ca6a4abad6c73904bd7b8b811afb956
+{"at": "2027-01-01T14:22:41", "name": "el_k3", "model": "elevenlabs/text-to-speech-v4", "task": "7ca6a4abad6c73904bd7b8b811afb956", "state": "success", "credits": 0.22, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/7ca6a4abad6c73904bd7b8b811afb956.mp3", "file": "assets/gen/el_k3.mp3"}

@@ -1,0 +1,9 @@
+{
+ "prompt": "Use the reference image for the art style AND the character: copy its exact flat 2D vector cartoon style, line weight, clean dark-brown outlines, soft flat colours and proportions. Draw the SAME character as the reference, same hair, same clothes: Kai, the modern young man with short dark tousled hair, light-brown skin, mustard-yellow hoodie, dark-blue jeans and white sneakers. Now a HEAD-AND-SHOULDERS CLOSE-UP portrait of Kai (only head, neck and the top of the mustard hoodie shoulders, cut off at the chest by the bottom edge of the image), face three-quarter view toward the viewer, slightly to the right, chin lifted a little, eyes OPEN looking up in quiet awe and sorrow, eyes glistening with tears, ONE single clear tear running down his left cheek, mouth closed, gentle and calm expression, no crying grimace. The face is large and fills most of the image, clean and sharp. Plain white background. Family-friendly. No text, no logo, no watermark.",
+ "input_urls": [
+  "https://raw.githubusercontent.com/eyotile/bible-explainer/main/video-studio/brand/puppets/kai/art.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}

@@ -1,0 +1,30 @@
+{
+ "id": "lostsheep",
+ "title": "The One",
+ "series": null,
+ "scenes": [
+  "x53_hills",
+  "x53_home",
+  "x53_home_card",
+  "x53_night",
+  "x53_night_cu",
+  "x53_teach",
+  "x53_teach_cu",
+  "x53_thorn_cu",
+  "x53_thorns"
+ ],
+ "moods": [
+  "x53_day",
+  "x53_dusk",
+  "x53_gold",
+  "x53_night",
+  "x53_thornnight"
+ ],
+ "verse": null,
+ "outcome": "A young man alone at night believes he has gone too far and God stopped looking for him; Jesus tells the parable of the hundred sheep, the shepherd goes into the thorns and the dark until he finds the one and carries it home rejoicing, and the young man looks up: Me?",
+ "setting": "A night overlook with a stone ledge and city lights; green hills with a flock; a golden hillside; a thorny cliff path at dusk; a moonlit thicket; a golden road home",
+ "hook": "I've gone too far. God stopped looking for me.",
+ "asks": 0,
+ "dur": 44.86,
+ "shots": 13
+}

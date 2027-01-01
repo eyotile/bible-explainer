@@ -1,0 +1,2 @@
+el_k3: task 784f1bd68b198f1df016ab0d0d4e0b40
+{"at": "2027-01-01T15:05:56", "name": "el_k3", "model": "elevenlabs/text-to-speech-v4", "task": "784f1bd68b198f1df016ab0d0d4e0b40", "state": "success", "credits": 0.11, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/784f1bd68b198f1df016ab0d0d4e0b40.mp3", "file": "assets/gen/el_k3.mp3"}

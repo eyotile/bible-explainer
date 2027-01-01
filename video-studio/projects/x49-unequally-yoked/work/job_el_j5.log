@@ -1,0 +1,2 @@
+el_j5: task 8f0b96d1f9c9554ce910da581bbbbe35
+{"at": "2027-01-01T13:31:07", "name": "el_j5", "model": "elevenlabs/text-to-speech-v4", "task": "8f0b96d1f9c9554ce910da581bbbbe35", "state": "success", "credits": 1.46, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/8f0b96d1f9c9554ce910da581bbbbe35.mp3", "file": "assets/gen/el_j5.mp3"}

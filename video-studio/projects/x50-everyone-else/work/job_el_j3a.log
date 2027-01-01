@@ -1,0 +1,2 @@
+el_j3a: task f35b689c62f3693cccd6eb1392d59ec0
+{"at": "2027-01-01T15:06:43", "name": "el_j3a", "model": "elevenlabs/text-to-speech-v4", "task": "f35b689c62f3693cccd6eb1392d59ec0", "state": "success", "credits": 1.01, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/f35b689c62f3693cccd6eb1392d59ec0.mp3", "file": "assets/gen/el_j3a.mp3"}

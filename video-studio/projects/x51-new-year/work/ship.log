@@ -1,0 +1,27 @@
+mix: {'voice': -16.0, 'voice_peak': -4.5, 'bed': -32.6, 'bed_peak': -20.2, 'gap': 16.6} (cached)
+{"out": "/home/user/bible-explainer/video-studio/projects/x51-new-year/svg/build", "dur": 25.35, "shots": 10, "chars": 15, "stickers": 0, "captions": 8, "sfx": 25}
+lint: OK (0 errors)
+render: native | fastrender: 761 frames with 4 workers: render+encode 291.7 s, join+audio 1.2 s, total 313.4 s = 2.4 fps
+render: /home/user/bible-explainer/video-studio/projects/x51-new-year/svg/build/newyear_post.mp4 [native] ok (314s)
+# QA: Afraid of the New Year
+
+- PASS duration 25.37s (story 25.35s)
+- FIX  loudness -16.5 LUFS, true peak -1.5 dBFS (target -14, peak <= -0.5)
+- PASS black segments: 0
+- PASS frozen picture > 2 s before the end card: none
+- PASS flashes: 2 big brightness jumps, worst 2 in one second (max 3)
+- PASS shot changes: 23.7 per minute (6-24: calm for kids, up to the reference median of 24)
+- PASS visual change (story format): 7 scene(s), 5 moods
+- PASS safe zones (stickers inside 60..940 x 230..1480, clear of Reels/TikTok/Shorts buttons): all inside
+- PASS voice over music: 16.6 LU gap (voice -16.0 / music+fx -32.6 LUFS; need >= 15)
+- PASS complete ending: last word at 18.63s, 6.74s held after it (>= 1.8), every word captioned
+- PASS captions (story): longest phrase 33 chars = 2 line(s), bottom at y 1476 (<= 1480)
+- PASS header clear of the platform top bar: no header
+- PASS on-screen stickers: 0 (at most 1 per 12 s, nothing random)
+- PASS authoring log has human decisions
+- PASS no verse card (scripture spoken in the narration only)
+
+Keyframes to look at (2 per shot): /home/user/bible-explainer/video-studio/projects/x51-new-year/svg/build/qa_keyframes.jpg
+qa: 1 to fix
+parity: PASS | 6 frames, mean SSIM 0.9950, min 0.9931 at 10.567s (threshold 0.98) | hf 72.9 s, native 16.0 s | worst frame: /home/user/bible-explainer/video-studio/projects/x51-new-year/svg/build/parity_worst.jpg
+ship: 408s total

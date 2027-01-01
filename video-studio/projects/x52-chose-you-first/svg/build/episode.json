@@ -1,0 +1,25 @@
+{
+ "id": "chose",
+ "title": "Chose You First",
+ "series": null,
+ "scenes": [
+  "x52_park",
+  "x52_park_cu",
+  "x52_park_gold",
+  "x52_park_gold_cu",
+  "x52_phone",
+  "x52_room"
+ ],
+ "moods": [
+  "x52_day",
+  "x52_glory",
+  "x52_soft"
+ ],
+ "verse": null,
+ "outcome": "A young man who always shows up for everyone feels taken for granted (a birthday text left on Seen, his own cake with empty chairs, a group chat of excuses); Jesus answers only in KJV words that He chose him first, and embraces him",
+ "setting": "A sunny park with a bench under blue sky and green hills; a bright little dining room; a phone screen",
+ "hook": "Jesus... everybody takes me for granted.",
+ "asks": 0,
+ "dur": 33.66,
+ "shots": 10
+}

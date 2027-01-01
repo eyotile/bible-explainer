@@ -1,0 +1,9 @@
+{
+ "prompt": "Use the reference image (Kai) for the art style AND as the exact look of Kai. Copy his exact flat 2D vector cartoon style, line weight, clean dark-brown outlines, soft flat colours, face style, head-to-body proportions and lighting. Same character: young man, short dark tousled hair, clean-shaven, warm brown eyes, mustard-yellow hoodie, dark-blue jeans, white sneakers. Kai stands on the ground facing the viewer, full figure head to feet with space around it, doing a bicep curl: his arm on the LEFT of the image is bent at the elbow, the forearm raised, the hand firmly gripping a small dark-grey hexagonal dumbbell held near his shoulder; his other arm hangs relaxed at his side, empty hand, clear of the body. Both hands drawn clearly and correctly with five fingers. A cheerful, slightly effortful smile, eyes open and bright. Plain white background. No pure-white areas on the character or furniture (use cream and pale colours). Family-friendly. No text, no logo, no watermark, no other people.",
+ "input_urls": [
+  "https://raw.githubusercontent.com/eyotile/bible-explainer/main/video-studio/brand/puppets/kai/art.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}

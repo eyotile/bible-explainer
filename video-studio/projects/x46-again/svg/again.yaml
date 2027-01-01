@@ -1,0 +1,128 @@
+title: "Eleven Minutes"
+motion_preset: cinematic
+rig2: false
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 27.95}
+caption_style: story
+caption_words: 8
+grain: false
+twos: false
+emph: ["two", "never", "eleven", "again", "same", "listening"]
+music:
+  file: ../assets/music_bed.wav
+  volume: 0.6
+  cap: 0.6
+  duck_ratio: 3
+  gain_db: -15.5
+transition: {type: dissolve, d: 0.5, ease: smooth}
+camera: {ease: carry, live: 3, handheld: 1.0, handheld_cu: 0.7}
+secondary: {breath: 1.4, sway: 1.0, nod: 0.3}
+motion: {leaks: 0}
+tail: 5.7
+meta: {outcome: "At 2 a.m. a young man sits on his bed, having fallen again into the habit he promised God on Sunday he was done with; he admits it took eleven minutes, and asks how many times he can bring God the same thing; the verse card answers with 1 John 1:9", setting: "A bright bedroom at night: moonlit window, a warm lamp and a digital clock on the nightstand, a phone glowing on the bed; phone-screen and clock inserts", hook: "It's two a.m. And I just did the thing I swore to You I'd never do again."}
+log:
+  scripture: "Verse card 1 John 1:9 (KJV, full verse, checked with tools/verse.py). Kai is an original modern character; his inner voice speaks plain modern English. No Bible character speaks."
+  format: "AN1 flow (first-person confession, a 2.4 s breath, three literal confession lines, the self-indicting question to God, no answer spoken) + verse card. ~34 s, inner voice only (no lip sync, mouth closed), cinematic preset + reel look, rig2: false, no arm acts, seated the whole time (kai_sit)."
+cast:
+  kai: {puppet: kai_sit}
+callouts:
+  - {fx: type, text: "SUNDAY", key: "SUNDAY", key_color: gold, sub: "I promised", from: 5.1, to: 9.35, y: 260, size: 92, color: white}
+  - {fx: type, text: "TONIGHT", key: "TONIGHT", key_color: gold, sub: "11 minutes", from: 10.35, to: 12.45, y: 290, size: 96, color: white}
+  - {fx: timeline, x0: 330, x1: 750, y: 1090, a: "", b: "", from: 15.25, until: 16.55, to: 16.7}
+  - {fx: fade, text: "If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness.", label: "1 JOHN 1:9 · KJV", label_color: gold, wrap: true, from: 29.25, to: 33.25, y: 820, size: 60, color: cream}
+shots:
+  - id: hook
+    scene: x46_room
+    mood: x46_night
+    lights: true
+    cut: hard
+    cam: {z: [1.1, 1.24], x: [545, 520], y: [1500, 1490]}
+    chars: {kai: [470, 1845, 1.45]}
+    do: [kai look start end y=3]
+    fx: [glow start end x=705 y=1578 r=130 color=#cfe4ff, beam start end x=360 y=640 len=1500 w0=300 w1=760 angle=12 op=.22 motes=8 color=#dfe8ff, motes start end x=-220 y=1000 n=8 color=#fff0d0]
+    sfx: [x38_night 0.0 -30, syn_drone 0.0 -30]
+  - id: sunday
+    scene: x46_phone_sun
+    mood: x46_day
+    from: 4.85
+    cam: {z: [1.0, 1.14], x: [555, 525], y: [1040, 1040], handheld: 0.5}
+    fx: [motes start end x=-220 y=900 n=10 color=#fff6d8]
+    sfx: [syn_swish 4.75 -22, x52_ping 7.15 -20, x52_buzz 8.6 -22]
+  - id: tonight
+    scene: x46_room
+    mood: x46_night
+    lights: true
+    cut: wipe
+    xf: 0.4
+    from: 9.9
+    cam: {z: [1.55, 1.72], x: [520, 500], y: [1430, 1410]}
+    chars: {kai: [470, 1845, 1.45]}
+    do: [kai look start end y=3]
+    fx: [glow start end x=705 y=1578 r=130 color=#cfe4ff, beam start end x=360 y=640 len=1500 w0=300 w1=760 angle=12 op=.22 motes=8 color=#dfe8ff]
+    sfx: [syn_swish 9.75 -20, syn_hit 11.63 -26]
+  - id: clock1
+    scene: x46_clock_159
+    mood: x46_night
+    from: 12.9
+    cam: {z: [1.0, 1.1], x: [500, 480], y: [1180, 1170], handheld: 0.4}
+    sfx: [x52_tick 13.05 -17]
+  - id: face
+    scene: x46_room
+    mood: x46_night
+    lights: true
+    from: 13.95
+    cam: {z: [2.2, 2.32], x: [480, 475], y: [1335, 1325], handheld: 0.5}
+    chars: {kai: [470, 1845, 1.45]}
+    do: [kai look start end y=4]
+    fx: [glow start end x=705 y=1578 r=130 color=#cfe4ff]
+  - id: download
+    scene: x46_phone_dl
+    mood: x46_night
+    from: 15.0
+    cam: {z: [1.0, 1.1], x: [540, 540], y: [960, 960], handheld: 0.25}
+    fx: [glow start end x=540 y=960 r=420 color=#cfe4ff layer=far]
+    sfx: [click 15.2 -18, x52_ping 16.6 -20]
+  - id: minute
+    scene: x46_room
+    mood: x46_night
+    lights: true
+    from: 17.1
+    cam: {z: [1.62, 1.76], x: [600, 585], y: [1460, 1450]}
+    chars: {kai: [470, 1845, 1.45]}
+    do: [kai look start 18.2 x=3 y=4, kai look 18.2 end x=5 y=5]
+    fx: [glow start end x=705 y=1578 r=190 color=#cfe4ff, glow start end x=520 y=1400 r=260 color=#bcd8ff core=0 a=.45 layer=front]
+    sfx: [x52_buzz 17.2 -30]
+  - id: clock2
+    scene: x46_clock_159
+    mood: x46_night
+    from: 19.45
+    cam: {z: [1.0, 1.28], x: [500, 478], y: [1180, 1170], handheld: 0}
+    fx: [glow start end x=470 y=1190 r=380 color=#ff9a4a flicker=1 core=0 a=.55 layer=near]
+    sfx: [x52_tick 19.6 -18, syn_drone 20.0 -26]
+  - id: flip
+    scene: x46_clock_200
+    mood: x46_night
+    cut: hard
+    from: 22.49
+    cam: {z: [1.28, 1.33], x: [478, 478], y: [1170, 1170], handheld: 0, lock: true}
+    fx: [glow start end x=470 y=1190 r=380 color=#ff9a4a flicker=1 core=0 a=.55 layer=near]
+    sfx: [click 22.49 -14, syn_impact 22.5 -26]
+  - id: ask
+    scene: x46_room
+    mood: x46_night
+    lights: true
+    from: 23.75
+    cam: {z: [1.3, 2.3], x: [560, 485], y: [1420, 1335]}
+    chars: {kai: [470, 1845, 1.45]}
+    do: [kai look start 25.5 y=4, kai look 25.5 end x=-3 y=-2]
+    fx: [glow start end x=705 y=1578 r=130 color=#cfe4ff, beam start end x=360 y=640 len=1500 w0=300 w1=760 angle=12 op=.22 motes=8 color=#dfe8ff, beam 24.6 end x=360 y=620 len=1700 w0=340 w1=1000 angle=10 op=.35 motes=14 color=#eef2ff, glow 25.8 end x=470 y=760 r=300 color=#dfe8ff layer=far]
+    sfx: [syn_riser 25.0 -24, syn_drone 23.3 -26]
+  - id: verse
+    scene: x46_card
+    mood: x46_card
+    cut: wipe
+    xf: 0.5
+    from: 28.9
+    cam: {z: [1.0, 1.32], x: [520, 560], y: [1000, 880]}
+    fx: [glow start end x=780 y=330 r=340 color=#fff6d8 layer=far, motes start end x=-220 y=900 n=26 color=#fff3d0, motes start end x=1300 y=900 n=24 color=#fff3d0, beam start end x=780 y=330 len=1900 w0=200 w1=900 angle=-14 op=.3 motes=16 color=#fff6d8]
+    sfx: [syn_swish 28.75 -22, syn_sparkle 29.0 -18, syn_bell_low 29.25 -22]

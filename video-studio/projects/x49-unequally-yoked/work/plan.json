@@ -1,0 +1,16 @@
+{"lead": 0.15, "tail": 5.0, "fix": {},
+ "lines": [
+  {"who": "leah", "w": [0, 16], "pause": 0.0},
+  {"who": "jesus", "w": [0, 2], "pause": 0.8},
+  {"who": "leah", "w": [17, 35], "pause": 0.7},
+  {"who": "jesus", "w": [3, 12], "pause": 0.8},
+  {"who": "leah", "w": [36, 38], "pause": 0.8},
+  {"who": "jesus", "w": [13, 20], "pause": 0.9},
+  {"who": "jesus", "w": [21, 27], "pause": 1.0},
+  {"who": "leah", "w": [39, 48], "pause": 0.8},
+  {"who": "jesus", "w": [28, 51], "pause": 0.9},
+  {"who": "jesus", "w": [52, 71], "pause": 1.0},
+  {"who": "leah", "w": [49, 53], "pause": 1.1},
+  {"who": "jesus", "w": [72, 83], "pause": 1.0},
+  {"who": "jesus", "w": [84, 105], "pause": 1.4}
+ ]}

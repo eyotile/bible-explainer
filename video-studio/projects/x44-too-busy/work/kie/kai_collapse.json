@@ -1,0 +1,9 @@
+{
+ "prompt": "Use the reference image for the art style AND the character: copy its exact flat 2D vector cartoon style, line weight, clean dark-brown outlines, soft flat colours, face style and proportions. Draw the SAME young man as the reference, same face, same short dark tousled hair, same light-brown skin, same mustard-yellow hoodie, dark-blue jeans and white sneakers. Now he is SITTING ON THE FLOOR, exhausted and overwhelmed, front view turned very slightly to the right: knees pulled up in front of him, feet flat on the floor, both elbows resting on his knees, both hands holding his head, fingers in his hair at the temples, painted in, all fingers correct. Head bowed forward, eyes closed, brows sad and tired, mouth closed; the face is partly visible between his hands (eyes, nose and mouth visible, not hidden). NO floor, NO ground line, NO shadow, NO furniture drawn: nothing under him, only plain white background. Whole seated figure visible from hair to shoes with space around it. Family-friendly. No text, no logo, no watermark.",
+ "input_urls": [
+  "https://raw.githubusercontent.com/eyotile/bible-explainer/main/video-studio/brand/puppets/kai/art.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}

@@ -1,0 +1,198 @@
+title: "But He's Good"
+motion_preset: cinematic
+rig2: false
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 71.75}
+caption_style: story
+caption_words: 6
+gold_speakers: [jesus]
+grain: false
+twos: false
+emph: ["believe", "good", "kinder", "small", "gift", "okay", "together", "these", "later", "cost", "first", "hard", "hereafter", "unequally", "light", "darkness"]
+music:
+  file: ../assets/music_bed.wav
+  volume: 0.6
+  cap: 0.6
+  duck_ratio: 3
+  gain_db: -9.0
+transition: {type: dissolve, d: 0.5, ease: smooth}
+camera: {ease: carry, live: 3, handheld: 0.9, handheld_cu: 0.7}
+secondary: {breath: 1.3, sway: 0.8, nod: 0.35}
+motion: {leaks: 0}
+tail: 5.3
+meta: {outcome: "A young woman tells Jesus she is dating a kind man who does not believe; Jesus grants that every good gift is from above, asks whether two can walk together unless they agree, and gives the verdict in 2 Corinthians 6:14", setting: "A bright park at golden hour: blue sky, soft clouds, green hills, round trees, a winding sand path, a bench and flower beds", hook: "I'm dating a guy who doesn't believe in you. But he's good to me."}
+log:
+  scripture: "Jesus speaks only KJV words, checked with tools/verse.py: John 1:38 (What seek ye?), James 1:17 first clause, Amos 3:3, John 21:15 (lovest thou me more than these?), Luke 14:28, Matthew 6:33, John 13:7 clause, 2 Corinthians 6:14 (whole verse). Verse card 2 Corinthians 6:14. Leah is an original modern character speaking plain English."
+  format: "AJ2 flow remake (two voices, no narrator, cut on speaker change): dilemma hook with a built-in defence, probe, context, Jesus concedes a point, pushback, two reframing questions, second pushback, the firm line, the admission, the verse as verdict, card. Lines, character and art are ours. Cinematic preset, reel look, rig2 false (no moving arms)."
+cast:
+  leah: {puppet: leah_still}
+  jesus: {puppet: jesus_still}
+callouts:
+  - {fx: fade, text: "JOHN 1:38", from: 6.27, to: 7.35, y: 150, size: 36, color: gold}
+  - {fx: fade, text: "JAMES 1:17", from: 15.97, to: 20.15, y: 150, size: 36, color: gold}
+  - {fx: fade, text: "AMOS 3:3", from: 23.23, to: 26.35, y: 150, size: 36, color: gold}
+  - {fx: type, text: "CAN TWO WALK TOGETHER?", key: "TOGETHER?", key_color: gold, from: 23.33, to: 26.38, y: 330, size: 64, color: white}
+  - {fx: fade, text: "JOHN 21:15", from: 27.23, to: 29.23, y: 150, size: 36, color: gold}
+  - {fx: fade, text: "LUKE 14:28", from: 35.19, to: 43.57, y: 150, size: 36, color: gold}
+  - {fx: stamp, text: "COUNT THE COST", from: 39.92, to: 43.55, y: 360, size: 46, color: cream}
+  - {fx: fade, text: "MATTHEW 6:33", from: 44.45, to: 51.43, y: 150, size: 36, color: gold}
+  - {fx: rise, text: "SEEK YE FIRST", from: 45.09, to: 51.66, y: 360, size: 60, color: gold}
+  - {fx: fade, text: "JOHN 13:7", from: 55.67, to: 60.27, y: 150, size: 36, color: gold}
+  - {fx: fade, text: "2 CORINTHIANS 6:14", from: 61.55, to: 71.65, y: 150, size: 36, color: gold}
+  - {fx: strike, text: "LIGHT + DARKNESS", at: 71.12, then: "NO COMMUNION", then_at: 71.47, from: 70.43, to: 72.2, y: 265, size: 54, color: cream, then_size: 48}
+  - {fx: fade, text: "Be ye not unequally yoked together with unbelievers: for what fellowship hath righteousness with unrighteousness? and what communion hath light with darkness?", label: "2 CORINTHIANS 6:14 · KJV", label_color: gold, wrap: true, from: 72.75, to: 77.05, y: 640, size: 58, color: cream}
+shots:
+  - id: hook
+    scene: x49_park
+    mood: x49_gold
+    cut: hard
+    cam: {z: [1.04, 1.16], x: [540, 485], y: [1300, 1340]}
+    chars: {leah: [330, 1760, 1.15], jesus: [700, 1750, 1.15]}
+    do: [leah talk 0.15 5.35, leah look start end x=6, jesus look start end x=-6]
+    scatter: [{kind: flower, n: 26, seed: 11, band: [1560, 1980], scale: [.7, 1.3], layer: near}]
+    fx: [rays start end x=880 y=840, motes start end x=-220 y=1000 n=10 color=#fff2c8, motes start end x=1300 y=1000 n=10 color=#fff2c8]
+    sfx: [x24_birds 0.0 -20, syn_sparkle 5.0 -20]
+  - id: j1
+    cut: wipe
+    xf: 0.35
+    scene: x49_park_cu_r
+    mood: x49_gold
+    from: 5.77
+    cam: {z: [1.5, 1.58], x: [520, 550], y: [1500, 1490]}
+    chars: {jesus: [540, 2160, 1.75]}
+    do: [jesus talk 6.27 7.15, jesus look start end x=-5 y=2]
+    fx: [motes start end x=-200 y=1200 n=8 color=#fff2c8]
+    sfx: [syn_swish 5.67 -18]
+  - id: l2
+    cut: wipe
+    xf: 0.35
+    wipe_dir: -1
+    scene: x49_park_cu
+    mood: x49_gold
+    from: 7.58
+    cam: {z: [1.55, 1.68], x: [540, 560], y: [1480, 1460]}
+    chars: {leah: [560, 2180, 1.8]}
+    do: [leah talk 8.03 14.99, leah look start end x=5 y=1]
+    fx: [motes start end x=1300 y=1200 n=8 color=#fff2c8]
+    sfx: [syn_swish 7.48 -18]
+  - id: j2
+    cut: wipe
+    xf: 0.35
+    scene: x49_park_cu_r
+    mood: x49_glory
+    from: 15.47
+    cam: {z: [1.55, 1.7], x: [540, 540], y: [1520, 1480]}
+    chars: {jesus: [540, 2160, 1.75]}
+    do: [jesus talk 15.97 19.85, jesus look start end x=-5 y=2]
+    fx: [beam start end x=420 y=-180 len=2300 w0=240 w1=900 angle=4 op=0.5 motes=14 color=#fff3c8, glow start end x=180 y=980 r=260 color=#fff2c0 layer=far]
+    sfx: [syn_swish 15.37 -18, syn_bell 16.67 -18]
+  - id: l3
+    cut: wipe
+    xf: 0.35
+    wipe_dir: -1
+    scene: x49_park_cu
+    mood: x49_gold
+    from: 20.38
+    cam: {z: [1.8, 1.9], x: [560, 560], y: [1420, 1410], handheld: 0.5}
+    chars: {leah: [560, 2180, 1.8]}
+    do: [leah talk 20.83 22.15, leah look start end x=5 y=-2]
+    sfx: [syn_swish 20.28 -18]
+  - id: j3
+    cut: wipe
+    xf: 0.35
+    scene: x49_park_cu_r
+    mood: x49_gold
+    from: 22.73
+    cam: {z: [1.45, 1.6], x: [540, 530], y: [1540, 1500]}
+    chars: {jesus: [540, 2160, 1.75]}
+    do: [jesus talk 23.23 26.05, jesus look start end x=-5 y=2]
+    fx: [motes start end x=-200 y=1200 n=8 color=#fff2c8]
+    sfx: [syn_swish 22.63 -18, x24_steps 23.73 -24]
+  - id: two
+    cut: wipe
+    xf: 0.35
+    wipe_dir: -1
+    scene: x49_park_r
+    mood: x49_gold
+    from: 26.73
+    cam: {z: [1.22, 1.34], x: [520, 520], y: [1440, 1420]}
+    chars: {leah: [330, 1860, 1.25], jesus: [670, 1850, 1.25]}
+    do: [jesus talk 27.23 29.03, jesus look start end x=-6, leah look start end x=6]
+    fx: [glow start end x=200 y=840 r=300 color=#fff2c0 layer=far, motes start end x=-220 y=1000 n=10 color=#fff2c8, motes start end x=1300 y=1000 n=10 color=#fff2c8]
+    sfx: [syn_swish 26.63 -18, syn_bell_low 27.23 -20]
+  - id: l4
+    cut: wipe
+    xf: 0.35
+    scene: x49_park_cu
+    mood: x49_gold
+    from: 29.56
+    cam: {z: [1.6, 1.75], x: [560, 560], y: [1470, 1440]}
+    chars: {leah: [560, 2180, 1.8]}
+    do: [leah talk 30.01 34.11, leah look start end x=5 y=1]
+    sfx: [syn_swish 29.46 -18]
+  - id: j5
+    cut: wipe
+    xf: 0.35
+    wipe_dir: -1
+    scene: x49_park_cu_r
+    mood: x49_gold
+    from: 34.69
+    cam: {z: [1.5, 1.72], x: [540, 540], y: [1530, 1470]}
+    chars: {jesus: [540, 2160, 1.75]}
+    do: [jesus talk 35.19 43.27, jesus look start end x=-4 y=2]
+    fx: [glow start end x=180 y=980 r=300 color=#ffe6a0 layer=far, motes start end x=-200 y=1200 n=8 color=#fff2c8]
+    sfx: [syn_swish 34.59 -18, syn_impact 39.92 -14]
+  - id: j6
+    cut: wipe
+    xf: 0.35
+    scene: x49_park_r
+    mood: x49_glory
+    from: 43.9
+    cam: {z: [1.25, 1.4], x: [600, 620], y: [1420, 1400]}
+    chars: {jesus: [640, 1840, 1.3]}
+    do: [jesus talk 44.45 51.23, jesus look start end x=-6 y=2]
+    scatter: [{kind: flower, n: 26, seed: 11, band: [1560, 1980], scale: [.7, 1.3], layer: near}]
+    fx: [beam start end x=640 y=-180 len=2300 w0=240 w1=900 angle=0 op=0.55 motes=14 color=#fff3c8, rays start end x=200 y=840, motes start end x=-220 y=1000 n=10 color=#fff2c8, motes start end x=1300 y=1000 n=10 color=#fff2c8]
+    sfx: [syn_swish 43.8 -18, syn_sparkle 45.85 -20]
+  - id: l5
+    cut: wipe
+    xf: 0.35
+    wipe_dir: -1
+    scene: x49_park_cool
+    mood: x49_cool
+    from: 52.01
+    cam: {z: [1.8, 1.95], x: [560, 560], y: [1420, 1400], handheld: 0.4}
+    chars: {leah: [560, 2180, 1.8]}
+    do: [leah talk 52.51 54.49, leah look start end x=3 y=5]
+    sfx: [x24_hush 52.01 -18]
+  - id: j7
+    cut: wipe
+    xf: 0.35
+    scene: x49_park
+    mood: x49_gold
+    from: 55.17
+    cam: {z: [1.22, 1.32], x: [515, 515], y: [1450, 1430]}
+    chars: {leah: [300, 1860, 1.25], jesus: [640, 1850, 1.25]}
+    do: [jesus talk 55.67 59.97, jesus look start end x=-6, leah look start end x=6 y=2]
+    fx: [glow start end x=880 y=840 r=300 color=#fff2c0 layer=far, motes start end x=-220 y=1000 n=10 color=#fff2c8, motes start end x=1300 y=1000 n=10 color=#fff2c8]
+    sfx: [syn_swish 55.07 -18]
+  - id: j8
+    cut: flash
+    xf: 0
+    scene: x49_park_cu_r
+    mood: x49_glory
+    from: 60.95
+    cam: {z: [1.55, 1.8], x: [540, 540], y: [1560, 1460]}
+    chars: {jesus: [540, 2160, 1.75]}
+    do: [jesus talk 61.55 71.45, jesus look start end y=3]
+    fx: [beam start end x=540 y=-180 len=2300 w0=240 w1=900 angle=0 op=0.6 motes=14 color=#fff3c8, glow start end x=540 y=1180 r=380 color=#fff6d8, motes start end x=-220 y=1000 n=10 color=#fff2c8, motes start end x=1300 y=1000 n=10 color=#fff2c8]
+    sfx: [syn_riser 59.95 -20, syn_cymbal 60.75 -18, syn_bell 70.48 -18]
+  - id: verse
+    cut: wipe
+    xf: 0.5
+    scene: x42_card
+    mood: x49_glory
+    from: 72.55
+    cam: {z: [1.05, 1.15], x: [540, 560], y: [1100, 1060]}
+    fx: [rays start end x=540 y=1180, motes start end x=-220 y=900 n=14 color=#fff3d0, motes start end x=1300 y=900 n=14 color=#fff3d0]
+    sfx: [syn_sparkle 72.75 -16]

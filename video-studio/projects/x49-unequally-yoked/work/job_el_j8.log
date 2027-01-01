@@ -1,0 +1,2 @@
+el_j8: task cab15b53a5b61f07afbce54617d90fd6
+{"at": "2027-01-01T13:31:20", "name": "el_j8", "model": "elevenlabs/text-to-speech-v4", "task": "cab15b53a5b61f07afbce54617d90fd6", "state": "success", "credits": 1.79, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/cab15b53a5b61f07afbce54617d90fd6.mp3", "file": "assets/gen/el_j8.mp3"}

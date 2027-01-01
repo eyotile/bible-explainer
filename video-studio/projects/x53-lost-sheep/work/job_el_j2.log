@@ -1,0 +1,2 @@
+el_j2: task 92306040f9022ca9e9df863361ce6fbe
+{"at": "2027-01-01T15:06:00", "name": "el_j2", "model": "elevenlabs/text-to-speech-v4", "task": "92306040f9022ca9e9df863361ce6fbe", "state": "success", "credits": 0.67, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/92306040f9022ca9e9df863361ce6fbe.mp3", "file": "assets/gen/el_j2.mp3"}

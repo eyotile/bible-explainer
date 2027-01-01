@@ -1,0 +1,51 @@
+{
+ "name": "kai_collapse",
+ "size": [
+  768,
+  1152
+ ],
+ "feet": 1062,
+ "top": 115,
+ "cx": 403,
+ "head": {
+  "cx": 403,
+  "cy": 590,
+  "rx": 470,
+  "ry": 720,
+  "neck": [
+   403,
+   1000
+  ]
+ },
+ "eyes": [
+  [
+   373,
+   336
+  ],
+  [
+   445,
+   340
+  ]
+ ],
+ "eye_r": [
+  11,
+  6
+ ],
+ "mouth": {
+  "cx": 397,
+  "cy": 393,
+  "rx": 15,
+  "ry": 5,
+  "beard": false
+ },
+ "skin_at": [
+  440,
+  362
+ ],
+ "height": 317,
+ "cover_at": [
+  400,
+  406
+ ],
+ "note": "x44 pose: Kai sitting on the floor, knees up, head in his hands, eyes closed (painted). Old-rig trick: the head ellipse covers the WHOLE figure and the neck pivot is near the floor, so head tilts/nods rock the whole pose gently (no seam between head and the hands on it) and lip sync still works. Head size matches standing kai (height 317). art.svg ends with a 4x4 px rect at 1% opacity at (0,0), outside the ellipse, so the body part is not empty (the raster cutter needs one)."
+}

@@ -1,0 +1,65 @@
+[
+ {
+  "k": 0,
+  "who": "leah",
+  "s": 0.15,
+  "e": 2.43,
+  "text": "Jesus... this night won't end."
+ },
+ {
+  "k": 1,
+  "who": "jesus",
+  "s": 3.0,
+  "e": 4.48,
+  "text": "Why are ye so fearful?"
+ },
+ {
+  "k": 2,
+  "who": "leah",
+  "s": 5.11,
+  "e": 9.61,
+  "text": "Because it's dark. Every night. And the morning never comes."
+ },
+ {
+  "k": 3,
+  "who": "jesus",
+  "s": 10.34,
+  "e": 12.52,
+  "text": "Are there not twelve hours in the day?"
+ },
+ {
+  "k": 4,
+  "who": "leah",
+  "s": 13.2,
+  "e": 15.24,
+  "text": "Not for me. Not anymore."
+ },
+ {
+  "k": 5,
+  "who": "jesus",
+  "s": 17.02,
+  "e": 21.46,
+  "text": "Weeping may endure for a night, but joy cometh in the morning."
+ },
+ {
+  "k": 6,
+  "who": "jesus",
+  "s": 22.54,
+  "e": 26.64,
+  "text": "Let not your heart be troubled, neither let it be afraid."
+ },
+ {
+  "k": 7,
+  "who": "leah",
+  "s": 27.42,
+  "e": 30.0,
+  "text": "So... I just hold on till morning?"
+ },
+ {
+  "k": 8,
+  "who": "jesus",
+  "s": 31.58,
+  "e": 33.14,
+  "text": "I am with you alway."
+ }
+]

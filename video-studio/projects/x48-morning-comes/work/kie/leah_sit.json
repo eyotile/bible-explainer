@@ -1,0 +1,9 @@
+{
+ "prompt": "Use the reference image for the art style AND the character: copy its exact flat 2D vector cartoon style, line weight, clean dark-brown outlines, soft flat colours and proportions. Draw the SAME character as the reference, same face, same hair, same clothes: Leah, the modern young woman with long wavy brown hair, light-blue sweatshirt, dark-blue jeans and white sneakers. Now she is SITTING on a flat surface with her knees drawn up to her chest and both arms wrapped around her shins, hands clasped in front of her shins, hugging her knees. Full body visible from the top of her head to her sneakers, body in a three-quarter view turned slightly to the right, head upright and turned toward the viewer, the whole face clearly visible and unobstructed, chin ABOVE the knees (the knees do not cover the mouth or chin). Eyes open, sad and tired, eyebrows slightly raised in sorrow, mouth closed, gentle, not crying. No phone, no props, nothing under her: no bed, no furniture, no floor, no shadow. Plain white background. Family-friendly. No text, no logo, no watermark.",
+ "input_urls": [
+  "https://raw.githubusercontent.com/eyotile/bible-explainer/main/video-studio/brand/puppets/leah/art.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}

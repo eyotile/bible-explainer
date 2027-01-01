@@ -1,0 +1,9 @@
+{
+ "prompt": "Use the reference image for the art style AND the character: copy its exact flat 2D vector cartoon style, line weight, clean dark-brown outlines, soft flat colours and proportions. Draw the SAME character as the reference, same hair, same clothes: Kai, the modern young man with short dark tousled hair, light-brown skin, mustard-yellow hoodie, dark-blue jeans and white sneakers. Now seen fully FROM BEHIND (back view, we see the back of his head and the back of the mustard hoodie with its hood lying on his shoulders), standing still, head tilted back, looking UP at the sky, both arms hanging straight down at his sides, slightly apart from the body, open empty hands, nothing in his hands. No face visible. Whole figure visible, feet included, with space around it. Plain white background. Family-friendly. No text, no logo, no watermark.",
+ "input_urls": [
+  "https://raw.githubusercontent.com/eyotile/bible-explainer/main/video-studio/brand/puppets/kai/art.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}

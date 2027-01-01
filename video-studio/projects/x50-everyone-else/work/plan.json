@@ -1,0 +1,17 @@
+{"lead": 0.15, "tail": 6.0, "fix": {},
+ "lines": [
+  {"who": "kai", "w": [0, 12], "pause": 0.0},
+  {"who": "jesus", "w": [0, 7], "pause": 0.7},
+  {"who": "kai", "w": [13, 28], "pause": 0.7},
+  {"who": "jesus", "w": [8, 26], "pause": 0.9},
+  {"who": "kai", "w": [29, 35], "pause": 0.8},
+  {"who": "narr", "w": [0, 8], "pause": 0.8},
+  {"who": "jesus", "w": [27, 43], "pause": 0.6},
+  {"who": "jesus", "w": [44, 66], "pause": 0.5},
+  {"who": "kai", "w": [36, 42], "pause": 0.9},
+  {"who": "jesus", "w": [67, 73], "pause": 0.7},
+  {"who": "jesus", "w": [74, 84], "pause": 0.6},
+  {"who": "kai", "w": [43, 48], "pause": 1.0},
+  {"who": "jesus", "w": [85, 94], "pause": 1.8},
+  {"who": "narr", "w": [9, 24], "pause": 1.0}
+ ]}

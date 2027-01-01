@@ -1,0 +1,7 @@
+{"lead": 0.15, "tail": 6.6, "fix": {},
+ "lines": [
+  {"who": "kai", "w": [0, 6], "pause": 0.0},
+  {"who": "kai", "w": [7, 15], "pause": 0.5},
+  {"who": "jesus", "w": [0, 7], "pause": 6.9},
+  {"who": "jesus", "w": [8, 14], "pause": 0.8}
+ ]}

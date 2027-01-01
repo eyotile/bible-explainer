@@ -1,0 +1,2 @@
+el_n2: task af0ae90d2036051e64cae6a33eec113c
+{"at": "2027-01-01T15:06:27", "name": "el_n2", "model": "elevenlabs/text-to-speech-v4", "task": "af0ae90d2036051e64cae6a33eec113c", "state": "success", "credits": 1.12, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/af0ae90d2036051e64cae6a33eec113c.mp3", "file": "assets/gen/el_n2.mp3"}

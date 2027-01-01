@@ -1,0 +1,54 @@
+{
+ "name": "kai_wake",
+ "size": [
+  1152,
+  768
+ ],
+ "feet": 790,
+ "top": 9,
+ "cx": 535,
+ "head": {
+  "cx": 336,
+  "cy": 98,
+  "rx": 93,
+  "ry": 93,
+  "neck": [
+   350,
+   200
+  ]
+ },
+ "eyes": [
+  [
+   333,
+   114
+  ],
+  [
+   381,
+   113
+  ]
+ ],
+ "eye_r": [
+  9,
+  9
+ ],
+ "mouth": {
+  "cx": 364,
+  "cy": 159,
+  "rx": 15,
+  "ry": 6,
+  "beard": false
+ },
+ "skin_at": [
+  318,
+  140
+ ],
+ "height": 446,
+ "note": "x45 pose: Kai sitting up in his bed, awake, smiling (bed painted in; same bed as kai_bed: cx/feet/height set so the beds line up at the front-right leg)",
+ "shadow": [
+  585,
+  708,
+  570,
+  64,
+  0.2
+ ]
+}

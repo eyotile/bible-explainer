@@ -1,0 +1,10 @@
+{
+ "prompt": "Use the first reference image (Jesus) for the art style AND as the exact look of Jesus; the second reference image is Kai. Copy their exact flat 2D vector cartoon style, line weight, clean dark-brown outlines, soft flat colours, face style, head-to-body proportions and lighting. Draw BOTH SAME characters with identical faces, hair and clothes (Jesus: long wavy brown hair, short brown beard, cream robe with wide sleeves, red-terracotta sash tied at the waist, brown sandals; Kai: young man, short dark tousled hair, clean-shaven, mustard-yellow hoodie, dark-blue jeans, white sneakers). They stand side by side on the ground and Jesus embraces Kai in a warm, close hug: Jesus on the left, Kai on the right, both turned slightly toward each other, Jesus's arms wrapped around Kai's back and shoulders, Kai's arms wrapped around Jesus, Kai's cheek resting near Jesus's shoulder. Both faces clearly visible to the viewer: Kai's eyes closed with relief and a small grateful smile, one small tear; Jesus's eyes gently closed, a tender warm smile. All four hands drawn clearly and correctly with five fingers, resting on backs and shoulders. Full figures standing, head to feet, whole group visible with space around it. Plain white background. Modest, respectful and reverent, family-friendly. No text, no logo, no watermark, no halo, nothing held in the hands.",
+ "input_urls": [
+  "https://raw.githubusercontent.com/eyotile/bible-explainer/main/video-studio/brand/puppets/jesus/art.png",
+  "https://raw.githubusercontent.com/eyotile/bible-explainer/main/video-studio/brand/puppets/kai/art.png"
+ ],
+ "aspect_ratio": "2:3",
+ "resolution": "1K",
+ "background": "opaque"
+}

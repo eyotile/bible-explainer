@@ -78,6 +78,7 @@ def build(S, cue):
         x, y, size = c.get("x", 540), c.get("y", 620), c.get("size", 80)
         d = {"id": cid, "fx": fx, "t0": t0, "t1": t1}
         stp = f'<span class="stp">{html.escape(str(c["step"]))}</span>' if c.get("step") else ""   # reel: "1/6" progress tag
+        ital = ";font-style:italic" if c.get("italic") else ""    # `italic: true`: a one-word stage direction (*stressed*)
         if stp:
             d["reel"] = 1
         if fx == "type" and (c.get("key") or c.get("sub") or c.get("cursor", S.get("type_cursor"))):
@@ -85,7 +86,7 @@ def build(S, cue):
             # optional smaller sub line typed under it (research/fb_reel_visual_tips.md)
             lbl = f'<span class="lbl" style="color:{COL.get(c.get("label_color", "cream"))}">{html.escape(c["label"])}</span>' if c.get("label") else ""
             sub = f'<span class="xsub" id="{cid}s"></span>' if c.get("sub") else ""
-            out.append(f'<div id="{cid}" class="xc{" wrap" if c.get("wrap") else ""}" style="left:{x}px;top:{y}px;font-size:{size}px;color:{col}">'
+            out.append(f'<div id="{cid}" class="xc{" wrap" if c.get("wrap") else ""}" style="left:{x}px;top:{y}px;font-size:{size}px;color:{col}{ital}">'
                        f'{stp}<span id="{cid}t"></span><span class="xcar" id="{cid}c"></span>{sub}{lbl}</div>')
             k = c["text"].lower().find(str(c.get("key", "")).lower()) if c.get("key") else -1
             d.update({"fx": "typek", "n": len(c["text"]), "text": c["text"], "cur": bool(c.get("cursor", S.get("type_cursor", True))),
@@ -95,7 +96,7 @@ def build(S, cue):
             txt = html.escape(c["text"])
             lbl = f'<span class="lbl" style="color:{COL.get(c.get("label_color", "cream"))}">{html.escape(c["label"])}</span>' if c.get("label") else ""
             body = stp + (f'<span id="{cid}t">{txt}</span>' if fx == "type" else txt) + lbl
-            out.append(f'<div id="{cid}" class="xc{" wrap" if c.get("wrap") else ""}" style="left:{x}px;top:{y}px;font-size:{size}px;color:{col}">{body}</div>')
+            out.append(f'<div id="{cid}" class="xc{" wrap" if c.get("wrap") else ""}" style="left:{x}px;top:{y}px;font-size:{size}px;color:{col}{ital}">{body}</div>')
             d.update({"n": len(c["text"]), "text": c["text"] if fx == "type" else None})
         elif fx == "strike":
             # reel strike-through: the wrong idea appears, a red line draws through it (0.25 s at `at`), then the

@@ -1,0 +1,55 @@
+{
+ "name": "kai_bed",
+ "size": [
+  1152,
+  768
+ ],
+ "feet": 711,
+ "top": 70,
+ "cx": 542,
+ "head": {
+  "cx": 542,
+  "cy": 190,
+  "rx": 110,
+  "ry": 120,
+  "neck": [
+   542,
+   290
+  ]
+ },
+ "eyes": [
+  [
+   512,
+   190
+  ],
+  [
+   572,
+   190
+  ]
+ ],
+ "eye_r": [
+  12,
+  11
+ ],
+ "mouth": {
+  "cx": 542,
+  "cy": 240,
+  "rx": 20,
+  "ry": 8,
+  "beard": true
+ },
+ "skin_at": [
+  542,
+  150
+ ],
+ "height": 385,
+ "static": true,
+ "note": "x45 pose: Kai asleep in his bed (bed painted in); static (breathes only). Same bed as kai_wake.",
+ "shadow": [
+  585,
+  648,
+  560,
+  62,
+  0.2
+ ]
+}

@@ -1,0 +1,2 @@
+el_j2: task f748a964e9b4d8ba10ab787ad47d0f9d
+{"at": "2027-01-01T14:01:43", "name": "el_j2", "model": "elevenlabs/text-to-speech-v4", "task": "f748a964e9b4d8ba10ab787ad47d0f9d", "state": "success", "credits": 0.45, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/f748a964e9b4d8ba10ab787ad47d0f9d.mp3", "file": "assets/gen/el_j2.mp3"}

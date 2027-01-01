@@ -1,0 +1,132 @@
+title: "Thank You Day"
+motion_preset: cinematic
+rig2: false
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 15.59}
+caption_style: story
+caption_words: 8
+grain: false
+twos: false
+emph: ["Still", "breath", "here", "all"]
+music:
+  file: ../assets/music_bed.wav
+  volume: 0.6
+  cap: 0.6
+  duck_ratio: 3
+  gain_db: -15.0
+transition: {type: dissolve, d: 0.45, ease: smooth}
+camera: {ease: carry, live: 3, handheld: 1.0, handheld_cu: 0.7}
+secondary: {breath: 1.0, sway: 1.0, nod: 0.35}
+motion: {leaks: 0.25}
+tail: 6.22
+meta: {outcome: "A young man thanks God all through one ordinary day (waking, washing at the sink, a stressful moment at the laptop, a workout, dinner, bedtime); Jesus is quietly present in the ordinary places; the day ends where it began, asleep in bed, under 1 Thessalonians 5:18", setting: "A sunny bedroom, a bright kitchen, a small study, a park under blue sky, a warm dining room at evening, the bedroom at dusk", hook: "Kai asleep in bed wakes up smiling"}
+log:
+  scripture: "Verse card 1 Thessalonians 5:18 (KJV, full verse, checked with tools/verse.py). No Bible character speaks; Kai is an original modern character speaking plain English."
+  format: "One-voice gratitude reel, ~22 s, loops (flow of a viral whole-day-of-thank-yous reel; lines, characters and art are ours). Cinematic preset, reel look, rig2 false (no moving arms): sleeping, waking, sitting and the dumbbell curl are drawn poses."
+cast:
+  bed: {puppet: kai_bed}
+  wake: {puppet: kai_wake}
+  kai: {puppet: kai}
+  ksit: {puppet: kai_sit}
+  curl: {puppet: kai_dumbbell}
+  jesus: {puppet: jesus_still}
+  jsit: {puppet: jesus_sit_bed}
+  stand: {prop: x45_nightstand}
+  lamp: {prop: x45_nightstand, lit: 1}
+  counter: {prop: x45_counter, w: 1000, h: 380, tap: 170, dir: -1}
+  water: {prop: x45_water, len: 150}
+  desk: {prop: x45_desk, w: 820, h: 290, laptop: -200}
+  table: {prop: x45_table, w: 900, h: 300, plates: [-215, 215]}
+  shade: {prop: x45_shade, w: 460, h: 96, color: '#5e3a40'}
+callouts:
+  - {fx: type, text: "stressed", key: "stressed", key_color: "#ffb0a0", italic: true, cursor: false, from: 5.86, to: 7.72, y: 330, size: 92, color: white}
+  - {fx: fade, text: "In every thing give thanks: for this is the will of God in Christ Jesus concerning you.", label: "1 THESSALONIANS 5:18 · KJV", label_color: cream, wrap: true, from: 16.34, to: 21.71, y: 560, size: 66, color: gold}
+shots:
+  - id: hook
+    scene: x45_bed_morn
+    mood: x45_morn
+    cut: hard
+    cam: {z: [1.42, 1.58], x: [505, 480], y: [1470, 1480]}
+    chars: {stand: [1040, 1765, 1], bed: [540, 1830, 1.2]}
+    fx: [beam start end x=330 y=330 len=2000 w0=200 w1=700 angle=-14 op=.45 motes=12 color=#fff3c8, motes start end x=-220 y=1000 n=8 color=#fff6d8]
+    sfx: [x24_birds 0 -20]
+  - id: wake
+    cut: wipe
+    xf: 0.35
+    scene: x45_bed_morn
+    mood: x45_morn
+    from: 1.1
+    cam: {z: [1.5, 1.62], x: [470, 460], y: [1420, 1400], handheld: 0.6}
+    chars: {stand: [1040, 1765, 1], wake: [540, 1830, 1.2]}
+    do: [wake talk 1.3 3.12, wake happy 2.92 end, wake look start end x=3 y=-1]
+    fx: [beam start end x=330 y=330 len=2000 w0=200 w1=700 angle=-14 op=.45 motes=12 color=#fff3c8, motes start end x=-220 y=1000 n=8 color=#fff6d8]
+    sfx: [syn_swish 1.0 -22, x24_birds 1.1 -24]
+  - id: kitchen
+    cut: whip
+    xf: 0.3
+    scene: x45_kitchen
+    mood: x45_day
+    from: 3.54
+    cam: {z: [1.5, 1.64], x: [560, 555], y: [1180, 1170]}
+    chars: {kai: [500, 1700, 1.25], counter: [540, 1715, 1], water: [612, 1340, 1]}
+    do: [kai talk 4.25 5.11, kai look start end x=2 y=4, kai happy 5.01 end, water shiver start end]
+    fx: [glow start end x=660 y=680 r=160 color=#fff6d8 layer=far, motes start end x=1300 y=900 n=8 color=#fff6d8]
+    sfx: [syn_whoosh 3.44 -20, x45_tap 3.59 -18]
+  - id: desk
+    cut: whip
+    xf: 0.3
+    scene: x45_study
+    mood: x45_soft
+    from: 5.56
+    cam: {z: [1.8, 1.98], x: [500, 520], y: [1330, 1320], handheld: 0.6}
+    chars: {ksit: [560, 1760, 1.3], desk: [560, 1795, 1]}
+    do: [ksit talk 6.24 7.9, ksit look start end x=-3 y=3]
+    fx: [glow start end x=360 y=1290 r=150 color=#cfeaff]
+    sfx: [syn_whoosh 5.46 -20, x45_keys 5.66 -20, x52_tick 5.76 -26]
+  - id: park
+    cut: wipe
+    xf: 0.4
+    scene: x52_park
+    mood: x45_day
+    from: 8.32
+    cam: {z: [1.2, 1.32], x: [560, 585], y: [1330, 1320]}
+    chars: {curl: [400, 1800, 1.2], jesus: [830, 1790, 1.12]}
+    do: [curl talk 8.93 10.07, curl look start end x=3, jesus look start end x=-6 y=1]
+    scatter: [{kind: tree, n: 6, seed: 7, band: [1330, 1400], scale: [.7, 1.0], layer: mid}, {kind: flower, n: 22, seed: 11, band: [1700, 2000], scale: [.7, 1.3], layer: near}]
+    fx: [rays start end x=860 y=320, motes start end x=-220 y=1000 n=10 color=#fff6d0, motes start end x=1300 y=1000 n=10 color=#fff6d0]
+    sfx: [syn_swish 8.22 -20, syn_wind 8.32 -24, x24_birds 8.32 -26]
+  - id: dinner
+    cut: whip
+    xf: 0.3
+    scene: x45_dine
+    mood: x45_warm
+    lights: true
+    from: 10.52
+    cam: {z: [1.55, 1.68], x: [545, 545], y: [1290, 1280]}
+    chars: {ksit: [330, 1700, 1.25], jsit: [760, 1700, 1.1], table: [545, 1760, 1]}
+    do: [ksit talk 11.15 12.27, ksit happy 11.15 end, ksit look start end x=4 y=2, jsit look start end x=-6 y=2]
+    fx: [glow start end x=545 y=1250 r=380 color=#ffe2b0]
+    sfx: [syn_whoosh 10.42 -20, x45_clink 10.67 -20]
+  - id: dusk
+    cut: wipe
+    xf: 0.4
+    wipe_dir: -1
+    scene: x45_bed_dusk
+    mood: x45_dusk
+    lights: true
+    from: 12.72
+    cam: {z: [1.36, 1.5], x: [610, 600], y: [1420, 1400]}
+    chars: {lamp: [1040, 1765, 1], jsit: [770, 1828, 1.2], shade: [760, 1832, 1], wake: [540, 1830, 1.2]}
+    do: [wake talk 13.45 15.29, wake look start end x=5 y=1, jsit look start end x=-6 y=2]
+    fx: [glow start end x=1078 y=1415 r=170 color=#ffd98a, motes start end x=1300 y=1000 n=8 color=#ffe6c8]
+    sfx: [syn_swish 12.62 -22, syn_bell_low 13.35 -24]
+  - id: card
+    cut: wipe
+    xf: 0.5
+    scene: x45_bed_morn
+    mood: x45_morn
+    from: 15.89
+    cam: {z: [1.3, 1.42], x: [515, 505], y: [1460, 1470]}
+    chars: {stand: [1040, 1765, 1], bed: [540, 1830, 1.2]}
+    fx: [beam start end x=330 y=330 len=2000 w0=200 w1=700 angle=-14 op=.45 motes=12 color=#fff3c8, motes start end x=-220 y=1000 n=8 color=#fff6d8, glow start end x=540 y=700 r=300 color=#fff2c8 layer=far]
+    sfx: [syn_swish 15.79 -20, syn_sparkle 16.34 -16, x24_birds 16.19 -24]

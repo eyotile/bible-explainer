@@ -1,0 +1,2 @@
+el_k2: task 5c4a5922940f7b6a1375bf407815148a
+{"at": "2027-01-01T13:28:57", "name": "el_k2", "model": "elevenlabs/text-to-speech-v4", "task": "5c4a5922940f7b6a1375bf407815148a", "state": "success", "credits": 0.45, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/5c4a5922940f7b6a1375bf407815148a.mp3", "file": "assets/gen/el_k2.mp3"}

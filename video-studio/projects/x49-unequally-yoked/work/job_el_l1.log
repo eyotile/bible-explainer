@@ -1,0 +1,2 @@
+el_l1: task 8138c404eb2b658bcf66079a4ce0e2f1
+{"at": "2027-01-01T13:31:07", "name": "el_l1", "model": "elevenlabs/text-to-speech-v4", "task": "8138c404eb2b658bcf66079a4ce0e2f1", "state": "success", "credits": 0.9, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/8138c404eb2b658bcf66079a4ce0e2f1.mp3", "file": "assets/gen/el_l1.mp3"}

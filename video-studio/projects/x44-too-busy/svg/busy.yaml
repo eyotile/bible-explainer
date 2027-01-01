@@ -1,0 +1,200 @@
+title: "Too Busy"
+motion_preset: cinematic
+rig2: false
+out: build
+narration: {file: ../assets/vo.wav, transcript: ../work/vo_tx.json, from: 0, to: 29.44}
+caption_style: story
+caption_words: 12
+gold_speakers: [jesus]
+grain: false
+twos: false
+emph: ["busy", "late", "tired", "anymore", "rest"]
+music:
+  file: ../assets/music_bed.wav
+  volume: 0.6
+  cap: 0.6
+  duck_ratio: 3
+  gain_db: -13.5
+transition: {type: dissolve, d: 0.5, ease: smooth}
+camera: {ease: carry, live: 3, handheld: 0.9, handheld_cu: 0.7}
+secondary: {breath: 1.0, sway: 1.0, nod: 0.4}
+motion: {leaks: 0.25}
+tail: 7.86
+meta: {outcome: "A young man tells Jesus \"not now\" four times in one day (bed, front door, desk, couch) while Jesus waits in every scene; the days pile up until he collapses on his bedroom floor; Jesus, beside him, answers in the KJV words of Matthew 11:28 and embraces him at sunrise", setting: "A bright bedroom (morning, night, sunrise), a sunny street with his front door and a bus stop, a study, an evening living room, a phone screen", hook: "Not now, Jesus. I'm busy."}
+log:
+  scripture: "Jesus speaks only KJV words: Matthew 11:28 (Come unto me, all ye that labour and are heavy laden, and I will give you rest.). Verse card Matthew 11:28. Kai is an original modern character speaking plain English."
+  format: "Two-voice reel, no narrator (flow of the viral CT2 \"excuse four times\" reel; lines, characters and art are ours). Cinematic preset, reel look, rig2 false (no moving arms), gestures only from drawn poses."
+cast:
+  kai: {puppet: kai}
+  kais: {puppet: kai_sit}
+  kaic: {puppet: kai_collapse}
+  jesus: {puppet: jesus_still}
+  jsit: {puppet: jesus_sit}
+  jbed: {puppet: jesus_sit_bed}
+  hug: {puppet: kai_jesus_embrace}
+  phone: {prop: x52_phone_flat, lit: 1}
+  desk: {prop: x45_desk, w: 800, h: 300, laptop: 200}
+  chair: {prop: x44_chair, top: 470}
+  couch: {prop: x44_couch, w: 760, seat: 200}
+  hd: {prop: x52_header, name: Notifications, sub: 27 new, color: '#ff6a5a'}
+  n0: {prop: x52_bubble, side: in, text: 'Alarm 7:00', name: Clock}
+  n1: {prop: x52_bubble, side: in, text: 'Need this by 9!', name: Boss}
+  n2: {prop: x52_bubble, side: in, text: 'Meeting moved up', name: Work}
+  n3: {prop: x52_bubble, side: in, text: 'Rent due today', name: Bank}
+  cov: {prop: x52_cover}
+callouts:
+  - {fx: type, text: "9:30 AM", from: 8.25, to: 9.83, y: 800, size: 110, color: white}
+  - {fx: type, text: "7:00", from: 13.1, to: 13.96, y: 700, size: 110, color: white}
+  - {fx: type, text: "12:45", from: 14.58, to: 15.44, y: 800, size: 110, color: white}
+  - {fx: type, text: "18:20", from: 16.06, to: 16.92, y: 230, size: 110, color: white}
+  - {fx: type, text: "23:40", from: 17.54, to: 18.4, y: 230, size: 110, color: white}
+  - {fx: fade, text: "MATTHEW 11:28", from: 22.64, to: 29.15, y: 150, size: 36, color: gold}
+  - {fx: type, text: "HE WAITED", key: "WAITED", key_color: gold, sub: "all day long", from: 30.0, to: 32.75, y: 230, size: 104, color: white}
+  - {fx: fade, text: "Come unto me, all ye that labour and are heavy laden, and I will give you rest.", label: "MATTHEW 11:28 · KJV", label_color: gold, wrap: true, from: 33.3, to: 37.3, y: 600, size: 70, color: cream}
+shots:
+  - id: hook
+    scene: x48_room_morning
+    mood: x48_morning
+    cut: hard
+    cam: {z: [1.12, 1.3], x: [600, 610], y: [1400, 1440]}
+    chars: {phone: [610, 1602, 1.1], kais: [430, 1830, 1.25], jesus: [880, 1900, 1.2]}
+    do: [kais talk 0.15 2.21, kais look start end x=3 y=4, jesus look start end x=-6 y=2]
+    fx: [glow start end x=610 y=1590 r=60 color=#bfe6ff core=.4, rays start end x=480 y=900, motes start end x=-220 y=1000 n=10 color=#fff6d0, motes start end x=1300 y=1000 n=10 color=#fff6d0]
+    sfx: [x24_birds 0 -24, x52_buzz 0.0 -20]
+  - id: door
+    cut: whip
+    xf: 0.3
+    scene: x44_street
+    mood: x52_day
+    from: 3.0
+    cam: {z: [1.16, 1.24], x: [560, 560], y: [1340, 1320]}
+    chars: {kai: [300, 1720, 1.12], jesus: [820, 1790, 1.15]}
+    do: [kai talk 3.2 5.2, kai look start end x=6, jesus look start end x=-6, kai walk 4.95 6.2 style=stroll, kai move 4.95 6.2 x=-300 e=io]
+    sfx: [syn_swish 2.9 -20, x44_door 3.02 -12, x44_traffic 3.0 -24, x24_steps 4.95 -16]
+  - id: wait
+    cut: wipe
+    xf: 0.35
+    scene: x44_street
+    mood: x52_day
+    from: 6.1
+    cam: {z: [1.42, 1.5], x: [900, 820], y: [1330, 1320]}
+    chars: {jsit: [920, 1700, 1.0]}
+    do: [jsit look start end x=-7 y=1]
+    fx: [rays start end x=880 y=300]
+    sfx: [x44_traffic 6.3 -20, x24_birds 6.1 -26]
+  - id: desk
+    cut: wipe
+    xf: 0.35
+    scene: x44_study_930
+    mood: x45_day
+    from: 8.0
+    cam: {z: [1.2, 1.3], x: [690, 680], y: [1330, 1310]}
+    chars: {chair: [450, 1740, 1], kais: [450, 1740, 1.25], desk: [560, 1790, 1], jesus: [1010, 1850, 1.12]}
+    do: [kais talk 8.3 9.68, kais look start end x=4 y=3, jesus look start end x=-6]
+    fx: [glow start end x=760 y=1270 r=90 color=#bfe6ff core=.3]
+    sfx: [syn_swish 7.9 -20, x45_keys 8.1 -18, x52_tick 8.0 -22]
+  - id: couch
+    cut: wipe
+    xf: 0.35
+    wipe_dir: -1
+    scene: x44_living
+    mood: x44_dusk
+    from: 10.18
+    cam: {z: [1.16, 1.28], x: [600, 610], y: [1330, 1360]}
+    chars: {couch: [450, 1720, 1], kais: [410, 1760, 1.25], phone: [640, 1502, 1.0], jesus: [910, 1800, 1.15]}
+    do: [kais talk 10.5 12.86, kais look start end x=3 y=4, jesus look start end x=-6 y=1]
+    fx: [glow start end x=540 y=390 r=200 color=#ffd98a, glow start end x=640 y=1490 r=60 color=#bfe6ff core=.4]
+    sfx: [syn_swish 10.08 -20, x52_buzz 10.48 -20]
+  - id: m1
+    cut: wipe
+    xf: 0.3
+    scene: x52_phone
+    mood: x52_day
+    from: 12.98
+    cam: {z: [1.02, 1.12], x: [540, 540], y: [1080, 1050], handheld: 0.4}
+    chars: {hd: [540, 425, 1.3], n0: [250, 975, 1.15], n1: [250, 1710, 1.15], n2: [250, 1710, 1.15], n3: [250, 1710, 1.15], cov: [540, 1800, 1]}
+    do: [n1 move 13.28 13.53 y=1150 e=out, n2 move 13.58 13.83 y=1325 e=out, n3 move 13.88 14.13 y=1500 e=out]
+    sfx: [syn_whoosh 12.88 -16, x44_alarm 13.0 -16, x44_ticking 12.98 -18, x44_pop 13.28 -14, x44_pop 13.58 -14, x44_pop 13.88 -13]
+  - id: m2
+    cut: wipe
+    xf: 0.3
+    scene: x44_study_1245
+    mood: x45_day
+    from: 14.46
+    cam: {z: [1.42, 1.56], x: [640, 660], y: [1320, 1300], handheld: 0.5}
+    chars: {chair: [450, 1740, 1], kais: [450, 1740, 1.25], desk: [560, 1790, 1], jesus: [960, 1850, 1.12]}
+    do: [kais look start end x=2 y=5, jesus look start end x=-6]
+    fx: [glow start end x=760 y=1270 r=90 color=#bfe6ff core=.3]
+    sfx: [syn_swish 14.36 -18, x45_keys 14.46 -16, syn_heartbeat 14.66 -20]
+  - id: m3
+    cut: wipe
+    xf: 0.3
+    scene: x44_street_dusk
+    mood: x44_dusk
+    from: 15.94
+    cam: {z: [1.22, 1.3], x: [700, 650], y: [1330, 1320], handheld: 0.5}
+    chars: {jsit: [1000, 1700, 1.0], kai: [720, 1800, 1.12]}
+    do: [kai walk 15.94 17.52 style=tired, kai move 15.94 17.52 x=-180 e=io, jsit look start end x=-6]
+    sfx: [syn_swish 15.84 -18, x44_traffic 15.94 -20, x24_steps 16.04 -18, syn_heartbeat 16.24 -17]
+  - id: m4
+    cut: wipe
+    xf: 0.3
+    scene: x48_room_night
+    mood: x48_night
+    from: 17.42
+    cam: {z: [1.3, 1.45], x: [560, 570], y: [1440, 1460], handheld: 0.5}
+    chars: {phone: [610, 1602, 1.1], kais: [430, 1830, 1.25], jesus: [880, 1900, 1.2]}
+    do: [kais look start end x=3 y=5, jesus look start end x=-6 y=2]
+    fx: [glow start end x=610 y=1590 r=60 color=#bfe6ff core=.4]
+    sfx: [syn_swish 17.32 -18, syn_heartbeat 17.52 -15, syn_riser 17.42 -18]
+  - id: crash
+    cut: hard
+    scene: x48_room_night
+    mood: x48_night
+    from: 18.9
+    cam: {z: [1.62, 1.72], x: [500, 500], y: [1660, 1650], handheld: 0.4}
+    chars: {phone: [585, 1602, 1.0], kaic: [430, 1905, 1.3]}
+    do: [kaic talk 19.04 21.62]
+    fx: [glow start end x=585 y=1590 r=60 color=#bfe6ff core=.4]
+    sfx: [syn_impact 18.9 -14, x24_hush 19.0 -20]
+  - id: jesus
+    cut: wipe
+    xf: 0.5
+    scene: x48_room_night
+    mood: x48_night
+    from: 22.3
+    cam: {z: [1.2, 1.32], x: [600, 610], y: [1520, 1500]}
+    chars: {jbed: [820, 1807, 1.0], phone: [585, 1602, 1.0], kaic: [430, 1905, 1.3]}
+    do: [jbed talk 22.64 29.14, jbed look start end x=-6 y=3]
+    fx: [beam 22.6 end x=560 y=-200 len=2300 w0=220 w1=800 angle=-6 op=.45 motes=12 color=#fff3c8, glow 22.5 end x=820 y=1400 r=300 color=#fff2c8]
+    sfx: [x24_shimmer 22.4 -14]
+  - id: jcu
+    cut: wipe
+    xf: 0.35
+    scene: x48_room_night
+    mood: x48_night
+    from: 26.91
+    cam: {z: [1.9, 2.05], x: [800, 800], y: [1500, 1480], handheld: 0.6}
+    chars: {jbed: [820, 1807, 1.0], phone: [585, 1602, 1.0], kaic: [430, 1905, 1.3]}
+    do: [jbed talk 22.64 29.14, jbed look start end x=-6 y=3]
+    fx: [glow start end x=820 y=1400 r=340 color=#fff2c8, beam start end x=700 y=-200 len=2300 w0=220 w1=800 angle=-6 op=.4 motes=10 color=#fff3c8]
+    sfx: [syn_swish 26.81 -22, syn_bell 28.48 -16]
+  - id: hug
+    cut: flash
+    xf: 0
+    scene: x48_room_sunrise
+    mood: x48_sunrise
+    from: 29.5
+    cam: {z: [1.24, 1.42], x: [540, 545], y: [1480, 1440], handheld: 0.5}
+    chars: {hug: [540, 1890, 1.25]}
+    fx: [glow 29.7 end x=540 y=1350 r=420 color=#fff2c8, beam 29.8 end x=480 y=-200 len=2300 w0=260 w1=1000 angle=-4 op=.55 motes=16 color=#fff3c8, rays start end x=480 y=900, motes start end x=-220 y=1000 n=10 color=#fff6d0, motes start end x=1300 y=1000 n=10 color=#fff6d0]
+    sfx: [syn_cymbal 29.2 -18, syn_sparkle 29.7 -16, x24_birds 29.5 -24]
+  - id: verse
+    cut: wipe
+    xf: 0.5
+    scene: x48_card
+    mood: x48_morning
+    from: 33.1
+    cam: {z: [1.0, 1.22], x: [510, 580], y: [1180, 1080], handheld: 0.9}
+    fx: [rays start end x=540 y=1180, beam start end x=540 y=-200 len=2300 w0=240 w1=900 angle=0 op=.4 motes=18 color=#fff3c8, motes start end x=-220 y=900 n=20 color=#fff3d0, motes start end x=1300 y=900 n=20 color=#fff3d0]
+    sfx: [syn_sparkle 33.3 -14]

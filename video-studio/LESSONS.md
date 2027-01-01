@@ -798,3 +798,14 @@ Before/after: `research/rig2_before_after.jpg`; all rigs at their extremes: `res
   20 degrees of straight down): the hand sits on top of the shoulder, not on the upper arm.
   Proof: `research/vector_arms_before_after.jpg` (old | v1 | polished), `research/vector_arms_polish_closeups.jpg`.
 
+
+## Batch 7 (2027-01-01): 10 viral-flow remakes built in the ROOT, the x42 way (no moving arms)
+- **Why in the root:** the user's "yes" kept landing in the root chat, not the child chats, and child approval can't be relayed. The user then approved "build all 10 here"; the children stood down (0 spent) and sent their scripts, and the root ran 4 build agents at a time in one container. It worked: 10 reels in ~5.5 h wall clock, 208 credits total, every job first try. Shared poses were reused between builds (kai_sit in 5 reels, kai_tear in 3, kai_jesus_embrace in 2), which cut ~60 credits from the quoted caps.
+- **Old rig + no arm acts is clean when:** (1) an ARMLESS copy of the puppet is used (jesus_still / leah_still), so the old arm cut leaves no hairline on the clothes; (2) the head ellipse contains ALL the hair (the cut is at 0.96 of the ellipse) and the mouth cover reaches past both ends of the painted smile; (3) long hair gets the hole behind the head filled (x49 fill_head_hole.py, or x53 underlay_head.py → jesus_still_fill), because small random head tilts are always on, even at nod 0.
+- **Drawn poses carry the gestures:** seated, in bed, waking, dumbbell, collapse, back view, tear close-up, hug. Two poses sharing furniture: generate the 2nd with the 1st as reference, align rigs at a bed leg. Close-up poses need a high-detail trace (color_precision 8, layer_difference 6, filter_speckle 2).
+- **Renderer:** the native engine draws NO SVG text inside scenes (phones, clocks, signs) and parity samples can miss it; a `type` callout followed by a wipe also breaks native parity. Most batch-7 reels shipped with `--engine hf`.
+- **Cuts:** `push` blends two character shots like a dissolve → use wipes; never wipe between two shots with a character in the same screen spot (two half-characters) → whip; a dissolve's `xf` runs before the shot's `from`; end callouts before the cut; a walk out of frame starts on the last word.
+- **Motion check:** verse cards over plain gradients and far-layer-only skies are near-still; put cards over a scene, add mid layers, drifting clouds and beams. Wordless held-wide formats (x47) can score low (1.8) by design.
+- **Look:** a light right behind a modern character's head reads as a halo; light leaks read as stains on dark hair in close-ups; narrow beams look like flat panels on bright skies; never `move` a visible prop (it tilts ~6°); props sit on surfaces.
+- **Length:** full KJV verses run long: the AJ-flow reels came out 75-77 s (planned 55-65).
+- **Open:** native renderer text-in-scene bug; the x44 montage shot with Jesus cut at the frame edge and a "7:00" label over the phone text (user to decide).

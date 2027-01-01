@@ -1,0 +1,2 @@
+el_j1: task ce7ab2567b34ed3965bd00cb9448bd82
+{"at": "2027-01-01T15:06:43", "name": "el_j1", "model": "elevenlabs/text-to-speech-v4", "task": "ce7ab2567b34ed3965bd00cb9448bd82", "state": "success", "credits": 0.45, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/ce7ab2567b34ed3965bd00cb9448bd82.mp3", "file": "assets/gen/el_j1.mp3"}

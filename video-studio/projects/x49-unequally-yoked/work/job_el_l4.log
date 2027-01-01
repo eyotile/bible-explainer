@@ -1,0 +1,2 @@
+el_l4: task bfde4175562b62bb5fe97ea84f0885c2
+{"at": "2027-01-01T13:31:16", "name": "el_l4", "model": "elevenlabs/text-to-speech-v4", "task": "bfde4175562b62bb5fe97ea84f0885c2", "state": "success", "credits": 0.56, "fail": null, "url": "https://tempfile.aiquickdraw.com/voice/bfde4175562b62bb5fe97ea84f0885c2.mp3", "file": "assets/gen/el_l4.mp3"}

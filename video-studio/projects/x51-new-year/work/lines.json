@@ -1,0 +1,30 @@
+[
+ {
+  "k": 0,
+  "who": "kai",
+  "s": 0.15,
+  "e": 2.79,
+  "text": "Jesus... I'm scared of this new year."
+ },
+ {
+  "k": 1,
+  "who": "kai",
+  "s": 3.47,
+  "e": 5.33,
+  "text": "What if it's as hard as the last one?"
+ },
+ {
+  "k": 2,
+  "who": "jesus",
+  "s": 12.35,
+  "e": 15.45,
+  "text": "I will never leave thee, nor forsake thee."
+ },
+ {
+  "k": 3,
+  "who": "jesus",
+  "s": 16.43,
+  "e": 18.63,
+  "text": "Lo, I am with you alway."
+ }
+]
